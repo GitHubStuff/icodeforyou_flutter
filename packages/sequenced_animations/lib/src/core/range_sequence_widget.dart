@@ -4,23 +4,26 @@ import 'package:flutter/widgets.dart';
 import 'package:sequenced_animations/sequenced_animations.dart'
     show AnimationRange;
 
-/// Base for widgets that drive one property of [child] through
-/// [ranges], in order.
+/// Base widget that drives an animatable property of [child] across an ordered
+/// sequence of [ranges].
 ///
-/// With no [controller], an internal one plays `ranges[0]` through
-/// `ranges[n]` once, then stops. With an external [controller], the
-/// caller drives playback (forward, reverse, pause, repeat); the
-/// controller's `0.0..1.0` spans the whole sequence, weighted by each
-/// range's duration. Use [totalDuration] to size an external
-/// controller.
+/// When [controller] is omitted, an internal [AnimationController] is created
+/// and automatically plays from `ranges.first` to `ranges.last` once before
+/// stopping. When an external [controller] is provided, playback lifecycle
+/// (play, pause, reverse, repeat) is controlled by the caller. The
+/// controller's normalized progress (`0.0` to `1.0`) spans the entire sequence,
+/// proportionally weighted by each [AnimationRange.duration].
 ///
-/// Each range's `onEnd` fires when playback crosses the end of that
-/// range going forward. [onFinally] fires when the controller reaches
-/// [AnimationStatus.completed].
+/// Each [AnimationRange.onEnd] callback executes when forward playback passes
+/// the end boundary of that respective range. [onFinally] executes when the
+/// driving controller reaches [AnimationStatus.completed].
 ///
-/// Subclasses supply only a [State] that extends [RangeSequenceState]
-/// and implements `build` using [RangeSequenceState.animation].
+/// Subclasses provide a corresponding [State] implementation extending
+/// [RangeSequenceState] and consume [RangeSequenceState.animation] in [build].
 abstract class RangeSequenceWidget extends StatefulWidget {
+  /// Creates a [RangeSequenceWidget].
+  ///
+  /// The [ranges] list must contain at least one [AnimationRange].
   const RangeSequenceWidget({
     required this.child,
     required this.ranges,
@@ -29,29 +32,39 @@ abstract class RangeSequenceWidget extends StatefulWidget {
     this.controller,
   }) : assert(ranges.length > 0, 'ranges must not be empty');
 
+  /// The widget subtree below this animation driver.
   final Widget child;
+
+  /// Invoked when the underlying [AnimationController] completes its sequence.
   final VoidCallback? onFinally;
+
+  /// Ordered series of animation spans defining values, curves, and timings.
   final List<AnimationRange> ranges;
+
+  /// Optional external controller driving this sequence's playback.
   final AnimationController? controller;
 
-  /// Sum of all range durations.
+  /// Calculates the cumulative duration of all entries in [ranges].
   static Duration totalDuration(List<AnimationRange> ranges) =>
       ranges.fold(Duration.zero, (sum, range) => sum + range.duration);
 }
 
-/// Shared lifecycle for every [RangeSequenceWidget]: controller
-/// ownership, the [TweenSequence], per-range `onEnd` detection and
-/// `onFinally`. Subclasses implement only `build`.
+/// Shared lifecycle and sequence orchestration state for [RangeSequenceWidget].
+///
+/// Manages controller allocation, sequence tween construction, boundary-based
+/// [AnimationRange.onEnd] dispatching, and completion notification.
+/// Subclasses implement [build] to apply [animation] to [widget.child].
 abstract class RangeSequenceState<W extends RangeSequenceWidget>
     extends State<W>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   AnimationController? _internalController;
   late AnimationController _controller;
   late Animation<double> _animation;
   late List<double> _boundaries;
   late double _lastValue;
 
-  /// The sequenced value, `ranges[0].begin` ... `ranges[n].end`.
+  /// Sequenced animation driving linearly from `ranges.first.begin` to
+  /// `ranges.last.end`.
   @protected
   Animation<double> get animation => _animation;
 
@@ -120,7 +133,6 @@ abstract class RangeSequenceState<W extends RangeSequenceWidget>
       ),
   ]);
 
-  /// Controller values (0.0..1.0] at which each range ends.
   List<double> _buildBoundaries() {
     final total = RangeSequenceWidget.totalDuration(widget.ranges)
         .inMicroseconds;

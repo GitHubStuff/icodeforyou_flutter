@@ -1,8 +1,21 @@
 // packages/sequenced_animations/test/golden/sequenced_animations_test.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sequenced_animations/sequenced_animations.dart'
+    show AnimationRange, SequencedGrow;
 
-import '../../lib/sequenced_animations.dart' show SequencedAnimations;
+List<AnimationRange> _growRanges = [
+  const AnimationRange(
+    begin: 0,
+    end: 1.5,
+    duration: Duration(milliseconds: 950),
+  ),
+  const AnimationRange(
+    begin: 1.5,
+    end: 1,
+    duration: Duration(milliseconds: 100),
+  ),
+];
 
 void main() {
   /// Tag that keeps these tests out of the coverage run.
@@ -18,16 +31,19 @@ void main() {
 
       // 2. Pump widget wrapped in MaterialApp
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
           home: Scaffold(
-            body: SequencedAnimations(),
+            body: SequencedGrow(
+              ranges: _growRanges,
+              child: const Text('Hi Friend'),
+            ),
           ),
         ),
       );
 
       // 3. Ensure asynchronous image decoding completes in real-time execution
       await tester.runAsync(() async {
-        final element = find.byType(SequencedAnimations).evaluate().first;
+        final element = find.byType(SequencedGrow).evaluate().first;
         final imageElement = find.descendant(
           of: find.byWidget(element.widget),
           matching: find.byType(Image),
@@ -43,8 +59,8 @@ void main() {
 
       // 4. Compare golden file
       await expectLater(
-        find.byType(SequencedAnimations),
-        matchesGoldenFile('goldens/sequenced_animations.png'),
+        find.byType(SequencedGrow),
+        matchesGoldenFile('goldens/sequenced_grow.png'),
       );
     },
   );

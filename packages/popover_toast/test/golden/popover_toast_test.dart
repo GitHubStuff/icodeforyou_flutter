@@ -1,51 +1,93 @@
 // packages/popover_toast/test/golden/popover_toast_test.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../lib/popover_toast.dart' show PopoverToast;
+import 'package:popover_toast/popover_toast.dart' show PopoverToast;
 
 void main() {
   /// Tag that keeps these tests out of the coverage run.
   const golden = ['golden'];
 
+  /// Long enough that the auto-dismiss timer cannot fire mid-test.
+  const duration = Duration(seconds: 5);
+
   testWidgets(
-    'PopoverToast renders correctly',
+    'PopoverToast renders over the host screen while shown',
     tags: golden,
     (tester) async {
-      // 1. Set explicit surface size for consistent rendering across platforms
-      await tester.binding.setSurfaceSize(const Size(800, 600));
+      await tester.binding.setSurfaceSize(const Size(400, 800));
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
-      // 2. Pump widget wrapped in MaterialApp
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: PopoverToast(),
-          ),
-        ),
-      );
+      await tester.pumpWidget(const _Host(duration: duration));
 
-      // 3. Ensure asynchronous image decoding completes in real-time execution
-      await tester.runAsync(() async {
-        final element = find.byType(PopoverToast).evaluate().first;
-        final imageElement = find.descendant(
-          of: find.byWidget(element.widget),
-          matching: find.byType(Image),
-        );
-
-        if (imageElement.evaluate().isNotEmpty) {
-          final Image image = tester.widget(imageElement.first);
-          await precacheImage(image.image, element);
-        }
-      });
-
+      // Present the popover and run the route transition to completion.
+      // pumpAndSettle only waits on frames, not timers, so the 5 s
+      // auto-dismiss timer does not hold it up.
+      await tester.tap(find.byType(ElevatedButton));
       await tester.pumpAndSettle();
 
-      // 4. Compare golden file
+      expect(find.byType(PopoverToast<void>), findsOneWidget);
+
       await expectLater(
-        find.byType(PopoverToast),
-        matchesGoldenFile('goldens/popover_toast.png'),
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/popover_toast_shown.png'),
       );
+
+      // Let the timer dismiss the popover so nothing is pending at teardown.
+      await tester.pump(duration);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PopoverToast<void>), findsNothing);
     },
   );
+}
+
+/// Minimal screen that presents the popover above itself.
+///
+/// The trigger sits at the bottom so the centred popover is isolated in
+/// the golden rather than overlapping the button that opened it.
+class _Host extends StatelessWidget {
+  const _Host({required this.duration});
+
+  final Duration duration;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Host screen')),
+        body: Align(
+          alignment: Alignment.bottomCenter,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 32),
+            child: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () => PopoverToast.show<void>(
+                  context,
+                  duration: duration,
+                  child: const _ToastContent(),
+                ),
+                child: const Text('[btn] Show popover'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The content rendered on top of the barrier.
+class _ToastContent extends StatelessWidget {
+  const _ToastContent();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Card(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        child: Text('Save the King'),
+      ),
+    );
+  }
 }

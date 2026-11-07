@@ -1,7 +1,5 @@
 // programs/black_velvet/lib/go_routes/routes_framework.dart
 
-import 'dart:async' show unawaited;
-
 import 'package:custom_widgets/custom_widgets.dart'
     show CrashScreen, CrashScreenArgs;
 import 'package:flutter/services.dart';
@@ -11,7 +9,7 @@ import 'package:splash_framework/splash_framework.dart' show SplashScreen;
 
 import '../screens/rail_screen.dart' show RailScreen;
 
-part 'routes.goroute.dart';
+part 'routes_goroute.dart';
 
 /// Central routing framework for the application.
 ///

@@ -1,7 +1,8 @@
-~ 404HotFound - 67
+~ 404HotFound - 67 [0039]
 ~ Abby Lovee7 - 55 {1-nov-2026} --- Ugly tats
 Alexa Bunny - X
 Alina Angel - 106
+= ~ Alina Rai - 103 [0031]
 Alisa Wonderland - 167
 ~ Alissa Martinez7 - 7
 ~ Allie Nicole James - 48
@@ -12,10 +13,11 @@ Alisa Wonderland - 167
 ~ AnissaMiller1 - 108 {5-nov-2026}
 Anny Walker - X
 ArdatB - X
+= ~ Aria Luxx - 144 [0035]
 Ariana Lopes - X
-~ Arisha Mills - 180
+= ~ Arisha Mills - 182 {7-nov-2026} [0045]
 = ~ Autumn Falls - 16 [0021]
-~ AvaDyson - 177
+= ~ AvaDyson - 177 [0044]
 ~ BarbieAngeL - 81 {4-nov-2026}
 Billie Star - 16
 ~ Blondessa - 200+
@@ -54,32 +56,33 @@ FunsizedMegan - X
 Ghomestory - X
 [0015]
 [0017]
+[0029]
 = ~ Gizelle Blanco - 33 [0016]
 Harley King - X
 Hazel Moore - 200+
 ~ Hope Heaven - 29
-horny69rabbits - 200+
+= ~ horny69rabbits - 200+ [0030]
 HotPrincessUA - X
 ~ HuneybakedHotwife - 94 {3-nov-2026}
 Indica Flower - X
 Jade Harper - X
 Jasmine Summer - 6
-~ Jenny Kitty - 133 {1-nov-2026}
+= ~ Jenny Kitty - 133 {1-nov-2026}. [0038]
 ~ Jenny Lux - 149
 ~ JennxXxChars - X
 ~ Jewelz Blu - 65
 Julie Jesse
 = ~ Kali Roses - 40 [0024]
-~ Kandy Lux + 200
+= ~ Kandy Lux + 200 [0036]
 Kate Kravets - X
 Katty Soarez - X
 Kenia Music - 200+ [ugly tatts]
 = ~ Kera Bear - 86 [0009]
 = ~ Kira Noir - 200+ [0019]
 ~ Kiraxxcherry - 191 {5-nov-2026}
-~ Kisselka - 63
+= ~ Kisselka - 63 [0046]
 = ~ Kukupaiii - 38 [0012]
-~ Kuporovaa Krupa - 156 {1-nov-2026}
+= ~ Kuporovaa Krupa - 156 {1-nov-2026} [0034]
 ~ Labonitas - 112 {5-nov-2026}
 ~ Lana Myers - 165 {2-nov-2026}
 Lana Young - X
@@ -87,7 +90,7 @@ Laura Quest - X
 Lelya Mult - X
 ~ Lily Cute - 200+
 LivAnders69 - X {hide face}
-~ Lizzy Wild - 198
+= ~ Lizzy Wild - 200 {7-Nov-2026} [0047]
 Loly Lips
 ~ Lolyamateur - 200+
 = ~ Luna Berg - 156 {5-nov-2026} [0002]
@@ -105,9 +108,10 @@ Melissa Stratton - X
 ~ Merida Sat- 150 {4-nov-2026}
 ~ Mila Lioness - 200
 ~ Mila Solana - 77
-~ Milfetta - 43
-~ Miss Driada - 200+ / Urakadaki - 152 {19-oct-2026}
+= ~ Milfetta - 43 [0043]
+= ~ Miss Driada - 200+ [0040] / Urakadaki - 152 {19-oct-2026}
 Misslexa - X
+Mila Pie - X
 ~ MissPanthera - 200+
 ~ MissRedStar - 164 {2-Nov-2026}
 = ~ msbreewc - 128 {chubby asian} {6-nov-2026} [0024]
@@ -121,20 +125,20 @@ NaughtyBlossom - X
 = ~ Nelary Love - 53 (24-oct-2026) [0005]
 ~ Nicole Doshi - 200+
 = ~ NF Busty - 200+ [0022]
-~ Only Love - 200+
+= ~ Only Love - 200+ [0049]
 ~ Owl Crystal - 200+
 ~ Perv Mom - 200+
 PinkRose - 16 {tat between tits 🤮}
-~ Polly Yangs - 103
+= ~ Polly Yangs - 104 {6-nov-2026} [0033]
 = ~ Poppy Palmers - 135 [0018]
-~ RawZ = 64 (1-nov-2026)
+= ~ RawZ = 64 (1-nov-2026) [0028]
 Roxie Sinner - X
 = ~ Sasha Good - 130 [0007]
 Samy Sun7 - X
 Sara Jay - X
 Sarah Arabic - X
 Sarah Harlow - 154
-~ Shinaryen - 200+
+= ~ Shinaryen - 200+ [0037]
 ~ Shirley Musk - 61 {1-nov-2026}
 ~ Sisi Rose - 25
 ~ SkuMilf - X
@@ -143,21 +147,21 @@ Sarah Harlow - 154
 ~ Solazola - 61
 ~ Sonya Snake - 79 ?
 ~ Sophia Locke - 31
-~ Space Lady - 198
+= ~ Space Lady - 198 [0048]
 Spirite Moon - 33 [ugly tats]
 Stacy Cruz - X
 Sumiko Smile - X
 ~ Summer Vixen - 20
 ~ Summer_steph - 200+
-~ Thelymia - 90
+= ~ Thelymia - 92 {7-nov-2026} [0042]
 = ~ TixTok Sluts - 200+ [0026]
 ~ TwixenXX - 31 {30-oct} [0003]
 ~ Vallery Ray - 200+
-~ Verlonis - 157 {1-nov-2026}
+= ~ Verlonis - 157 {6-nov-2026} [0041]
 ~ VeronikaVengeance - 20 {3-nov-2026}
 Vesperessa - X
 ~ Viktoria Vares - 12 {1-Nov-2026}
-~ Yuiwoo - 73 (1-nov-2026)
+= ~ Yuiwoo - 74 (5-nov-2026) [0032]
 ~ xorybaby - 35
 Yulia Zorina - 26
 YunaverseX - 200+ [ugly tats]

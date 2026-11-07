@@ -7,9 +7,10 @@ import 'package:sequenced_animations/src/core/range_sequence_widget.dart';
 ///
 /// Range values are opacity: `0.0` = transparent, `1.0` = opaque.
 class SequencedOpacity extends RangeSequenceWidget {
+  /// Constructor
   const SequencedOpacity({
-    required super.child,
     required super.ranges,
+    required super.child,
     super.onFinally,
     super.key,
     super.controller,

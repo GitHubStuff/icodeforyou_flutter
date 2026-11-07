@@ -11,9 +11,10 @@ import 'package:sequenced_animations/src/core/range_sequence_widget.dart'
 /// Decreasing values rotate counter-clockwise. Rotation is about
 /// [alignment].
 class SequencedRotation extends RangeSequenceWidget {
+  /// Constructor
   const SequencedRotation({
-    required super.child,
     required super.ranges,
+    required super.child,
     super.onFinally,
     super.key,
     super.controller,

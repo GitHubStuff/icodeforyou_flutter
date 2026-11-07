@@ -8,7 +8,7 @@ import 'package:theme_framework/theme_framework.dart' show ThemeCubit;
 
 /// Signature for a callback that returns a navigation widget given
 /// the current [BuildContext].
-typedef NavigationChooserCallback = Widget Function(BuildContext context);
+typedef ThemeChooserCallback = Widget Function(BuildContext context);
 
 /// {@template navigation_chooser}
 /// Executes [chooser] to build and return the active navigation screen.
@@ -17,16 +17,15 @@ typedef NavigationChooserCallback = Widget Function(BuildContext context);
 /// selection to the provided callback.
 /// {@endtemplate}
 ///
-// TODO(Steven): Should be called 'ThemeChooser' and relocated
-class NavigationChooser extends StatelessWidget {
+class ThemeChooser extends StatelessWidget {
   /// {@macro navigation_chooser}
-  const NavigationChooser({
+  const ThemeChooser({
     required this.chooser,
     super.key,
   });
 
   /// The function invoked to resolve and construct the navigation screen.
-  final NavigationChooserCallback chooser;
+  final ThemeChooserCallback chooser;
 
   @override
   Widget build(BuildContext context) {

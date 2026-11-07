@@ -3,6 +3,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart'
     show BlocBuilder, BlocListener, BlocProvider;
+import 'package:launch_splash_screen/launch_splash_screen.dart' show LaunchTask;
 import 'package:launch_splash_screen/src/cubit/launch_splash_cubit.dart'
     show LaunchSplashCubit;
 import 'package:launch_splash_screen/src/cubit/launch_splash_state.dart'
@@ -12,7 +13,6 @@ import 'package:launch_splash_screen/src/cubit/launch_splash_state.dart'
         LaunchSplashShowing,
         LaunchSplashState,
         LaunchSplashWaiting;
-import 'package:launch_splash_screen/src/launch_task.dart' show LaunchTask;
 
 /// Called when the splash has finished and the app should move on.
 ///
@@ -51,11 +51,11 @@ class LaunchSplashScreen extends StatelessWidget {
   /// `minimumTimeoutMargin`.
   const LaunchSplashScreen({
     required this.timeoutDuration,
-    required this.child,
     required this.spinner,
     required this.onCompleted,
     required this.onFailure,
     required this.splashDuration,
+    required this.child,
     this.backgroundTasks = const [],
     super.key,
   });

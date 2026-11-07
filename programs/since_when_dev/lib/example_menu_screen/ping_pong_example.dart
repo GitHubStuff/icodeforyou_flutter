@@ -4,7 +4,7 @@ import 'dart:math' show Random;
 
 import 'package:flutter/material.dart';
 import 'package:ping_pong/ping_pong.dart'
-    show PingPong, PingPongBall, PingPongController, TitleSubtitleText;
+    show BallCaption, PingPong, PingPongBall, PingPongController;
 
 final Random _random = Random();
 
@@ -83,11 +83,10 @@ class _PingPongExampleState extends State<PingPongExample> {
         color: color,
         child: Center(
           child: Center(
-            child: TitleSubtitleText(
-              title: title,
-              caption: rad,
-              backgroundColor: color,
-              radius: radius,
+            child: BallCaption(
+              banner: Text(title),
+              footer: Text(rad),
+              diameter: radius,
             ),
           ),
         ),

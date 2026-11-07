@@ -4,13 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:place_holder_widget/place_holder_widget.dart'
     show PlaceholderWidget;
 
+/// A full-screen scaffold that presents a [PlaceholderWidget].
 ///
-class PlaceHolderScreen extends StatelessWidget {
-  ///
-  const PlaceHolderScreen({super.key, this.header, this.body});
+/// Wraps an optional [header] and [body] inside a [Scaffold] to serve as a
+/// temporary or default placeholder destination during application navigation.
+///
+/// See also:
+///
+///  * [PlaceholderWidget], the presentation widget rendering the content.
+class PlaceholderScreen extends StatelessWidget {
+  /// Creates a [PlaceholderScreen] with an optional [header] and [body].
+  const PlaceholderScreen({super.key, this.header, this.body});
 
-  ///
-  factory PlaceHolderScreen.withString(String string, {Widget? body}) {
+  /// Creates a [PlaceholderScreen] displaying [string] as a stylized header.
+  factory PlaceholderScreen.withString(String string, {Widget? body}) {
     final textWidget = Text(
       string,
       style: const TextStyle(
@@ -19,16 +26,19 @@ class PlaceHolderScreen extends StatelessWidget {
         color: Colors.deepPurpleAccent,
       ),
     );
-    return PlaceHolderScreen(
+    return PlaceholderScreen(
       header: textWidget,
       body: body,
     );
   }
 
-  /// Used by GoRouter
-  static String get route => '/menu_bar_screen';
+  /// The route path used by routing packages such as `GoRouter`.
+  static String get route => '/place_holder_screen';
 
+  /// The widget displayed at the top section of the placeholder.
   final Widget? header;
+
+  /// The primary content widget displayed beneath the [header].
   final Widget? body;
 
   @override

@@ -7,5 +7,4 @@ tags:
 # 'golden' tests. tests in the test/golden folder have a 'golden' tag in
 # test in the *_test.dat files with "tags: golden", these will not be run.
 # NOTE: To run the golden test locally or from melos comment out this line.
-exclude_tags: golden
 # make sure to comment it out when done.

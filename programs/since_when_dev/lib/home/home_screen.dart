@@ -25,6 +25,6 @@ class HomeScreen extends StatelessWidget {
       ),
     );
     // This is the widget that appears after
-    return MenuBarScreen();
+    return const MenuBarScreen();
   }
 }

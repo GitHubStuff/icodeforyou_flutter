@@ -2,7 +2,8 @@
 
 import 'package:flutter/material.dart' show ThemeMode;
 
-/// Abstract interface for persisting and retrieving the application's [ThemeMode].
+/// Abstract interface for persisting and retrieving the
+/// application's [ThemeMode].
 ///
 /// Implement this class to store theme preferences in backends such as
 /// `shared_preferences`, `hive`, or secure storage.

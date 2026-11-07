@@ -6,6 +6,7 @@ import 'package:ping_pong/src/arena_config.dart' show ArenaConfig;
 import 'package:ping_pong/src/ball_spec.dart' show BallSpec;
 import 'package:ping_pong/src/ball_state.dart' show BallState;
 import 'package:ping_pong/src/ping_pong_ball.dart' show PingPongBall;
+
 import 'ping_pong_controller.dart' show PingPongController;
 
 /// Bounces a list of [PingPongBall]s around its own bounds.
@@ -39,7 +40,7 @@ class PingPong extends StatefulWidget {
     this.speed = defaultSpeed,
     this.spawnInterval = defaultSpawnInterval,
     this.retryCap = defaultRetryCap,
-    this.haptic = HapticIntensity.light,
+    this.haptic = HapticIntensity.primary,
     this.emptyMessage = defaultEmptyMessage,
     this.recycle = true,
     this.onSpawned,

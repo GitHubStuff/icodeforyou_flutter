@@ -72,7 +72,7 @@ class PopoverToast<T> extends StatefulWidget {
       context: context,
       barrierColor: Colors.transparent,
       transitionDuration: _transitionDuration,
-      pageBuilder: (_, __, ___) => PopoverToast<T>(
+      pageBuilder: (_, _, _) => PopoverToast<T>(
         duration: duration,
         barrierDismissible: barrierDismissible,
         alignment: alignment,
@@ -101,8 +101,14 @@ class _PopoverToastState<T> extends State<PopoverToast<T>> {
     super.dispose();
   }
 
+  /// Pops this popover unless it has already been popped.
+  ///
+  /// The route stays in the tree for the exit transition after it is
+  /// popped, so a timer or tap landing in that window must not pop again
+  /// or it would take the route underneath with it.
   void _dismiss() {
-    if (!mounted) {
+    final route = ModalRoute.of(context);
+    if (route == null || !route.isCurrent) {
       return;
     }
     Navigator.of(context).pop();

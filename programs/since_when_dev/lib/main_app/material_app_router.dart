@@ -16,9 +16,6 @@ import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.da
     show StatusBarVisibilityAbstract;
 import 'package:theme_mode_cubit/theme_mode_cubit.dart' show ThemeModeCubit;
 
-part 'route_home_screen.dart';
-part 'route_splash_screen.dart';
-
 /// Upper bound on the splash; exceeding it is reported via `onFailure`.
 const _splashTimeout = Duration(seconds: 3);
 
@@ -63,7 +60,7 @@ final GoRoute _menuBarRoute = GoRoute(
     transitionDuration: _crossFadeDuration,
     transitionsBuilder: (_, animation, _, child) =>
         FadeTransition(opacity: animation, child: child),
-    child: MenuBarScreen(),
+    child: const MenuBarScreen(),
   ),
 );
 

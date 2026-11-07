@@ -1,7 +1,7 @@
 // packages/app_navigation/lib/app_navigation.dart
 
-export 'src/chooser/navigation_chooser.dart'
-    show NavigationChooser, NavigationChooserCallback;
+export 'src/chooser/theme_chooser.dart'
+    show ThemeChooser, ThemeChooserCallback;
 export 'src/cubit/navigation_cubit.dart' show NavigationCubit;
 export 'src/cubit/navigation_state.dart' show NavigationState;
 export 'src/destination/nav_button_properties.dart' show NavButtonProperties;

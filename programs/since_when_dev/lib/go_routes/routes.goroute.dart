@@ -4,7 +4,7 @@ part of 'routes_framework.dart';
 //+ COLLECTION OF STARTER/DEFAULT ROUTES +//
 
 /// The route toshow DockScreen, MoreNavButton, NavigationChooser,
-/// NavigationCubitationCubit] is provided here — above [NavigationChooser] and
+/// NavigationCubitationCubit] is provided here — above [ThemeChooser] and
 /// therefore above both navigation screens — so selection and rail
 /// visibility survive the dock↔rail swaps that rotation and window
 /// resizing trigger. The cubit is seeded with the dock's initial
@@ -24,7 +24,7 @@ GoRoute _appRoute() => GoRoute(
       value: SystemUiOverlayStyle.light, // white status icons
       child: BlocProvider<NavigationCubit>(
         create: (_) => NavigationCubit(),
-        child: NavigationChooser(
+        child: ThemeChooser(
           chooser: (context) {
             if (MediaQuery.sizeOf(context).width < 600) {
               return const DockScreen<DockItems>(
