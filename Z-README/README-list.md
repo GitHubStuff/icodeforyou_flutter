@@ -7,6 +7,7 @@ Alisa Wonderland - 167
 ~ Alissa Martinez7 - 7
 ~ Allie Nicole James - 48
 = ~ Amalia Davis - 23 [0014]
+= ~ Amiee Cambridge - 220 [0056]
 = ~ Anabel Busty - 9 [0027]
 ~ Angel Art - 81
 = ~ Angelica Heaven - 73 [0001]
@@ -24,10 +25,10 @@ Billie Star - 16
 ~ BootyFrutti - 200+ [0008]
 ~ Bratty Milf = 200+
 ~ Britney Amber - 200+
-~ Brooke Tilli - 32
+= ~ Brooke Tilli - 17 [0052]
 BukowskiDirtyWife - 150
 ~ Bunny Madison - 200+
-~ Bunny Rabbits - 101
+= ~ Bunny Rabbits - 101 [0054]
 ~ BunnyBlondyX - 113 {2-nov-2026}
 = ~ Californiababe - 171 [0013]
 ~ Carla Cute - 114
@@ -49,14 +50,15 @@ Elena Ross - 200+
 = ~ Endorphin Baby - 138 [0006]
 ~ Eva Soda - 93 {5-nov-2026}
 ~ FantasyPOV - 45
-~ Fiamurr - 47
+= ~ Fiamurr - 48 [0050]
 Forgotten sweetness - X
-~ FoxAlinaLive - 121
+= ~ FoxAlinaLive - 121 {8-nov-2026} [0053]
 FunsizedMegan - X
 Ghomestory - X
 [0015]
 [0017]
 [0029]
+[0055]
 = ~ Gizelle Blanco - 33 [0016]
 Harley King - X
 Hazel Moore - 200+
@@ -99,7 +101,7 @@ Loly Lips
 ~ Madiiitay - 25
 Magdalene Delight - X
 ~ Maluxe6 - 72
-Mandy Foxxx - X {ugly tatts}
+= ~ Mandy Foxxx - X {ugly tatts}
 MaryCandy - X
 = ~ Marianna Arroyo - 71 (oct 2026) [0020]
 mckenzi blake - 5
@@ -144,7 +146,7 @@ Sarah Harlow - 154
 ~ SkuMilf - X
 ~ Skye Young - 102 {5-nov-2026}
 ~ Sofi Becker - 87
-~ Solazola - 61
+= ~ Solazola - 61 [0053]
 ~ Sonya Snake - 79 ?
 ~ Sophia Locke - 31
 = ~ Space Lady - 198 [0048]
@@ -156,11 +158,11 @@ Sumiko Smile - X
 = ~ Thelymia - 92 {7-nov-2026} [0042]
 = ~ TixTok Sluts - 200+ [0026]
 ~ TwixenXX - 31 {30-oct} [0003]
-~ Vallery Ray - 200+
+= ~ Vallery Ray - 241 [0051]
 = ~ Verlonis - 157 {6-nov-2026} [0041]
 ~ VeronikaVengeance - 20 {3-nov-2026}
 Vesperessa - X
-~ Viktoria Vares - 12 {1-Nov-2026}
+= ~ Viktoria Vares - X {1-Nov-2026}
 = ~ Yuiwoo - 74 (5-nov-2026) [0032]
 ~ xorybaby - 35
 Yulia Zorina - 26

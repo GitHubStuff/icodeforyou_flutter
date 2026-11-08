@@ -73,7 +73,7 @@ class _DockScreenState<T extends NavButtonProperties>
 
   late final ButtonListManager<T> _manager = ButtonListManager<T>(
     more: widget.more,
-    buttonWidth: widget.size.width,
+    buttonExtent: widget.size.width,
   );
 
   @override

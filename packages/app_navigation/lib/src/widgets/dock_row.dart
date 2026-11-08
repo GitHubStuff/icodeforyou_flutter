@@ -1,10 +1,9 @@
 // packages/app_navigation/lib/src/widgets/dock_row.dart
 
 import 'package:app_navigation/app_navigation.dart'
-    show NavButtonProperties, NavSlot;
+    show NavButton, NavButtonProperties, NavSlot;
 import 'package:app_navigation/src/widgets/more_nav_button.dart'
     show MoreNavButton;
-import 'package:app_navigation/src/widgets/nav_button.dart' show NavButton;
 import 'package:flutter/material.dart';
 
 /// {@template dock_row}

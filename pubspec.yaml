@@ -70,7 +70,6 @@ workspace:
   - plugins/status_bar_ios/example
   - plugins/template_ios
   - plugins/template_ios/example
-  - programs/black_velvet
   - programs/since_when_dev
   - programs/template_program
   - programs/widgetbook_workspace

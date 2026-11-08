@@ -14,8 +14,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   configureDependencies();
   // Hide the status bar
-  await getIt<StatusBarVisibilityAbstract>().initialize(
-    isHidden: true,
-  );
+  await getIt<StatusBarVisibilityAbstract>().initialize(isHidden: true);
   runApp(const MaterialAppRouter());
 }
