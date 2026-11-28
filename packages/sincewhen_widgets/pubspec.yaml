@@ -15,7 +15,7 @@ dependencies:
   ext_datetime: ^1.0.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.2
   gap: ^3.1.0
   haptic_intensity: ^1.0.0
   random_color_generator: ^1.0.1

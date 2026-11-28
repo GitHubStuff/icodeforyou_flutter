@@ -1,5 +1,4 @@
 # packages/place_holder_widget/test/analysis_options.yaml
-
 include: ../analysis_options.yaml
 
 analyzer:

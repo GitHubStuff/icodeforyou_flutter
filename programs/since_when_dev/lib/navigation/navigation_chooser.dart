@@ -25,6 +25,9 @@ class NavigationChooser extends StatelessWidget {
   /// Creates the chooser.
   const NavigationChooser({super.key});
 
+  /// Used by GoRoute for navigation
+  static const route = '/navigation_chooser';
+
   @override
   Widget build(BuildContext context) {
     return switch (OrientationFactor.of(context)) {

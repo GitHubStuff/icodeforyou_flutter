@@ -15,7 +15,7 @@ dependencies:
   demo: ^1.0.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.2
   get_it: ^9.3.0
   go_router: ^18.1.3
   haptic_intensity: ^1.0.0
@@ -33,8 +33,7 @@ dependencies:
   splash_framework: ^1.0.0
   status_bar_visibility: ^1.0.0
   status_bar_visibility_abstract: ^1.0.0
-  theme_framework: ^1.0.0
-  theme_mode_cubit: ^1.0.0
+  theme_mode_kit: ^1.0.0
   
 
 dev_dependencies:

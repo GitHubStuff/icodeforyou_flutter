@@ -1,7 +1,7 @@
 // packages/ext_buildcontext/test/src/ext_buildcontext_test.dart
 
 import 'package:ext_buildcontext/ext_buildcontext.dart' show ExtBuildContext;
-import 'package:ext_buildcontext/window_size_category.dart'
+import 'package:ext_buildcontext/src/window_size_category.dart'
     show WindowSizeCategory;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,9 +1,9 @@
 // programs/since_when_dev/lib/go_routes/routes_framework.dart
 
+/*
 import 'dart:async' show unawaited;
 
-import 'package:app_navigation/app_navigation.dart'
-    show NavigationCubit, ThemeChooser;
+import 'package:app_navigation/app_navigation.dart' show ThemeChooser;
 import 'package:custom_widgets/custom_widgets.dart'
     show CrashScreen, CrashScreenArgs;
 import 'package:flutter/services.dart';
@@ -109,20 +109,7 @@ GoRoute _appRoute() => GoRoute(
   ),
 );
 
-/// GoRoute entry for the terminal crash screen.
-GoRoute _crashRoute() => GoRoute(
-  path: RoutesFramework.crash,
-  builder: (context, state) {
-    final args = state.extra as CrashScreenArgs?;
-
-    return CrashScreen(
-      error: args?.error ?? 'Unknown error',
-      stackTrace: args?.stackTrace,
-      resumePath: args?.resumePath,
-      onReport: null,
-    );
-  },
-);
+/
 
 /// Splash screens are [no] fun. They display, then transfer to the /app
 /// route on success, or to the terminal /crash route with full failure
@@ -154,3 +141,4 @@ GoRoute _splashRoute({required List<Future<void> Function()> tasks}) => GoRoute(
     );
   },
 );
+*/

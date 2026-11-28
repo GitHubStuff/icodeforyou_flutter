@@ -2,7 +2,7 @@
 
 ## Mary Atkisson - first
 
-{peg in bost, middle/list name: shippen}
+{peg in boston, middle/list name: shippen}
 
 ## Joyce Turley(sp?) - #2
 
@@ -17,7 +17,7 @@
 ## Ingrid Mullenhort - #4
 
 - Secretary at Vitro
-- to my 30
+- 50 to my 30
 
 ## Christie Gosslan - #5
 

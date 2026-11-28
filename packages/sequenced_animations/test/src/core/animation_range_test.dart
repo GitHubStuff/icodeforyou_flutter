@@ -1,4 +1,4 @@
-// test/core/animation_range_test.dart
+// packages/sequenced_animations/test/src/core/animation_range_test.dart
 
 import 'package:flutter/animation.dart';
 import 'package:flutter_test/flutter_test.dart';

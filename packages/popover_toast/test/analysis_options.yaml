@@ -1,5 +1,4 @@
 # packages/popover_toast/test/analysis_options.yaml
-
 include: ../analysis_options.yaml
 
 analyzer:

@@ -98,8 +98,11 @@ class _SinceWhenMiniViewState extends State<_SinceWhenMiniView> {
     _metaDataController = TextEditingController(
       text: widget.item?.metaData ?? '',
     );
-    // BlocListener never fires for the initial state, so a cubit that
-    // starts out Ready gets its one-time initial focus here.
+    // Initial focus is granted exactly once, here. The cubit reaches
+    // Ready inside its constructor in both modes (create mode mints
+    // its draft synchronously), so there is no later Loading→Ready
+    // transition to listen for, and Ready→Ready emissions can never
+    // steal focus from the field the user moved to.
     if (context.read<SinceWhenMiniCubit>().state is SinceWhenMiniReady) {
       _focusContent();
     }
@@ -114,21 +117,10 @@ class _SinceWhenMiniViewState extends State<_SinceWhenMiniView> {
     super.dispose();
   }
 
-  /// Initial focus is granted exactly once: on the Loading→Ready
-  /// transition. Ready→Ready emissions (every keystroke, every
-  /// timestamp change) must not steal focus from the field the user
-  /// moved to.
-  static bool _isDraftBecomingReady(
-    SinceWhenMiniState previous,
-    SinceWhenMiniState current,
-  ) {
-    return previous is SinceWhenMiniLoading && current is SinceWhenMiniReady;
-  }
-
   /// Grants the content field focus.
   ///
   /// Deferred a frame so the field exists before focus is requested —
-  /// in create mode the fields are not built until Loading→Ready.
+  /// this is called from [initState], before the first build.
   void _focusContent() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _contentFocusNode.requestFocus();
@@ -147,9 +139,7 @@ class _SinceWhenMiniViewState extends State<_SinceWhenMiniView> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: BlocConsumer<SinceWhenMiniCubit, SinceWhenMiniState>(
-          listenWhen: _isDraftBecomingReady,
-          listener: (_, _) => _focusContent(),
+        child: BlocBuilder<SinceWhenMiniCubit, SinceWhenMiniState>(
           builder: (context, state) {
             return switch (state) {
               SinceWhenMiniLoading() => const Center(

@@ -1,4 +1,4 @@
-// test/src/widgets/sequenced_grow_test.dart
+// packages/sequenced_animations/test/src/widgets/sequenced_grow_test.dart
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

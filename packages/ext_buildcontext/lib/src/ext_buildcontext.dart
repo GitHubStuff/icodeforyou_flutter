@@ -1,7 +1,6 @@
 // packages/ext_buildcontext/lib/src/ext_buildcontext.dart
 
-import 'package:ext_buildcontext/window_size_category.dart'
-    show WindowSizeCategory;
+import 'package:ext_buildcontext/ext_buildcontext.dart' show WindowSizeCategory;
 import 'package:flutter/widgets.dart';
 
 /// Convenience accessors on [BuildContext] for keyboard state, render-box

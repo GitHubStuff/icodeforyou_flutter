@@ -2,8 +2,9 @@
 
 /// Common display refresh rates and their per-frame budgets.
 ///
-/// Each value pairs a nominal frames-per-second rate with the corresponding
-/// frame interval in microseconds, precomputed to avoid per-frame division.
+/// Each value pairs a nominal frames-per-second rate with the
+/// corresponding frame interval in microseconds, precomputed to avoid
+/// per-frame division.
 ///
 /// Example:
 /// ```dart
@@ -24,9 +25,13 @@ enum FrameRefreshRate {
   fps120(120, 8333),
   ;
 
+  // Enum values are canonicalized at compile time, so this constructor
+  // never executes at runtime and records zero LCOV hits.
+  // coverage:ignore-start
   /// Creates a refresh rate with its [fps] and precomputed frame
   /// interval in [microseconds].
   const FrameRefreshRate(this.fps, this.microseconds);
+  // coverage:ignore-end
 
   /// The default frame interval used when no explicit rate is chosen.
   ///
@@ -36,7 +41,8 @@ enum FrameRefreshRate {
   /// Nominal frames per second for this refresh rate.
   final int fps;
 
-  /// Frame interval in microseconds (`1e6 ~/ fps`, rounded).
+  /// Frame interval in microseconds: one second divided by [fps],
+  /// rounded to the nearest whole microsecond (`(1e6 / fps).round()`).
   final int microseconds;
 
   /// The frame interval as a [Duration], built from [microseconds].

@@ -15,7 +15,7 @@ dependencies:
   extensions: ^1.0.4
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.2
   haptic_intensity: ^1.0.0
 
 dev_dependencies:

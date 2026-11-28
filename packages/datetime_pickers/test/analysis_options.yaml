@@ -1,4 +1,4 @@
-# packages/datetime_popover_pickers/test/analysis_options.yaml
+# packages/datetime_pickers/test/analysis_options.yaml
 include: ../analysis_options.yaml
 
 analyzer:

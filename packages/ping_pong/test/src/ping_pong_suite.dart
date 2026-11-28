@@ -181,7 +181,7 @@ void main() {
       expect(widget.speed, PingPong.defaultSpeed);
       expect(widget.spawnInterval, PingPong.defaultSpawnInterval);
       expect(widget.retryCap, PingPong.defaultRetryCap);
-      expect(widget.haptic, HapticIntensity.light);
+      expect(widget.haptic, HapticIntensity.primary);
       expect(widget.emptyMessage, PingPong.defaultEmptyMessage);
       expect(widget.recycle, isTrue);
       expect(widget.onSpawned, isNull);

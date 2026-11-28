@@ -1,25 +1,65 @@
 // packages/sincewhen_drift_framework/test/src/tables/tag_items/tag_items_dao_test.dart
 
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sincewhen_drift_framework/src/database/database.dart';
 import 'package:sincewhen_drift_framework/src/tables/tag_items/tag_items_dao.dart';
 import 'package:sincewhen_models/sincewhen_models.dart';
 
-/// Builds a tag link for insertion; the database assigns the real
-/// primary key, so [id] only matters for delete matching.
-TagItem _item({
-  required int recordTimestamp,
-  required int glossaryTimestamp,
-  int id = 0,
-}) => TagItem(
-  id: id,
-  recordTimestamp: recordTimestamp,
-  glossaryTimestamp: glossaryTimestamp,
-);
-
 void main() {
-  group(TagItemsDao, () {
+  group('TagItemsDao', () {
+    // Rows the tag links point at. Inserted before every test so each
+    // link references an existing record and an existing glossary entry.
+    const firstRecord = SinceWhenItem(
+      id: 0,
+      createdTimestamp: 1672531200000001,
+      reviewedTimestamp: 1672531200000011,
+      editedTimestamp: 1672531200000021,
+      sequenceNumber: 0,
+      content: 'First record',
+    );
+    const secondRecord = SinceWhenItem(
+      id: 0,
+      createdTimestamp: 1672531200000002,
+      reviewedTimestamp: 1672531200000012,
+      editedTimestamp: 1672531200000022,
+      sequenceNumber: 0,
+      content: 'Second record',
+    );
+    const health = GlossaryItem(
+      id: 0,
+      createdTimestamp: 1672531200000101,
+      tag: 'Health',
+      colorArgb: 0xFFE53935,
+      descr: 'For health data',
+    );
+    const work = GlossaryItem(
+      id: 0,
+      createdTimestamp: 1672531200000102,
+      tag: 'Work',
+      colorArgb: 0xFF1E88E5,
+      descr: 'For work data',
+    );
+
+    // The `id` passed to an insert is ignored: the database assigns it.
+    final firstHealth = TagItem(
+      id: 0,
+      recordTimestamp: firstRecord.createdTimestamp,
+      glossaryTimestamp: health.createdTimestamp,
+    );
+    final firstWork = TagItem(
+      id: 0,
+      recordTimestamp: firstRecord.createdTimestamp,
+      glossaryTimestamp: work.createdTimestamp,
+    );
+    final secondHealth = TagItem(
+      id: 0,
+      recordTimestamp: secondRecord.createdTimestamp,
+      glossaryTimestamp: health.createdTimestamp,
+    );
+
     late SinceWhenDatabase database;
     late TagItemsDao dao;
 
@@ -27,108 +67,183 @@ void main() {
       database = SinceWhenDatabase(NativeDatabase.memory());
       dao = database.tagItemsDao;
 
-      // Referenced rows for the foreign keys, keeping the fixtures valid
-      // even with enforcement enabled.
-      await database.customStatement(
-        'INSERT INTO glossary (createdTimestamp, tag, colorArgb) '
-        "VALUES (100, 'alpha', 1), (200, 'beta', 2)",
-      );
-      await database.customStatement(
-        'INSERT INTO sinceWhen '
-        '(createdTimestamp, reviewedTimestamp, editedTimestamp, content) '
-        "VALUES (10, 1, 1, 'first'), (20, 1, 1, 'second')",
-      );
+      await database.sinceWhenItemsDao.insertItem(firstRecord);
+      await database.sinceWhenItemsDao.insertItem(secondRecord);
+      await database.glossaryItemsDao.insertItem(health);
+      await database.glossaryItemsDao.insertItem(work);
     });
 
-    tearDown(() async {
-      await database.close();
+    tearDown(() => database.close());
+
+    group('allItems', () {
+      test('returns an empty list when the table is empty', () async {
+        expect(await dao.allItems(), isEmpty);
+      });
+
+      test('returns every tag link', () async {
+        final insertedFirstHealth = await dao.insertItem(firstHealth);
+        final insertedFirstWork = await dao.insertItem(firstWork);
+        final insertedSecondHealth = await dao.insertItem(secondHealth);
+
+        expect(
+          await dao.allItems(),
+          unorderedEquals([
+            insertedFirstHealth,
+            insertedFirstWork,
+            insertedSecondHealth,
+          ]),
+        );
+      });
     });
 
-    test('insertItem returns the persisted row with its assigned id', () async {
-      final inserted = await dao.insertItem(
-        _item(recordTimestamp: 10, glossaryTimestamp: 100),
-      );
+    group('watchAllItems', () {
+      test('emits the current links and re-emits on change', () async {
+        final emissions = StreamIterator(dao.watchAllItems());
 
-      expect(inserted.id, greaterThan(0));
-      expect(inserted.recordTimestamp, 10);
-      expect(inserted.glossaryTimestamp, 100);
+        expect(await emissions.moveNext(), isTrue);
+        expect(emissions.current, isEmpty);
+
+        final inserted = await dao.insertItem(firstHealth);
+
+        expect(await emissions.moveNext(), isTrue);
+        expect(emissions.current, equals([inserted]));
+
+        await emissions.cancel();
+      });
     });
 
-    test('allItems and watchAllItems return every row', () async {
-      await dao.insertItem(_item(recordTimestamp: 10, glossaryTimestamp: 100));
-      await dao.insertItem(_item(recordTimestamp: 20, glossaryTimestamp: 200));
+    group('itemsForRecord', () {
+      test('returns only the links of the given record', () async {
+        final insertedFirstHealth = await dao.insertItem(firstHealth);
+        final insertedFirstWork = await dao.insertItem(firstWork);
+        await dao.insertItem(secondHealth);
 
-      final items = await dao.allItems();
-      final watched = await dao.watchAllItems().first;
+        expect(
+          await dao.itemsForRecord(firstRecord.createdTimestamp),
+          unorderedEquals([insertedFirstHealth, insertedFirstWork]),
+        );
+      });
 
-      expect(items, hasLength(2));
-      expect(watched, hasLength(2));
+      test('returns an empty list when the record has no links', () async {
+        await dao.insertItem(firstHealth);
+
+        expect(
+          await dao.itemsForRecord(secondRecord.createdTimestamp),
+          isEmpty,
+        );
+      });
     });
 
-    test('itemsForRecord returns only the links for that record', () async {
-      await dao.insertItem(_item(recordTimestamp: 10, glossaryTimestamp: 100));
-      await dao.insertItem(_item(recordTimestamp: 10, glossaryTimestamp: 200));
-      await dao.insertItem(_item(recordTimestamp: 20, glossaryTimestamp: 100));
+    group('watchItemsForRecord', () {
+      test('emits the record links and re-emits on change', () async {
+        final emissions = StreamIterator(
+          dao.watchItemsForRecord(firstRecord.createdTimestamp),
+        );
 
-      final items = await dao.itemsForRecord(10);
+        expect(await emissions.moveNext(), isTrue);
+        expect(emissions.current, isEmpty);
 
-      expect(items, hasLength(2));
-      expect(
-        items.map((item) => item.glossaryTimestamp).toSet(),
-        <int>{100, 200},
-      );
+        final inserted = await dao.insertItem(firstHealth);
+
+        expect(await emissions.moveNext(), isTrue);
+        expect(emissions.current, equals([inserted]));
+
+        await emissions.cancel();
+      });
     });
 
-    test('watchItemsForRecord emits only the links for that record', () async {
-      await dao.insertItem(_item(recordTimestamp: 10, glossaryTimestamp: 100));
-      await dao.insertItem(_item(recordTimestamp: 20, glossaryTimestamp: 200));
+    group('itemsForGlossary', () {
+      test('returns only the links of the given glossary entry', () async {
+        final insertedFirstHealth = await dao.insertItem(firstHealth);
+        await dao.insertItem(firstWork);
+        final insertedSecondHealth = await dao.insertItem(secondHealth);
 
-      final items = dao.watchItemsForRecord(10);
+        expect(
+          await dao.itemsForGlossary(health.createdTimestamp),
+          unorderedEquals([insertedFirstHealth, insertedSecondHealth]),
+        );
+      });
 
-      expect(await items.first, hasLength(1));
+      test('returns an empty list when the entry has no links', () async {
+        await dao.insertItem(firstHealth);
+
+        expect(await dao.itemsForGlossary(work.createdTimestamp), isEmpty);
+      });
     });
 
-    test('itemsForGlossary returns only the links using that entry', () async {
-      await dao.insertItem(_item(recordTimestamp: 10, glossaryTimestamp: 100));
-      await dao.insertItem(_item(recordTimestamp: 20, glossaryTimestamp: 100));
-      await dao.insertItem(_item(recordTimestamp: 20, glossaryTimestamp: 200));
+    group('itemCount', () {
+      test('returns zero when the table is empty', () async {
+        expect(await dao.itemCount(), equals(0));
+      });
 
-      final items = await dao.itemsForGlossary(100);
+      test('returns the number of links', () async {
+        await dao.insertItem(firstHealth);
+        await dao.insertItem(firstWork);
 
-      expect(items, hasLength(2));
-      expect(
-        items.map((item) => item.recordTimestamp).toSet(),
-        <int>{10, 20},
-      );
+        expect(await dao.itemCount(), equals(2));
+      });
     });
 
-    test('itemCount and watchItemCount report the row total', () async {
-      expect(await dao.itemCount(), 0);
-      expect(await dao.watchItemCount().first, 0);
+    group('watchItemCount', () {
+      test('emits the current count and re-emits on change', () async {
+        final emissions = StreamIterator(dao.watchItemCount());
 
-      await dao.insertItem(_item(recordTimestamp: 10, glossaryTimestamp: 100));
+        expect(await emissions.moveNext(), isTrue);
+        expect(emissions.current, equals(0));
 
-      expect(await dao.itemCount(), 1);
-      expect(await dao.watchItemCount().first, 1);
+        await dao.insertItem(firstHealth);
+
+        expect(await emissions.moveNext(), isTrue);
+        expect(emissions.current, equals(1));
+
+        await emissions.cancel();
+      });
     });
 
-    test('deleteItem removes the row and reports success', () async {
-      final inserted = await dao.insertItem(
-        _item(recordTimestamp: 10, glossaryTimestamp: 100),
-      );
+    group('insertItem', () {
+      test('returns the persisted row with a database-assigned id', () async {
+        final inserted = await dao.insertItem(firstHealth.copyWith(id: 99));
 
-      final deleted = await dao.deleteItem(inserted);
+        expect(inserted, equals(firstHealth.copyWith(id: 1)));
+        expect(await dao.allItems(), equals([inserted]));
+      });
 
-      expect(deleted, isTrue);
-      expect(await dao.itemCount(), 0);
+      test('assigns increasing ids', () async {
+        final first = await dao.insertItem(firstHealth);
+        final second = await dao.insertItem(firstWork);
+
+        expect(first.id, equals(1));
+        expect(second.id, equals(2));
+      });
+
+      test('rejects a duplicate record and glossary pair', () async {
+        await dao.insertItem(firstHealth);
+
+        await expectLater(
+          dao.insertItem(firstHealth),
+          throwsA(isA<Exception>()),
+        );
+      });
     });
 
-    test('deleteItem returns false when no row matches the id', () async {
-      final deleted = await dao.deleteItem(
-        _item(id: 999, recordTimestamp: 10, glossaryTimestamp: 100),
-      );
+    group('deleteItem', () {
+      test('deletes the matching row and returns true', () async {
+        final insertedFirstHealth = await dao.insertItem(firstHealth);
+        final insertedFirstWork = await dao.insertItem(firstWork);
 
-      expect(deleted, isFalse);
+        expect(await dao.deleteItem(insertedFirstHealth), isTrue);
+        expect(await dao.allItems(), equals([insertedFirstWork]));
+      });
+
+      test('returns false when no row matches the id', () async {
+        final inserted = await dao.insertItem(firstHealth);
+
+        expect(
+          await dao.deleteItem(inserted.copyWith(id: inserted.id + 1)),
+          isFalse,
+        );
+        expect(await dao.allItems(), equals([inserted]));
+      });
     });
   });
 }

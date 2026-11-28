@@ -12,7 +12,7 @@ dependencies:
   app_preferences: ^1.0.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.2
   freezed_annotation: ^3.1.0
   infinite_scroll_picking: ^1.0.0
   json_annotation: ^4.12.0

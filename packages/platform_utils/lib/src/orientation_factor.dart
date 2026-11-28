@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart'
 /// Resolves the layout [Orientation] the app is currently rendering in.
 ///
 /// Returns Flutter's own [Orientation] enum rather than defining a
-/// parallel one, so results plug directly into [OrientationBuilder],
+/// parallel one, so results plug directly into `OrientationBuilder`,
 /// [MediaQuery], and every other framework API without conversion.
 /// Because [Orientation] is a framework type, the resolver statics live
 /// on this holder class instead of the enum itself — the same shape as
@@ -17,15 +17,17 @@ import 'package:flutter/widgets.dart'
 /// definition. It reflects the window, not the device sensor — a tall
 /// desktop window resolves as [Orientation.portrait].
 ///
+/// The class is a namespace only: `abstract final` already prevents it
+/// from being instantiated, extended, or implemented, so it declares no
+/// constructor.
+///
 /// ```dart
 /// final orientation = OrientationFactor.of(context);
-/// if (orientation.isLandscape) {
+/// if (orientation == Orientation.landscape) {
 ///   return const SideBySideLayout();
 /// }
 /// ```
 abstract final class OrientationFactor {
-  const OrientationFactor._();
-
   /// The active override set via [setOrientation], or `null` when runtime
   /// resolution is in effect.
   static Orientation? _orientationOverride;
@@ -43,16 +45,20 @@ abstract final class OrientationFactor {
   /// 1. A value set via [setOrientation] takes precedence.
   /// 2. [Orientation.landscape] when [size] is wider than it is tall.
   /// 3. [Orientation.portrait] otherwise (a square window is portrait,
-  ///    matching [MediaQueryData.orientation]).
+  ///    matching `MediaQueryData.orientation`).
   ///
   /// Pure with respect to geometry, so it is unit-testable without a
   /// widget tree:
   ///
   /// ```dart
-  /// expect(OrientationFactor.from(const Size(400, 800)),
-  ///     Orientation.portrait);
-  /// expect(OrientationFactor.from(const Size(800, 400)),
-  ///     Orientation.landscape);
+  /// expect(
+  ///   OrientationFactor.from(const Size(400, 800)),
+  ///   Orientation.portrait,
+  /// );
+  /// expect(
+  ///   OrientationFactor.from(const Size(800, 400)),
+  ///   Orientation.landscape,
+  /// );
   /// ```
   static Orientation from(Size size) {
     if (_orientationOverride != null) return _orientationOverride!;
@@ -64,24 +70,23 @@ abstract final class OrientationFactor {
 
   /// Overrides the orientation returned by [of] and [from].
   ///
-  /// Only active in debug builds — the body runs inside an `assert`, so it
-  /// is stripped from release builds entirely. Pass `null` (or omit [to])
-  /// to clear a previously set override and restore runtime resolution.
+  /// Only active in debug builds — the body runs inside an `assert`, so
+  /// it is stripped from release builds entirely. Pass `null` (or omit
+  /// [to]) to clear a previously set override and restore runtime
+  /// resolution.
   ///
   /// ```dart
-  /// setUp(() =>
-  ///     OrientationFactor.setOrientation(to: Orientation.landscape));
-  /// tearDown(() => OrientationFactor.setOrientation());
+  /// setUp(
+  ///   () => OrientationFactor.setOrientation(to: Orientation.landscape),
+  /// );
+  /// tearDown(OrientationFactor.setOrientation);
   /// ```
-  static void setOrientation(Orientation? to) {
-    // setOrientation is a debug-only override and has no effect
-    //  in release builds
+  static void setOrientation({Orientation? to}) {
     assert(
       () {
         _orientationOverride = to;
         return true;
       }(),
-      // Message is never seen, just adds an explaination.
       'setOrientation is a debug-only override and has no effect '
       'in release builds',
     );

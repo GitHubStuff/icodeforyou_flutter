@@ -5,7 +5,7 @@ import 'package:status_bar_visibility/status_bar_visibility.dart'
     show StatusBarVisibility;
 import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.dart'
     show StatusBarVisibilityAbstract;
-import 'package:theme_mode_cubit/theme_mode_cubit.dart'
+import 'package:theme_mode_kit/theme_mode_kit.dart'
     show ThemeModeCubit, ThemeModeStorage;
 
 /// The application's service locator.

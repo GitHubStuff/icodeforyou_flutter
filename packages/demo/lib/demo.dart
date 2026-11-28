@@ -4,7 +4,6 @@
 /// suitable for Widget
 library;
 
-export 'duraton_demo/duration_stopwatch_demo.dart' show DurationStopwatchDemo;
 export 'popover_toast_demo/static_child_demo.dart'
     show StaticChildDemo, ToastButton;
 export 'sequenced_animations_demo/sequenced_animations_demo.dart'

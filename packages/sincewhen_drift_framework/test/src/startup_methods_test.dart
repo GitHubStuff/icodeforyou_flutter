@@ -1,163 +1,290 @@
 // packages/sincewhen_drift_framework/test/src/startup_methods_test.dart
 
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:sincewhen_drift_framework/sincewhen_drift_framework.dart'
-    show
-        DriftGlossaryRepository,
-        DriftSinceWhenRepository,
-        DriftTagRepository,
-        GlossaryItemsDao,
-        SinceWhenDatabase;
-import 'package:sincewhen_drift_framework/src/startup_methods.dart'
-    show
-        registerAppDatabaseLazy,
-        registerDocumentDatabaseLazy,
-        registerGlossaryItemsDao,
-        registerGlossaryRepository,
-        registerInMemoryDatabaseLazy,
-        registerSinceWhenItemsDao,
-        registerSinceWhenRepository,
-        registerTagItemsDao,
-        registerTagRepository,
-        warmStartDatabase;
-import 'package:sincewhen_drift_framework/src/tables/sincewhen_items/sincewhen_items_dao.dart'
-    show SinceWhenItemsDao;
-import 'package:sincewhen_drift_framework/src/tables/tag_items/tag_items_dao.dart'
-    show TagItemsDao;
-import 'package:sincewhen_models/sincewhen_models.dart'
-    show GlossaryRepository, SinceWhenRepository, TagRepository;
-import 'package:test/test.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:sincewhen_drift_framework/src/database/database.dart';
+import 'package:sincewhen_drift_framework/src/repositories/drift_glossary_repository.dart';
+import 'package:sincewhen_drift_framework/src/repositories/drift_since_when_repository.dart';
+import 'package:sincewhen_drift_framework/src/repositories/drift_tag_repository.dart';
+import 'package:sincewhen_drift_framework/src/startup_methods.dart';
+import 'package:sincewhen_drift_framework/src/tables/glossary_items/glossary_items_dao.dart';
+import 'package:sincewhen_drift_framework/src/tables/sincewhen_items/sincewhen_items_dao.dart';
+import 'package:sincewhen_drift_framework/src/tables/tag_items/tag_items_dao.dart';
+import 'package:sincewhen_models/sincewhen_models.dart';
+
+/// Resolves the application support and documents folders to fixed
+/// paths, so no platform channel is involved.
+class _FakePathProviderPlatform extends PathProviderPlatform
+    with MockPlatformInterfaceMixin {
+  _FakePathProviderPlatform({
+    required this.supportPath,
+    required this.documentsPath,
+  });
+
+  final String supportPath;
+  final String documentsPath;
+
+  @override
+  Future<String?> getApplicationSupportPath() async => supportPath;
+
+  @override
+  Future<String?> getApplicationDocumentsPath() async => documentsPath;
+}
 
 void main() {
-  group('startup_methods', () {
+  group('startup methods', () {
+    const fileName = 'since_when_test.sqlite';
+
+    late PathProviderPlatform originalPlatform;
+    late Directory root;
+    late Directory supportFolder;
+    late Directory documentsFolder;
     late GetIt getIt;
 
     setUp(() {
+      root = Directory.systemTemp.createTempSync('sincewhen_drift_framework_');
+      supportFolder = Directory(p.join(root.path, 'support'))..createSync();
+      documentsFolder = Directory(p.join(root.path, 'documents'))..createSync();
+
+      originalPlatform = PathProviderPlatform.instance;
+      PathProviderPlatform.instance = _FakePathProviderPlatform(
+        supportPath: supportFolder.path,
+        documentsPath: documentsFolder.path,
+      );
+
       getIt = GetIt.asNewInstance();
     });
 
     tearDown(() async {
       if (getIt.isRegistered<SinceWhenDatabase>()) {
-        try {
-          await getIt<SinceWhenDatabase>().close();
-        } catch (_) {}
+        await getIt<SinceWhenDatabase>().close();
       }
       await getIt.reset();
+      PathProviderPlatform.instance = originalPlatform;
+      root.deleteSync(recursive: true);
     });
 
-    test(
-      'registerInMemoryDatabaseLazy registers and resolves SinceWhenDatabase',
-      () {
+    group('registerInMemoryDatabaseLazy', () {
+      test('registers the concrete database as a singleton', () {
+        expect(getIt.isRegistered<SinceWhenDatabase>(), isFalse);
+
         registerInMemoryDatabaseLazy(getIt);
 
         expect(getIt.isRegistered<SinceWhenDatabase>(), isTrue);
-        final db = getIt<SinceWhenDatabase>();
-        expect(db, isA<SinceWhenDatabase>());
-      },
-    );
+        expect(
+          getIt<SinceWhenDatabase>(),
+          same(getIt<SinceWhenDatabase>()),
+        );
+      });
 
-    test(
-      'registerDocumentDatabaseLazy registers and resolves SinceWhenDatabase',
-      () {
-        registerDocumentDatabaseLazy(getIt, fileName: 'test_doc.db');
+      test('registers a usable database that writes no files', () async {
+        registerInMemoryDatabaseLazy(getIt);
+
+        final database = getIt<SinceWhenDatabase>();
+
+        expect(await database.glossaryItemsDao.itemCount(), equals(0));
+        expect(supportFolder.listSync(), isEmpty);
+        expect(documentsFolder.listSync(), isEmpty);
+      });
+    });
+
+    group('registerAppDatabaseLazy', () {
+      test('registers the concrete database as a singleton', () {
+        registerAppDatabaseLazy(getIt, fileName: fileName);
 
         expect(getIt.isRegistered<SinceWhenDatabase>(), isTrue);
-        final db = getIt<SinceWhenDatabase>();
-        expect(db, isA<SinceWhenDatabase>());
-      },
-    );
+        expect(
+          getIt<SinceWhenDatabase>(),
+          same(getIt<SinceWhenDatabase>()),
+        );
+      });
 
-    test(
-      'registerAppDatabaseLazy registers and resolves SinceWhenDatabase',
-      () {
-        registerAppDatabaseLazy(getIt, fileName: 'test_app.db');
+      test('touches no folder on registration or resolution', () {
+        registerAppDatabaseLazy(getIt, fileName: fileName);
+        getIt<SinceWhenDatabase>();
+
+        expect(supportFolder.listSync(), isEmpty);
+        expect(documentsFolder.listSync(), isEmpty);
+      });
+
+      test('opens the file in the application support folder', () async {
+        registerAppDatabaseLazy(getIt, fileName: fileName);
+
+        final database = getIt<SinceWhenDatabase>();
+
+        expect(await database.glossaryItemsDao.itemCount(), equals(0));
+        expect(
+          File(p.join(supportFolder.path, fileName)).existsSync(),
+          isTrue,
+        );
+        expect(documentsFolder.listSync(), isEmpty);
+      });
+    });
+
+    group('registerDocumentDatabaseLazy', () {
+      test('registers the concrete database as a singleton', () {
+        registerDocumentDatabaseLazy(getIt, fileName: fileName);
 
         expect(getIt.isRegistered<SinceWhenDatabase>(), isTrue);
-        final db = getIt<SinceWhenDatabase>();
-        expect(db, isA<SinceWhenDatabase>());
-      },
-    );
+        expect(
+          getIt<SinceWhenDatabase>(),
+          same(getIt<SinceWhenDatabase>()),
+        );
+      });
 
-    test(
-      'registerGlossaryItemsDao registers and resolves GlossaryItemsDao',
-      () {
+      test('touches no folder on registration or resolution', () {
+        registerDocumentDatabaseLazy(getIt, fileName: fileName);
+        getIt<SinceWhenDatabase>();
+
+        expect(supportFolder.listSync(), isEmpty);
+        expect(documentsFolder.listSync(), isEmpty);
+      });
+
+      test('opens the file in the application documents folder', () async {
+        registerDocumentDatabaseLazy(getIt, fileName: fileName);
+
+        final database = getIt<SinceWhenDatabase>();
+
+        expect(await database.glossaryItemsDao.itemCount(), equals(0));
+        expect(
+          File(p.join(documentsFolder.path, fileName)).existsSync(),
+          isTrue,
+        );
+        expect(supportFolder.listSync(), isEmpty);
+      });
+    });
+
+    group('registerGlossaryItemsDao', () {
+      test('registers the dao of the registered database', () {
         registerInMemoryDatabaseLazy(getIt);
         registerGlossaryItemsDao(getIt);
 
         expect(getIt.isRegistered<GlossaryItemsDao>(), isTrue);
-        final dao = getIt<GlossaryItemsDao>();
-        expect(dao, isA<GlossaryItemsDao>());
-      },
-    );
+        expect(
+          getIt<GlossaryItemsDao>(),
+          same(getIt<SinceWhenDatabase>().glossaryItemsDao),
+        );
+      });
+    });
 
-    test(
-      'registerGlossaryRepository registers and resolves GlossaryRepository',
-      () {
-        registerInMemoryDatabaseLazy(getIt);
-        registerGlossaryItemsDao(getIt);
-        registerGlossaryRepository(getIt);
-
-        expect(getIt.isRegistered<GlossaryRepository>(), isTrue);
-        final repo = getIt<GlossaryRepository>();
-        expect(repo, isA<GlossaryRepository>());
-        expect(repo, isA<DriftGlossaryRepository>());
-      },
-    );
-
-    test(
-      'registerSinceWhenItemsDao registers and resolves SinceWhenItemsDao',
-      () {
+    group('registerSinceWhenItemsDao', () {
+      test('registers the dao of the registered database', () {
         registerInMemoryDatabaseLazy(getIt);
         registerSinceWhenItemsDao(getIt);
 
         expect(getIt.isRegistered<SinceWhenItemsDao>(), isTrue);
-        final dao = getIt<SinceWhenItemsDao>();
-        expect(dao, isA<SinceWhenItemsDao>());
-      },
-    );
+        expect(
+          getIt<SinceWhenItemsDao>(),
+          same(getIt<SinceWhenDatabase>().sinceWhenItemsDao),
+        );
+      });
+    });
 
-    test(
-      'registerSinceWhenRepository registers and resolves SinceWhenRepository',
-      () {
+    group('registerTagItemsDao', () {
+      test('registers the dao of the registered database', () {
+        registerInMemoryDatabaseLazy(getIt);
+        registerTagItemsDao(getIt);
+
+        expect(getIt.isRegistered<TagItemsDao>(), isTrue);
+        expect(
+          getIt<TagItemsDao>(),
+          same(getIt<SinceWhenDatabase>().tagItemsDao),
+        );
+      });
+    });
+
+    group('registerGlossaryRepository', () {
+      test('binds the contract to the drift implementation', () async {
+        registerInMemoryDatabaseLazy(getIt);
+        registerGlossaryItemsDao(getIt);
+        registerGlossaryRepository(getIt);
+
+        final repository = getIt<GlossaryRepository>();
+
+        expect(repository, isA<DriftGlossaryRepository>());
+        expect(repository, same(getIt<GlossaryRepository>()));
+        expect(await repository.itemCount(), equals(0));
+      });
+
+      test('does not register the concrete implementation type', () {
+        registerInMemoryDatabaseLazy(getIt);
+        registerGlossaryItemsDao(getIt);
+        registerGlossaryRepository(getIt);
+
+        expect(getIt.isRegistered<DriftGlossaryRepository>(), isFalse);
+      });
+    });
+
+    group('registerSinceWhenRepository', () {
+      test('binds the contract to the drift implementation', () async {
         registerInMemoryDatabaseLazy(getIt);
         registerSinceWhenItemsDao(getIt);
         registerSinceWhenRepository(getIt);
 
-        expect(getIt.isRegistered<SinceWhenRepository>(), isTrue);
-        final repo = getIt<SinceWhenRepository>();
-        expect(repo, isA<SinceWhenRepository>());
-        expect(repo, isA<DriftSinceWhenRepository>());
-      },
-    );
+        final repository = getIt<SinceWhenRepository>();
 
-    test('registerTagItemsDao registers and resolves TagItemsDao', () {
-      registerInMemoryDatabaseLazy(getIt);
-      registerTagItemsDao(getIt);
+        expect(repository, isA<DriftSinceWhenRepository>());
+        expect(repository, same(getIt<SinceWhenRepository>()));
+        expect(await repository.itemCount(), equals(0));
+      });
 
-      expect(getIt.isRegistered<TagItemsDao>(), isTrue);
-      final dao = getIt<TagItemsDao>();
-      expect(dao, isA<TagItemsDao>());
+      test('does not register the concrete implementation type', () {
+        registerInMemoryDatabaseLazy(getIt);
+        registerSinceWhenItemsDao(getIt);
+        registerSinceWhenRepository(getIt);
+
+        expect(getIt.isRegistered<DriftSinceWhenRepository>(), isFalse);
+      });
     });
 
-    test('registerTagRepository registers and resolves TagRepository', () {
-      registerInMemoryDatabaseLazy(getIt);
-      registerTagItemsDao(getIt);
-      registerTagRepository(getIt);
+    group('registerTagRepository', () {
+      test('binds the contract to the drift implementation', () async {
+        registerInMemoryDatabaseLazy(getIt);
+        registerTagItemsDao(getIt);
+        registerTagRepository(getIt);
 
-      expect(getIt.isRegistered<TagRepository>(), isTrue);
-      final repo = getIt<TagRepository>();
-      expect(repo, isA<TagRepository>());
-      expect(repo, isA<DriftTagRepository>());
+        final repository = getIt<TagRepository>();
+
+        expect(repository, isA<DriftTagRepository>());
+        expect(repository, same(getIt<TagRepository>()));
+        expect(await repository.itemCount(), equals(0));
+      });
+
+      test('does not register the concrete implementation type', () {
+        registerInMemoryDatabaseLazy(getIt);
+        registerTagItemsDao(getIt);
+        registerTagRepository(getIt);
+
+        expect(getIt.isRegistered<DriftTagRepository>(), isFalse);
+      });
     });
 
-    test(
-      'warmStartDatabase resolves GlossaryItemsDao and awaits itemCount()',
-      () async {
+    group('warmStartDatabase', () {
+      test('completes for an in-memory database', () async {
         registerInMemoryDatabaseLazy(getIt);
         registerGlossaryItemsDao(getIt);
 
         await expectLater(warmStartDatabase(getIt), completes);
-      },
-    );
+      });
+
+      test('forces a persisted database open', () async {
+        registerAppDatabaseLazy(getIt, fileName: fileName);
+        registerGlossaryItemsDao(getIt);
+
+        expect(supportFolder.listSync(), isEmpty);
+
+        await warmStartDatabase(getIt);
+
+        expect(
+          File(p.join(supportFolder.path, fileName)).existsSync(),
+          isTrue,
+        );
+      });
+    });
   });
 }

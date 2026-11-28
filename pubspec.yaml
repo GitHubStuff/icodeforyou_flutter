@@ -2,7 +2,7 @@
 name: icodeforyou_flutter
 publish_to: none
 description: "Collection of flutter packages"
-version: 9.8.4
+version: 9.8.6
 
 workspace:
   - packages/analog_clock_widget
@@ -24,7 +24,6 @@ workspace:
   - packages/duration_widget
   - packages/ext_buildcontext
   - packages/ext_datetime
-  - packages/ext_duration
   - packages/ext_int
   - packages/ext_string
   - packages/ext_widget
@@ -43,6 +42,7 @@ workspace:
   - packages/platform_utils
   - packages/popover_toast
   - packages/position_popover
+  - packages/pref_kit
   - packages/prism_bubble_widget
   - packages/random_color_generator
   - packages/remind_me
@@ -60,8 +60,7 @@ workspace:
   - packages/status_bar_visibility
   - packages/status_bar_visibility_abstract
   - packages/template_dart
-  - packages/theme_framework
-  - packages/theme_mode_cubit
+  - packages/theme_mode_kit
   - packages/three_d_sphere
   - packages/time_spans
   - plugins/status_bar_android
@@ -71,7 +70,6 @@ workspace:
   - plugins/template_ios
   - plugins/template_ios/example
   - programs/since_when_dev
-  - programs/template_program
   - programs/widgetbook_workspace
 
 environment:

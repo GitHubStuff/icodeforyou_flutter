@@ -108,15 +108,12 @@ class LaunchSplashScreen extends StatelessWidget {
     );
   }
 
+  /// Only ever receives the terminal states admitted by `listenWhen`.
   void _onTerminalState(BuildContext context, LaunchSplashState state) {
-    switch (state) {
-      case LaunchSplashCompleted():
-        onCompleted(context);
-      case LaunchSplashFailed(:final error, :final stackTrace):
-        onFailure(context, error, stackTrace);
-      case LaunchSplashShowing():
-      case LaunchSplashWaiting():
-        break;
+    if (state is LaunchSplashCompleted) {
+      onCompleted(context);
+    } else if (state is LaunchSplashFailed) {
+      onFailure(context, state.error, state.stackTrace);
     }
   }
 }

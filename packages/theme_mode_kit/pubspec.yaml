@@ -1,0 +1,25 @@
+# packages/theme_mode_kit/pubspec.yaml
+name: theme_mode_kit
+description: "Manages ThemeMode changes and persistence"
+publish_to: none
+resolution: workspace
+version: 1.0.0
+
+environment:
+  sdk: ^3.13.7
+  flutter: ">=3.47.9"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  gap: ^3.1.0
+  pref_kit: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0
+
+flutter:
+  uses-material-design: true

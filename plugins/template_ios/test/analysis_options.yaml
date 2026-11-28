@@ -1,4 +1,4 @@
-# {{folder_source}}/{{name}}/test/analysis_options.yaml
+# plugins/template_ios/test/analysis_options.yaml
 include: ../analysis_options.yaml
 
 analyzer:

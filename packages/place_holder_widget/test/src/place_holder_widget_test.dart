@@ -6,6 +6,7 @@ import 'package:place_holder_widget/place_holder_widget.dart';
 
 void main() {
   const placeholderAsset = 'assets/placeholder512x512.png';
+  const placeholderPackage = 'place_holder_widget';
   const decodeSize = 256;
 
   /// Pumps [widget] inside a minimal, Material-free tree so the test
@@ -74,7 +75,11 @@ void main() {
 
       final asset = resize.imageProvider as AssetImage;
       expect(asset.assetName, placeholderAsset);
-      expect(asset.package, isNull);
+
+      // The asset ships inside this package, so it must be resolved through
+      // the package-qualified key or consuming apps cannot find it.
+      expect(asset.package, placeholderPackage);
+      expect(asset.keyName, 'packages/$placeholderPackage/$placeholderAsset');
     });
 
     testWidgets('caps the decode size at 256x256 pixels', (tester) async {

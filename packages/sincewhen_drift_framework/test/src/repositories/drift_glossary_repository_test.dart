@@ -1,30 +1,33 @@
 // packages/sincewhen_drift_framework/test/src/repositories/drift_glossary_repository_test.dart
 
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sincewhen_drift_framework/src/database/database.dart';
 import 'package:sincewhen_drift_framework/src/repositories/drift_glossary_repository.dart';
 import 'package:sincewhen_models/sincewhen_models.dart';
 
-/// Builds a glossary item; the database assigns the real primary key,
-/// so [id] only matters for update/delete matching.
-GlossaryItem _item({
-  required int createdTimestamp,
-  required String tag,
-  required int colorArgb,
-  required String descr,
-  int id = 0,
-}) => GlossaryItem(
-  id: id,
-  createdTimestamp: createdTimestamp,
-  tag: tag,
-  colorArgb: colorArgb,
-  descr: descr,
-);
-
 void main() {
-  group(DriftGlossaryRepository, () {
+  group('DriftGlossaryRepository', () {
+    // The `id` passed to an insert is ignored: the database assigns it.
+    const health = GlossaryItem(
+      id: 0,
+      createdTimestamp: 1672531200000001,
+      tag: 'Health',
+      colorArgb: 0xFFE53935,
+      descr: 'For health data',
+    );
+    const work = GlossaryItem(
+      id: 0,
+      createdTimestamp: 1672531200000002,
+      tag: 'Work',
+      colorArgb: 0xFF1E88E5,
+      descr: 'For work data',
+    );
+
     late SinceWhenDatabase database;
+    // Typed as the contract: consumers only ever see `GlossaryRepository`.
     late GlossaryRepository repository;
 
     setUp(() {
@@ -32,151 +35,110 @@ void main() {
       repository = DriftGlossaryRepository(database.glossaryItemsDao);
     });
 
-    tearDown(() async {
-      await database.close();
+    tearDown(() => database.close());
+
+    test('allItems returns every item ordered by tag', () async {
+      final insertedWork = await repository.insertItem(work);
+      final insertedHealth = await repository.insertItem(health);
+
+      expect(
+        await repository.allItems(),
+        equals([insertedHealth, insertedWork]),
+      );
     });
 
-    test('satisfies the persistence-free contract', () {
-      expect(repository, isA<GlossaryRepository>());
+    test('watchAllItems emits the items and re-emits on change', () async {
+      final emissions = StreamIterator(repository.watchAllItems());
+
+      expect(await emissions.moveNext(), isTrue);
+      expect(emissions.current, isEmpty);
+
+      final inserted = await repository.insertItem(health);
+
+      expect(await emissions.moveNext(), isTrue);
+      expect(emissions.current, equals([inserted]));
+
+      await emissions.cancel();
     });
 
-    test('insertItem persists through the dao', () async {
-      final inserted = await repository.insertItem(
-        _item(
-          createdTimestamp: 1,
-          tag: 'alpha',
-          colorArgb: 100,
-          descr: 'alpha description',
-        ),
-      );
+    test('allColorArgbValues returns the color of every item', () async {
+      await repository.insertItem(health);
+      await repository.insertItem(work);
 
-      expect(inserted.id, greaterThan(0));
-      expect(inserted.tag, 'alpha');
-      expect(inserted.descr, 'alpha description');
+      expect(
+        await repository.allColorArgbValues(),
+        equals({health.colorArgb, work.colorArgb}),
+      );
     });
 
-    test('allItems and watchAllItems delegate ordered reads', () async {
-      await repository.insertItem(
-        _item(
-          createdTimestamp: 1,
-          tag: 'zulu',
-          colorArgb: 100,
-          descr: 'zulu description',
-        ),
-      );
-      await repository.insertItem(
-        _item(
-          createdTimestamp: 2,
-          tag: 'alpha',
-          colorArgb: 200,
-          descr: 'alpha description',
-        ),
-      );
+    test('itemByTag returns the matching item or null', () async {
+      final inserted = await repository.insertItem(health);
 
-      final items = await repository.allItems();
-      final watched = await repository.watchAllItems().first;
-
-      expect(items.map((item) => item.tag).toList(), <String>[
-        'alpha',
-        'zulu',
-      ]);
-      expect(watched.map((item) => item.tag).toList(), <String>[
-        'alpha',
-        'zulu',
-      ]);
+      expect(await repository.itemByTag(health.tag), equals(inserted));
+      expect(await repository.itemByTag(work.tag), isNull);
     });
 
-    test('allColorArgbValues delegates the color set', () async {
-      await repository.insertItem(
-        _item(
-          createdTimestamp: 1,
-          tag: 'alpha',
-          colorArgb: 100,
-          descr: 'alpha description',
-        ),
-      );
+    test('itemWithColor returns the matching item or null', () async {
+      final inserted = await repository.insertItem(health);
 
-      expect(await repository.allColorArgbValues(), <int>{100});
+      expect(
+        await repository.itemWithColor(health.colorArgb),
+        equals(inserted),
+      );
+      expect(await repository.itemWithColor(work.colorArgb), isNull);
     });
 
-    test('itemByTag delegates the tag lookup', () async {
-      await repository.insertItem(
-        _item(
-          createdTimestamp: 1,
-          tag: 'alpha',
-          colorArgb: 100,
-          descr: 'alpha description',
-        ),
-      );
+    test('itemCount returns the number of items', () async {
+      expect(await repository.itemCount(), equals(0));
 
-      expect((await repository.itemByTag('alpha'))?.colorArgb, 100);
-      expect(await repository.itemByTag('missing'), isNull);
+      await repository.insertItem(health);
+      await repository.insertItem(work);
+
+      expect(await repository.itemCount(), equals(2));
     });
 
-    test('itemWithColor delegates the color lookup', () async {
-      await repository.insertItem(
-        _item(
-          createdTimestamp: 1,
-          tag: 'alpha',
-          colorArgb: 100,
-          descr: 'alpha description',
-        ),
-      );
+    test('watchItemCount emits the count and re-emits on change', () async {
+      final emissions = StreamIterator(repository.watchItemCount());
 
-      expect((await repository.itemWithColor(100))?.tag, 'alpha');
-      expect(await repository.itemWithColor(999), isNull);
+      expect(await emissions.moveNext(), isTrue);
+      expect(emissions.current, equals(0));
+
+      await repository.insertItem(health);
+
+      expect(await emissions.moveNext(), isTrue);
+      expect(emissions.current, equals(1));
+
+      await emissions.cancel();
     });
 
-    test('itemCount and watchItemCount delegate the totals', () async {
-      await repository.insertItem(
-        _item(
-          createdTimestamp: 1,
-          tag: 'alpha',
-          colorArgb: 100,
-          descr: 'alpha description',
-        ),
-      );
+    test('insertItem returns the persisted row with its id', () async {
+      final inserted = await repository.insertItem(health);
 
-      expect(await repository.itemCount(), 1);
-      expect(await repository.watchItemCount().first, 1);
+      expect(inserted, equals(health.copyWith(id: 1)));
+      expect(await repository.allItems(), equals([inserted]));
     });
 
-    test('updateItem delegates and reports the outcome', () async {
-      final inserted = await repository.insertItem(
-        _item(
-          createdTimestamp: 1,
-          tag: 'alpha',
-          colorArgb: 100,
-          descr: 'alpha description',
-        ),
-      );
+    test('updateItem updates the matching row', () async {
+      final inserted = await repository.insertItem(health);
+      final changed = work.copyWith(id: inserted.id);
 
-      final updated = await repository.updateItem(
-        _item(
-          id: inserted.id,
-          createdTimestamp: 2,
-          tag: 'beta',
-          colorArgb: 200,
-          descr: 'beta description',
-        ),
+      expect(await repository.updateItem(changed), isTrue);
+      expect(await repository.allItems(), equals([changed]));
+      expect(
+        await repository.updateItem(changed.copyWith(id: inserted.id + 1)),
+        isFalse,
       );
-
-      expect(updated, isTrue);
-      expect((await repository.itemByTag('beta'))?.id, inserted.id);
     });
 
-    test('deleteItem delegates and reports the outcome', () async {
-      final inserted = await repository.insertItem(
-        _item(
-          createdTimestamp: 1,
-          tag: 'alpha',
-          colorArgb: 100,
-          descr: 'alpha description',
-        ),
-      );
+    test('deleteItem deletes the matching row', () async {
+      final inserted = await repository.insertItem(health);
 
+      expect(
+        await repository.deleteItem(inserted.copyWith(id: inserted.id + 1)),
+        isFalse,
+      );
       expect(await repository.deleteItem(inserted), isTrue);
-      expect(await repository.itemCount(), 0);
+      expect(await repository.allItems(), isEmpty);
     });
   });
 }

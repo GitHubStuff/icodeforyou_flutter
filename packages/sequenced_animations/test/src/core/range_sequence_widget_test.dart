@@ -1,4 +1,4 @@
-// test/src/core/range_sequence_widget_test.dart
+// packages/sequenced_animations/test/src/core/range_sequence_widget_test.dart
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
