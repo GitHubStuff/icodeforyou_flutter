@@ -8,3 +8,4 @@ tags:
 # test in the *_test.dat files with "tags: golden", these will not be run.
 # NOTE: To run the golden test locally or from melos comment out this line.
 # make sure to comment it out when done.
+exclude_tags: golden

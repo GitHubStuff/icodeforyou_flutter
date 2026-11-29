@@ -10,3 +10,4 @@ tags:
 
 
 # make sure to comment it out when done.
+exclude_tags: golden

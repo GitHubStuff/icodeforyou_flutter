@@ -1,5 +1,6 @@
 // packages/prism_bubble_widget/test/src/animated_prism_bubble_test.dart
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prism_bubble_widget/prism_bubble_widget.dart'
@@ -110,9 +111,12 @@ void main() {
   testWidgets(
     'disposes animation controllers cleanly without leaks or exceptions',
     (tester) async {
+      // Deliberately non-const: the UniqueKey forces the constructor to
+      // run at runtime so LCOV records a hit on the constructor line.
       await tester.pumpWidget(
         buildFrame(
-          const AnimatedPrismBubble(
+          AnimatedPrismBubble(
+            key: UniqueKey(),
             width: 100,
             height: 100,
             mode: BubbleAnimationEnum.combined,

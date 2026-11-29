@@ -1,9 +1,38 @@
 // packages/launch_splash_screen/test/src/cubit/launch_splash_cubit_test.dart
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:launch_splash_screen/src/cubit/launch_splash_cubit.dart';
 import 'package:launch_splash_screen/src/cubit/launch_splash_state.dart';
 
 void main() {
+  group('LaunchSplashCubit', () {
+    group('constructor', () {
+      test('asserts when timeoutDuration is below splashDuration plus '
+          'minimumTimeoutMargin', () {
+        const splashDuration = Duration(milliseconds: 750);
+
+        expect(
+          () => LaunchSplashCubit(
+            splashDuration: splashDuration,
+            timeoutDuration:
+                splashDuration +
+                minimumTimeoutMargin -
+                const Duration(milliseconds: 1),
+            tasks: const [],
+          ),
+          throwsA(
+            isA<AssertionError>().having(
+              (error) => error.message,
+              'message',
+              'timeoutDuration must be at least splashDuration + '
+                  '${minimumTimeoutMargin.inMilliseconds}ms',
+            ),
+          ),
+        );
+      });
+    });
+  });
+
   group('LaunchSplashState', () {
     group('LaunchSplashShowing', () {
       test('has empty props', () {

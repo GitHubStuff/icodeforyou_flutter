@@ -1,5 +1,4 @@
 // packages/place_holder_widget/lib/src/place_holder_widget.dart
-// coverage:ignore-file
 
 import 'package:ext_widget/ext_widget.dart' show ExtWidget;
 import 'package:flutter/widgets.dart';

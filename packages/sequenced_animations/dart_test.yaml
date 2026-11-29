@@ -9,3 +9,4 @@ tags:
 # NOTE: To run the golden test locally or from melos comment out this line.
 # make sure to comment it out when done.
 
+exclude_tags: golden

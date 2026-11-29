@@ -1,4 +1,4 @@
-# packages/place_holder_widget}}/analysis_options.yaml
+# packages/place_holder_widget/analysis_options.yaml
 include: package:icodeforyou_lints/analysis_options.yaml
 analyzer:
   exclude:
