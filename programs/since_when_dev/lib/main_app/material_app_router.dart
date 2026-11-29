@@ -118,6 +118,9 @@ GoRoute _crashRoute = GoRoute(
   },
 );
 
+/// Landing page, cross-faded in over the splash. The persisted theme is //CHange
+/// restored only once that cross-fade has finished, so the splash stays //CHange
+/// dark for as long as any of it is visible. //CHange
 GoRoute _landingPageRoute(Widget landingPage) => GoRoute(
   path: MenuBarScreen.route,
   pageBuilder: (_, state) => CustomTransitionPage<void>(
@@ -127,10 +130,15 @@ GoRoute _landingPageRoute(Widget landingPage) => GoRoute(
       opacity: animation.drive(CurveTween(curve: Curves.easeInOut)),
       child: child,
     ),
-    child: AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: landingPage,
-    ),
+    child: _AfterRouteTransition(
+      //CHange
+      onCompleted: () => unawaited(_restoreThemeAfterCrossFade()), //CHange
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        //CHange
+        value: SystemUiOverlayStyle.light, //CHange
+        child: landingPage, //CHange
+      ), //CHange
+    ), //CHange
   ),
 );
 
@@ -164,3 +172,68 @@ Future<void> _showStatusBarAfterSplashScreen() async {
     isHidden: false,
   );
 }
+
+/// Once the splash has fully faded out, apply the persisted theme. //CHange
+/// //CHange
+/// The app stays dark until this runs so the splash renders correctly. //CHange
+Future<void> _restoreThemeAfterCrossFade() async {
+  //CHange
+  await getIt<ThemeModeCubit>().load(); //CHange
+} //CHange
+
+/// Calls [onCompleted] once, when the enclosing route's entrance //CHange
+/// transition has finished. //CHange
+class _AfterRouteTransition extends StatefulWidget {
+  //CHange
+  const _AfterRouteTransition({
+    //CHange
+    required this.onCompleted, //CHange
+    required this.child, //CHange
+  }); //CHange
+
+  /// Invoked a single time after the entrance transition completes. //CHange
+  final VoidCallback onCompleted; //CHange
+
+  /// The route's content. //CHange
+  final Widget child; //CHange
+
+  @override //CHange
+  State<_AfterRouteTransition> createState() => _AfterRouteTransitionState(); //CHange
+} //CHange
+
+class _AfterRouteTransitionState extends State<_AfterRouteTransition> {
+  //CHange
+  Animation<double>? _animation; //CHange
+  bool _hasCompleted = false; //CHange
+
+  @override //CHange
+  void didChangeDependencies() {
+    //CHange
+    super.didChangeDependencies(); //CHange
+    final animation = ModalRoute.of(context)?.animation; //CHange
+    if (identical(animation, _animation)) return; //CHange
+    _animation?.removeStatusListener(_onStatusChanged); //CHange
+    _animation = animation; //CHange
+    if (animation == null) return; //CHange
+    animation.addStatusListener(_onStatusChanged); //CHange
+    _onStatusChanged(animation.status); //CHange
+  } //CHange
+
+  @override //CHange
+  void dispose() {
+    //CHange
+    _animation?.removeStatusListener(_onStatusChanged); //CHange
+    super.dispose(); //CHange
+  } //CHange
+
+  void _onStatusChanged(AnimationStatus status) {
+    //CHange
+    if (_hasCompleted || status != AnimationStatus.completed) return; //CHange
+    _hasCompleted = true; //CHange
+    _animation?.removeStatusListener(_onStatusChanged); //CHange
+    widget.onCompleted(); //CHange
+  } //CHange
+
+  @override //CHange
+  Widget build(BuildContext context) => widget.child; //CHange
+} //CHange
