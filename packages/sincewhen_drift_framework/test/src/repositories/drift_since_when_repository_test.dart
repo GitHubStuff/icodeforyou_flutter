@@ -1,40 +1,39 @@
 // packages/sincewhen_drift_framework/test/src/repositories/drift_since_when_repository_test.dart
 
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sincewhen_drift_framework/src/database/database.dart';
 import 'package:sincewhen_drift_framework/src/repositories/drift_since_when_repository.dart';
 import 'package:sincewhen_models/sincewhen_models.dart';
 
-/// Builds a record; the database assigns the real primary key, so [id]
-/// only matters for update/delete matching.
-SinceWhenItem _item({
-  required int createdTimestamp,
-  int id = 0,
-  int reviewedTimestamp = 1,
-  int editedTimestamp = 1,
-  int sequenceNumber = 0,
-  int? parentTimestamp,
-  int? eventTimestamp,
-  String? metaData,
-  String? tldr,
-  String content = 'content',
-}) => SinceWhenItem(
-  id: id,
-  createdTimestamp: createdTimestamp,
-  reviewedTimestamp: reviewedTimestamp,
-  editedTimestamp: editedTimestamp,
-  sequenceNumber: sequenceNumber,
-  parentTimestamp: parentTimestamp,
-  eventTimestamp: eventTimestamp,
-  metaData: metaData,
-  tldr: tldr,
-  content: content,
-);
-
 void main() {
-  group(DriftSinceWhenRepository, () {
+  group('DriftSinceWhenRepository', () {
+    // The `id` passed to an insert is ignored: the database assigns it.
+    const first = SinceWhenItem(
+      id: 0,
+      createdTimestamp: 1672531200000001,
+      reviewedTimestamp: 1672531200000011,
+      editedTimestamp: 1672531200000021,
+      sequenceNumber: 0,
+      content: 'First content',
+    );
+    const second = SinceWhenItem(
+      id: 0,
+      createdTimestamp: 1672531200000002,
+      reviewedTimestamp: 1672531200000012,
+      editedTimestamp: 1672531200000022,
+      sequenceNumber: 3,
+      content: 'Second content',
+      parentTimestamp: 1672531200000001,
+      eventTimestamp: 1672531200000032,
+      metaData: '{"key":"value"}',
+      tldr: 'Second summary',
+    );
+
     late SinceWhenDatabase database;
+    // Typed as the contract: consumers only ever see `SinceWhenRepository`.
     late SinceWhenRepository repository;
 
     setUp(() {
@@ -42,76 +41,96 @@ void main() {
       repository = DriftSinceWhenRepository(database.sinceWhenItemsDao);
     });
 
-    tearDown(() async {
-      await database.close();
-    });
+    tearDown(() => database.close());
 
-    test('satisfies the persistence-free contract', () {
-      expect(repository, isA<SinceWhenRepository>());
-    });
-
-    test('insertItem persists through the dao', () async {
-      final inserted = await repository.insertItem(
-        _item(createdTimestamp: 10, content: 'body'),
-      );
-
-      expect(inserted.id, greaterThan(0));
-      expect(inserted.content, 'body');
-    });
-
-    test('allItems and watchAllItems delegate ordered reads', () async {
-      await repository.insertItem(_item(createdTimestamp: 20));
-      await repository.insertItem(_item(createdTimestamp: 10));
-
-      final items = await repository.allItems();
-      final watched = await repository.watchAllItems().first;
-
-      expect(items.map((item) => item.createdTimestamp).toList(), <int>[
-        10,
-        20,
-      ]);
-      expect(watched.map((item) => item.createdTimestamp).toList(), <int>[
-        10,
-        20,
-      ]);
-    });
-
-    test('itemByCreatedTimestamp delegates the lookup', () async {
-      await repository.insertItem(_item(createdTimestamp: 10));
+    test('allItems returns every item ordered by createdTimestamp', () async {
+      final insertedSecond = await repository.insertItem(second);
+      final insertedFirst = await repository.insertItem(first);
 
       expect(
-        (await repository.itemByCreatedTimestamp(10))?.createdTimestamp,
-        10,
+        await repository.allItems(),
+        equals([insertedFirst, insertedSecond]),
       );
-      expect(await repository.itemByCreatedTimestamp(999), isNull);
     });
 
-    test('itemCount and watchItemCount delegate the totals', () async {
-      await repository.insertItem(_item(createdTimestamp: 10));
+    test('watchAllItems emits the items and re-emits on change', () async {
+      final emissions = StreamIterator(repository.watchAllItems());
 
-      expect(await repository.itemCount(), 1);
-      expect(await repository.watchItemCount().first, 1);
+      expect(await emissions.moveNext(), isTrue);
+      expect(emissions.current, isEmpty);
+
+      final inserted = await repository.insertItem(first);
+
+      expect(await emissions.moveNext(), isTrue);
+      expect(emissions.current, equals([inserted]));
+
+      await emissions.cancel();
     });
 
-    test('updateItem delegates and reports the outcome', () async {
-      final inserted = await repository.insertItem(_item(createdTimestamp: 10));
+    test('itemByCreatedTimestamp returns the matching item or null', () async {
+      final inserted = await repository.insertItem(first);
 
-      final updated = await repository.updateItem(
-        _item(id: inserted.id, createdTimestamp: 20, content: 'new body'),
-      );
-
-      expect(updated, isTrue);
       expect(
-        (await repository.itemByCreatedTimestamp(20))?.content,
-        'new body',
+        await repository.itemByCreatedTimestamp(first.createdTimestamp),
+        equals(inserted),
+      );
+      expect(
+        await repository.itemByCreatedTimestamp(second.createdTimestamp),
+        isNull,
       );
     });
 
-    test('deleteItem delegates and reports the outcome', () async {
-      final inserted = await repository.insertItem(_item(createdTimestamp: 10));
+    test('itemCount returns the number of items', () async {
+      expect(await repository.itemCount(), equals(0));
 
+      await repository.insertItem(first);
+      await repository.insertItem(second);
+
+      expect(await repository.itemCount(), equals(2));
+    });
+
+    test('watchItemCount emits the count and re-emits on change', () async {
+      final emissions = StreamIterator(repository.watchItemCount());
+
+      expect(await emissions.moveNext(), isTrue);
+      expect(emissions.current, equals(0));
+
+      await repository.insertItem(first);
+
+      expect(await emissions.moveNext(), isTrue);
+      expect(emissions.current, equals(1));
+
+      await emissions.cancel();
+    });
+
+    test('insertItem returns the persisted row with its id', () async {
+      final inserted = await repository.insertItem(second);
+
+      expect(inserted, equals(second.copyWith(id: 1)));
+      expect(await repository.allItems(), equals([inserted]));
+    });
+
+    test('updateItem updates the matching row', () async {
+      final inserted = await repository.insertItem(first);
+      final changed = second.copyWith(id: inserted.id);
+
+      expect(await repository.updateItem(changed), isTrue);
+      expect(await repository.allItems(), equals([changed]));
+      expect(
+        await repository.updateItem(changed.copyWith(id: inserted.id + 1)),
+        isFalse,
+      );
+    });
+
+    test('deleteItem deletes the matching row', () async {
+      final inserted = await repository.insertItem(first);
+
+      expect(
+        await repository.deleteItem(inserted.copyWith(id: inserted.id + 1)),
+        isFalse,
+      );
       expect(await repository.deleteItem(inserted), isTrue);
-      expect(await repository.itemCount(), 0);
+      expect(await repository.allItems(), isEmpty);
     });
   });
 }

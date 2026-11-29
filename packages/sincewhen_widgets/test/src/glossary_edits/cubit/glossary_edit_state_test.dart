@@ -15,4 +15,22 @@ void main() {
       expect(const GlossaryEditInitial().props, isEmpty);
     });
   });
+
+  group('GlossaryEditColorRequest', () {
+    test('supports value equality', () {
+      // Constructed without const on purpose: a const invocation is
+      // evaluated at compile time, so the constructor never runs and
+      // LCOV reports it as unhit.
+      expect(
+        // ignore: prefer_const_constructors
+        GlossaryEditColorRequest(),
+        // ignore: prefer_const_constructors
+        equals(GlossaryEditColorRequest()),
+      );
+    });
+
+    test('props are empty', () {
+      expect(const GlossaryEditColorRequest().props, isEmpty);
+    });
+  });
 }

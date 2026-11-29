@@ -1,0 +1,448 @@
+#!/bin/zsh
+# golden_apples - Toggles the creation of golden_apples
+
+readonly VERSION='1.0.0-b'
+
+readonly TAGLINE='Toggles the creation of golden_apples'
+
+show_about() {
+    printf '%s' "${CYAN}"
+    cat <<'EOF'
+golden_apples switches golden tests on or off for every member of the
+icodeforyou_flutter monorepo.
+
+It walks the monorepo from its root looking for every dart_test.yaml that
+sits beside a pubspec.yaml. For each one it prints the path, then either
+removes the 'exclude_tags: golden' line (include) or appends it as the last
+line when it is not already there (exclude). With --dry-run it only reports
+the files it would touch and changes nothing.
+
+Run from anywhere: the monorepo root is hard-coded in ROOT_DIR.
+
+Examples:
+  % golden_apples include                  # golden tests run again
+  % golden_apples exclude                  # golden tests are skipped
+  % golden_apples include --dry-run        # list the files, change nothing
+  % golden_apples -h                       # help (also --help)
+  % golden_apples --about                  # this text (also -a)
+EOF
+    printf '%s\n' "${RESET}"
+}
+
+readonly SCRIPT_NAME="${0:t}"
+readonly DEFAULT_BIN_DIR="$HOME/bin"
+readonly COLORS_LIB="${DEFAULT_BIN_DIR}/lib/colors.zsh"
+
+# Flags that must be the only parameter on the command line (apart from -x).
+readonly -a SOLO_FLAGS=('-a' '--about' '-h' '--help')
+
+# The one flag allowed alongside anything, including a solo flag.
+readonly TRACE_FLAG='-x'
+
+# Positional-argument contract. Exactly one of:
+#   none     - the script takes no positional argument; giving one is an error
+#   optional - the script may take one positional argument
+#   required - the script must be given one positional argument
+readonly POSITIONAL='required'
+
+# Display name of the positional argument in help and error text.
+readonly POSITIONAL_NAME='mode'
+
+# The two accepted values of the positional argument.
+readonly MODE_INCLUDE='include'
+readonly MODE_EXCLUDE='exclude'
+
+# The monorepo this script operates on.
+readonly ROOT_DIR='/Users/denm4/AppDevelopment/icodeforyou_flutter'
+
+# The file that is searched for and edited, and the file that must sit
+# beside it for the match to count.
+readonly TARGET_FILE='dart_test.yaml'
+readonly SIBLING_FILE='pubspec.yaml'
+
+# The exact line toggled in TARGET_FILE (matched from column 1, whole line).
+readonly GOLDEN_LINE='exclude_tags: golden'
+
+# Folder names never descended into while walking ROOT_DIR.
+readonly -a SKIP_DIRS=('build' '.dart_tool' '.git')
+
+# zsh strick mode:
+#  -e (errexit) - exit immediate when any command returns non-zero
+#  -u (nounset) - treat use of unset variables as an error (type catcher)
+#  -o (pipefail) - pipeline’s exit status is the last non-zero status in the pipe,
+#      not just the final command’s
+set -euo pipefail
+
+# Help text with colors, displays when "-h" or "--help" is the only parameter
+# (optionally with -x), and on any usage error.
+# The heredoc is unquoted so ${SCRIPT_NAME}, colors, and any readonly
+# constants are interpolated.
+#
+# Every flag listed here must have a matching branch in main()'s case.
+show_help() {
+    cat <<EOF
+${BOLD}USAGE${RESET}
+    ${GREEN}${SCRIPT_NAME}${RESET} ${WHITE}${POSITIONAL_NAME}${RESET} [${YELLOW}--dry-run${RESET}] [${YELLOW}-x${RESET}]
+    ${GREEN}${SCRIPT_NAME}${RESET} ${YELLOW}-h${RESET}, ${YELLOW}--help${RESET} [${YELLOW}-x${RESET}]
+    ${GREEN}${SCRIPT_NAME}${RESET} ${YELLOW}-a${RESET}, ${YELLOW}--about${RESET} [${YELLOW}-x${RESET}]
+
+    ${POSITIONAL_NAME} is the only positional argument (${POSITIONAL}). Flags go in any order.
+    -h/--help and -a/--about must be used alone; only -x may accompany them.
+
+${BOLD}ARGUMENTS${RESET}
+    ${WHITE}${POSITIONAL_NAME}${RESET}                 one of:
+                           ${WHITE}${MODE_INCLUDE}${RESET}  remove '${GOLDEN_LINE}' so golden tests run
+                           ${WHITE}${MODE_EXCLUDE}${RESET}  add '${GOLDEN_LINE}' so golden tests are skipped
+
+${BOLD}FLAGS${RESET}
+    ${YELLOW}--dry-run${RESET}            report the files found, change nothing
+    ${YELLOW}-x${RESET}                   turn on command tracing after the arguments are read
+                         (may be combined with anything)
+    ${YELLOW}-h${RESET}, ${YELLOW}--help${RESET}           show this help, then exit (no other parameters)
+    ${YELLOW}-a${RESET}, ${YELLOW}--about${RESET}          show what this script is and does, then exit
+                         (no other parameters)
+
+${BOLD}WHAT IT DOES${RESET}
+    walks ${ROOT_DIR}
+    skips ${SKIP_DIRS[*]} and hidden folders
+    for every ${TARGET_FILE} that sits beside a ${SIBLING_FILE}:
+        prints its path
+        ${MODE_INCLUDE}: deletes the '${GOLDEN_LINE}' line
+        ${MODE_EXCLUDE}: appends '${GOLDEN_LINE}' as the last line when absent
+
+${BOLD}EXAMPLES${RESET}
+    % ${GREEN}${SCRIPT_NAME}${RESET} ${MODE_INCLUDE}              ${CYAN}# golden tests run again${RESET}
+    % ${GREEN}${SCRIPT_NAME}${RESET} ${MODE_EXCLUDE}              ${CYAN}# golden tests are skipped${RESET}
+    % ${GREEN}${SCRIPT_NAME}${RESET} ${MODE_INCLUDE} --dry-run    ${CYAN}# list the files, change nothing${RESET}
+    % ${GREEN}${SCRIPT_NAME}${RESET} ${MODE_EXCLUDE} --dry-run -x ${CYAN}# same, traced${RESET}
+    % ${GREEN}${SCRIPT_NAME}${RESET} -h                   ${CYAN}# this help${RESET}
+    % ${GREEN}${SCRIPT_NAME}${RESET} --about -x           ${CYAN}# what this script is, traced${RESET}
+    % ${GREEN}${SCRIPT_NAME}${RESET} -a -h                ${CYAN}# INVALID: solo flags cannot mix${RESET}
+
+EOF
+}
+
+# verify color library
+if [[ ! -r "$COLORS_LIB" ]]; then
+    printf '%s: %s not found, cannot continue\n' "$SCRIPT_NAME" "$COLORS_LIB" >&2
+    exit 1
+fi
+# reads the file and executes its contents in the current shell, rather than
+# in a child process. So every function, variable, alias, and setopt defined
+# in colors.zsh becomes available in your script’s own scope — which is the
+# whole point of a library file.
+source "$COLORS_LIB"
+
+# --- output ----------------------------------------------------------------
+
+show_banner() {
+    printf '\n'
+    version_print "$SCRIPT_NAME" "$VERSION" "$TAGLINE"
+    printf '\n'
+}
+
+error_exit() {
+    printf '\n'
+    error "$1" >&2
+    printf '\n'
+    exit 1
+}
+
+# Any bad input: report it, show help, exit 1.
+usage_exit() {
+    printf '\n'
+    error "$1" >&2
+    printf '\n'
+    show_help >&2
+    exit 1
+}
+
+# --- xtrace record / reset -------------------------------------------------
+# Having the parameters -x, turns on tracing if NOT already one
+# and the end of the script it reset to what it's parent script, if any. was
+XTRACE_WAS_ON=false
+
+xtrace_is_on() {
+    [[ -o xtrace ]]
+}
+
+record_xtrace() {
+    if xtrace_is_on; then
+        XTRACE_WAS_ON=true
+    fi
+}
+
+enable_xtrace() {
+    if xtrace_is_on; then
+        return 0
+    fi
+    info 'tracing is on'
+    set -x
+}
+
+reset_xtrace() {
+    if [[ "$XTRACE_WAS_ON" == false ]] && xtrace_is_on; then
+        set +x
+        info 'tracing is off'
+    fi
+}
+
+trap reset_xtrace EXIT
+
+# --- state -----------------------------------------------------------------
+# Filled by argument parsing.
+
+# true when -x was given; tracing is enabled once the arguments are read.
+trace_requested=false
+
+# true when --dry-run was given; files are listed but never edited.
+dry_run=false
+
+# The positional argument: include or exclude. Empty when none was given.
+mode=''
+
+# --- argument rules --------------------------------------------------------
+
+# Returns 0 when $1 is one of SOLO_FLAGS.
+is_solo_flag() {
+    (( ${SOLO_FLAGS[(Ie)$1]} ))
+}
+
+# Returns 0 when $1 is the trace flag.
+is_trace_flag() {
+    [[ "$1" == "$TRACE_FLAG" ]]
+}
+
+# Returns 0 when any of the given arguments is the trace flag.
+trace_requested_in() {
+    (( ${@[(Ie)$TRACE_FLAG]} ))
+}
+
+# Enforces the solo-flag rule over the full command line:
+#   - at most one of SOLO_FLAGS may appear
+#   - when one appears, nothing else may, except TRACE_FLAG
+# Any violation is a usage error.
+enforce_solo_flags() {
+    local arg
+    local solo=''
+    local -a others=()
+
+    for arg in "$@"; do
+        if is_trace_flag "$arg"; then
+            continue
+        fi
+        if is_solo_flag "$arg"; then
+            if [[ -n "$solo" ]]; then
+                usage_exit "${solo} and ${arg} cannot be combined"
+            fi
+            solo="$arg"
+        else
+            others+=("$arg")
+        fi
+    done
+
+    if [[ -n "$solo" ]] && (( ${#others[@]} > 0 )); then
+        usage_exit "${solo} must be the only parameter (apart from ${TRACE_FLAG}), got: ${others[*]}"
+    fi
+}
+
+# -a / --about is handled before the banner so the output is just the about
+# text. enforce_solo_flags() has already guaranteed nothing else is present
+# except possibly -x, which is honoured.
+handle_about() {
+    if (( ${@[(Ie)--about]} || ${@[(Ie)-a]} )); then
+        if trace_requested_in "$@"; then
+            enable_xtrace
+        fi
+        show_about
+        exit 0
+    fi
+}
+
+# Accepts one positional argument per the POSITIONAL contract. Sets mode.
+accept_positional() {
+    local arg="$1"
+    if [[ "$POSITIONAL" == 'none' ]]; then
+        usage_exit "${SCRIPT_NAME} takes no positional argument, got: ${arg}"
+    fi
+    if [[ -n "$mode" ]]; then
+        usage_exit "one ${POSITIONAL_NAME} at a time, got ${mode} and ${arg}"
+    fi
+    mode="$arg"
+}
+
+# After parsing: fails when the contract is 'required' and none was given.
+require_positional() {
+    if [[ "$POSITIONAL" == 'required' && -z "$mode" ]]; then
+        usage_exit "${POSITIONAL_NAME} is required"
+    fi
+}
+
+# After parsing: fails when mode is neither include nor exclude.
+require_known_mode() {
+    if [[ "$mode" != "$MODE_INCLUDE" && "$mode" != "$MODE_EXCLUDE" ]]; then
+        usage_exit "${POSITIONAL_NAME} must be ${MODE_INCLUDE} or ${MODE_EXCLUDE}, got: ${mode}"
+    fi
+}
+
+# --- preconditions ---------------------------------------------------------
+
+require_root_dir() {
+    if [[ ! -d "$ROOT_DIR" ]]; then
+        error_exit "ROOT_DIR not found: ${ROOT_DIR}"
+    fi
+}
+
+# --- file discovery --------------------------------------------------------
+
+# Prints every TARGET_FILE under ROOT_DIR, sorted, never descending into
+# SKIP_DIRS or hidden folders.
+find_target_files() {
+    local -a prune=()
+    local dir
+    for dir in "${SKIP_DIRS[@]}"; do
+        prune+=(-name "$dir" -o)
+    done
+    prune+=(-name '.*')
+
+    find "$ROOT_DIR" \
+        \( "${prune[@]}" \) -prune \
+        -o -type f -name "$TARGET_FILE" -print \
+        | sort
+}
+
+# Returns 0 when SIBLING_FILE sits in the same folder as $1.
+has_sibling() {
+    local target="$1"
+    [[ -f "${target:h}/${SIBLING_FILE}" ]]
+}
+
+# --- line editing ----------------------------------------------------------
+
+# Returns 0 when $1 contains GOLDEN_LINE as a whole line.
+has_golden_line() {
+    grep -qx -F -- "$GOLDEN_LINE" "$1"
+}
+
+# Deletes every GOLDEN_LINE from $1, in place.
+delete_golden_line() {
+    local file="$1"
+    local -a kept=()
+    local line
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        if [[ "$line" != "$GOLDEN_LINE" ]]; then
+            kept+=("$line")
+        fi
+    done < "$file"
+    if (( ${#kept[@]} == 0 )); then
+        : > "$file"
+        return 0
+    fi
+    printf '%s\n' "${kept[@]}" > "$file"
+}
+
+# Returns 0 when $1 is empty or already ends with a newline.
+ends_with_newline() {
+    local file="$1"
+    [[ ! -s "$file" ]] || [[ -z "$(tail -c 1 "$file")" ]]
+}
+
+# Appends GOLDEN_LINE as the last line of $1, in place.
+append_golden_line() {
+    local file="$1"
+    if ! ends_with_newline "$file"; then
+        printf '\n' >> "$file"
+    fi
+    printf '%s\n' "$GOLDEN_LINE" >> "$file"
+}
+
+# --- modes -----------------------------------------------------------------
+
+include_golden() {
+    local file="$1"
+    if has_golden_line "$file"; then
+        delete_golden_line "$file"
+    fi
+}
+
+exclude_golden() {
+    local file="$1"
+    if ! has_golden_line "$file"; then
+        append_golden_line "$file"
+    fi
+}
+
+# Applies the chosen mode to one file; a no-op under --dry-run.
+apply_mode() {
+    local file="$1"
+    if [[ "$dry_run" == true ]]; then
+        return 0
+    fi
+    case "$mode" in
+        "$MODE_INCLUDE") include_golden "$file" ;;
+        "$MODE_EXCLUDE") exclude_golden "$file" ;;
+    esac
+}
+
+# Walks ROOT_DIR and processes every TARGET_FILE that has a SIBLING_FILE.
+process_target_files() {
+    local file
+    while IFS= read -r file; do
+        if ! has_sibling "$file"; then
+            continue
+        fi
+        printf '%s\n' "$file"
+        apply_mode "$file"
+    done < <(find_target_files)
+}
+
+# -- main ---- where the work is done
+main() {
+    record_xtrace # record current trace
+
+    enforce_solo_flags "$@"
+    handle_about "$@"
+
+    show_banner # banner when the script is started
+
+    # parse/scan the arguments, if any
+    local arg
+    for arg in "$@"; do
+        case "$arg" in
+            -h|--help)
+                show_help
+                exit 0
+                ;;
+            -a|--about)
+                show_about
+                exit 0
+                ;;
+            -x)
+                trace_requested=true
+                ;;
+            --dry-run)
+                dry_run=true
+                ;;
+            -*)
+                usage_exit "unknown option ${arg}"
+                ;;
+            *)
+                accept_positional "$arg"
+                ;;
+        esac
+    done
+
+    require_positional
+    require_known_mode
+
+    if [[ "$trace_requested" == true ]]; then
+        enable_xtrace
+    fi
+
+    require_root_dir
+    process_target_files
+}
+
+# Run 'main()' with the parameters, and print a blank line
+main "$@"
+printf '\n'

@@ -80,7 +80,12 @@ enum WindowSizeCategory {
     // Check if debug/development has set the mock
     if (_mock != null) return _mock!;
 
-    return values.firstWhere((category) => width < category.upperBound);
+    // An infinite width is not strictly less than any upper bound, not even
+    // extraLarge's own double.infinity, so it falls through to orElse.
+    return values.firstWhere(
+      (category) => width < category.upperBound,
+      orElse: () => extraLarge,
+    );
   }
 
   /// The size class for the window containing [context].

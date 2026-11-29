@@ -1,0 +1,23 @@
+# plugins/status_bar_android/example/pubspec.yaml
+# Version: 0.0.1-a StatusBarAndroid
+name: status_bar_android_example
+description: Demonstrates how to use the status_bar_android plugin.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  status_bar_android:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0
+
+flutter:
+  uses-material-design: true

@@ -20,9 +20,7 @@ import 'package:intl/intl.dart';
 /// lowercasing the whole string would corrupt the weekday and month
 /// abbreviations.
 /// {@endtemplate}
-final class TimestampDisplay {
-  const TimestampDisplay._();
-
+abstract final class TimestampDisplay {
   /// Placeholder shown when a nullable timestamp has no value.
   static const String noValue = '—';
 

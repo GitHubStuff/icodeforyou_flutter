@@ -1,19 +1,31 @@
-// packages/haptic_intensity/test/src/haptic_intensity_test.dart
-
+// packages/haptic_intensity/test/haptic_intensity_test.dart
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:haptic_intensity/haptic_intensity.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final log = <MethodCall>[];
+  // The `arguments` of every `HapticFeedback.vibrate` platform call, in order.
+  // The impacts and the selection click send a `HapticFeedbackType.*` string;
+  // a plain vibrate sends `null`.
+  final hapticCalls = <Object?>[];
+
+  const concreteFeedback = <HapticIntensity, Object?>{
+    HapticIntensity.light: 'HapticFeedbackType.lightImpact',
+    HapticIntensity.medium: 'HapticFeedbackType.mediumImpact',
+    HapticIntensity.heavy: 'HapticFeedbackType.heavyImpact',
+    HapticIntensity.selection: 'HapticFeedbackType.selectionClick',
+    HapticIntensity.vibrate: null,
+  };
 
   setUp(() {
-    log.clear();
+    hapticCalls.clear();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(SystemChannels.platform, (call) async {
-          log.add(call);
+          if (call.method == 'HapticFeedback.vibrate') {
+            hapticCalls.add(call.arguments);
+          }
           return null;
         });
   });
@@ -21,79 +33,237 @@ void main() {
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(SystemChannels.platform, null);
+    HapticIntensity.resetPrimaryTarget();
   });
 
-  /// Flushes the microtask queue so fire-and-forget platform messages land.
-  Future<void> flush() => Future<void>.delayed(Duration.zero);
+  group('HapticIntensity', () {
+    group('primaryTarget', () {
+      test('starts as initialPrimaryTarget, which is light', () {
+        expect(HapticIntensity.initialPrimaryTarget, HapticIntensity.light);
+        expect(
+          HapticIntensity.primaryTarget,
+          HapticIntensity.initialPrimaryTarget,
+        );
+      });
 
-  group('HapticIntensity.trigger', () {
-    test('light sends a lightImpact haptic', () async {
-      HapticIntensity.light.trigger();
-      await flush();
-      expect(log.single.method, 'HapticFeedback.vibrate');
-      expect(log.single.arguments, 'HapticFeedbackType.lightImpact');
+      test('holds the value it is set to', () {
+        HapticIntensity.primaryTarget = HapticIntensity.heavy;
+
+        expect(HapticIntensity.primaryTarget, HapticIntensity.heavy);
+      });
+
+      test('accepts none', () {
+        HapticIntensity.primaryTarget = HapticIntensity.none;
+
+        expect(HapticIntensity.primaryTarget, HapticIntensity.none);
+      });
+
+      test('throws an ArgumentError for primary and keeps the old value', () {
+        HapticIntensity.primaryTarget = HapticIntensity.medium;
+
+        expect(
+          () => HapticIntensity.primaryTarget = HapticIntensity.primary,
+          throwsA(
+            isA<ArgumentError>()
+                .having(
+                  (e) => e.invalidValue,
+                  'invalidValue',
+                  HapticIntensity.primary,
+                )
+                .having((e) => e.name, 'name', 'value'),
+          ),
+        );
+        expect(HapticIntensity.primaryTarget, HapticIntensity.medium);
+      });
     });
 
-    test('medium sends a mediumImpact haptic', () async {
-      HapticIntensity.medium.trigger();
-      await flush();
-      expect(log.single.arguments, 'HapticFeedbackType.mediumImpact');
+    group('resetPrimaryTarget', () {
+      test('restores initialPrimaryTarget', () {
+        HapticIntensity.primaryTarget = HapticIntensity.vibrate;
+
+        HapticIntensity.resetPrimaryTarget();
+
+        expect(
+          HapticIntensity.primaryTarget,
+          HapticIntensity.initialPrimaryTarget,
+        );
+      });
     });
 
-    test('heavy sends a heavyImpact haptic', () async {
-      HapticIntensity.heavy.trigger();
-      await flush();
-      expect(log.single.arguments, 'HapticFeedbackType.heavyImpact');
+    group('resolve', () {
+      for (final intensity in HapticIntensity.values) {
+        if (intensity == HapticIntensity.primary) continue;
+
+        test('${intensity.name} resolves to itself', () {
+          expect(intensity.resolve(), intensity);
+        });
+      }
+
+      test('primary resolves to the current primaryTarget', () {
+        expect(
+          HapticIntensity.primary.resolve(),
+          HapticIntensity.initialPrimaryTarget,
+        );
+
+        HapticIntensity.primaryTarget = HapticIntensity.selection;
+
+        expect(HapticIntensity.primary.resolve(), HapticIntensity.selection);
+      });
     });
 
-    test('selection sends a selectionClick haptic', () async {
-      HapticIntensity.selection.trigger();
-      await flush();
-      expect(log.single.arguments, 'HapticFeedbackType.selectionClick');
+    group('trigger', () {
+      for (final MapEntry(key: intensity, value: arguments)
+          in concreteFeedback.entries) {
+        test('${intensity.name} fires its own platform feedback once', () {
+          intensity.trigger();
+
+          expect(hapticCalls, [arguments]);
+        });
+      }
+
+      test('none fires nothing', () {
+        HapticIntensity.none.trigger();
+
+        expect(hapticCalls, isEmpty);
+      });
+
+      for (final MapEntry(key: target, value: arguments)
+          in concreteFeedback.entries) {
+        test('primary fires as ${target.name} when that is the target', () {
+          HapticIntensity.primaryTarget = target;
+
+          HapticIntensity.primary.trigger();
+
+          expect(hapticCalls, [arguments]);
+        });
+      }
+
+      test('primary fires nothing when the target is none', () {
+        HapticIntensity.primaryTarget = HapticIntensity.none;
+
+        HapticIntensity.primary.trigger();
+
+        expect(hapticCalls, isEmpty);
+      });
     });
 
-    test('vibrate sends a plain vibrate haptic', () async {
-      HapticIntensity.vibrate.trigger();
-      await flush();
-      expect(log.single.method, 'HapticFeedback.vibrate');
+    group('wrap', () {
+      test('returns null for a null callback', () {
+        for (final intensity in HapticIntensity.values) {
+          expect(intensity.wrap(null), isNull);
+        }
+      });
+
+      test('fires the feedback immediately before the callback', () {
+        final callsSeenByCallback = <int>[];
+
+        final wrapped = HapticIntensity.medium.wrap(
+          () => callsSeenByCallback.add(hapticCalls.length),
+        );
+
+        expect(hapticCalls, isEmpty);
+
+        wrapped!();
+
+        expect(callsSeenByCallback, [1]);
+        expect(hapticCalls, ['HapticFeedbackType.mediumImpact']);
+      });
+
+      test('fires on every invocation', () {
+        var invocations = 0;
+        final wrapped = HapticIntensity.light.wrap(() => invocations++)!;
+
+        wrapped();
+        wrapped();
+
+        expect(invocations, 2);
+        expect(hapticCalls, [
+          'HapticFeedbackType.lightImpact',
+          'HapticFeedbackType.lightImpact',
+        ]);
+      });
+
+      test('none still runs the callback but fires nothing', () {
+        var invocations = 0;
+
+        HapticIntensity.none.wrap(() => invocations++)!();
+
+        expect(invocations, 1);
+        expect(hapticCalls, isEmpty);
+      });
+
+      test('primary is resolved at each invocation, not at creation', () {
+        final wrapped = HapticIntensity.primary.wrap(() {})!;
+
+        wrapped();
+        HapticIntensity.primaryTarget = HapticIntensity.heavy;
+        wrapped();
+
+        expect(hapticCalls, [
+          'HapticFeedbackType.lightImpact',
+          'HapticFeedbackType.heavyImpact',
+        ]);
+      });
     });
 
-    test('none sends nothing', () async {
-      HapticIntensity.none.trigger();
-      await flush();
-      expect(log, isEmpty);
-    });
-  });
+    group('wrapValue', () {
+      test('returns null for a null callback', () {
+        for (final intensity in HapticIntensity.values) {
+          expect(intensity.wrapValue<bool>(null), isNull);
+        }
+      });
 
-  group('HapticIntensity.wrap', () {
-    test('returns null for a null callback', () {
-      expect(HapticIntensity.light.wrap(null), isNull);
-    });
+      test('fires the feedback immediately before the callback and passes '
+          'the value through', () {
+        final received = <bool>[];
+        final callsSeenByCallback = <int>[];
 
-    test('fires the haptic then the callback', () async {
-      var called = false;
-      final wrapped = HapticIntensity.medium.wrap(() => called = true);
-      wrapped!();
-      await flush();
-      expect(called, isTrue);
-      expect(log.single.arguments, 'HapticFeedbackType.mediumImpact');
-    });
-  });
+        final wrapped = HapticIntensity.selection.wrapValue((bool value) {
+          callsSeenByCallback.add(hapticCalls.length);
+          received.add(value);
+        });
 
-  group('HapticIntensity.wrapValue', () {
-    test('returns null for a null callback', () {
-      expect(HapticIntensity.selection.wrapValue<int>(null), isNull);
-    });
+        expect(hapticCalls, isEmpty);
 
-    test('fires the haptic then forwards the value', () async {
-      int? received;
-      final wrapped = HapticIntensity.selection.wrapValue<int>(
-        (value) => received = value,
-      );
-      wrapped!(42);
-      await flush();
-      expect(received, 42);
-      expect(log.single.arguments, 'HapticFeedbackType.selectionClick');
+        wrapped!(true);
+
+        expect(received, [true]);
+        expect(callsSeenByCallback, [1]);
+        expect(hapticCalls, ['HapticFeedbackType.selectionClick']);
+      });
+
+      test('fires on every invocation', () {
+        final received = <double>[];
+        final wrapped = HapticIntensity.vibrate.wrapValue(received.add)!;
+
+        wrapped(0.25);
+        wrapped(0.75);
+
+        expect(received, [0.25, 0.75]);
+        expect(hapticCalls, [null, null]);
+      });
+
+      test('none still runs the callback but fires nothing', () {
+        final received = <String>[];
+
+        HapticIntensity.none.wrapValue(received.add)!('a');
+
+        expect(received, ['a']);
+        expect(hapticCalls, isEmpty);
+      });
+
+      test('primary is resolved at each invocation, not at creation', () {
+        final wrapped = HapticIntensity.primary.wrapValue((int _) {})!;
+
+        wrapped(1);
+        HapticIntensity.primaryTarget = HapticIntensity.medium;
+        wrapped(2);
+
+        expect(hapticCalls, [
+          'HapticFeedbackType.lightImpact',
+          'HapticFeedbackType.mediumImpact',
+        ]);
+      });
     });
   });
 }

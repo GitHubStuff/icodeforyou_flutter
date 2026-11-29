@@ -1,17 +1,24 @@
 // packages/sqlite_viewer/lib/src/widgets/sql_command.dart
 
-import 'package:custom_widgets/custom_widgets.dart'
-    show ButtonPair, ExpandingTextField, UniformCluster;
 import 'package:flutter/material.dart';
 
+/// The text style of the button's label.
 const TextStyle _style = TextStyle(
   fontSize: 18,
   fontWeight: FontWeight.bold,
 );
 
-final TextEditingController _controller = TextEditingController();
-
+/// {@template sql_command}
+/// A button that is the entry point for entering SQL commands against the
+/// database being viewed.
+///
+/// Renders an [ElevatedButton] labelled `'Enter SQL commands'`.
+///
+/// The button is enabled, but pressing it currently does nothing: the
+/// popover editor it is meant to open has not been rebuilt yet.
+/// {@endtemplate}
 class SqlCommand extends StatelessWidget {
+  /// {@macro sql_command}
   const SqlCommand({super.key});
 
   @override
@@ -24,45 +31,11 @@ class SqlCommand extends StatelessWidget {
     );
   }
 
+  /// Builds the button's label.
   Widget _child() {
     return const Text(
       'Enter SQL commands',
       style: _style,
-    );
-  }
-
-  // ignore: unused_element
-  Widget _editor(BuildContext context) {
-    return UniformCluster(
-      axis: .vertical,
-      children: [
-        Center(child: _child()),
-        _editText(context),
-        _bar(),
-      ],
-    );
-  }
-
-  Widget _editText(BuildContext context) {
-    return SizedBox(
-      width: MediaQuery.sizeOf(context).width * 0.75,
-      child: ExpandingTextField(
-        controller: _controller,
-        onChanged: (string) {
-          debugPrint(string);
-        },
-      ),
-    );
-  }
-
-  Widget _bar() {
-    return ButtonPair(
-      onSecondary: () {
-        // TODO(steven): Recreate some kind of popover handle _popoverHandle?.dismiss();
-      },
-      onPrimary: () {
-        // TODO(steven): Recreate some kind of popover handle _popoverHandle?.dismiss();
-      },
     );
   }
 }

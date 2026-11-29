@@ -31,6 +31,9 @@ final class CrashScreen extends StatelessWidget {
     super.key,
   });
 
+  /// Used by GoRoute for navigation
+  static const route = '/crash_screen';
+
   /// The error to display.
   final Object error;
 

@@ -7,7 +7,23 @@ import 'package:sincewhen_drift_framework/src/glossary_items/color_collector.dar
 import 'package:sincewhen_models/sincewhen_models.dart';
 
 void main() {
-  group(ColorCollector, () {
+  group('ColorCollector', () {
+    // The `id` passed to an insert is ignored: the database assigns it.
+    const health = GlossaryItem(
+      id: 0,
+      createdTimestamp: 1672531200000001,
+      tag: 'Health',
+      colorArgb: 0xFFE53935,
+      descr: 'For health data',
+    );
+    const work = GlossaryItem(
+      id: 0,
+      createdTimestamp: 1672531200000002,
+      tag: 'Work',
+      colorArgb: 0xFF1E88E5,
+      descr: 'For work data',
+    );
+
     late SinceWhenDatabase database;
     late ColorCollector collector;
 
@@ -16,51 +32,58 @@ void main() {
       collector = ColorCollector(dao: database.glossaryItemsDao);
     });
 
-    tearDown(() async {
-      await database.close();
-    });
+    tearDown(() => database.close());
 
-    test('exposes the dao it reads from', () {
+    test('exposes the dao it was created with', () {
       expect(collector.dao, same(database.glossaryItemsDao));
     });
 
-    test('getList returns the requested number of distinct colors', () async {
-      final colors = await collector.getList(count: 5);
+    group('getList', () {
+      test('returns an empty list when count is zero', () async {
+        expect(await collector.getList(count: 0), isEmpty);
+      });
 
-      expect(colors, hasLength(5));
-      expect(colors.toSet(), hasLength(5));
-    });
+      test('returns exactly count colors', () async {
+        expect(await collector.getList(count: 8), hasLength(8));
+      });
 
-    test('getList excludes colors already used by glossary items', () async {
-      await database.glossaryItemsDao.insertItem(
-        const GlossaryItem(
-          id: 0,
-          createdTimestamp: 1,
-          tag: 'alpha',
-          colorArgb: 100,
-          descr: 'alpah description',
-        ),
-      );
-      await database.glossaryItemsDao.insertItem(
-        const GlossaryItem(
-          id: 0,
-          createdTimestamp: 2,
-          tag: 'beta',
-          colorArgb: 200,
-          descr: 'beta description',
-        ),
-      );
+      test('returns distinct colors', () async {
+        final colors = await collector.getList(count: 8);
 
-      final colors = await collector.getList(count: 3);
+        expect(colors.toSet(), hasLength(colors.length));
+      });
 
-      final taken = await database.glossaryItemsDao.allColorArgbValues();
-      expect(colors.toSet().intersection(taken), isEmpty);
-    });
+      test('returns no color used by an existing glossary item', () async {
+        await database.glossaryItemsDao.insertItem(health);
+        await database.glossaryItemsDao.insertItem(work);
 
-    test('getList with a zero count returns an empty list', () async {
-      final colors = await collector.getList(count: 0);
+        final colors = await collector.getList(count: 8);
 
-      expect(colors, isEmpty);
+        expect(colors, hasLength(8));
+        expect(colors, isNot(contains(health.colorArgb)));
+        expect(colors, isNot(contains(work.colorArgb)));
+      });
+
+      test('returns colors that can all be inserted', () async {
+        final colors = await collector.getList(count: 3);
+
+        for (final (index, color) in colors.indexed) {
+          await database.glossaryItemsDao.insertItem(
+            GlossaryItem(
+              id: 0,
+              createdTimestamp: index,
+              tag: 'Tag $index',
+              colorArgb: color,
+              descr: 'Description $index',
+            ),
+          );
+        }
+
+        expect(
+          await database.glossaryItemsDao.allColorArgbValues(),
+          equals(colors.toSet()),
+        );
+      });
     });
   });
 }

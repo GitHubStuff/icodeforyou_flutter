@@ -1,39 +1,38 @@
 // packages/sincewhen_drift_framework/test/src/tables/sincewhen_items/sincewhen_items_dao_test.dart
 
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sincewhen_drift_framework/src/database/database.dart';
 import 'package:sincewhen_drift_framework/src/tables/sincewhen_items/sincewhen_items_dao.dart';
 import 'package:sincewhen_models/sincewhen_models.dart';
 
-/// Builds a record for insertion; the database assigns the real primary
-/// key, so [id] only matters for update/delete matching.
-SinceWhenItem _item({
-  required int createdTimestamp,
-  int id = 0,
-  int reviewedTimestamp = 1,
-  int editedTimestamp = 1,
-  int sequenceNumber = 0,
-  int? parentTimestamp,
-  int? eventTimestamp,
-  String? metaData,
-  String? tldr,
-  String content = 'content',
-}) => SinceWhenItem(
-  id: id,
-  createdTimestamp: createdTimestamp,
-  reviewedTimestamp: reviewedTimestamp,
-  editedTimestamp: editedTimestamp,
-  sequenceNumber: sequenceNumber,
-  parentTimestamp: parentTimestamp,
-  eventTimestamp: eventTimestamp,
-  metaData: metaData,
-  tldr: tldr,
-  content: content,
-);
-
 void main() {
-  group(SinceWhenItemsDao, () {
+  group('SinceWhenItemsDao', () {
+    // The `id` passed to an insert is ignored: the database assigns it.
+    // `minimal` leaves every nullable column null; `full` sets them all.
+    const minimal = SinceWhenItem(
+      id: 0,
+      createdTimestamp: 1672531200000001,
+      reviewedTimestamp: 1672531200000011,
+      editedTimestamp: 1672531200000021,
+      sequenceNumber: 0,
+      content: 'Minimal content',
+    );
+    const full = SinceWhenItem(
+      id: 0,
+      createdTimestamp: 1672531200000002,
+      reviewedTimestamp: 1672531200000012,
+      editedTimestamp: 1672531200000022,
+      sequenceNumber: 3,
+      content: 'Full content',
+      parentTimestamp: 1672531200000001,
+      eventTimestamp: 1672531200000032,
+      metaData: '{"key":"value"}',
+      tldr: 'Full summary',
+    );
+
     late SinceWhenDatabase database;
     late SinceWhenItemsDao dao;
 
@@ -42,150 +41,179 @@ void main() {
       dao = database.sinceWhenItemsDao;
     });
 
-    tearDown(() async {
-      await database.close();
+    tearDown(() => database.close());
+
+    group('allItems', () {
+      test('returns an empty list when the table is empty', () async {
+        expect(await dao.allItems(), isEmpty);
+      });
+
+      test('returns every item ordered by createdTimestamp', () async {
+        final insertedFull = await dao.insertItem(full);
+        final insertedMinimal = await dao.insertItem(minimal);
+
+        expect(await dao.allItems(), equals([insertedMinimal, insertedFull]));
+      });
     });
 
-    test('insertItem returns the persisted row with its assigned id', () async {
-      final inserted = await dao.insertItem(
-        _item(
-          createdTimestamp: 10,
-          reviewedTimestamp: 11,
-          editedTimestamp: 12,
-          sequenceNumber: 3,
-          parentTimestamp: 5,
-          eventTimestamp: 6,
-          metaData: 'meta',
-          tldr: 'summary',
-          content: 'body',
-        ),
+    group('watchAllItems', () {
+      test('emits the current items and re-emits on change', () async {
+        final emissions = StreamIterator(dao.watchAllItems());
+
+        expect(await emissions.moveNext(), isTrue);
+        expect(emissions.current, isEmpty);
+
+        final inserted = await dao.insertItem(minimal);
+
+        expect(await emissions.moveNext(), isTrue);
+        expect(emissions.current, equals([inserted]));
+
+        await emissions.cancel();
+      });
+    });
+
+    group('itemByCreatedTimestamp', () {
+      test('returns the item with the given createdTimestamp', () async {
+        await dao.insertItem(minimal);
+        final insertedFull = await dao.insertItem(full);
+
+        expect(
+          await dao.itemByCreatedTimestamp(full.createdTimestamp),
+          equals(insertedFull),
+        );
+      });
+
+      test(
+        'returns null when no item has the given createdTimestamp',
+        () async {
+          await dao.insertItem(minimal);
+
+          expect(
+            await dao.itemByCreatedTimestamp(full.createdTimestamp),
+            isNull,
+          );
+        },
       );
-
-      expect(inserted.id, greaterThan(0));
-      expect(inserted.createdTimestamp, 10);
-      expect(inserted.reviewedTimestamp, 11);
-      expect(inserted.editedTimestamp, 12);
-      expect(inserted.sequenceNumber, 3);
-      expect(inserted.parentTimestamp, 5);
-      expect(inserted.eventTimestamp, 6);
-      expect(inserted.metaData, 'meta');
-      expect(inserted.tldr, 'summary');
-      expect(inserted.content, 'body');
     });
 
-    test('insertItem persists null optionals as null', () async {
-      final inserted = await dao.insertItem(_item(createdTimestamp: 10));
+    group('itemCount', () {
+      test('returns zero when the table is empty', () async {
+        expect(await dao.itemCount(), equals(0));
+      });
 
-      expect(inserted.parentTimestamp, isNull);
-      expect(inserted.eventTimestamp, isNull);
-      expect(inserted.metaData, isNull);
-      expect(inserted.tldr, isNull);
+      test('returns the number of items', () async {
+        await dao.insertItem(minimal);
+        await dao.insertItem(full);
+
+        expect(await dao.itemCount(), equals(2));
+      });
     });
 
-    test('allItems returns every row ordered by creation timestamp', () async {
-      await dao.insertItem(_item(createdTimestamp: 20));
-      await dao.insertItem(_item(createdTimestamp: 10));
+    group('watchItemCount', () {
+      test('emits the current count and re-emits on change', () async {
+        final emissions = StreamIterator(dao.watchItemCount());
 
-      final items = await dao.allItems();
+        expect(await emissions.moveNext(), isTrue);
+        expect(emissions.current, equals(0));
 
-      expect(items.map((item) => item.createdTimestamp).toList(), <int>[
-        10,
-        20,
-      ]);
+        await dao.insertItem(minimal);
+
+        expect(await emissions.moveNext(), isTrue);
+        expect(emissions.current, equals(1));
+
+        await emissions.cancel();
+      });
     });
 
-    test(
-      'watchAllItems emits every row ordered by creation timestamp',
-      () async {
-        await dao.insertItem(_item(createdTimestamp: 20));
-        await dao.insertItem(_item(createdTimestamp: 10));
+    group('insertItem', () {
+      test('returns the persisted row with a database-assigned id', () async {
+        final inserted = await dao.insertItem(full.copyWith(id: 99));
 
-        final items = await dao.watchAllItems().first;
+        expect(inserted, equals(full.copyWith(id: 1)));
+        expect(await dao.allItems(), equals([inserted]));
+      });
 
-        expect(items.map((item) => item.createdTimestamp).toList(), <int>[
-          10,
-          20,
-        ]);
-      },
-    );
+      test('assigns increasing ids', () async {
+        final first = await dao.insertItem(minimal);
+        final second = await dao.insertItem(full);
 
-    test('itemByCreatedTimestamp returns the matching row or null', () async {
-      await dao.insertItem(_item(createdTimestamp: 10));
+        expect(first.id, equals(1));
+        expect(second.id, equals(2));
+      });
 
-      final found = await dao.itemByCreatedTimestamp(10);
-      final missing = await dao.itemByCreatedTimestamp(999);
+      test('persists null for every unset nullable column', () async {
+        final inserted = await dao.insertItem(minimal);
 
-      expect(found?.createdTimestamp, 10);
-      expect(missing, isNull);
-    });
+        expect(inserted, equals(minimal.copyWith(id: 1)));
+        expect(inserted.parentTimestamp, isNull);
+        expect(inserted.eventTimestamp, isNull);
+        expect(inserted.metaData, isNull);
+        expect(inserted.tldr, isNull);
+      });
 
-    test('itemCount and watchItemCount report the row total', () async {
-      expect(await dao.itemCount(), 0);
-      expect(await dao.watchItemCount().first, 0);
+      test('rejects a duplicate createdTimestamp', () async {
+        await dao.insertItem(minimal);
 
-      await dao.insertItem(_item(createdTimestamp: 10));
-
-      expect(await dao.itemCount(), 1);
-      expect(await dao.watchItemCount().first, 1);
-    });
-
-    test(
-      'updateItem rewrites every non-key column and reports success',
-      () async {
-        final inserted = await dao.insertItem(_item(createdTimestamp: 10));
-
-        final updated = await dao.updateItem(
-          _item(
-            id: inserted.id,
-            createdTimestamp: 20,
-            reviewedTimestamp: 21,
-            editedTimestamp: 22,
-            sequenceNumber: 4,
-            parentTimestamp: 7,
-            eventTimestamp: 8,
-            metaData: 'new meta',
-            tldr: 'new summary',
-            content: 'new body',
+        await expectLater(
+          dao.insertItem(
+            full.copyWith(createdTimestamp: minimal.createdTimestamp),
           ),
+          throwsA(isA<Exception>()),
+        );
+      });
+    });
+
+    group('updateItem', () {
+      test('updates every non-key column and returns true', () async {
+        final inserted = await dao.insertItem(minimal);
+        final changed = full.copyWith(id: inserted.id);
+
+        expect(await dao.updateItem(changed), isTrue);
+        expect(await dao.allItems(), equals([changed]));
+      });
+
+      test('clears nullable columns set to null', () async {
+        final inserted = await dao.insertItem(full);
+        final cleared = inserted.copyWith(
+          parentTimestamp: null,
+          eventTimestamp: null,
+          metaData: null,
+          tldr: null,
         );
 
-        expect(updated, isTrue);
-        final reloaded = await dao.itemByCreatedTimestamp(20);
-        expect(reloaded?.id, inserted.id);
-        expect(reloaded?.reviewedTimestamp, 21);
-        expect(reloaded?.editedTimestamp, 22);
-        expect(reloaded?.sequenceNumber, 4);
-        expect(reloaded?.parentTimestamp, 7);
-        expect(reloaded?.eventTimestamp, 8);
-        expect(reloaded?.metaData, 'new meta');
-        expect(reloaded?.tldr, 'new summary');
-        expect(reloaded?.content, 'new body');
-      },
-    );
+        expect(await dao.updateItem(cleared), isTrue);
+        expect(await dao.allItems(), equals([cleared]));
+      });
 
-    test('updateItem returns false when no row matches the id', () async {
-      final updated = await dao.updateItem(
-        _item(id: 999, createdTimestamp: 10),
-      );
+      test('returns false when no row matches the id', () async {
+        final inserted = await dao.insertItem(minimal);
 
-      expect(updated, isFalse);
+        expect(
+          await dao.updateItem(full.copyWith(id: inserted.id + 1)),
+          isFalse,
+        );
+        expect(await dao.allItems(), equals([inserted]));
+      });
     });
 
-    test('deleteItem removes the row and reports success', () async {
-      final inserted = await dao.insertItem(_item(createdTimestamp: 10));
+    group('deleteItem', () {
+      test('deletes the matching row and returns true', () async {
+        final insertedMinimal = await dao.insertItem(minimal);
+        final insertedFull = await dao.insertItem(full);
 
-      final deleted = await dao.deleteItem(inserted);
+        expect(await dao.deleteItem(insertedMinimal), isTrue);
+        expect(await dao.allItems(), equals([insertedFull]));
+      });
 
-      expect(deleted, isTrue);
-      expect(await dao.itemCount(), 0);
-    });
+      test('returns false when no row matches the id', () async {
+        final inserted = await dao.insertItem(minimal);
 
-    test('deleteItem returns false when no row matches the id', () async {
-      final deleted = await dao.deleteItem(
-        _item(id: 999, createdTimestamp: 10),
-      );
-
-      expect(deleted, isFalse);
+        expect(
+          await dao.deleteItem(inserted.copyWith(id: inserted.id + 1)),
+          isFalse,
+        );
+        expect(await dao.allItems(), equals([inserted]));
+      });
     });
   });
 }

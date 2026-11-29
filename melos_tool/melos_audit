@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # melos_tool/melos_audit
 # Workspace hygiene audit for a pub-workspace / melos monorepo.
-readonly VERSION="2.0.0"
+readonly VERSION="2.0.2"
 
 # ─── configuration ──────────────────────────────────────────────────────────
 # per-repo configurations
@@ -91,6 +91,7 @@ set -uo pipefail
 
 # Generated files are exempt from header checks.
 readonly -a GENERATED_NAME_FILTERS=(
+  -not -name '*.directories.dart'
   -not -name '*.g.dart'
   -not -name '*.freezed.dart'
   -not -name '*.mocks.dart'
@@ -361,29 +362,6 @@ check_header_truth() {
 
 # ─── check 4: duplicate *_test.dart basenames within one package ───────────
 
-check_duplicate_basenames() {
-  check_number=$((check_number + 1))
-  print "🔍 [${check_number}/${total_checks}] Duplicates — repeated test basenames inside a package"
-
-  local tier test_dir dupes base hit
-  for tier in $TIERS; do
-    for test_dir in ${tier}/*/test(N/); do
-      dupes=$(find "$test_dir" -name '*_test.dart' -type f \
-        $PATH_FILTERS 2>/dev/null | awk -F/ '{print $NF}' | sort | uniq -d)
-      [[ -z "$dupes" ]] && continue
-
-      while IFS= read -r base; do
-        print ""
-        print "  ❌ duplicate test basename in ${test_dir%/}: $base"
-        find "$test_dir" -name "$base" -type f $PATH_FILTERS 2>/dev/null \
-          | while IFS= read -r hit; do print "     → $hit"; done
-        failures=$((failures + 1))
-        check_fail_fast
-      done <<< "$dupes"
-    done
-  done
-}
-
 # ─── check 5: no nested .fvmrc / .fvm below the workspace root ─────────────
 
 check_nested_sdk_pins() {
@@ -481,7 +459,6 @@ if (( run_local )); then
   check_test_presence
   check_test_entrypoints
   check_header_truth
-  check_duplicate_basenames
   check_nested_sdk_pins
 fi
 

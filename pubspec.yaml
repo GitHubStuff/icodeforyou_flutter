@@ -2,30 +2,28 @@
 name: icodeforyou_flutter
 publish_to: none
 description: "Collection of flutter packages"
-version: 9.7.0
+version: 9.8.6
 
 workspace:
   - packages/analog_clock_widget
   - packages/animated_widgets
   - packages/app_navigation
   - packages/app_preferences
-  - packages/app_preferences_service
   - packages/archetypes
   - packages/biometric_gate_service
   - packages/border_caption
   - packages/caption_switch
   - packages/color_grid
   - packages/counter_ring
+  - packages/custom_errors
   - packages/custom_widgets
   - packages/data_grid
   - packages/datetime_pickers
   - packages/demo
-  - packages/dependency_resolver
   - packages/dual_selection
   - packages/duration_widget
   - packages/ext_buildcontext
   - packages/ext_datetime
-  - packages/ext_duration
   - packages/ext_int
   - packages/ext_string
   - packages/ext_widget
@@ -34,18 +32,21 @@ workspace:
   - packages/icodeforyou_lints
   - packages/infinite_scroll_picking
   - packages/infinite_scroll_picking_settings
+  - packages/launch_splash_screen
   - packages/my_logger
   - packages/neon
   - packages/ping_pong
+  - packages/place_holder_widget
   - packages/platform_logs
   - packages/platform_tools
   - packages/platform_utils
+  - packages/popover_toast
   - packages/position_popover
+  - packages/pref_kit
   - packages/prism_bubble_widget
   - packages/random_color_generator
   - packages/remind_me
-  - packages/service_locator
-  - packages/services_provider
+  - packages/sequenced_animations
   - packages/settings_widget
   - packages/sincewhen_drift_framework
   - packages/sincewhen_models
@@ -56,20 +57,23 @@ workspace:
   - packages/splash_framework
   - packages/sqlite_viewer
   - packages/stacking_widgets
+  - packages/status_bar_visibility
+  - packages/status_bar_visibility_abstract
   - packages/template_dart
-  - packages/theme_framework
+  - packages/theme_mode_kit
   - packages/three_d_sphere
   - packages/time_spans
-  - packages/widget_animation_framework
-  - plugins/island_control_android
-  - plugins/island_control_ios
-  - plugins/status_bar_chameleon
+  - plugins/status_bar_android
+  - plugins/status_bar_android/example
+  - plugins/status_bar_ios
+  - plugins/status_bar_ios/example
+  - plugins/template_ios
+  - plugins/template_ios/example
   - programs/since_when_dev
-  - programs/template_program
-  - programs/tyb
   - programs/widgetbook_workspace
 
 environment:
+  flutter: ">=3.47.0"
   sdk: ^3.13.7
 
 dev_dependencies:

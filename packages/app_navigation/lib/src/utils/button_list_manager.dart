@@ -9,11 +9,15 @@ import 'package:app_navigation/app_navigation.dart'
 /// not fit — by the `more` affordance and then every demoted
 /// destination, also in list order.
 ///
-/// [organize] returns one list. Reading it left to right:
+/// The surface is one-dimensional: a horizontal dock measures along its
+/// width, a vertical rail along its height. The manager does not know
+/// which; it only sees an edge and a per-button extent along that edge.
+///
+/// [organize] returns one list. Reading it start to end:
 ///
 /// ```text
 /// [pin][pin][more] | [pin][overflow][overflow][pin]
-///  └── dock ──────┘   └──── behind `more` ────────┘
+///  └── surface ───┘   └──── behind `more` ────────┘
 /// ```
 ///
 /// Everything up to and including `more` is drawn on the surface, with
@@ -21,7 +25,7 @@ import 'package:app_navigation/app_navigation.dart'
 /// through it. When `more` is absent, the whole list is drawn.
 ///
 /// Rules, applied to `buttons` in list order against `capacity` whole
-/// slots of [buttonWidth] inside `edgeSize`:
+/// slots of [buttonExtent] inside `edgeSize`:
 ///
 /// 1. [NavSlot.overflow] destinations are always demoted, wherever they
 ///    sit in the list.
@@ -41,12 +45,13 @@ class ButtonListManager<T extends NavButtonProperties> {
   /// {@macro button_list_manager}
   ///
   /// [more] is the destination drawn as the `more` affordance. It must
-  /// have [NavSlot.more]. [buttonWidth] is the width of one button and
-  /// must be positive.
+  /// have [NavSlot.more]. [buttonExtent] is the size of one button along
+  /// the surface's edge (width for a dock, height for a rail) and must be
+  /// positive.
   ///
   /// Throws [ArgumentError] when [more] does not have [NavSlot.more] or
-  /// when [buttonWidth] is not positive.
-  ButtonListManager({required this.more, required this.buttonWidth}) {
+  /// when [buttonExtent] is not positive.
+  ButtonListManager({required this.more, required this.buttonExtent}) {
     if (more.slot != NavSlot.more) {
       throw ArgumentError.value(
         more,
@@ -54,10 +59,10 @@ class ButtonListManager<T extends NavButtonProperties> {
         'must have NavSlot.more, has ${more.slot}',
       );
     }
-    if (buttonWidth <= 0) {
+    if (buttonExtent <= 0) {
       throw ArgumentError.value(
-        buttonWidth,
-        'buttonWidth',
+        buttonExtent,
+        'buttonExtent',
         'must be greater than zero',
       );
     }
@@ -66,11 +71,12 @@ class ButtonListManager<T extends NavButtonProperties> {
   /// The destination drawn as the `more` affordance.
   final T more;
 
-  /// Width of a single button; every button on the surface shares it.
-  final double buttonWidth;
+  /// Extent of a single button along the surface's edge; every button on
+  /// the surface shares it.
+  final double buttonExtent;
 
-  /// Returns [buttons] reordered for a surface [edgeSize] wide. See the
-  /// class documentation for the layout of the result.
+  /// Returns [buttons] reordered for a surface whose edge is [edgeSize]
+  /// long. See the class documentation for the layout of the result.
   ///
   /// Throws [StateError] when [buttons] is empty, when [edgeSize] cannot
   /// hold a single button, or when [buttons] contains a [NavSlot.more]
@@ -79,7 +85,7 @@ class ButtonListManager<T extends NavButtonProperties> {
     _requireButtons(buttons);
     _requireSingleMore(buttons);
 
-    final capacity = (edgeSize / buttonWidth).floor();
+    final capacity = (edgeSize / buttonExtent).floor();
     _requireCapacity(capacity, edgeSize);
 
     final pinned = _pinnedBeforeMore(buttons);
@@ -124,7 +130,7 @@ class ButtonListManager<T extends NavButtonProperties> {
     if (capacity >= 1) return;
     throw StateError(
       'ButtonListManager: edgeSize $edgeSize cannot hold a single button '
-      'of width $buttonWidth.',
+      'of extent $buttonExtent.',
     );
   }
 }

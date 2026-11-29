@@ -2,149 +2,209 @@
 
 import 'dart:io';
 
-import 'package:dependency_resolver/dependency_resolver.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:sincewhen_drift_framework/src/database/database.dart';
+import 'package:sincewhen_drift_framework/src/repositories/drift_glossary_repository.dart';
+import 'package:sincewhen_drift_framework/src/repositories/drift_since_when_repository.dart';
+import 'package:sincewhen_drift_framework/src/repositories/drift_tag_repository.dart';
 import 'package:sincewhen_drift_framework/src/sincewhen_startup.dart';
 import 'package:sincewhen_drift_framework/src/tables/glossary_items/glossary_items_dao.dart';
 import 'package:sincewhen_drift_framework/src/tables/sincewhen_items/sincewhen_items_dao.dart';
 import 'package:sincewhen_drift_framework/src/tables/tag_items/tag_items_dao.dart';
 import 'package:sincewhen_models/sincewhen_models.dart';
 
-/// Fake platform routing both persisted folders to a test-owned
-/// directory, so the persisted configurations run against the real file
-/// system without a host platform channel.
-final class _FakePathProviderPlatform extends Fake
-    with MockPlatformInterfaceMixin
-    implements PathProviderPlatform {
-  _FakePathProviderPlatform({required this.rootPath});
+/// Resolves the application support and documents folders to fixed
+/// paths, so no platform channel is involved.
+class _FakePathProviderPlatform extends PathProviderPlatform
+    with MockPlatformInterfaceMixin {
+  _FakePathProviderPlatform({
+    required this.supportPath,
+    required this.documentsPath,
+  });
 
-  final String rootPath;
+  final String supportPath;
+  final String documentsPath;
 
   @override
-  Future<String?> getApplicationSupportPath() async => rootPath;
+  Future<String?> getApplicationSupportPath() async => supportPath;
 
   @override
-  Future<String?> getApplicationDocumentsPath() async => rootPath;
+  Future<String?> getApplicationDocumentsPath() async => documentsPath;
 }
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
+  late PathProviderPlatform originalPlatform;
+  late Directory root;
+  late Directory supportFolder;
+  late Directory documentsFolder;
+  late GetIt getIt;
 
-  group(SinceWhenDocumentsConfiguration, () {
-    test('carries the file name', () {
-      const configuration = SinceWhenDocumentsConfiguration(
-        fileName: 'documents.sqlite',
-      );
+  // Assigned at runtime on purpose: a compile-time constant argument
+  // would make the configuration constructors constant expressions,
+  // which never execute and so can never be measured by coverage.
+  late String fileName;
 
-      expect(configuration, isA<SinceWhenConfiguration>());
-      expect(configuration.fileName, 'documents.sqlite');
-    });
+  setUp(() {
+    root = Directory.systemTemp.createTempSync('sincewhen_drift_framework_');
+    supportFolder = Directory(p.join(root.path, 'support'))..createSync();
+    documentsFolder = Directory(p.join(root.path, 'documents'))..createSync();
+    fileName = '${p.basename(root.path)}.sqlite';
+
+    originalPlatform = PathProviderPlatform.instance;
+    PathProviderPlatform.instance = _FakePathProviderPlatform(
+      supportPath: supportFolder.path,
+      documentsPath: documentsFolder.path,
+    );
+
+    getIt = GetIt.asNewInstance();
   });
 
-  group(SinceWhenAppFolderConfiguration, () {
-    test('carries the file name', () {
-      const configuration = SinceWhenAppFolderConfiguration(
-        fileName: 'app.sqlite',
-      );
-
-      expect(configuration, isA<SinceWhenConfiguration>());
-      expect(configuration.fileName, 'app.sqlite');
-    });
-  });
-
-  group(SinceWhenInMemoryConfiguration, () {
-    test('constructs as a configuration', () {
-      const configuration = SinceWhenInMemoryConfiguration();
-
-      expect(configuration, isA<SinceWhenConfiguration>());
-    });
-  });
-
-  group(SinceWhenStartup, () {
-    late GetIt getIt;
-    late DependencyContainer container;
-    late Directory tempDirectory;
-
-    setUp(() {
-      getIt = GetIt.asNewInstance();
-      container = GetItDependencyResolver(getIt: getIt);
-      tempDirectory = Directory.systemTemp.createTempSync(
-        'sincewhen_startup_test',
-      );
-      PathProviderPlatform.instance = _FakePathProviderPlatform(
-        rootPath: tempDirectory.path,
-      );
-    });
-
-    tearDown(() async {
-      if (container.isRegistered<SinceWhenDatabase>()) {
-        await container.get<SinceWhenDatabase>().close();
-      }
-      await getIt.reset();
-      tempDirectory.deleteSync(recursive: true);
-    });
-
-    /// Asserts every registration the subsystem promises.
-    void expectFullRegistration() {
-      expect(container.isRegistered<SinceWhenDatabase>(), isTrue);
-      expect(container.isRegistered<GlossaryItemsDao>(), isTrue);
-      expect(container.isRegistered<SinceWhenItemsDao>(), isTrue);
-      expect(container.isRegistered<TagItemsDao>(), isTrue);
-      expect(container.isRegistered<GlossaryRepository>(), isTrue);
-      expect(container.isRegistered<SinceWhenRepository>(), isTrue);
-      expect(container.isRegistered<TagRepository>(), isTrue);
+  tearDown(() async {
+    if (getIt.isRegistered<SinceWhenDatabase>()) {
+      await getIt<SinceWhenDatabase>().close();
     }
+    await getIt.reset();
+    PathProviderPlatform.instance = originalPlatform;
+    root.deleteSync(recursive: true);
+  });
 
-    test('start with the in-memory configuration registers and warms',
-        () async {
-      await SinceWhenStartup.start(
-        container,
-        const SinceWhenInMemoryConfiguration(),
+  /// Expects the database, every DAO, and every repository contract to
+  /// be registered on [getIt] and bound to the drift implementations.
+  void expectSubsystemRegistered() {
+    expect(getIt.isRegistered<SinceWhenDatabase>(), isTrue);
+
+    expect(getIt.isRegistered<GlossaryItemsDao>(), isTrue);
+    expect(getIt.isRegistered<SinceWhenItemsDao>(), isTrue);
+    expect(getIt.isRegistered<TagItemsDao>(), isTrue);
+
+    expect(getIt<GlossaryRepository>(), isA<DriftGlossaryRepository>());
+    expect(getIt<SinceWhenRepository>(), isA<DriftSinceWhenRepository>());
+    expect(getIt<TagRepository>(), isA<DriftTagRepository>());
+  }
+
+  group('SinceWhenDocumentsConfiguration', () {
+    test('holds the file name', () {
+      final configuration = SinceWhenDocumentsConfiguration(
+        fileName: fileName,
       );
 
-      expectFullRegistration();
-      expect(await container.get<GlossaryItemsDao>().itemCount(), 0);
+      expect(configuration, isA<SinceWhenConfiguration>());
+      expect(configuration.fileName, equals(fileName));
+    });
+  });
+
+  group('SinceWhenAppFolderConfiguration', () {
+    test('holds the file name', () {
+      final configuration = SinceWhenAppFolderConfiguration(
+        fileName: fileName,
+      );
+
+      expect(configuration, isA<SinceWhenConfiguration>());
+      expect(configuration.fileName, equals(fileName));
+    });
+  });
+
+  group('SinceWhenInMemoryConfiguration', () {
+    test('is a configuration', () {
+      // Deliberately not const, so the constructor executes at runtime
+      // and is measured by coverage.
+      // ignore: prefer_const_constructors
+      final configuration = SinceWhenInMemoryConfiguration();
+
+      expect(configuration, isA<SinceWhenConfiguration>());
+    });
+  });
+
+  group('SinceWhenStartup', () {
+    group('start', () {
+      test('registers and warms the documents-folder subsystem', () async {
+        await SinceWhenStartup.start(
+          getIt,
+          SinceWhenDocumentsConfiguration(fileName: fileName),
+        );
+
+        expectSubsystemRegistered();
+        expect(
+          File(p.join(documentsFolder.path, fileName)).existsSync(),
+          isTrue,
+        );
+        expect(supportFolder.listSync(), isEmpty);
+      });
+
+      test('registers and warms the app-folder subsystem', () async {
+        await SinceWhenStartup.start(
+          getIt,
+          SinceWhenAppFolderConfiguration(fileName: fileName),
+        );
+
+        expectSubsystemRegistered();
+        expect(
+          File(p.join(supportFolder.path, fileName)).existsSync(),
+          isTrue,
+        );
+        expect(documentsFolder.listSync(), isEmpty);
+      });
+
+      test('registers and warms the in-memory subsystem', () async {
+        await SinceWhenStartup.start(
+          getIt,
+          // ignore: prefer_const_constructors
+          SinceWhenInMemoryConfiguration(),
+        );
+
+        expectSubsystemRegistered();
+        expect(supportFolder.listSync(), isEmpty);
+        expect(documentsFolder.listSync(), isEmpty);
+      });
+
+      test('leaves every repository usable', () async {
+        await SinceWhenStartup.start(
+          getIt,
+          // ignore: prefer_const_constructors
+          SinceWhenInMemoryConfiguration(),
+        );
+
+        expect(await getIt<GlossaryRepository>().itemCount(), equals(0));
+        expect(await getIt<SinceWhenRepository>().itemCount(), equals(0));
+        expect(await getIt<TagRepository>().itemCount(), equals(0));
+      });
+
+      test('wires every DAO and repository to one database', () async {
+        await SinceWhenStartup.start(
+          getIt,
+          // ignore: prefer_const_constructors
+          SinceWhenInMemoryConfiguration(),
+        );
+
+        final database = getIt<SinceWhenDatabase>();
+
+        expect(getIt<GlossaryItemsDao>(), same(database.glossaryItemsDao));
+        expect(getIt<SinceWhenItemsDao>(), same(database.sinceWhenItemsDao));
+        expect(getIt<TagItemsDao>(), same(database.tagItemsDao));
+      });
     });
 
-    test('start with the documents configuration registers and warms',
-        () async {
-      const fileName = 'startup_documents.sqlite';
+    group('warm', () {
+      test('completes once the subsystem is registered', () async {
+        await SinceWhenStartup.start(
+          getIt,
+          // ignore: prefer_const_constructors
+          SinceWhenInMemoryConfiguration(),
+        );
 
-      await SinceWhenStartup.start(
-        container,
-        const SinceWhenDocumentsConfiguration(fileName: fileName),
-      );
+        await expectLater(SinceWhenStartup.warm(getIt), completes);
+      });
 
-      expectFullRegistration();
-      expect(File(p.join(tempDirectory.path, fileName)).existsSync(), isTrue);
-    });
-
-    test('start with the app-folder configuration registers and warms',
-        () async {
-      const fileName = 'startup_app.sqlite';
-
-      await SinceWhenStartup.start(
-        container,
-        const SinceWhenAppFolderConfiguration(fileName: fileName),
-      );
-
-      expectFullRegistration();
-      expect(File(p.join(tempDirectory.path, fileName)).existsSync(), isTrue);
-    });
-
-    test('warm forces the stack open on an already-registered container',
-        () async {
-      await SinceWhenStartup.start(
-        container,
-        const SinceWhenInMemoryConfiguration(),
-      );
-
-      await expectLater(SinceWhenStartup.warm(container), completes);
+      test('fails when the subsystem is not registered', () async {
+        await expectLater(
+          SinceWhenStartup.warm(getIt),
+          throwsA(isA<Error>()),
+        );
+      });
     });
   });
 }

@@ -1,57 +1,113 @@
 // packages/platform_utils/test/src/dip_scale_test.dart
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:platform_utils/src/dip_scale.dart' show DipScale, Spacing;
+import 'package:platform_utils/platform_utils.dart' show DipScale, Spacing;
 
 void main() {
+  /// The whole scale, in its documented smallest-to-largest order.
+  const scale = <double>[
+    DipScale.none,
+    DipScale.xs,
+    DipScale.sm,
+    DipScale.smd,
+    DipScale.md,
+    DipScale.lg,
+    DipScale.xl,
+    DipScale.xxl,
+  ];
+
   group('DipScale', () {
-    test('constants match the documented 8pt-grid values', () {
-      expect(DipScale.none, 0);
-      expect(DipScale.xs, 4);
-      expect(DipScale.sm, 8);
-      expect(DipScale.smd, 12);
-      expect(DipScale.md, 16);
-      expect(DipScale.lg, 24);
-      expect(DipScale.xl, 32);
-      expect(DipScale.xxl, 48);
+    group('values', () {
+      test('none is 0', () {
+        expect(DipScale.none, equals(0));
+      });
+
+      test('xs is 4', () {
+        expect(DipScale.xs, equals(4));
+      });
+
+      test('sm is 8', () {
+        expect(DipScale.sm, equals(8));
+      });
+
+      test('smd is 12', () {
+        expect(DipScale.smd, equals(12));
+      });
+
+      test('md is 16', () {
+        expect(DipScale.md, equals(16));
+      });
+
+      test('lg is 24', () {
+        expect(DipScale.lg, equals(24));
+      });
+
+      test('xl is 32', () {
+        expect(DipScale.xl, equals(32));
+      });
+
+      test('xxl is 48', () {
+        expect(DipScale.xxl, equals(48));
+      });
     });
 
-    test('every step is divisible by 4 so densities stay whole', () {
-      const steps = [
-        DipScale.none,
-        DipScale.xs,
-        DipScale.sm,
-        DipScale.smd,
-        DipScale.md,
-        DipScale.lg,
-        DipScale.xl,
-        DipScale.xxl,
-      ];
-      for (final step in steps) {
-        expect(step % 4, 0, reason: '$step is not on the 4pt grid');
-        expect((step * 1.5) % 1, 0, reason: '$step breaks at 1.5x density');
+    group('invariants', () {
+      test('every value is divisible by 4', () {
+        for (final value in scale) {
+          expect(
+            value % 4,
+            equals(0),
+            reason: '$value must sit on the 4pt grid',
+          );
+        }
+      });
+
+      test('every value stays whole at 1.5x, 2x, and 3x densities', () {
+        const densities = <double>[1.5, 2, 3];
+
+        for (final value in scale) {
+          for (final density in densities) {
+            final physicalPixels = value * density;
+
+            expect(
+              physicalPixels,
+              equals(physicalPixels.roundToDouble()),
+              reason: '$value at ${density}x must not need subpixel rounding',
+            );
+          }
+        }
+      });
+
+      test('the scale is strictly ascending', () {
+        for (var i = 1; i < scale.length; i++) {
+          expect(
+            scale[i],
+            greaterThan(scale[i - 1]),
+            reason: 'step $i must be larger than step ${i - 1}',
+          );
+        }
+      });
+
+      test('no value is negative', () {
+        for (final value in scale) {
+          expect(value, greaterThanOrEqualTo(0));
+        }
+      });
+    });
+  });
+
+  group('Spacing', () {
+    test('is an alias of double', () {
+      const Spacing gap = DipScale.md;
+
+      expect(gap, isA<double>());
+      expect(gap, equals(16));
+    });
+
+    test('accepts every DipScale value', () {
+      for (final Spacing value in scale) {
+        expect(scale, contains(value));
       }
-    });
-
-    test('the scale is strictly increasing', () {
-      const steps = [
-        DipScale.none,
-        DipScale.xs,
-        DipScale.sm,
-        DipScale.smd,
-        DipScale.md,
-        DipScale.lg,
-        DipScale.xl,
-        DipScale.xxl,
-      ];
-      for (var i = 1; i < steps.length; i++) {
-        expect(steps[i], greaterThan(steps[i - 1]));
-      }
-    });
-
-    test('Spacing typedef aliases double', () {
-      const Spacing spacing = DipScale.lg;
-      expect(spacing, isA<double>());
     });
   });
 }

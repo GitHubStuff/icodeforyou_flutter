@@ -1,46 +1,86 @@
 // packages/sincewhen_drift_framework/test/src/tables/tag_items/tag_items_test.dart
 
+import 'package:drift/drift.dart' show Index;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sincewhen_drift_framework/src/database/database.dart';
 import 'package:sincewhen_drift_framework/src/tables/tag_items/tag_items.dart';
-import 'package:test/test.dart';
 
 void main() {
-  group(TagItems, () {
-    final table = TagItems();
+  group('TagItems', () {
+    group('declaration', () {
+      // The column getters are drift DSL: they exist only for
+      // `drift_dev` to read, and the generated table overrides each
+      // one. Called on the hand-written class they throw by design.
+      late TagItems table;
 
-    test('tableName maps to the legacy tags table', () {
-      expect(table.tableName, 'tags');
-    });
+      setUp(() => table = TagItems());
 
-    group('DSL guards', () {
-      // The column DSL exists only for drift_dev to parse: every builder
-      // method bodies out to `_isGenerated()`, which throws
-      // [UnsupportedError] at runtime. These tests pin that contract on a
-      // bare (non-generated) instance — each getter must throw, proving
-      // the runtime schema comes exclusively from the generated
-      // $TagItemsTable. The throw happens at `integer()`, before any
-      // multi-line expression's trailing `()` — or the uniqueKeys list
-      // literal — can execute; the source excludes those unreachable
-      // lines with inline `coverage:ignore-line` markers on the column
-      // closers and an `ignore-start`/`ignore-end` fence around
-      // uniqueKeys.
-      test('id throws outside generated code', () {
+      test('names the table tags', () {
+        expect(table.tableName, equals('tags'));
+      });
+
+      test('id is declaration-only', () {
         expect(() => table.id, throwsUnsupportedError);
       });
 
-      test('recordTimestamp throws outside generated code', () {
+      test('recordTimestamp is declaration-only', () {
         expect(() => table.recordTimestamp, throwsUnsupportedError);
       });
 
-      test('glossaryTimestamp throws outside generated code', () {
+      test('glossaryTimestamp is declaration-only', () {
         expect(() => table.glossaryTimestamp, throwsUnsupportedError);
       });
 
-      test('uniqueKeys throws outside generated code', () {
-        // Element sets evaluate before the list literal is built, so the
-        // first column getter's throw surfaces here too. The getter is
-        // coverage-fenced in the source, but this test still pins its
-        // runtime behavior.
+      test('uniqueKeys is declaration-only', () {
         expect(() => table.uniqueKeys, throwsUnsupportedError);
+      });
+    });
+
+    group('generated table', () {
+      late SinceWhenDatabase database;
+
+      setUp(() => database = SinceWhenDatabase(NativeDatabase.memory()));
+
+      tearDown(() => database.close());
+
+      test('is named tags', () {
+        expect(database.tagItems.actualTableName, equals('tags'));
+      });
+
+      test('keeps the declared column names', () {
+        expect(
+          database.tagItems.$columns.map((column) => column.name),
+          unorderedEquals(['id', 'record_timestamp', 'glossary_timestamp']),
+        );
+      });
+
+      test('uses id as the primary key', () {
+        expect(
+          database.tagItems.$primaryKey,
+          equals({database.tagItems.id}),
+        );
+      });
+
+      test('is unique across the record and glossary pair', () {
+        expect(
+          database.tagItems.uniqueKeys,
+          equals([
+            {
+              database.tagItems.recordTimestamp,
+              database.tagItems.glossaryTimestamp,
+            },
+          ]),
+        );
+      });
+
+      test('declares its glossary index', () {
+        expect(
+          database.allSchemaEntities.whereType<Index>().map(
+            (index) => index.entityName,
+          ),
+          contains('idx_tags_glossary'),
+        );
       });
     });
   });

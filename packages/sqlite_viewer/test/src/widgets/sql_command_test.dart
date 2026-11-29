@@ -8,73 +8,55 @@ import '../../helpers/test_helpers.dart';
 
 void main() {
   group('SqlCommand', () {
-    testWidgets('renders an ElevatedButton with label', (tester) async {
+    testWidgets('can be constructed at runtime', (tester) async {
+      // Constructed without const on purpose: a const invocation is
+      // evaluated at compile time, so the constructor never runs and
+      // LCOV reports it as unhit.
+      await tester.pumpWidget(
+        testableWidgetWithScaffold(
+          // ignore: prefer_const_constructors
+          SqlCommand(),
+        ),
+      );
+
+      expect(find.byType(SqlCommand), findsOneWidget);
+    });
+
+    testWidgets('renders an enabled ElevatedButton with a bold 18pt label', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         testableWidgetWithScaffold(const SqlCommand()),
       );
+
+      final button = tester.widget<ElevatedButton>(
+        find.byType(ElevatedButton),
+      );
+      expect(button.onPressed, isNotNull);
+
+      final label = tester.widget<Text>(
+        find.descendant(
+          of: find.byType(ElevatedButton),
+          matching: find.text('Enter SQL commands'),
+        ),
+      );
+      expect(label.style?.fontSize, 18);
+      expect(label.style?.fontWeight, FontWeight.bold);
+    });
+
+    testWidgets('tapping the button changes nothing while the popover editor '
+        'is not implemented', (tester) async {
+      await tester.pumpWidget(
+        testableWidgetWithScaffold(const SqlCommand()),
+      );
+
+      await tester.tap(find.byType(ElevatedButton));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
       expect(find.byType(ElevatedButton), findsOneWidget);
       expect(find.text('Enter SQL commands'), findsOneWidget);
-    });
-
-    testWidgets('tapping the button opens the editor popover', (tester) async {
-      await tester.pumpWidget(
-        testableWidgetWithScaffold(const SqlCommand()),
-      );
-
-      await tester.tap(find.byType(ElevatedButton));
-      await tester.pumpAndSettle();
-
-      // After opening, the editor renders the heading again inside the
-      // popover plus the SaveCancelBar — original label still on screen.
-      expect(find.text('Enter SQL commands'), findsWidgets);
-    });
-
-    testWidgets('typing into the editor invokes onChanged path',
-        (tester) async {
-      await tester.pumpWidget(
-        testableWidgetWithScaffold(const SqlCommand()),
-      );
-
-      await tester.tap(find.byType(ElevatedButton));
-      await tester.pumpAndSettle();
-
-      // Find the TextField inside the popover and type into it
-      final textField = find.byType(TextField);
-      if (textField.evaluate().isNotEmpty) {
-        await tester.enterText(textField.first, 'SELECT 1');
-        await tester.pump();
-      }
-    });
-
-    testWidgets('SaveCancelBar Save dismisses the popover', (tester) async {
-      await tester.pumpWidget(
-        testableWidgetWithScaffold(const SqlCommand()),
-      );
-
-      await tester.tap(find.byType(ElevatedButton));
-      await tester.pumpAndSettle();
-
-      // Try to find any Save button label
-      final saveButton = find.text('Save');
-      if (saveButton.evaluate().isNotEmpty) {
-        await tester.tap(saveButton.first);
-        await tester.pumpAndSettle();
-      }
-    });
-
-    testWidgets('SaveCancelBar Cancel dismisses the popover', (tester) async {
-      await tester.pumpWidget(
-        testableWidgetWithScaffold(const SqlCommand()),
-      );
-
-      await tester.tap(find.byType(ElevatedButton));
-      await tester.pumpAndSettle();
-
-      final cancelButton = find.text('Cancel');
-      if (cancelButton.evaluate().isNotEmpty) {
-        await tester.tap(cancelButton.first);
-        await tester.pumpAndSettle();
-      }
+      expect(find.byType(TextField), findsNothing);
     });
   });
 }

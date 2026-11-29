@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # melos_tool/melos_test
 # Unified test/coverage runner for the icodeforyou_flutter monorepo.
-# Version: 1.6.4
+# Version: 1.7.0
 #
 # Usage:
 #   melos_test test_one      <category> <name>   — single package/plugin/program
@@ -14,7 +14,46 @@
 # Categories: packages | plugins | programs
 # Env flags:  STRICT=true  → fail-fast on first package failure
 #             (test_all and test_coverage)
+#             NO_HTML=true → merges write the tracefile only: no genhtml,
+#             no browser (coverage_merge and coverage_merge_all)
 #
+# 1.7.0 — generated files excluded from coverage:
+#   * COVERAGE_EXCLUDED_FILES lists the file patterns (*.g.dart) that never
+#     count toward coverage. Every tracefile is stripped of them the moment
+#     it is produced, before it is recorded in a manifest, so test_one,
+#     test_coverage, both merges and coverage_run all see the same data.
+#
+# 1.6.8 — merge hardening:
+#   * NO_HTML=true is honoured: merges stop after writing the tracefile.
+#     coverage_run relies on this to render its own stripped report.
+#   * The HTML directory is wiped before genhtml, and lcov --remove and
+#     genhtml are checked. A failed render now fails the merge instead of
+#     printing success and opening the previous run's stale report.
+#   * Pure-Dart tracefiles are written relative to the package
+#     (--base-directory=.), so the SF:lib/ rewrite in the merge applies to
+#     them exactly as it does to Flutter tracefiles.
+#
+# 1.6.7 — fixes to the copy restored in 1.6.5:
+#   * coverage_merge_all: restored the space between the plugins and
+#     programs manifest paths (the 1.6.4 fix, lost in the restore), so
+#     plugins and programs are merged again.
+#   * "Has tests" now means at least one *_test.dart under test/, not merely
+#     a test/ directory. Members with an empty test/ are skipped instead of
+#     failing the run; test_one reports the missing tests and exits.
+#   * Loop-local declarations moved out of loop bodies: re-declaring a
+#     local without a value makes zsh print it (TYPESET_SILENT is unset),
+#     which leaked "name=..." lines into the output.
+#   * Tracefile timestamps: removed the stray backslashes from the BSD
+#     stat format strings.
+#   * Restored missing spaces in two error messages.
+#
+# 1.6.6 — coverage exclusions:
+#   * COVERAGE_EXCLUDED lists workspace members that contribute no data to
+#     coverage. test_coverage skips them; test_one runs their tests without
+#     --coverage and records no tracefile. test_all is unaffected.
+#
+# 1.6.5 - restore from backup
+# 
 # 1.6.4 — native zsh directory globbing:
 #   * Replaced trailing-slash globs with Zsh directory qualifier (*(/)) to
 #     completely eliminate parameter substitution (%/) syntax errors.
@@ -55,6 +94,23 @@ set -uo pipefail
 readonly ACTION="${1:-}"
 readonly VALID_CATEGORIES=(packages plugins programs)
 
+# Workspace members excluded from coverage, as workspace-relative paths
+# (e.g. packages/platform_logs). Their tests still run under test_all and
+# test_one, but they never produce or record a tracefile, so no merge can
+# see them.
+readonly COVERAGE_EXCLUDED=(
+  packages/archetypes
+  packages/demo
+  packages/icodeforyou_lints 
+  packages/platform_logs
+)
+
+# File patterns excluded from coverage in every workspace member, as lcov
+# --remove globs. Generated code is never tested, so it never counts.
+readonly COVERAGE_EXCLUDED_FILES=(
+  '*.g.dart'
+)
+
 # lcov 2.x error categories that Dart tracefiles legitimately trigger:
 #   empty        — function coverage enabled, zero FN records (every Dart file)
 #   inconsistent — minor record-count mismatches across merged files
@@ -68,9 +124,21 @@ readonly GENHTML_IGNORE="source,empty,inconsistent,category"
 validate_category() {
   local cat="$1"
   if (( ! ${VALID_CATEGORIES[(Ie)$cat]} )); then
-    print -u2 "❌ Invalid category '$cat' (expected:${VALID_CATEGORIES[*]})"
+    print -u2 "❌ Invalid category '$cat' (expected: ${VALID_CATEGORIES[*]})"
     exit 64
   fi
+}
+
+# True when the workspace member at <dir> is listed in COVERAGE_EXCLUDED.
+is_coverage_excluded() {
+  (( ${COVERAGE_EXCLUDED[(Ie)$1]} ))
+}
+
+# True when the workspace member at <dir> has at least one *_test.dart
+# anywhere under its test/ directory.
+has_tests() {
+  local -a test_files=("$1"/test/**/*_test.dart(N))
+  (( ${#test_files[@]} ))
 }
 
 # Workspace-root manifest of tracefiles produced by coverage runs.
@@ -130,9 +198,22 @@ convert_dart_coverage() {
       --lcov \
       --in=coverage \
       --out=coverage/lcov.info \
-      --report-on=lib; then
+      --report-on=lib \
+      --base-directory=.; then
     print -u2 "⚠️  lcov conversion failed. Is package:coverage activated?"
     print -u2 "   Run once: fvm dart pub global activate coverage"
+    return 1
+  fi
+}
+
+# Strip the COVERAGE_EXCLUDED_FILES patterns from coverage/lcov.info, in
+# place. Runs from inside the package directory.
+strip_excluded_files() {
+  print "✂️  Removing excluded files (${COVERAGE_EXCLUDED_FILES[*]}) from coverage/lcov.info"
+  if ! lcov --ignore-errors "$LCOV_IGNORE" \
+      --remove coverage/lcov.info "${COVERAGE_EXCLUDED_FILES[@]}" \
+      --output-file coverage/lcov.info; then
+    print -u2 "❌ lcov --remove failed for coverage/lcov.info"
     return 1
   fi
 }
@@ -179,6 +260,10 @@ run_tests_in_dir() {
   fi
 
   if [[ "$with_coverage" == "--coverage" ]]; then
+    if (( rc == 0 )) && [[ -s "coverage/lcov.info" ]]; then
+      strip_excluded_files
+      rc=$?
+    fi
     if (( rc == 0 )) && [[ ! -s "coverage/lcov.info" ]]; then
       if [[ "$dir" == programs/* ]]; then
         print -u2 "ℹ️  No executable coverage generated for program ${dir} — skipping tracefile"
@@ -217,16 +302,23 @@ action_test_one() {
 
   local target_dir="${category}/${name}"
 
-  [[ -d "$target_dir" ]] || { print -u2 "❌ '${name}' not found at${target_dir}"; exit 1; }
-  [[ -d "${target_dir}/test" ]] || { print -u2 "❌ No test directory found in ${target_dir}"; exit 1; }
+  [[ -d "$target_dir" ]] || { print -u2 "❌ '${name}' not found at ${target_dir}"; exit 1; }
+  has_tests "$target_dir" || { print -u2 "❌ No *_test.dart files found in ${target_dir}/test"; exit 1; }
+
+  local coverage_flag="--coverage"
+  if is_coverage_excluded "$target_dir"; then
+    coverage_flag=""
+  fi
 
   print ""
   print "📦 Testing ${name}..."
-  run_tests_in_dir "$target_dir" --coverage
+  run_tests_in_dir "$target_dir" "$coverage_flag"
   local rc=$?
   print ""
   if (( rc == 0 )); then
-    if [[ -s "${target_dir}/coverage/lcov.info" ]]; then
+    if [[ -z "$coverage_flag" ]]; then
+      print "✅ Done: ${name} (excluded from coverage — no tracefile recorded)"
+    elif [[ -s "${target_dir}/coverage/lcov.info" ]]; then
       manifest_upsert "$category" "${target_dir}/coverage/lcov.info"
       print "✅ Done: ${name} (tracefile recorded in $(manifest_path "$category"))"
     else
@@ -249,16 +341,17 @@ action_test_all() {
   local total=0
   local tested=0
 
+  local target_dir
+  local name
   for target_dir in ${category}/*(/); do
-    local name
-    name=$(basename "$target_dir")
+    name="${target_dir:t}"
 
     if [[ "$category" == "programs" && "$name" == "widgetbook_workspace" ]]; then
       print "⏭️  Skipping ${name} (catalog workspace)"
       continue
     fi
 
-    if [[ -d "${target_dir}/test" ]]; then
+    if has_tests "$target_dir"; then
       print ""
       print "📦 Testing ${name}..."
       total=$((total + 1))
@@ -280,7 +373,7 @@ action_test_all() {
         fi
       fi
     else
-      print "⏭️  Skipping ${name} (no test directory)"
+      print "⏭️  Skipping ${name} (no tests)"
       total=$((total + 1))
     fi
   done
@@ -320,16 +413,22 @@ action_test_coverage() {
   local total=0
   local tested=0
 
+  local target_dir
+  local name
   for target_dir in ${category}/*(/); do
-    local name
-    name=$(basename "$target_dir")
+    name="${target_dir:t}"
 
     if [[ "$category" == "programs" && "$name" == "widgetbook_workspace" ]]; then
       print "⏭️  Skipping ${name} (catalog workspace)"
       continue
     fi
 
-    if [[ -d "${target_dir}/test" ]]; then
+    if is_coverage_excluded "$target_dir"; then
+      print "⏭️  Skipping ${name} (excluded from coverage)"
+      continue
+    fi
+
+    if has_tests "$target_dir"; then
       print ""
       print "📦 Testing ${name}..."
       total=$((total + 1))
@@ -356,7 +455,7 @@ action_test_coverage() {
         fi
       fi
     else
-      print "⏭️  Skipping ${name} (no test directory)"
+      print "⏭️  Skipping ${name} (no tests)"
       total=$((total + 1))
     fi
   done
@@ -394,12 +493,12 @@ _merge_coverage() {
 
   local -a tracefiles=()
   local m
+  local line
   for m in "${manifests[@]}"; do
     if [[ ! -f "$m" ]]; then
       print -u2 "⚠️  Manifest missing: ${m} — run the corresponding test_coverage first"
       continue
     fi
-    local line
     while IFS= read -r line; do
       [[ -z "$line" ]] && continue
       tracefiles+=("$line")
@@ -416,7 +515,7 @@ _merge_coverage() {
   local tf
   for tf in "${tracefiles[@]}"; do
     if [[ -f "$tf" ]]; then
-      print "  $(stat -f '\%Sm' -t '\%Y-\%m-\%d \%H:\%M:\%S' "$tf" 2>/dev/null || stat -c '%y' "$tf" 2>/dev/null)  ${tf}"
+      print "  $(stat -f '%Sm' -t '%Y-%m-%d %H:%M:%S' "$tf" 2>/dev/null || stat -c '%y' "$tf" 2>/dev/null)  ${tf}"
     else
       print "  (missing)            ${tf}"
     fi
@@ -471,24 +570,33 @@ _merge_coverage() {
   fi
 
   if (( ${#excludes[@]} > 0 )); then
-    lcov --ignore-errors "$LCOV_IGNORE" \
-      --remove "$output_file" "${excludes[@]}" \
-      --output-file "$output_file"
+    if ! lcov --ignore-errors "$LCOV_IGNORE" \
+        --remove "$output_file" "${excludes[@]}" \
+        --output-file "$output_file"; then
+      print -u2 "❌ lcov --remove failed for ${output_file}"
+      return 1
+    fi
   fi
 
-  genhtml --ignore-errors "$GENHTML_IGNORE" "$output_file" -o "$html_dir"
-  print "✅ Merged coverage report: ${html_dir}/index.html"
+  print "✅ Merged tracefile: ${output_file}"
   print "   Tracefiles merged: ${merged_count}"
   if [[ -n "$skipped_items" ]]; then
     print "⚠️  Skipped: ${skipped_items}"
   fi
 
-  if [[ -f "${html_dir}/index.html" ]]; then
-    open "${html_dir}/index.html"
-  else
-    print "⚠️  HTML file wasn't created"
-    lcov --ignore-errors "$LCOV_IGNORE" --summary "$output_file"
+  if [[ "${NO_HTML:-}" == "true" ]]; then
+    print "⏭️  NO_HTML=true — skipping HTML report"
+    return 0
   fi
+
+  rm -rf "$html_dir"
+  if ! genhtml --ignore-errors "$GENHTML_IGNORE" "$output_file" -o "$html_dir"; then
+    print -u2 "❌ genhtml failed — no report at ${html_dir}"
+    return 1
+  fi
+
+  print "✅ Merged coverage report: ${html_dir}/index.html"
+  open "${html_dir}/index.html"
 }
 
 action_coverage_merge() {
@@ -522,7 +630,7 @@ action_coverage_merge_all() {
   _merge_coverage \
     "coverage/all_lcov.info" \
     "coverage/all_html" \
-    "$(manifest_path packages) $(manifest_path plugins)$(manifest_path programs)" \
+    "$(manifest_path packages) $(manifest_path plugins) $(manifest_path programs)" \
     '*/lib/src/_app_settings_entry.dart'
 }
 

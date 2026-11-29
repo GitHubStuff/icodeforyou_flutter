@@ -1,4 +1,4 @@
-// packages/app_navigation/test/src/utils/button_list_manager_test.dart
+// packages/app_navigation/test/src/utils/button_manager_test.dart
 
 import 'package:app_navigation/app_navigation.dart'
     show NavButtonProperties, NavSlot;
@@ -38,12 +38,12 @@ enum _Item implements NavButtonProperties {
   Widget Function() get viewBuilder => _view;
 }
 
-const double _buttonWidth = 80;
+const double _buttonExtent = 80;
 
-double _slots(int count) => _buttonWidth * count;
+double _slots(int count) => _buttonExtent * count;
 
 ButtonListManager<_Item> _manager({_Item more = _Item.more}) =>
-    ButtonListManager<_Item>(more: more, buttonWidth: _buttonWidth);
+    ButtonListManager<_Item>(more: more, buttonExtent: _buttonExtent);
 
 void main() {
   group('ButtonListManager constructor', () {
@@ -51,24 +51,24 @@ void main() {
       expect(() => _manager(more: _Item.home), throwsArgumentError);
     });
 
-    test('rejects a zero buttonWidth', () {
+    test('rejects a zero buttonExtent', () {
       expect(
-        () => ButtonListManager<_Item>(more: _Item.more, buttonWidth: 0),
+        () => ButtonListManager<_Item>(more: _Item.more, buttonExtent: 0),
         throwsArgumentError,
       );
     });
 
-    test('rejects a negative buttonWidth', () {
+    test('rejects a negative buttonExtent', () {
       expect(
-        () => ButtonListManager<_Item>(more: _Item.more, buttonWidth: -1),
+        () => ButtonListManager<_Item>(more: _Item.more, buttonExtent: -1),
         throwsArgumentError,
       );
     });
 
-    test('exposes more and buttonWidth', () {
+    test('exposes more and buttonExtent', () {
       final manager = _manager();
       expect(manager.more, _Item.more);
-      expect(manager.buttonWidth, _buttonWidth);
+      expect(manager.buttonExtent, _buttonExtent);
     });
   });
 
@@ -87,9 +87,9 @@ void main() {
       );
     });
 
-    test('rejects an edgeSize narrower than one button', () {
+    test('rejects an edgeSize shorter than one button', () {
       expect(
-        () => _manager().organize(const [_Item.home], _buttonWidth - 1),
+        () => _manager().organize(const [_Item.home], _buttonExtent - 1),
         throwsStateError,
       );
     });
@@ -130,7 +130,7 @@ void main() {
     test('fits exactly capacity pinned destinations without more', () {
       final result = _manager().organize(
         const [_Item.home, _Item.tools, _Item.pingPong],
-        _slots(3) + _buttonWidth - 1,
+        _slots(3) + _buttonExtent - 1,
       );
       expect(result, const [_Item.home, _Item.tools, _Item.pingPong]);
     });

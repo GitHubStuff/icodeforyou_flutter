@@ -1,4 +1,4 @@
-# packages/datetime_popover_pickers/analysis_options.yaml
+# packages/datetime_pickers/analysis_options.yaml
 include: package:icodeforyou_lints/analysis_options.yaml
 analyzer:
   errors:

@@ -136,13 +136,12 @@ enum HapticIntensity {
   /// Fires the feedback for this intensity.
   ///
   /// Returns at once; the platform call is not awaited. [none] does nothing,
-  /// and [primary] fires whatever [primaryTarget] resolves to.
+  /// and [primary] fires whatever [primaryTarget] is set to.
   ///
-  /// Throws a [StateError] if [resolve] ever yields [primary]. That cannot
-  /// happen while the [primaryTarget] setter rejects it; the throw guards
-  /// the invariant against a future change that forgets to.
+  /// [primary] delegates to [primaryTarget], which its setter guarantees is
+  /// never [primary] itself, so the delegation always ends after one step.
   void trigger() {
-    switch (resolve()) {
+    switch (this) {
       case .light:
         unawaited(HapticFeedback.lightImpact());
       case .medium:
@@ -154,10 +153,7 @@ enum HapticIntensity {
       case .vibrate:
         unawaited(HapticFeedback.vibrate());
       case .primary:
-        throw StateError(
-          'HapticIntensity.primary resolved to itself; '
-          'primaryTarget must never be primary',
-        );
+        _primaryTarget.trigger();
       case .none:
         return;
     }

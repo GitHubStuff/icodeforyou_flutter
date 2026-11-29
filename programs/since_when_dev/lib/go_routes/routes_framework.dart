@@ -1,25 +1,23 @@
 // programs/since_when_dev/lib/go_routes/routes_framework.dart
 
+/*
 import 'dart:async' show unawaited;
 
-import 'package:app_navigation/app_navigation.dart'
-    show DockScreen, NavigationChooser, NavigationCubit;
+import 'package:app_navigation/app_navigation.dart' show ThemeChooser;
 import 'package:custom_widgets/custom_widgets.dart'
     show CrashScreen, CrashScreenArgs;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocProvider;
 import 'package:go_router/go_router.dart';
-import 'package:since_when_dev/navigation/dock_items.dart' show DockItems;
-import 'package:since_when_dev/navigation/rail_button_sizes.dart'
-    show RailButtonSize;
-import 'package:since_when_dev/splash/animated_splash_screen.dart'
-    show AnimatedSplashScreen;
+import 'package:since_when_dev/main_app/configure_dependencies.dart' show getIt;
+import 'package:since_when_dev/navigation/navigation_chooser.dart'
+    show NavigationChooser;
+import 'package:since_when_dev/splash/default_splash_art.dart'
+    show DefaultSplashArt;
 import 'package:splash_framework/splash_framework.dart' show SplashScreen;
-import 'package:status_bar_chameleon/status_bar_chameleon.dart'
-    show StatusBarChameleon;
-
-part 'routes.goroute.dart';
+import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.dart'
+    show StatusBarVisibilityAbstract;
 
 /// {@template routes_framework}
 /// Central routing framework for the application.
@@ -42,6 +40,7 @@ part 'routes.goroute.dart';
 /// )
 /// ```
 /// {@endtemplate}
+@Deprecated('New Routing defined')
 class RoutesFramework {
   /// Route path for the application shell.
   ///
@@ -78,3 +77,68 @@ class RoutesFramework {
     );
   }
 }
+
+/************************************************/
+
+//+ COLLECTION OF STARTER/DEFAULT ROUTES +//
+
+/// The route that shows the navigation shell.
+///
+/// [NavigationCubit] is provided here — above [ThemeChooser] and
+/// therefore above both navigation screens — so selection and rail
+/// visibility survive the dock↔rail swaps that rotation and window
+/// resizing trigger. Which screen is shown is [NavigationChooser]'s
+/// decision; this route only wires the providers around it.
+GoRoute _appRoute() => GoRoute(
+  path: RoutesFramework.app,
+  pageBuilder: (context, state) => CustomTransitionPage<void>(
+    key: state.pageKey,
+    transitionDuration: const Duration(milliseconds: 1300),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) =>
+        FadeTransition(
+          opacity: animation.drive(CurveTween(curve: Curves.easeInOut)),
+          child: child,
+        ),
+    child: AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light, // white status icons
+      child: BlocProvider<NavigationCubit>(
+        create: (_) => NavigationCubit(),
+        child: ThemeChooser(chooser: (_) => const NavigationChooser()),
+      ),
+    ),
+  ),
+);
+
+/
+
+/// Splash screens are [no] fun. They display, then transfer to the /app
+/// route on success, or to the terminal /crash route with full failure
+/// context on error.
+GoRoute _splashRoute({required List<Future<void> Function()> tasks}) => GoRoute(
+  path: RoutesFramework.splash,
+  builder: (context, state) {
+    return SplashScreen(
+      duration: const Duration(milliseconds: 2500),
+      tasks: tasks,
+      onComplete: () {
+        context.go(RoutesFramework.app);
+        final vis = getIt<StatusBarVisibilityAbstract>();
+        unawaited(
+          vis.setStatusBarVisibility(isHidden: false) as Future<void>?,
+        );
+      },
+      onError: (error, stackTrace) {
+        context.go(
+          RoutesFramework.crash,
+          extra: CrashScreenArgs(error: error, stackTrace: stackTrace),
+        );
+        final vis = getIt<StatusBarVisibilityAbstract>();
+        unawaited(
+          vis.setStatusBarVisibility(isHidden: false) as Future<void>?,
+        );
+      },
+      child: const DefaultSplashArt(),
+    );
+  },
+);
+*/
