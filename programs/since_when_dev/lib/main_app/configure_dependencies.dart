@@ -37,6 +37,6 @@ void _registerStatusBarVisibilityServices(GetIt container) {
 /// The theme cubit to control or query for the active theme
 void _registerThemeCubit(GetIt container) {
   container.registerSingleton<ThemeModeCubit>(
-    ThemeModeCubit(storage: ThemeModeStorage(prefs: null)),
+    ThemeModeCubit(storage: ThemeModeStorage(storage: )),
   );
 }
