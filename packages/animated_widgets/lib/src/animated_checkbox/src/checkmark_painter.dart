@@ -1,5 +1,7 @@
 // packages/animated_widgets/lib/src/animated_checkbox/src/checkmark_painter.dart
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'checkmark_path_builder.dart' show CheckmarkPathBuilder, PathSegments;
@@ -33,6 +35,11 @@ class CheckmarkPainter extends CustomPainter {
     required this.midOffset,
     required this.finishOffset,
   });
+
+  static const double _strokeWidthRatio = 0.08;
+  static const double _minParticleRadius = 0.8;
+  static const double _particleBaseRadiusRatio = 0.4;
+  static const double _particleMaxRadiusRatio = 0.6;
 
   /// The current normalized position of the animation, ranging
   /// from `0.0` to `1.0`.
@@ -115,7 +122,9 @@ class CheckmarkPainter extends CustomPainter {
   /// based on the global [progress]. Particles that have faded to near-zero
   /// opacity are culled to optimize performance.
   void _paintDissolveParticles(Canvas canvas) {
-    final strokeWidth = width * 0.08;
+    final strokeWidth = width * _strokeWidthRatio;
+    final maxRadius = math.max(0.0, strokeWidth * _particleMaxRadiusRatio);
+    final minRadius = math.min(_minParticleRadius, maxRadius);
     final paint = Paint()
       ..style = PaintingStyle.fill
       ..strokeCap = StrokeCap.round;
@@ -131,8 +140,11 @@ class CheckmarkPainter extends CustomPainter {
 
       // Calculate particle radius relative to the main stroke width,
       // clamped to prevent particles from becoming completely invisible or
-      // too large.
-      final radius = (strokeWidth * 0.4 * size).clamp(0.8, strokeWidth * 0.6);
+      // too large while remaining valid for small widths.
+      final radius = (strokeWidth * _particleBaseRadiusRatio * size).clamp(
+        minRadius,
+        maxRadius,
+      );
 
       paint.color = strokeColor.withValues(alpha: opacity);
       canvas.drawCircle(position, radius, paint);
@@ -147,30 +159,33 @@ class CheckmarkPainter extends CustomPainter {
   /// across the two lines (the short drop and the long rise).
   Path _buildProgressivePath(PathSegments segments) {
     final path = Path();
-    final currentLength = segments.totalLength * progress;
+    final points = segments.points;
+    path.moveTo(points.start.dx, points.start.dy);
 
-    path.moveTo(segments.points.start.dx, segments.points.start.dy);
+    if (segments.totalLength <= 0) {
+      return path;
+    }
+
+    final currentLength = segments.totalLength * progress;
 
     if (currentLength <= segments.firstLength) {
       // We are still drawing the first segment (downward stroke).
+      if (segments.firstLength <= 0) {
+        return path;
+      }
       final t = currentLength / segments.firstLength;
-      final point = Offset.lerp(
-        segments.points.start,
-        segments.points.middle,
-        t,
-      )!;
+      final point = Offset.lerp(points.start, points.middle, t)!;
       path.lineTo(point.dx, point.dy);
     } else {
       // The first segment is complete; draw it fully and interpolate the
       // second segment.
-      path.lineTo(segments.points.middle.dx, segments.points.middle.dy);
+      path.lineTo(points.middle.dx, points.middle.dy);
 
+      if (segments.secondLength <= 0) {
+        return path;
+      }
       final t = (currentLength - segments.firstLength) / segments.secondLength;
-      final point = Offset.lerp(
-        segments.points.middle,
-        segments.points.finish,
-        t,
-      )!;
+      final point = Offset.lerp(points.middle, points.finish, t)!;
       path.lineTo(point.dx, point.dy);
     }
 
@@ -178,7 +193,7 @@ class CheckmarkPainter extends CustomPainter {
   }
 
   /// Instantiates a helper to calculate the physical path of the checkmark
-  /// based on he provided offset proportions and the total canvas [width].
+  /// based on the provided offset proportions and the total canvas [width].
   CheckmarkPathBuilder _pathBuilder() {
     return CheckmarkPathBuilder(
       width: width,
@@ -195,7 +210,7 @@ class CheckmarkPainter extends CustomPainter {
   Paint _createStrokePaint() {
     return Paint()
       ..color = strokeColor
-      ..strokeWidth = width * 0.08
+      ..strokeWidth = width * _strokeWidthRatio
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;

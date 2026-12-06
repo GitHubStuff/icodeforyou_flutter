@@ -5,6 +5,7 @@ part of 'animated_checkbox.dart';
 class _AnimatedCheckboxState extends State<AnimatedCheckbox>
     with TickerProviderStateMixin {
   AnimationController? _controller;
+  CurvedAnimation? _curvedAnimation;
   late Animation<double> _animation;
   List<DissolveParticle> _particles = [];
 
@@ -26,14 +27,14 @@ class _AnimatedCheckboxState extends State<AnimatedCheckbox>
     super.didUpdateWidget(oldWidget);
     if (_shouldReinitialize(oldWidget)) {
       _initializeAnimation();
-    } else if (oldWidget.duration != widget.duration) {
-      _updateDuration();
+    } else if (oldWidget.duration != widget.duration && !_isAnimating) {
+      _syncDuration();
     }
   }
 
   @override
   void dispose() {
-    _controller?.dispose();
+    _disposeAnimation();
     super.dispose();
   }
 
@@ -68,10 +69,19 @@ class _AnimatedCheckboxState extends State<AnimatedCheckbox>
     return oldWidget.draw != widget.draw || oldWidget.curve != widget.curve;
   }
 
-  void _updateDuration() {
-    if (!_isAnimating) {
+  /// Syncs the controller's duration to [AnimatedCheckbox.duration] when idle
+  /// or once an in-flight animation completes.
+  void _syncDuration() {
+    if (_controller?.duration != widget.duration) {
       _controller?.duration = widget.duration;
     }
+  }
+
+  void _disposeAnimation() {
+    _curvedAnimation?.dispose();
+    _curvedAnimation = null;
+    _controller?.dispose();
+    _controller = null;
   }
 
   /// Replaces the controller and runs the animation from the start.
@@ -79,14 +89,21 @@ class _AnimatedCheckboxState extends State<AnimatedCheckbox>
   /// Disposing a running controller means its completion never fires, so
   /// an interrupted animation reports nothing; only the replacement does.
   void _initializeAnimation() {
-    _controller?.dispose();
-    _controller = AnimationController(duration: widget.duration, vsync: this);
-
-    _animation = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: _controller!, curve: widget.curve),
+    _disposeAnimation();
+    final controller = AnimationController(
+      duration: widget.duration,
+      vsync: this,
+    );
+    final curvedAnimation = CurvedAnimation(
+      parent: controller,
+      curve: widget.curve,
     );
 
-    _controller!.addStatusListener(_handleAnimationStatus);
+    _controller = controller;
+    _curvedAnimation = curvedAnimation;
+    _animation = Tween<double>(begin: 0, end: 1).animate(curvedAnimation);
+
+    controller.addStatusListener(_handleAnimationStatus);
     _startAnimation();
   }
 
@@ -109,6 +126,7 @@ class _AnimatedCheckboxState extends State<AnimatedCheckbox>
 
   void _handleAnimationStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed) {
+      _syncDuration();
       widget.onAnimationComplete(widget.draw);
     }
   }

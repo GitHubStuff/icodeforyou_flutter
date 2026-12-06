@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const double _width = 48;
+const double _minWidth = 5;
 const double _progress = 0.5;
 const double _altProgress = 0.6;
 const Color _strokeColor = Colors.black;
@@ -27,6 +28,7 @@ void main() {
     Color strokeColor = _strokeColor,
     bool isDraw = true,
     List<DissolveParticle> particles = const <DissolveParticle>[],
+    double width = _width,
     Offset startOffset = _start,
     Offset midOffset = _mid,
     Offset finishOffset = _finish,
@@ -36,7 +38,7 @@ void main() {
       strokeColor: strokeColor,
       isDraw: isDraw,
       particles: particles,
-      width: _width,
+      width: width,
       startOffset: startOffset,
       midOffset: midOffset,
       finishOffset: finishOffset,
@@ -45,7 +47,10 @@ void main() {
 
   void paintOnce(CheckmarkPainter painter) {
     final recorder = ui.PictureRecorder();
-    painter.paint(ui.Canvas(recorder), const Size(_width, _width));
+    painter.paint(
+      ui.Canvas(recorder),
+      Size(painter.width, painter.width),
+    );
     recorder.endRecording().dispose();
   }
 
@@ -133,6 +138,70 @@ void main() {
     test('skips the dissolve fade once past the intro window', () {
       expect(
         () => paintOnce(buildPainter(isDraw: false, progress: _progress)),
+        returnsNormally,
+      );
+    });
+
+    test('paints dissolve particles without crashing at minimum width', () {
+      const particles = <DissolveParticle>[
+        DissolveParticle(
+          position: Offset(2.5, 2.5),
+          velocity: Offset(1, -1),
+          startTime: 0,
+        ),
+      ];
+
+      expect(
+        () => paintOnce(
+          buildPainter(
+            isDraw: false,
+            width: _minWidth,
+            progress: _smallProgress,
+            particles: particles,
+          ),
+        ),
+        returnsNormally,
+      );
+    });
+
+    test('handles zero-length first segment without NaN coordinates', () {
+      expect(
+        () => paintOnce(
+          buildPainter(progress: 0, startOffset: _mid, midOffset: _mid),
+        ),
+        returnsNormally,
+      );
+      expect(
+        () => paintOnce(
+          buildPainter(progress: _progress, startOffset: _mid, midOffset: _mid),
+        ),
+        returnsNormally,
+      );
+    });
+
+    test('handles zero-length second segment and overshoot progress', () {
+      expect(
+        () => paintOnce(
+          buildPainter(
+            progress: 1.2,
+            midOffset: _finish,
+            finishOffset: _finish,
+          ),
+        ),
+        returnsNormally,
+      );
+    });
+
+    test('handles completely collapsed checkmark offsets', () {
+      expect(
+        () => paintOnce(
+          buildPainter(
+            progress: _progress,
+            startOffset: _mid,
+            midOffset: _mid,
+            finishOffset: _mid,
+          ),
+        ),
         returnsNormally,
       );
     });

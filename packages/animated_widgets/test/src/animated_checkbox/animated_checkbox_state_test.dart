@@ -175,17 +175,40 @@ void main() {
       },
     );
 
-    testWidgets('ignores a duration change while still animating', (
-      tester,
-    ) async {
-      await tester.pumpWidget(buildSubject());
+    testWidgets(
+      'defers a mid-animation duration change until completion, then syncs it',
+      (tester) async {
+        final completedWith = <bool>[];
 
-      await tester.pumpWidget(buildSubject(duration: _longDuration));
+        await tester.pumpWidget(
+          buildSubject(onAnimationComplete: completedWith.add),
+        );
+        await tester.pump(_midAnimation);
 
-      expect(tester.takeException(), isNull);
+        await tester.pumpWidget(
+          buildSubject(
+            duration: _longDuration,
+            onAnimationComplete: completedWith.add,
+          ),
+        );
 
-      await tester.pumpAndSettle();
-    });
+        // In-flight animation still finishes on the original 100ms schedule.
+        await tester.pump(const Duration(milliseconds: 60));
+        expect(completedWith, <bool>[true]);
+
+        // Controller duration was synced on completion.
+        final animatedBuilder = tester.widget<AnimatedBuilder>(
+          find.descendant(
+            of: find.byType(AnimatedCheckbox),
+            matching: find.byType(AnimatedBuilder),
+          ),
+        );
+        final animation = animatedBuilder.listenable as Animation<double>;
+        final curved = (animation as dynamic).parent as CurvedAnimation;
+        final controller = curved.parent as AnimationController;
+        expect(controller.duration, _longDuration);
+      },
+    );
 
     testWidgets('disposes the controller when removed from the tree', (
       tester,
