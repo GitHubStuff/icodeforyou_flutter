@@ -1,3 +1,4 @@
+# packages/stacking_widgets/pubspec.yaml
 name: stacking_widgets
 description: "Stacks an array of 'Piled Widgets' on a stack for bubble effect."
 version: 1.0.0

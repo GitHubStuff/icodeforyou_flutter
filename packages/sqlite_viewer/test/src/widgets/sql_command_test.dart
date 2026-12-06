@@ -73,7 +73,7 @@ void main() {
       expect(dialogFinder, findsNothing);
     });
 
-    // Regression: `onPressed` used to be an empty TODO, so nothing in the
+    // Regression: `onPressed` used to be an empty TO-DO, so nothing in the
     // UI could ever run a query.
     testWidgets('tapping the button opens an empty query editor', (
       tester,

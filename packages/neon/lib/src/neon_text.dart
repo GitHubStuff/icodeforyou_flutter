@@ -1,6 +1,4 @@
 // packages/neon/lib/src/neon_text.dart
-
-// packages/neon/lib/src/neon_text.dart
 import 'dart:ui' show ImageFilter;
 
 import 'package:extensions/extensions.dart' show ColorExt;
@@ -122,74 +120,3 @@ class NeonText extends StatelessWidget {
     ];
   }
 }
-
-/*
-import 'package:extensions/extensions.dart' show ColorExt;
-import 'package:flutter/material.dart';
-
-/// Renders [text] as a glowing neon sign.
-///
-/// Pass any base colour (e.g. `Colors.green`); the widget derives the lit
-/// accent hue for the glow and a faintly tinted white for the tube core.
-///
-/// Expects the `TiltNeon` font family to be declared in the owning package's
-/// `pubspec.yaml`. When this widget is consumed from another package, pass
-/// that package's name via [package] so the font asset resolves.
-class NeonText extends StatelessWidget {
-  /// Creates a neon-styled text widget.
-  const NeonText(
-    this.text, {
-    required this.color,
-    this.tint = 0.45,
-    this.fontSize = 48,
-    this.package,
-    super.key,
-  }) : assert(tint >= 0 && tint <= 1, 'Tint >= 0.0 and <= 1.0');
-
-  /// The text to render.
-  final String text;
-
-  /// The base colour of the sign. Brightened to an accent for the glow.
-  final Color color;
-
-  /// Value to LERP() the color
-  final double tint;
-
-  /// The font size in logical pixels.
-  final double fontSize;
-
-  /// The name of the package that bundles the `TiltNeon` font asset.
-  ///
-  /// Leave `null` when the widget is used from within that same package.
-  final String? package;
-
-  static const String _fontFamily = 'TiltNeon';
-  static const double _outerGlowAlpha = 0.6;
-
-  @override
-  Widget build(BuildContext context) {
-    final glow = color.toNeonAccent();
-    final core = color.toNeonCore(tint: tint);
-
-    return Text(
-      text,
-      style: TextStyle(
-        fontFamily: _fontFamily,
-        package: package,
-        fontSize: fontSize,
-        color: core,
-        shadows: _buildGlow(glow),
-      ),
-    );
-  }
-
-  List<Shadow> _buildGlow(Color glow) {
-    return [
-      Shadow(color: glow, blurRadius: 4),
-      Shadow(color: glow, blurRadius: 12),
-      Shadow(color: glow, blurRadius: 24),
-      Shadow(color: glow.withValues(alpha: _outerGlowAlpha), blurRadius: 48),
-    ];
-  }
-}
-*/

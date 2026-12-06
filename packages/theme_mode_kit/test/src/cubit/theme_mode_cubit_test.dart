@@ -2,6 +2,7 @@
 
 import 'dart:async';
 
+import 'package:custom_errors/custom_errors.dart' show ThemeStorageException;
 import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_bloc/flutter_bloc.dart'
     show Bloc, BlocBase, BlocObserver;
@@ -23,13 +24,13 @@ class _FakeThemeModeStorage implements ThemeModeStorageAbstract {
   final List<ThemeMode> writes = <ThemeMode>[];
 
   /// When set, every [write] fails with this error instead of recording.
-  Object? writeError;
+  ThemeStorageException? writeError;
 
   /// Resolves the most recent pending read with [mode].
   void completeRead(ThemeMode mode) => _read.complete(mode);
 
   /// Fails the most recent pending read with [error].
-  void failRead(Object error) => _read.completeError(error);
+  void failRead(ThemeStorageException error) => _read.completeError(error);
 
   @override
   Future<ThemeMode> read() {
@@ -41,7 +42,9 @@ class _FakeThemeModeStorage implements ThemeModeStorageAbstract {
   @override
   Future<void> write(ThemeMode newMode) async {
     final error = writeError;
-    if (error != null) throw error;
+    if (error != null) {
+      throw error;
+    }
     writes.add(newMode);
   }
 }
@@ -231,9 +234,9 @@ void main() {
       });
 
       group('when the read fails', () {
-        late StateError error;
+        late ThemeStorageException error;
 
-        setUp(() => error = StateError('read failed'));
+        setUp(() => error = ThemeStorageException('read failed'));
 
         test('reports the error and leaves the state untouched', () async {
           final loading = cubit.load();
@@ -349,10 +352,10 @@ void main() {
       });
 
       group('when the write fails', () {
-        late StateError error;
+        late ThemeStorageException error;
 
         setUp(() {
-          error = StateError('write failed');
+          error = ThemeStorageException('write failed');
           storage.writeError = error;
         });
 

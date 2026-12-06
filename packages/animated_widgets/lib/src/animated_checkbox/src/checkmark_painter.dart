@@ -2,6 +2,7 @@
 
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show clampDouble;
 import 'package:flutter/material.dart';
 
 import 'checkmark_path_builder.dart' show CheckmarkPathBuilder, PathSegments;
@@ -141,7 +142,8 @@ class CheckmarkPainter extends CustomPainter {
       // Calculate particle radius relative to the main stroke width,
       // clamped to prevent particles from becoming completely invisible or
       // too large while remaining valid for small widths.
-      final radius = (strokeWidth * _particleBaseRadiusRatio * size).clamp(
+      final radius = clampDouble(
+        strokeWidth * _particleBaseRadiusRatio * size,
         minRadius,
         maxRadius,
       );

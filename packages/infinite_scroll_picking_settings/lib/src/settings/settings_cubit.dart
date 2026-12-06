@@ -38,7 +38,8 @@ import 'package:infinite_scroll_picking_settings/src/settings/settings_state/set
 /// The cubit doesn't know whether the [SettingsRepository] is backed by
 /// `app_preferences`, Hive, a file, or a fake — DIP keeps it that way.
 class SettingsCubit extends Cubit<SettingsState> {
-  ///
+  /// Creates a [SettingsCubit] seeded from [holder] and backed by
+  /// [_repository].
   SettingsCubit({
     required SettingsHolder holder,
     required this._repository,
@@ -78,7 +79,7 @@ class SettingsCubit extends Cubit<SettingsState> {
     try {
       await _repository.save(current.settings);
       _holder.update(current.settings);
-      emit(SettingsState.loaded(settings: current.settings));
+      _emitIfOpen(SettingsState.loaded(settings: current.settings));
     } on Exception catch (e) {
       _emitFailure('Failed to save settings: $e');
     }
@@ -104,7 +105,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       await _repository.clear();
       const defaults = PickerVisualSettings();
       _holder.update(defaults);
-      emit(const SettingsState.loaded(settings: defaults));
+      _emitIfOpen(const SettingsState.loaded(settings: defaults));
     } on Exception catch (e) {
       _emitFailure('Failed to clear settings: $e');
     }
@@ -117,10 +118,16 @@ class SettingsCubit extends Cubit<SettingsState> {
   /// there are no settings to keep does it fall back to `error`.
   void _emitFailure(String message) {
     final current = state;
-    emit(
+    _emitIfOpen(
       current is SettingsLoaded
           ? current.copyWith(errorMessage: message)
           : SettingsState.error(message: message),
     );
+  }
+
+  /// Emits [next] only when the cubit is still open.
+  void _emitIfOpen(SettingsState next) {
+    if (isClosed) return;
+    emit(next);
   }
 }

@@ -1,3 +1,4 @@
+# packages/infinite_scroll_picking/pubspec.yaml
 name: infinite_scroll_picking
 description: "Picker widget that mimics an infinite scrolling picker"
 version: 1.0.0

@@ -17,9 +17,9 @@ import 'package:sincewhen_widgets/src/glossary_edits/cubit/glossary_edit_state.d
         GlossaryEditState;
 
 /// Cubit for handling database queries needed when doing CRUD on glossary
-/// table of colors/tags
+/// table of colors/tags.
 class GlossaryEditCubit extends Cubit<GlossaryEditState> {
-  /// Constructor
+  /// Creates a [GlossaryEditCubit] backed by [_glossaryRepo] and [_uniqueTime].
   GlossaryEditCubit({
     required this._glossaryRepo,
     required this._uniqueTime,
@@ -39,11 +39,13 @@ class GlossaryEditCubit extends Cubit<GlossaryEditState> {
   /// Synchronous: `DateTimeExt.unique` never touches the clock asynchronously.
   final DateTime Function() _uniqueTime;
 
-  /// Request a number of random colors
+  /// Request a number of random colors.
   Future<void> requestRandomColors({required int count}) async {
-    emit(const GlossaryEditColorRequest());
+    _emitIfOpen(const GlossaryEditColorRequest());
 
     final Set<int> colorSet = await _glossaryRepo.allColorArgbValues();
+    if (isClosed) return;
+
     final List<Color> colorList = [];
 
     while (colorList.length < count) {
@@ -56,14 +58,14 @@ class GlossaryEditCubit extends Cubit<GlossaryEditState> {
       }
     }
 
-    emit(GlossaryEditColorList(colorList));
+    _emitIfOpen(GlossaryEditColorList(colorList));
   }
 
   /// If the user has selected a color then emit state where they can complete
-  /// the content of the Glossary Edit
+  /// the content of the Glossary Edit.
   void requestNewId({required int usingColor}) {
     final int ts = _uniqueTime().microsecondsSinceEpoch;
-    emit(GlossaryEditPopover(usingColor, ts));
+    _emitIfOpen(GlossaryEditPopover(usingColor, ts));
   }
 
   /// Finishes the edit the user started from [GlossaryEditPopover].
@@ -80,21 +82,27 @@ class GlossaryEditCubit extends Cubit<GlossaryEditState> {
   /// The returned future never completes with a repository [Exception].
   Future<void> editComplete({GlossaryItem? glossaryItem}) async {
     if (glossaryItem == null) {
-      emit(const GlossaryEditInitial());
+      _emitIfOpen(const GlossaryEditInitial());
       return;
     }
 
     // Emitted for every attempt, so that a retry which fails with the very
     // same item still produces a new [GlossaryEditSaveFailure] emission.
-    emit(const GlossaryEditSaving());
+    _emitIfOpen(const GlossaryEditSaving());
 
     try {
       await _glossaryRepo.insertItem(glossaryItem);
     } on Exception {
-      emit(GlossaryEditSaveFailure(glossaryItem));
+      _emitIfOpen(GlossaryEditSaveFailure(glossaryItem));
       return;
     }
 
-    emit(const GlossaryEditInitial());
+    _emitIfOpen(const GlossaryEditInitial());
+  }
+
+  /// Emits [next] only when the cubit is still open.
+  void _emitIfOpen(GlossaryEditState next) {
+    if (isClosed) return;
+    emit(next);
   }
 }

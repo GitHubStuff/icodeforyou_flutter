@@ -1,3 +1,4 @@
+# packages/infinite_scroll_picking_settings/pubspec.yaml
 name: infinite_scroll_picking_settings
 description: "Settings screen and persistable visual config for the infinite_scroll_picking widget."
 version: 1.0.0

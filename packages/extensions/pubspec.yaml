@@ -1,4 +1,4 @@
-# extensions/pubspec.yaml - extensions
+# packages/extensions/pubspec.yaml
 name: extensions
 description: "Collection of extensions on various dart types like String, int, double, Color..."
 version: 1.0.4

@@ -22,7 +22,8 @@ class _PopoverOverlay {
 
   bool get isVisible => _entry != null;
 
-  // ignore: avoid_setters_without_getters, ignore: document_ignores
+  // Write-only setter; the owner already holds the child widget.
+  // ignore: avoid_setters_without_getters
   set child(Widget value) {
     _child = value;
     _entry?.markNeedsBuild();
@@ -33,7 +34,8 @@ class _PopoverOverlay {
   /// The owner learns about a new theme while the tree is being built,
   /// when an overlay entry may not be marked dirty, so a visible entry is
   /// rebuilt right after the current frame.
-  // ignore: avoid_setters_without_getters, ignore: document_ignores
+  // Write-only setter; the owner already holds the theme.
+  // ignore: avoid_setters_without_getters
   set theme(ContextualRevealTheme value) {
     if (identical(value, _theme)) return;
     _theme = value;

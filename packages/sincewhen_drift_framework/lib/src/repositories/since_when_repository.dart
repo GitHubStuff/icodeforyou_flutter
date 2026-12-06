@@ -1,5 +1,4 @@
-// packages/sincewhen_models/lib/src/repositories/since_when_repository.dart
-
+// packages/sincewhen_drift_framework/lib/src/repositories/since_when_repository.dart
 
 import 'package:sincewhen_models/sincewhen_models.dart' show SinceWhenItem;
 

@@ -1,4 +1,4 @@
-# packages/sized_spinner/analysis_options.yaml
+# packages/spinners/analysis_options.yaml
 include: package:icodeforyou_lints/analysis_options.yaml
 analyzer:
   errors:

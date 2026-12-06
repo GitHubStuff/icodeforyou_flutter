@@ -1,4 +1,4 @@
-# packages/status_bar_visibility_abstract}}/analysis_options.yaml
+# packages/status_bar_visibility_abstract/analysis_options.yaml
 include: package:icodeforyou_lints/analysis_options.yaml
 analyzer:
   errors:

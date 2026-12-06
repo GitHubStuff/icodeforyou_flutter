@@ -97,10 +97,8 @@ final class DateTimeDelta {
     if (milliseconds != null && milliseconds! > 0) {
       parts.add('${milliseconds}ms');
     }
-    if (microseconds != null && microseconds! > 0) {
-      // ignore: unnecessary_brace_in_string_interps document_ignores
-      parts.add('${microseconds}μs');
-    }
+    if (microseconds != null && microseconds! > 0) parts.add('$microsecondsμs');
+
     if (parts.isEmpty) return '0';
     final result = parts.join(' ');
     return isFuture ? result : '-$result';

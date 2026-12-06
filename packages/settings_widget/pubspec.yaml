@@ -1,3 +1,4 @@
+# packages/settings_widget/pubspec.yaml
 name: settings_widget
 description: Adaptive settings modal for Flutter apps.
 version: 1.0.0

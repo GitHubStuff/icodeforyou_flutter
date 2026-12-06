@@ -1,3 +1,4 @@
+# packages/splash_framework/pubspec.yaml
 name: splash_framework
 description: "Manages the display of a splash screen will performing background/startup tasks."
 publish_to: none

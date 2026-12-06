@@ -2,23 +2,29 @@
 
 # custom_errors
 
-Shared `Error` types for the `icodeforyou_flutter` monorepo.
+Shared `Error` and `Exception` types for the `icodeforyou_flutter` monorepo.
 
-Every type here extends Dart's `Error`, not `Exception`. They report
-**programmer faults** — a lifecycle rule was broken or a plugin call
-faulted — so they are meant to surface during development and be fixed at
-the call site, not caught and recovered from at runtime.
+The package holds two kinds of type, and the base class says which is which:
+
+- **`Error` types** report **programmer faults** — a lifecycle rule was
+  broken or a plugin call faulted. They are meant to surface during
+  development and be fixed at the call site, not caught and recovered from
+  at runtime.
+- **`Exception` types** report **recoverable runtime failures** — an
+  operation that can legitimately fail in a correct program. Callers are
+  expected to catch them.
 
 ## Features
 
-| Error                     | Throw it when                                      |
-| ------------------------- | -------------------------------------------------- |
-| `NotInitializedError`     | something is used before it has been initialized   |
-| `AlreadyInitializedError` | something is initialized a second time             |
-| `PluginError`             | a plugin call fails in a way that is unrecoverable |
+| Type                      | Kind        | Throw it when                                      |
+| ------------------------- | ----------- | -------------------------------------------------- |
+| `AlreadyInitializedError` | `Error`     | something is initialized a second time             |
+| `NotInitializedError`     | `Error`     | something is used before it has been initialized   |
+| `PluginError`             | `Error`     | a plugin call fails in a way that is unrecoverable |
+| `ThemeStorageException`   | `Exception` | persisted theme state cannot be read or written    |
 
 - Pure Dart: no Flutter dependency, usable from any package or program.
-- One `message` field per error, naming the entity or call at fault.
+- One `message` field per type, naming the entity or call at fault.
 - A fixed, predictable `toString()` for logs and test assertions.
 
 ## Getting started
@@ -32,7 +38,7 @@ import 'package:custom_errors/custom_errors.dart';
 
 ## Usage
 
-In every error the `message` is the **name** of the thing at fault — a
+In every type the `message` is the **name** of the thing at fault — a
 field, a service, or a call — and `toString()` builds the sentence around
 it. Pass `'_isHidden'`, not `'_isHidden was not initialized'`.
 
@@ -109,9 +115,51 @@ Future<void> setHidden({required bool isHidden}) async {
 PluginError: status_bar_ios.setHidden faulted on call
 ```
 
+### ThemeStorageException
+
+Throw it when theme persistence fails. The `message` names the storage
+operation that failed. Unlike the three errors above, this one is meant to
+be caught.
+
+```dart
+import 'package:custom_errors/custom_errors.dart';
+import 'package:flutter/material.dart';
+
+Future<void> saveThemeMode(ThemeStorage storage, ThemeMode mode) async {
+  try {
+    await storage.write(mode);
+  } on ThemeStorageException {
+    // Keep the in-memory mode; the choice is simply not persisted.
+  }
+}
+```
+
+```text
+ThemeStorageException: ThemeMode write failed
+```
+
+A test fake states the same failure contract in its type:
+
+```dart
+class FakeThemeStorage implements ThemeStorage {
+  ThemeStorageException? writeError;
+
+  final List<ThemeMode> writes = <ThemeMode>[];
+
+  @override
+  Future<void> write(ThemeMode newMode) async {
+    final error = writeError;
+    if (error != null) {
+      throw error;
+    }
+    writes.add(newMode);
+  }
+}
+```
+
 ### Reading the message
 
-`message` is public on all three types, so the raw name is available
+`message` is public on all four types, so the raw name is available
 without parsing `toString()`:
 
 ```dart
@@ -150,6 +198,7 @@ void main() {
 | `NotInitializedError('x')`     | `NotInitializedError: x must be initialized before use.`  |
 | `AlreadyInitializedError('x')` | `AlreadyInitializedError: x has been initialized already` |
 | `PluginError('x')`             | `PluginError: x faulted on call`                          |
+| `ThemeStorageException('x')`   | `ThemeStorageException: x failed`                         |
 
 ## Testing
 
@@ -163,5 +212,7 @@ dart test --coverage-path=coverage/lcov.info
 
 - Widgetbook use cases live in
   `programs/widgetbook_workspace/lib/packages/custom_errors/`.
-- Catching these errors in production code hides the bug they report;
-  fix the call order or the plugin call instead.
+- Catching the `Error` types in production code hides the bug they
+  report; fix the call order or the plugin call instead.
+- Catching `ThemeStorageException` is the intended use: handle it where
+  the storage call is made.

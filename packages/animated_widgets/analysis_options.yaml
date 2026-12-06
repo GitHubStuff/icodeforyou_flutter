@@ -2,6 +2,7 @@
 analyzer:
   errors:
     always_use_package_imports: ignore
+    prefer_int_literals: ignore
   exclude:
     - build/**
     - android/**

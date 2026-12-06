@@ -1,4 +1,4 @@
-# {{folder_source}}/{{name}}}}/analysis_options.yaml
+# {{folder_source}}/{{name}}/analysis_options.yaml
 include: package:icodeforyou_lints/analysis_options.yaml
 analyzer:
   exclude:
