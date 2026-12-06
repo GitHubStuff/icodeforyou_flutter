@@ -263,7 +263,8 @@ class PhoneLayoutState extends State<PhoneLayout> {
     );
   }
 
-  /// Builds the query editor tab containing the SQL input interface.
+  /// Builds the query tab: the result of the last query, with the button
+  /// that opens the query editor underneath it.
   Widget _buildQueryTab(
     BuildContext context,
     SqliteViewerState state,
@@ -274,15 +275,7 @@ class PhoneLayoutState extends State<PhoneLayout> {
         Expanded(
           child: _buildDataTab(context, state),
         ),
-        const SqlCommand(),
-        // SqliteViewerQueryInput(
-        //   onExecute: (sql) {
-        //     unawaited(context.read<SqliteViewerCubit>().executeQuery(sql));
-        //     setState(() => _currentIndex = 1);
-        //   },
-        //   isExecuting: isExecuting,
-        //   initialQuery: lastQuery,
-        // ),
+        _QueryCommandBar(state: state),
       ],
     );
   }

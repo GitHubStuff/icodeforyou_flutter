@@ -4,12 +4,21 @@ part of 'analog_clock.dart';
 
 /// Private state management for the [AnalogClock] widget.
 ///
-/// Handles configuration caching, dependency injection, lifecycle management,
-/// and efficient rebuilds. Only recreates configuration when actually needed.
+/// Owns the time service and derives the clock's configuration from the
+/// widget and the ambient theme.
+///
+/// The configuration is rebuilt on every [build] rather than cached. The
+/// framework already calls [build] exactly when the configuration can
+/// have changed: when the widget is replaced, and when an inherited
+/// widget read by [AnalogClock.themeProvider] (by default the [Theme])
+/// changes. A separate cache would need its own invalidation for each of
+/// those, and a missed one leaves the clock showing stale colours.
+///
+/// Rebuilding it is cheap: it is three small value objects, and the
+/// once-a-second tick rebuilds only the `StreamBuilder` below this state,
+/// not this state itself.
 class _AnalogClockState extends ExtendedStatefulWidget<AnalogClock> {
   late _TimeService _timeService;
-  late _ClockConfiguration _configuration;
-  bool _isConfigurationValid = false;
 
   @override
   void initState() {
@@ -27,37 +36,22 @@ class _AnalogClockState extends ExtendedStatefulWidget<AnalogClock> {
     );
   }
 
-  /// Creates or updates the cached clock configuration.
+  /// Builds the clock configuration for the current widget and theme.
   ///
-  /// Only recreates the configuration if it has actually changed,
-  /// preventing unnecessary rebuilds and improving performance.
-  void _createConfiguration(BuildContext context) {
-    final colorScheme = widget.themeProvider(context);
-    final dimensions = _ClockDimensions.fromRadius(widget.radius);
-    final colors = _ClockColors.fromTheme(
-      colorScheme: colorScheme,
-      style: widget.style,
+  /// Reading the theme through [context] registers this state as a
+  /// dependent of it, so a theme change triggers a rebuild and a fresh
+  /// configuration. Configurations compare by value, so an unchanged one
+  /// does not make the painter repaint.
+  _ClockConfiguration _configurationFor(BuildContext context) {
+    final style = widget.style;
+    return _ClockConfiguration(
+      dimensions: _ClockDimensions.fromRadius(widget.radius),
+      colors: _ClockColors.fromTheme(
+        colorScheme: widget.themeProvider(context),
+        style: style,
+      ),
+      style: style,
     );
-
-    final newConfiguration = _ClockConfiguration(
-      dimensions: dimensions,
-      colors: colors,
-      style: widget.style,
-    );
-
-    // Only update if configuration actually changed
-    if (!_isConfigurationValid || _configuration != newConfiguration) {
-      _configuration = newConfiguration;
-      _isConfigurationValid = true;
-    }
-  }
-
-  @override
-  void afterFirstLayout(BuildContext context) {
-    super.afterFirstLayout(context);
-    setState(() {
-      _createConfiguration(context);
-    });
   }
 
   @override
@@ -75,14 +69,6 @@ class _AnalogClockState extends ExtendedStatefulWidget<AnalogClock> {
       _timeService.dispose();
       _initializeServices();
     }
-
-    // Check if configuration needs updating
-    if (oldWidget.radius != widget.radius ||
-        oldWidget.style != widget.style ||
-        oldWidget.themeProvider != widget.themeProvider) {
-      _isConfigurationValid = false;
-      // Configuration will be recreated in next build
-    }
   }
 
   @override
@@ -93,13 +79,8 @@ class _AnalogClockState extends ExtendedStatefulWidget<AnalogClock> {
 
   @override
   Widget build(BuildContext context) {
-    // Create configuration if not valid
-    if (!_isConfigurationValid) {
-      _createConfiguration(context);
-    }
-
     return _ClockWidget(
-      configuration: _configuration,
+      configuration: _configurationFor(context),
       timeService: _timeService,
     );
   }

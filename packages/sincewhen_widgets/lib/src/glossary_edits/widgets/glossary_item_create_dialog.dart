@@ -39,12 +39,18 @@ class _UpperCaseTextFormatter extends TextInputFormatter {
 /// Fully responsive across compact mobile screens and wide desktop canvases.
 /// Converts tag text to upper-case on the fly, strips whitespace, and
 /// validates length constraints before enabling the creation action.
+///
+/// To hand a rejected draft back to the user, pass its text as [initialTag]
+/// and [initialDescr] together with an [errorText] saying what went wrong.
 /// {@endtemplate}
 class GlossaryItemCreateDialog extends StatefulWidget {
   /// {@macro glossary_item_create_dialog}
   const GlossaryItemCreateDialog({
     required this.createdTimestamp,
     required this.colorArgb,
+    this.initialTag = '',
+    this.initialDescr = '',
+    this.errorText,
     this.hapticIntensity = HapticIntensity.light,
     super.key,
   });
@@ -55,6 +61,17 @@ class GlossaryItemCreateDialog extends StatefulWidget {
   /// The 32-bit ARGB color value passed to the [GlossaryItem] and rendered
   /// by the embedded [IceChip] preview.
   final int colorArgb;
+
+  /// The tag text the editor starts with. Defaults to empty.
+  final String initialTag;
+
+  /// The description text the editor starts with. Defaults to empty.
+  final String initialDescr;
+
+  /// A message shown above the action buttons, in the theme's error color.
+  ///
+  /// Nothing is shown when this is `null`.
+  final String? errorText;
 
   /// The intensity of haptic feedback fired on user interactions.
   final HapticIntensity hapticIntensity;
@@ -67,6 +84,9 @@ class GlossaryItemCreateDialog extends StatefulWidget {
     BuildContext context, {
     required int createdTimestamp,
     required int colorArgb,
+    String initialTag = '',
+    String initialDescr = '',
+    String? errorText,
     HapticIntensity hapticIntensity = HapticIntensity.light,
   }) {
     return showDialog<GlossaryItem?>(
@@ -75,6 +95,9 @@ class GlossaryItemCreateDialog extends StatefulWidget {
       builder: (_) => GlossaryItemCreateDialog(
         createdTimestamp: createdTimestamp,
         colorArgb: colorArgb,
+        initialTag: initialTag,
+        initialDescr: initialDescr,
+        errorText: errorText,
         hapticIntensity: hapticIntensity,
       ),
     );
@@ -94,8 +117,8 @@ class _GlossaryItemCreateDialogState extends State<GlossaryItemCreateDialog> {
   @override
   void initState() {
     super.initState();
-    _tagController = TextEditingController();
-    _descrController = TextEditingController();
+    _tagController = TextEditingController(text: widget.initialTag);
+    _descrController = TextEditingController(text: widget.initialDescr);
     _descrFocusNode = FocusNode();
   }
 
@@ -270,6 +293,15 @@ class _GlossaryItemCreateDialogState extends State<GlossaryItemCreateDialog> {
                 hintText: 'Enter description (min $_minDescrLength chars)...',
                 onChanged: (_) {},
               ),
+              if (widget.errorText case final errorText?) ...[
+                const Gap(12),
+                Text(
+                  errorText,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.error,
+                  ),
+                ),
+              ],
               const Gap(24),
 
               // Line 4: Action buttons with conditional haptics

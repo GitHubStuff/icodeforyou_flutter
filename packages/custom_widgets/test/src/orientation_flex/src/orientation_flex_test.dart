@@ -25,8 +25,9 @@ Flex _flexOf(WidgetTester tester) => tester.widget<Flex>(find.byType(Flex));
 
 void main() {
   group('OrientationFlex', () {
-    testWidgets('a landscape viewport resolves to forLandscape',
-        (tester) async {
+    testWidgets('a landscape viewport resolves to forLandscape', (
+      tester,
+    ) async {
       await _pump(
         tester,
         const Size(800, 400),
@@ -36,8 +37,7 @@ void main() {
       expect(_flexOf(tester).direction, Axis.horizontal);
     });
 
-    testWidgets('a portrait viewport resolves to forPortrait',
-        (tester) async {
+    testWidgets('a portrait viewport resolves to forPortrait', (tester) async {
       await _pump(
         tester,
         const Size(400, 800),
@@ -47,8 +47,9 @@ void main() {
       expect(_flexOf(tester).direction, Axis.vertical);
     });
 
-    testWidgets('an exactly square viewport resolves to forSquare',
-        (tester) async {
+    testWidgets('an exactly square viewport resolves to forSquare', (
+      tester,
+    ) async {
       await _pump(
         tester,
         const Size(500, 500),
@@ -76,8 +77,9 @@ void main() {
       expect(_flexOf(tester).direction, Axis.horizontal);
     });
 
-    testWidgets('the trigger is decoupled from the resolved axis',
-        (tester) async {
+    testWidgets('the trigger is decoupled from the resolved axis', (
+      tester,
+    ) async {
       await _pump(
         tester,
         const Size(800, 400),
@@ -114,6 +116,34 @@ void main() {
       expect(flex.textDirection, TextDirection.rtl);
       expect(flex.verticalDirection, VerticalDirection.up);
       expect(flex.textBaseline, TextBaseline.alphabetic);
+    });
+
+    // Regression: a leftover `debugPrint` in `build()` logged the viewport
+    // on every build, in release builds too.
+    testWidgets('building and rebuilding logs nothing', (tester) async {
+      final logged = <String?>[];
+      final original = debugPrint;
+      debugPrint = (String? message, {int? wrapWidth}) => logged.add(message);
+
+      // Restored inside the test body: the binding verifies at the end of
+      // the body, before tear-downs run, that `debugPrint` was put back.
+      try {
+        await _pump(
+          tester,
+          const Size(800, 400),
+          const OrientationFlex(children: _kChildren),
+        );
+        await _pump(
+          tester,
+          const Size(400, 800),
+          const OrientationFlex(children: _kChildren),
+        );
+      } finally {
+        debugPrint = original;
+      }
+
+      expect(_flexOf(tester).direction, Axis.vertical);
+      expect(logged, isEmpty);
     });
 
     test('asserts on a negative squareTolerance', () {

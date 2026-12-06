@@ -301,3 +301,37 @@ class QueryResultView extends StatelessWidget {
     );
   }
 }
+
+// =============================================================================
+// Query command bar
+// =============================================================================
+
+/// The entry point for running a custom query, shared by every layout.
+///
+/// Shows a [SqlCommand] wired to the [SqliteViewerCubit]: the query the
+/// user runs is executed by the cubit, and the editor starts with the
+/// query of the current [state], if it has one.
+class _QueryCommandBar extends StatelessWidget {
+  const _QueryCommandBar({required this.state});
+
+  /// The viewer state the bar is shown for.
+  final SqliteViewerState state;
+
+  /// The query that is running or was last run, or `null` if there is none.
+  String? get _currentQuery => switch (state) {
+    QueryExecuting(:final query) ||
+    QueryResultLoaded(:final query) ||
+    QueryFailed(:final query) => query,
+    _ => null,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return SqlCommand(
+      initialQuery: _currentQuery,
+      onExecute: (sql) {
+        unawaited(context.read<SqliteViewerCubit>().executeQuery(sql));
+      },
+    );
+  }
+}

@@ -538,6 +538,207 @@ void main() {
       });
     });
 
+    group('restart while a tick is in flight', () {
+      // Each test stops and restarts the timer while the first tick is still
+      // running, then lets that stale tick finish. The stale tick belongs to
+      // the stopped run, so its outcome must not touch the new run.
+
+      test(
+        'a stale tick resolving true does not schedule a second timer',
+        () {
+          fakeAsync((fake) {
+            var ticks = 0;
+            final gate = Completer<bool>();
+            final timer = BoundaryTimer(
+              unit: DateTimeUnit.second,
+              onTick: () {
+                ticks++;
+                if (ticks == 1) return gate.future;
+                return true;
+              },
+              now: clock,
+            )..start();
+
+            // First tick fires and blocks on the gate.
+            fake.elapse(const Duration(milliseconds: 500));
+            expect(ticks, 1);
+
+            // Restart: the new run owns exactly one pending timer.
+            timer
+              ..stop()
+              ..start();
+            expect(fake.pendingTimers, hasLength(1));
+
+            // The stale tick finishes asking to continue.
+            gate.complete(true);
+            fake.flushMicrotasks();
+            expect(fake.pendingTimers, hasLength(1));
+            expect(timer.isActive, isTrue);
+
+            // One boundary later there is one tick, not two.
+            fake.elapse(const Duration(milliseconds: 500));
+            expect(ticks, 2);
+            expect(fake.pendingTimers, hasLength(1));
+
+            fake.elapse(const Duration(milliseconds: 500));
+            expect(ticks, 3);
+
+            timer.stop();
+            expect(fake.pendingTimers, isEmpty);
+          });
+        },
+      );
+
+      test('a stale tick resolving false does not stop the new run', () {
+        fakeAsync((fake) {
+          var ticks = 0;
+          final gate = Completer<bool>();
+          final timer = BoundaryTimer(
+            unit: DateTimeUnit.second,
+            onTick: () {
+              ticks++;
+              if (ticks == 1) return gate.future;
+              return true;
+            },
+            now: clock,
+          )..start();
+
+          fake.elapse(const Duration(milliseconds: 500));
+          expect(ticks, 1);
+
+          timer
+            ..stop()
+            ..start();
+
+          // The stale tick finishes asking to stop.
+          gate.complete(false);
+          fake.flushMicrotasks();
+          expect(timer.isActive, isTrue);
+          expect(fake.pendingTimers, hasLength(1));
+
+          fake.elapse(const Duration(milliseconds: 500));
+          expect(ticks, 2);
+          expect(timer.isActive, isTrue);
+
+          timer.stop();
+          expect(fake.pendingTimers, isEmpty);
+        });
+      });
+
+      test(
+        'a stale tick that throws is reported but does not stop the new run',
+        () {
+          fakeAsync((fake) {
+            var ticks = 0;
+            Object? reported;
+            final gate = Completer<bool>();
+            final timer = BoundaryTimer(
+              unit: DateTimeUnit.second,
+              onTick: () {
+                ticks++;
+                if (ticks == 1) return gate.future;
+                return true;
+              },
+              now: clock,
+              onError: (error, _) => reported = error,
+            )..start();
+
+            fake.elapse(const Duration(milliseconds: 500));
+            expect(ticks, 1);
+
+            timer
+              ..stop()
+              ..start();
+
+            // The stale tick fails after the restart.
+            gate.completeError(StateError('late'));
+            fake.flushMicrotasks();
+            expect(reported, isA<StateError>());
+            expect(timer.isActive, isTrue);
+            expect(fake.pendingTimers, hasLength(1));
+
+            fake.elapse(const Duration(milliseconds: 500));
+            expect(ticks, 2);
+            expect(timer.isActive, isTrue);
+
+            timer.stop();
+            expect(fake.pendingTimers, isEmpty);
+          });
+        },
+      );
+
+      test(
+        'a stale tick that throws after a plain stop leaves the timer idle',
+        () {
+          fakeAsync((fake) {
+            var ticks = 0;
+            Object? reported;
+            final gate = Completer<bool>();
+            final timer = BoundaryTimer(
+              unit: DateTimeUnit.second,
+              onTick: () {
+                ticks++;
+                return gate.future;
+              },
+              now: clock,
+              onError: (error, _) => reported = error,
+            )..start();
+
+            fake.elapse(const Duration(milliseconds: 500));
+            expect(ticks, 1);
+
+            timer.stop();
+            gate.completeError(StateError('late'));
+            fake.flushMicrotasks();
+
+            expect(reported, isA<StateError>());
+            expect(timer.isActive, isFalse);
+            expect(fake.pendingTimers, isEmpty);
+
+            fake.elapse(const Duration(seconds: 10));
+            expect(ticks, 1);
+          });
+        },
+      );
+
+      test(
+        'stop then start inside a synchronous onTick schedules one timer',
+        () {
+          fakeAsync((fake) {
+            var ticks = 0;
+            late final BoundaryTimer timer;
+            timer = BoundaryTimer(
+              unit: DateTimeUnit.second,
+              onTick: () {
+                ticks++;
+                if (ticks == 1) {
+                  timer
+                    ..stop()
+                    ..start();
+                }
+                return true;
+              },
+              now: clock,
+            )..start();
+
+            // The first tick restarts the timer from inside the callback.
+            fake.elapse(const Duration(milliseconds: 500));
+            expect(ticks, 1);
+            expect(timer.isActive, isTrue);
+            expect(fake.pendingTimers, hasLength(1));
+
+            // One boundary later there is one tick, not two.
+            fake.elapse(const Duration(milliseconds: 500));
+            expect(ticks, 2);
+            expect(fake.pendingTimers, hasLength(1));
+
+            timer.stop();
+            expect(fake.pendingTimers, isEmpty);
+          });
+        },
+      );
+    });
+
     group('errors', () {
       test('a synchronous throw stops the timer and reports to onError', () {
         fakeAsync((fake) {

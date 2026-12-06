@@ -198,7 +198,7 @@ class _AfterRouteTransition extends StatefulWidget {
   final Widget child; //CHange
 
   @override //CHange
-  State<_AfterRouteTransition> createState() => _AfterRouteTransitionState(); //CHange
+  State<_AfterRouteTransition> createState() => _AfterRouteTransitionState();
 } //CHange
 
 class _AfterRouteTransitionState extends State<_AfterRouteTransition> {

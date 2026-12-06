@@ -9,6 +9,7 @@ const Color _background = Colors.transparent;
 const Color _strokeColor = Colors.black;
 const Duration _shortDuration = Duration(milliseconds: 100);
 const Duration _longDuration = Duration(milliseconds: 400);
+const Duration _midAnimation = Duration(milliseconds: 50);
 const Offset _validStart = Offset(0.1, 0.5);
 const Offset _validMid = Offset(0.4, 0.8);
 const Offset _validFinish = Offset(0.9, 0.2);
@@ -93,6 +94,50 @@ void main() {
       expect(completedWith, <bool>[true, false]);
     });
 
+    testWidgets('restarts and completes when draw flips mid-animation', (
+      tester,
+    ) async {
+      final completedWith = <bool>[];
+
+      await tester.pumpWidget(
+        buildSubject(onAnimationComplete: completedWith.add),
+      );
+      await tester.pump(_midAnimation);
+      expect(completedWith, isEmpty);
+
+      await tester.pumpWidget(
+        buildSubject(draw: false, onAnimationComplete: completedWith.add),
+      );
+      await tester.pumpAndSettle();
+
+      // The interrupted draw never reports; only the dissolve that replaced
+      // it runs to completion.
+      expect(completedWith, <bool>[false]);
+    });
+
+    testWidgets('keeps animating on later flips after a mid-animation flip', (
+      tester,
+    ) async {
+      final completedWith = <bool>[];
+
+      await tester.pumpWidget(
+        buildSubject(onAnimationComplete: completedWith.add),
+      );
+      await tester.pump(_midAnimation);
+
+      await tester.pumpWidget(
+        buildSubject(draw: false, onAnimationComplete: completedWith.add),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.pumpWidget(
+        buildSubject(onAnimationComplete: completedWith.add),
+      );
+      await tester.pumpAndSettle();
+
+      expect(completedWith, <bool>[false, true]);
+    });
+
     testWidgets('reinitializes the animation when curve changes', (
       tester,
     ) async {
@@ -114,18 +159,21 @@ void main() {
       expect(completedWith, <bool>[true, true]);
     });
 
-    testWidgets('updates the duration when idle and only the duration changes', (
-      tester,
-    ) async {
-      await tester.pumpWidget(buildSubject());
-      await tester.pumpAndSettle();
+    testWidgets(
+      'updates the duration when idle and only the duration changes',
+      (
+        tester,
+      ) async {
+        await tester.pumpWidget(buildSubject());
+        await tester.pumpAndSettle();
 
-      await tester.pumpWidget(buildSubject(duration: _longDuration));
-      await tester.pump();
+        await tester.pumpWidget(buildSubject(duration: _longDuration));
+        await tester.pump();
 
-      expect(tester.takeException(), isNull);
-      expect(find.byType(CustomPaint), findsWidgets);
-    });
+        expect(tester.takeException(), isNull);
+        expect(find.byType(CustomPaint), findsWidgets);
+      },
+    );
 
     testWidgets('ignores a duration change while still animating', (
       tester,

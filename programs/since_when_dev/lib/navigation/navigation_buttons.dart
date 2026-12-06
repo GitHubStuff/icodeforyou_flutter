@@ -6,7 +6,6 @@ import 'package:app_navigation/app_navigation.dart'
 import 'package:custom_widgets/custom_widgets.dart' show DefaultWelcomeScreen;
 import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
-import 'package:place_holder_widget/place_holder_widget.dart';
 import 'package:since_when_dev/example_menu_screen/shared_search_body.dart'
     show SharedSearchBody;
 import 'package:theme_mode_kit/theme_mode_kit.dart' show ThemeSettingScreen;

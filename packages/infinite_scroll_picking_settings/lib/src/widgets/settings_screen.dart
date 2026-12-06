@@ -27,6 +27,10 @@ const _kPreviewItemCount = 100;
 /// [SettingsCubit] state, which drives both the preview and the AppBar's
 /// save/reset/clear actions.
 ///
+/// When a save or clear fails, the controls stay on screen with the
+/// user's edits intact and a banner under the preview says what went
+/// wrong, so the action can simply be retried.
+///
 /// The cubit must be provided above this widget — typically via
 /// `BlocProvider<SettingsCubit>(...)`. The cubit constructs already in
 /// `loaded` state (seeded from a [SettingsHolder] populated at app
@@ -74,6 +78,8 @@ class _LoadedView extends StatelessWidget {
     return Column(
       children: [
         _PreviewHeader(settings: s),
+        if (state.errorMessage case final message?)
+          _FailureBanner(message: message),
         Expanded(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(_kPagePadding),

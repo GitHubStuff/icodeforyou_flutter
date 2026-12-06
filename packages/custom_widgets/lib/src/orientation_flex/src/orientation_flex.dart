@@ -1,5 +1,4 @@
 // packages/custom_widgets/lib/src/orientation_flex/src/orientation_flex.dart
-// ignore_for_file: always_use_package_imports
 
 import 'package:flutter/widgets.dart';
 
@@ -109,11 +108,6 @@ class OrientationFlex extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    debugPrint(
-      'viewport: $size  shape: '
-      '${size.width >= size.height ? "landscape" : "portrait"}',
-    );
     return Flex(
       direction: _resolveDirection(MediaQuery.sizeOf(context)),
       mainAxisAlignment: mainAxisAlignment,

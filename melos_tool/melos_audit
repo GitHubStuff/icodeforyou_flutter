@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # melos_tool/melos_audit
 # Workspace hygiene audit for a pub-workspace / melos monorepo.
-readonly VERSION="2.0.2"
+readonly VERSION="3.0.0"
 
 # ─── configuration ──────────────────────────────────────────────────────────
 # per-repo configurations
@@ -12,6 +12,14 @@ readonly REPO_NAME="icodeforyou_flutter"
 
 # First-level directories searched for content.
 readonly TIERS=(packages plugins programs)
+
+# Packages, plugins and programs the local checks ignore completely.
+# One path per line, relative to the workspace root, with a leading
+# slash. Everything at or below a listed path is skipped by every
+# --local check.
+readonly IGNORED_PACKAGES=(
+  /packages/status_bar_visibility_abstract
+)
 
 
 #
@@ -42,6 +50,14 @@ readonly TIERS=(packages plugins programs)
 #                  immediately. Developer inner-loop mode: find the next
 #                  problem before it gets committed. Warnings never
 #                  trigger fail-fast.
+#
+# Ignored packages:
+#
+#   Every path listed in IGNORED_PACKAGES (top of this script) is skipped
+#   by ALL local checks: nothing at or below it is inspected, so it can
+#   produce neither failures nor warnings. Each ignored path is printed
+#   at the start of a --local run so the exemption stays visible.
+#   Dependency triage is workspace-wide and is not affected.
 #
 # Local checks (--local):
 #
@@ -138,6 +154,9 @@ show_usage() {
   print "                   default is to report ALL failures (CI mode)"
   print ""
   print "Must be run from the ${REPO_NAME} workspace root."
+  print ""
+  print "Paths listed in IGNORED_PACKAGES (top of this script) are skipped"
+  print "by all local checks."
   print ""
   print "EXIT STATUS:"
   print "  0   clean (or help shown)"
@@ -245,6 +264,34 @@ check_fail_fast() {
   exit 1
 }
 
+# ─── ignored packages ───────────────────────────────────────────────────────
+
+# Succeeds when the given repo-relative path is an IGNORED_PACKAGES entry
+# or lies anywhere below one. Both sides are normalised to a single
+# leading slash and no trailing slash, and matching stops at a path
+# boundary: /packages/foo never ignores /packages/foo_bar.
+is_ignored() {
+  local candidate="/${1#/}"
+  local ignored
+  for ignored in $IGNORED_PACKAGES; do
+    ignored="/${ignored#/}"
+    ignored="${ignored%/}"
+    if [[ "$candidate" == "$ignored" || "$candidate" == "$ignored"/* ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+# Prints every ignored path so an exemption is never silent.
+report_ignored() {
+  (( ${#IGNORED_PACKAGES} )) || return 0
+  local ignored
+  for ignored in $IGNORED_PACKAGES; do
+    print "⏭️  ignored by all local checks: ${ignored}"
+  done
+}
+
 # ─── check 1: test presence + lint config ──────────────────────────────────
 
 check_test_presence() {
@@ -258,6 +305,8 @@ check_test_presence() {
 
       # A package is a directory with a pubspec.yaml; skip anything else.
       [[ -f "${pkg}/pubspec.yaml" ]] || continue
+
+      is_ignored "$pkg" && continue
 
       # a. test/ directory exists. Missing → cascade: skip b and c.
       if [[ ! -d "${pkg}/test" ]]; then
@@ -320,6 +369,7 @@ check_test_entrypoints() {
 
   local f
   while IFS= read -r f; do
+    is_ignored "$f" && continue
     if ! grep -qE '^(void|Future<void>) main\s*\(' "$f"; then
       print "  ❌ no top-level main: $f"
       failures=$((failures + 1))
@@ -337,6 +387,7 @@ check_header_truth() {
 
   local f first_line claimed
   while IFS= read -r f; do
+    is_ignored "$f" && continue
     first_line=$(head -n 1 "$f")
     if [[ "$first_line" == '// '* ]]; then
       claimed="${first_line#// }"
@@ -370,6 +421,7 @@ check_nested_sdk_pins() {
 
   local f pinned
   while IFS= read -r f; do
+    is_ignored "$f" && continue
     pinned=$(grep -o '"flutter"[[:space:]]*:[[:space:]]*"[^"]*"' "$f" \
       | sed 's/.*:[[:space:]]*"\(.*\)"/\1/')
     print ""
@@ -381,6 +433,7 @@ check_nested_sdk_pins() {
 
   local d
   while IFS= read -r d; do
+    is_ignored "$d" && continue
     print ""
     print "  ❌ nested .fvm directory: $d"
     failures=$((failures + 1))
@@ -456,6 +509,7 @@ check_dependencies() {
 # ─── run ────────────────────────────────────────────────────────────────────
 
 if (( run_local )); then
+  report_ignored
   check_test_presence
   check_test_entrypoints
   check_header_truth

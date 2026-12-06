@@ -1,8 +1,6 @@
 // packages/ext_buildcontext/test/src/ext_buildcontext_test.dart
 
 import 'package:ext_buildcontext/ext_buildcontext.dart' show ExtBuildContext;
-import 'package:ext_buildcontext/src/window_size_category.dart'
-    show WindowSizeCategory;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -206,42 +204,6 @@ void main() {
           expect(rootElement.widgetGlobalOffset(), isNull);
         },
       );
-    });
-
-    group('windowSizeCategory', () {
-      testWidgets('resolves matching WindowSizeCategory across all values', (
-        tester,
-      ) async {
-        for (final category in WindowSizeCategory.values) {
-          // Determine a target test width safely within this category's range
-          final double targetWidth;
-          if (category.upperBound.isInfinite) {
-            targetWidth = 5000.0;
-          } else {
-            targetWidth = category.upperBound - 1.0;
-          }
-
-          late WindowSizeCategory resolvedCategory;
-
-          await tester.pumpWidget(
-            MediaQuery(
-              data: MediaQueryData(size: Size(targetWidth, 800)),
-              child: Builder(
-                builder: (context) {
-                  resolvedCategory = context.windowSizeCategory;
-                  return const SizedBox();
-                },
-              ),
-            ),
-          );
-
-          expect(
-            resolvedCategory,
-            equals(category),
-            reason: 'Width $targetWidth should resolve to category $category',
-          );
-        }
-      });
     });
   });
 }

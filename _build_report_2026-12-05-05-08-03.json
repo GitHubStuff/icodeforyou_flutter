@@ -1,0 +1,1070 @@
+{
+  "scan_root": "/Users/denm4/AppDevelopment/icodeforyou_flutter",
+  "scan_date": "2026-12-05T05:08:03Z",
+  "disk_total_bytes": 994662584320,
+  "disk_free_bytes": 189074411520,
+  "cleaned": true,
+  "projects": [
+    {
+      "path": "icodeforyou_flutter",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/build",
+      "directories_before": 0,
+      "files_before": 0,
+      "size_bytes_before": 0,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 0,
+        "files": 0,
+        "bytes": 0
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/analog_clock_widget",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/analog_clock_widget/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48300032,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48300032
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/animated_widgets",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/animated_widgets/build",
+      "directories_before": 9,
+      "files_before": 11,
+      "size_bytes_before": 48586752,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 9,
+        "files": 11,
+        "bytes": 48586752
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/app_navigation",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/app_navigation/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 50110464,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 50110464
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/app_preferences",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/app_preferences/build",
+      "directories_before": 9,
+      "files_before": 11,
+      "size_bytes_before": 49528832,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 9,
+        "files": 11,
+        "bytes": 49528832
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/border_caption",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/border_caption/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48218112,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48218112
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/caption_switch",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/caption_switch/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48152576,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48152576
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/color_grid",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/color_grid/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48173056,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48173056
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/counter_ring",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/counter_ring/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48558080,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48558080
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/custom_errors",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/custom_errors/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 49463296,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 49463296
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/custom_widgets",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/custom_widgets/build",
+      "directories_before": 9,
+      "files_before": 11,
+      "size_bytes_before": 92213248,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 9,
+        "files": 11,
+        "bytes": 92213248
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/data_grid",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/data_grid/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48242688,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48242688
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/datetime_popover_pickers",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/datetime_popover_pickers/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48959488,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48959488
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/demo",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/demo/build",
+      "directories_before": 0,
+      "files_before": 0,
+      "size_bytes_before": 0,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 0,
+        "files": 0,
+        "bytes": 0
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/dual_selection",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/dual_selection/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48197632,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48197632
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/ext_buildcontext",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/ext_buildcontext/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48156672,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48156672
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/ext_datetime",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/ext_datetime/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 49000448,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 49000448
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/ext_int",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/ext_int/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48148480,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48148480
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/ext_string",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/ext_string/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48156672,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48156672
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/ext_widget",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/ext_widget/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48197632,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48197632
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/extensions",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/extensions/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 49504256,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 49504256
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/haptic_intensity",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/haptic_intensity/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48160768,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48160768
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/icodeforyou_lints",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/icodeforyou_lints/build",
+      "directories_before": 0,
+      "files_before": 0,
+      "size_bytes_before": 0,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 0,
+        "files": 0,
+        "bytes": 0
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/infinite_scroll_picking",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/infinite_scroll_picking/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48246784,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48246784
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/infinite_scroll_picking_settings",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/infinite_scroll_picking_settings/build",
+      "directories_before": 9,
+      "files_before": 11,
+      "size_bytes_before": 50184192,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 9,
+        "files": 11,
+        "bytes": 50184192
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/launch_splash_screen",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/launch_splash_screen/build",
+      "directories_before": 7,
+      "files_before": 10,
+      "size_bytes_before": 50176000,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 7,
+        "files": 10,
+        "bytes": 50176000
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/my_logger",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/my_logger/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48201728,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48201728
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/neon",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/neon/build",
+      "directories_before": 8,
+      "files_before": 10,
+      "size_bytes_before": 48840704,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 8,
+        "files": 10,
+        "bytes": 48840704
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/ping_pong",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/ping_pong/build",
+      "directories_before": 6,
+      "files_before": 10,
+      "size_bytes_before": 96387072,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 10,
+        "bytes": 96387072
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/place_holder_widget",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/place_holder_widget/build",
+      "directories_before": 8,
+      "files_before": 11,
+      "size_bytes_before": 50360320,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 8,
+        "files": 11,
+        "bytes": 50360320
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/platform_logs",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/platform_logs/build",
+      "directories_before": 0,
+      "files_before": 0,
+      "size_bytes_before": 0,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 0,
+        "files": 0,
+        "bytes": 0
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/platform_tools",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/platform_tools/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48152576,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48152576
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/platform_utils",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/platform_utils/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48209920,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48209920
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/popover_toast",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/popover_toast/build",
+      "directories_before": 7,
+      "files_before": 10,
+      "size_bytes_before": 49831936,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 7,
+        "files": 10,
+        "bytes": 49831936
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/position_popover",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/position_popover/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48205824,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48205824
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/pref_kit",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/pref_kit/build",
+      "directories_before": 6,
+      "files_before": 10,
+      "size_bytes_before": 48504832,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 10,
+        "bytes": 48504832
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/prism_bubble_widget",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/prism_bubble_widget/build",
+      "directories_before": 7,
+      "files_before": 12,
+      "size_bytes_before": 49901568,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 7,
+        "files": 12,
+        "bytes": 49901568
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/random_color_generator",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/random_color_generator/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48156672,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48156672
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/remind_me",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/remind_me/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 53030912,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 53030912
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/sequenced_animations",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/sequenced_animations/build",
+      "directories_before": 7,
+      "files_before": 10,
+      "size_bytes_before": 49852416,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 7,
+        "files": 10,
+        "bytes": 49852416
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/settings_widget",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/settings_widget/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48234496,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48234496
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/sincewhen_drift_framework",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/sincewhen_drift_framework/build",
+      "directories_before": 6,
+      "files_before": 11,
+      "size_bytes_before": 53047296,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 11,
+        "bytes": 53047296
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/sincewhen_models",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/sincewhen_models/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48168960,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48168960
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/sincewhen_screens",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/sincewhen_screens/build",
+      "directories_before": 9,
+      "files_before": 11,
+      "size_bytes_before": 94302208,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 9,
+        "files": 11,
+        "bytes": 94302208
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/sincewhen_widgets",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/sincewhen_widgets/build",
+      "directories_before": 9,
+      "files_before": 12,
+      "size_bytes_before": 96047104,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 9,
+        "files": 12,
+        "bytes": 96047104
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/sliders",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/sliders/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48222208,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48222208
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/spinners",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/spinners/build",
+      "directories_before": 8,
+      "files_before": 13,
+      "size_bytes_before": 49971200,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 8,
+        "files": 13,
+        "bytes": 49971200
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/splash_framework",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/splash_framework/build",
+      "directories_before": 9,
+      "files_before": 11,
+      "size_bytes_before": 92565504,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 9,
+        "files": 11,
+        "bytes": 92565504
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/sqlite_viewer",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/sqlite_viewer/build",
+      "directories_before": 9,
+      "files_before": 13,
+      "size_bytes_before": 51367936,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 9,
+        "files": 13,
+        "bytes": 51367936
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/stacking_widgets",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/stacking_widgets/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48152576,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48152576
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/status_bar_visibility",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/status_bar_visibility/build",
+      "directories_before": 7,
+      "files_before": 10,
+      "size_bytes_before": 49856512,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 7,
+        "files": 10,
+        "bytes": 49856512
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/template_dart",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/template_dart/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 49463296,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 49463296
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/theme_mode_kit",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/theme_mode_kit/build",
+      "directories_before": 7,
+      "files_before": 13,
+      "size_bytes_before": 50544640,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 7,
+        "files": 13,
+        "bytes": 50544640
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/three_d_sphere",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/three_d_sphere/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 48168960,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 48168960
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/packages/time_spans",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/packages/time_spans/build",
+      "directories_before": 6,
+      "files_before": 9,
+      "size_bytes_before": 49463296,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 6,
+        "files": 9,
+        "bytes": 49463296
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/plugins/status_bar_ios/example",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/plugins/status_bar_ios/example/build",
+      "directories_before": 0,
+      "files_before": 0,
+      "size_bytes_before": 0,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 0,
+        "files": 0,
+        "bytes": 0
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/programs/since_when_dev",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/programs/since_when_dev/build",
+      "directories_before": 0,
+      "files_before": 0,
+      "size_bytes_before": 0,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 0,
+        "files": 0,
+        "bytes": 0
+      }
+    },
+    {
+      "path": "icodeforyou_flutter/programs/widgetbook_workspace",
+      "build_path": "/Users/denm4/AppDevelopment/icodeforyou_flutter/programs/widgetbook_workspace/build",
+      "directories_before": 0,
+      "files_before": 0,
+      "size_bytes_before": 0,
+      "directories_after": 0,
+      "files_after": 0,
+      "size_bytes_after": 0,
+      "was_cleaned": true,
+      "monorepo": "melos",
+      "monorepo_root": "icodeforyou_flutter",
+      "recovered": {
+        "directories": 0,
+        "files": 0,
+        "bytes": 0
+      }
+    }
+  ],
+  "totals_before": {
+    "project_count": 58,
+    "directories": 342,
+    "files": 500,
+    "size_bytes": 2729848832
+  },
+  "totals_after": {
+    "project_count": 58,
+    "directories": 0,
+    "files": 0,
+    "size_bytes": 0
+  },
+  "totals_recovered": {
+    "directories": 342,
+    "files": 500,
+    "size_bytes": 2729848832
+  }
+}

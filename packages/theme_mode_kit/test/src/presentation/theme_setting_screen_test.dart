@@ -30,7 +30,9 @@ class _FakeThemeModeStorage implements ThemeModeStorageAbstract {
 /// Pumps the screen under test and locates the parts of it.
 extension _ScreenTester on WidgetTester {
   /// Pumps a [ThemeSettingScreen] below a provider of [cubit], placed above
-  /// the app as the screen's contract requires, and lets the cubit restore.
+  /// the app as the screen's contract requires, then restores the stored
+  /// mode the way the composition root does: by calling
+  /// [ThemeModeCubit.load].
   Future<void> pumpScreen(ThemeModeCubit cubit) async {
     await pumpWidget(
       BlocProvider<ThemeModeCubit>.value(
@@ -38,6 +40,7 @@ extension _ScreenTester on WidgetTester {
         child: const MaterialApp(home: ThemeSettingScreen()),
       ),
     );
+    await cubit.load();
     await pump();
   }
 

@@ -7,7 +7,12 @@ class _AnimatedCheckboxState extends State<AnimatedCheckbox>
   AnimationController? _controller;
   late Animation<double> _animation;
   List<DissolveParticle> _particles = [];
-  bool _isAnimating = false;
+
+  /// Whether the current controller is running.
+  ///
+  /// Derived from the controller rather than tracked in a separate flag, so
+  /// it can never go stale when a running controller is replaced.
+  bool get _isAnimating => _controller?.isAnimating ?? false;
 
   @override
   void initState() {
@@ -69,6 +74,10 @@ class _AnimatedCheckboxState extends State<AnimatedCheckbox>
     }
   }
 
+  /// Replaces the controller and runs the animation from the start.
+  ///
+  /// Disposing a running controller means its completion never fires, so
+  /// an interrupted animation reports nothing; only the replacement does.
   void _initializeAnimation() {
     _controller?.dispose();
     _controller = AnimationController(duration: widget.duration, vsync: this);
@@ -82,8 +91,6 @@ class _AnimatedCheckboxState extends State<AnimatedCheckbox>
   }
 
   void _startAnimation() {
-    if (_isAnimating) return;
-    _isAnimating = true;
     if (!widget.draw) {
       _generateDissolveParticles();
     }
@@ -102,7 +109,6 @@ class _AnimatedCheckboxState extends State<AnimatedCheckbox>
 
   void _handleAnimationStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed) {
-      _isAnimating = false;
       widget.onAnimationComplete(widget.draw);
     }
   }

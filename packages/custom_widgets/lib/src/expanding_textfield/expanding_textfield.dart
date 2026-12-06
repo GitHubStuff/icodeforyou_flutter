@@ -17,6 +17,7 @@ InputDecoration _inputDecoration({
   required BuildContext context,
   required Color border,
   required TextStyle textStyle,
+  String? labelText,
   String? hintText,
 }) => InputDecoration(
   fillColor: Theme.of(context).colorScheme.surface,
@@ -28,7 +29,7 @@ InputDecoration _inputDecoration({
     borderSide: BorderSide(color: border, width: 2),
   ),
   contentPadding: _insets,
-  labelText: 'LabelText',
+  labelText: labelText,
   floatingLabelBehavior: FloatingLabelBehavior.always,
   hintText: hintText,
   hintStyle: textStyle.copyWith(
@@ -43,6 +44,10 @@ InputDecoration _inputDecoration({
 ///
 /// Disables autocorrect, text capitalization, smart punctuation, and
 /// suggestions by default, making it suitable for structured data entry.
+///
+/// The field shows no label and does not take focus on its own. Pass
+/// [labelText] to caption it, and set [autofocus] on the one field of a
+/// route that should receive the keyboard first.
 class ExpandingTextField extends StatelessWidget {
   /// Creates an [ExpandingTextField].
   ///
@@ -56,8 +61,10 @@ class ExpandingTextField extends StatelessWidget {
     this.borderColor,
     TextStyle? textStyle,
     this.keyboardType = TextInputType.multiline,
+    this.labelText,
     this.hintText,
     this.focusNode,
+    this.autofocus = false,
     super.key,
   }) : _textStyle = textStyle ?? _defaultTextStyle,
        assert(
@@ -68,6 +75,12 @@ class ExpandingTextField extends StatelessWidget {
 
   /// Defines the keyboard focus for this widget.
   final FocusNode? focusNode;
+
+  /// Whether this field takes focus when it is first built and nothing else
+  /// in its focus scope holds it.
+  ///
+  /// Defaults to `false`. Enable it on at most one field per route.
+  final bool autofocus;
 
   /// The type of keyboard to use for editing the text.
   final TextInputType keyboardType;
@@ -92,6 +105,12 @@ class ExpandingTextField extends StatelessWidget {
   /// The text style applied to the editable text.
   final TextStyle _textStyle;
 
+  /// Optional caption for the field, shown floating on the top border
+  /// whether or not the field is empty or focused.
+  ///
+  /// No label is shown when this is `null`.
+  final String? labelText;
+
   /// Optional text displayed when the text field is empty.
   final String? hintText;
 
@@ -106,7 +125,7 @@ class ExpandingTextField extends StatelessWidget {
       maxLines: maxLines,
       keyboardType: keyboardType,
       focusNode: focusNode,
-      autofocus: true,
+      autofocus: autofocus,
       textInputAction: TextInputAction.newline,
       textCapitalization: TextCapitalization.none,
       autocorrect: false,
@@ -117,6 +136,7 @@ class ExpandingTextField extends StatelessWidget {
         context: context,
         border: border,
         textStyle: _textStyle,
+        labelText: labelText,
         hintText: hintText,
       ),
     );

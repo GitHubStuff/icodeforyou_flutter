@@ -12,6 +12,8 @@ import 'package:sincewhen_widgets/src/glossary_edits/cubit/glossary_edit_state.d
         GlossaryEditColorRequest,
         GlossaryEditInitial,
         GlossaryEditPopover,
+        GlossaryEditSaveFailure,
+        GlossaryEditSaving,
         GlossaryEditState;
 
 /// Cubit for handling database queries needed when doing CRUD on glossary
@@ -64,13 +66,35 @@ class GlossaryEditCubit extends Cubit<GlossaryEditState> {
     emit(GlossaryEditPopover(usingColor, ts));
   }
 
-  /// When the user completes (or cancels) the edit of GlossaryItem then the
-  /// item is either placed into the database or not, and jumps back to the edit
-  /// state.
+  /// Finishes the edit the user started from [GlossaryEditPopover].
+  ///
+  /// A `null` [glossaryItem] means the user cancelled: nothing is stored and
+  /// the cubit returns to [GlossaryEditInitial].
+  ///
+  /// Otherwise the cubit emits [GlossaryEditSaving] and inserts the item:
+  /// * on success it emits [GlossaryEditInitial];
+  /// * when the repository rejects the item (its tag, description and color
+  ///   must each be unique) it emits [GlossaryEditSaveFailure] carrying the
+  ///   rejected item, so the user can correct it and call this method again.
+  ///
+  /// The returned future never completes with a repository [Exception].
   Future<void> editComplete({GlossaryItem? glossaryItem}) async {
-    if (glossaryItem != null) {
-      await _glossaryRepo.insertItem(glossaryItem);
+    if (glossaryItem == null) {
+      emit(const GlossaryEditInitial());
+      return;
     }
+
+    // Emitted for every attempt, so that a retry which fails with the very
+    // same item still produces a new [GlossaryEditSaveFailure] emission.
+    emit(const GlossaryEditSaving());
+
+    try {
+      await _glossaryRepo.insertItem(glossaryItem);
+    } on Exception {
+      emit(GlossaryEditSaveFailure(glossaryItem));
+      return;
+    }
+
     emit(const GlossaryEditInitial());
   }
 }

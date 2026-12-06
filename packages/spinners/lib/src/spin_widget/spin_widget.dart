@@ -3,6 +3,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+
 import 'constants.dart' show degreesPerTurn;
 import 'spin_controller.dart' show SpinController;
 
@@ -162,6 +163,12 @@ class _SpinWidgetState extends State<SpinWidget>
 
   bool _debugCheckRpmAgainstRefreshRate(double rpm) {
     final refreshRate = View.of(context).display.refreshRate;
+    // A display that does not know its refresh rate reports 0. There is
+    // then nothing to compare against, and dividing by it would make every
+    // speed look as if it exceeded the limits.
+    if (refreshRate <= 0) {
+      return true;
+    }
     final degreesPerFrame =
         rpm.abs() * degreesPerTurn / Duration.secondsPerMinute / refreshRate;
     if (degreesPerFrame > _smoothDegreesPerFrame) {

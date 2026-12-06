@@ -24,7 +24,7 @@ class _TestRangeSequenceWidgetState
     return AnimatedBuilder(
       animation: animation,
       builder: (context, child) => SizedBox(
-        key: const ValueKey('animated_box'),
+        key: _boxKey,
         height: animation.value,
         child: child,
       ),
@@ -37,13 +37,11 @@ class _ExternalControllerHarness extends StatefulWidget {
   const _ExternalControllerHarness({
     required this.ranges,
     required this.onControllerCreated,
-    this.onEnd,
     this.onFinally,
   });
 
   final List<AnimationRange> ranges;
   final ValueChanged<AnimationController> onControllerCreated;
-  final VoidCallback? onEnd;
   final VoidCallback? onFinally;
 
   @override
@@ -81,6 +79,21 @@ class _ExternalControllerHarnessState extends State<_ExternalControllerHarness>
     );
   }
 }
+
+const ValueKey<String> _boxKey = ValueKey('animated_box');
+
+/// The current animation value, as rendered by [_TestRangeSequenceWidget].
+double? _boxHeight(WidgetTester tester) =>
+    tester.widget<SizedBox>(find.byKey(_boxKey)).height;
+
+/// A fresh, non-const list on every call: equal contents, new identity.
+List<AnimationRange> _linearRanges({
+  double end = 100,
+  Duration duration = const Duration(milliseconds: 200),
+  VoidCallback? onEnd,
+}) => [
+  AnimationRange(begin: 0, end: end, duration: duration, onEnd: onEnd),
+];
 
 void main() {
   group('RangeSequenceWidget', () {
@@ -179,7 +192,6 @@ void main() {
       await tester.pumpWidget(
         _ExternalControllerHarness(
           ranges: ranges,
-          onEnd: () => firstEnded = true,
           onFinally: () => finallyCalled = true,
           onControllerCreated: (c) => externalController = c,
         ),
@@ -196,51 +208,216 @@ void main() {
       expect(finallyCalled, isTrue);
     });
 
-    testWidgets(
-      'didUpdateWidget detaches and reattaches on ranges or controller change',
-      (tester) async {
-        final initialRanges = [
-          const AnimationRange(
-            begin: 0.0,
-            end: 50.0,
-            duration: Duration(milliseconds: 100),
-          ),
-        ];
+    testWidgets('asserts when a range duration is not positive', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _TestRangeSequenceWidget(
+          ranges: const [
+            AnimationRange(
+              begin: 0,
+              end: 50,
+              duration: Duration(milliseconds: 100),
+            ),
+            AnimationRange(begin: 50, end: 100, duration: Duration.zero),
+          ],
+          child: const SizedBox(),
+        ),
+      );
 
-        final updatedRanges = [
-          const AnimationRange(
-            begin: 0.0,
-            end: 100.0,
-            duration: Duration(milliseconds: 300),
-          ),
-        ];
+      expect(
+        tester.takeException(),
+        isA<AssertionError>().having(
+          (e) => e.message,
+          'message',
+          contains('ranges[1].duration must be greater than Duration.zero'),
+        ),
+      );
+    });
+
+    group('didUpdateWidget with an internal controller', () {
+      testWidgets('keeps the playback position when rebuilt with an equal '
+          'ranges list', (tester) async {
+        var finallyCalls = 0;
+        Widget build() => _TestRangeSequenceWidget(
+          ranges: _linearRanges(),
+          onFinally: () => finallyCalls++,
+          child: const SizedBox(),
+        );
+
+        await tester.pumpWidget(build());
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(_boxHeight(tester), closeTo(50, 1));
+
+        // A new list with equal contents must not restart playback.
+        await tester.pumpWidget(build());
+        expect(_boxHeight(tester), closeTo(50, 1));
+
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(_boxHeight(tester), 100);
+
+        // The controller reports completion on the tick after it reaches
+        // the end, so one more frame is needed before onFinally fires.
+        await tester.pumpAndSettle();
+        expect(finallyCalls, 1);
+      });
+
+      testWidgets('keeps the playback position and re-times the remainder '
+          'when the ranges change mid-flight', (tester) async {
+        var finallyCalls = 0;
+        Widget build(Duration duration) => _TestRangeSequenceWidget(
+          ranges: _linearRanges(duration: duration),
+          onFinally: () => finallyCalls++,
+          child: const SizedBox(),
+        );
+
+        await tester.pumpWidget(build(const Duration(milliseconds: 200)));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(_boxHeight(tester), closeTo(50, 1));
+
+        // Half way through, double the total: 200 ms now remain.
+        await tester.pumpWidget(build(const Duration(milliseconds: 400)));
+        expect(_boxHeight(tester), closeTo(50, 1));
+
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(_boxHeight(tester), closeTo(75, 1));
+        expect(finallyCalls, 0);
+
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(_boxHeight(tester), 100);
+
+        // The controller reports completion on the tick after it reaches
+        // the end, so one more frame is needed before onFinally fires.
+        await tester.pumpAndSettle();
+        expect(finallyCalls, 1);
+      });
+
+      testWidgets('applies new ranges without replaying once playback has '
+          'finished', (tester) async {
+        var finallyCalls = 0;
+        Widget build(double end) => _TestRangeSequenceWidget(
+          ranges: _linearRanges(end: end),
+          onFinally: () => finallyCalls++,
+          child: const SizedBox(),
+        );
+
+        await tester.pumpWidget(build(100));
+        await tester.pumpAndSettle();
+        expect(_boxHeight(tester), 100);
+        expect(finallyCalls, 1);
+
+        await tester.pumpWidget(build(40));
+        expect(_boxHeight(tester), 40);
+        expect(tester.binding.hasScheduledFrame, isFalse);
+
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(_boxHeight(tester), 40);
+        expect(finallyCalls, 1);
+      });
+    });
+
+    group('didUpdateWidget with an external controller', () {
+      testWidgets('re-times the sequence and leaves the controller alone when '
+          'the ranges change', (tester) async {
+        late AnimationController controller;
+        Widget build(List<AnimationRange> ranges) => _ExternalControllerHarness(
+          ranges: ranges,
+          onControllerCreated: (c) => controller = c,
+        );
+
+        await tester.pumpWidget(build(_linearRanges()));
+        controller.value = 0.5;
+        await tester.pump();
+        expect(_boxHeight(tester), closeTo(50, 1));
 
         await tester.pumpWidget(
-          _TestRangeSequenceWidget(
-            ranges: initialRanges,
-            child: const SizedBox(),
+          build(
+            _linearRanges(
+              end: 200,
+              duration: const Duration(milliseconds: 400),
+            ),
           ),
         );
 
-        // Unchanged widget: branches to false, no re-attach
-        await tester.pumpWidget(
-          _TestRangeSequenceWidget(
-            ranges: initialRanges,
-            child: const SizedBox(),
-          ),
+        expect(_boxHeight(tester), closeTo(100, 1));
+        expect(controller.value, 0.5);
+        expect(controller.duration, const Duration(milliseconds: 200));
+        expect(controller.isAnimating, isFalse);
+      });
+
+      testWidgets('dispatches onEnd from the ranges currently supplied', (
+        tester,
+      ) async {
+        late AnimationController controller;
+        var firstCalls = 0;
+        var secondCalls = 0;
+        Widget build(VoidCallback onEnd) => _ExternalControllerHarness(
+          ranges: _linearRanges(onEnd: onEnd),
+          onControllerCreated: (c) => controller = c,
         );
 
-        // Changed ranges: branches to true, re-attaches new ticker
-        await tester.pumpWidget(
-          _TestRangeSequenceWidget(
-            ranges: updatedRanges,
-            child: const SizedBox(),
-          ),
-        );
+        await tester.pumpWidget(build(() => firstCalls++));
+        await tester.pumpWidget(build(() => secondCalls++));
 
-        await tester.pump(const Duration(milliseconds: 350));
-      },
-    );
+        controller.value = 1;
+        await tester.pump();
+
+        expect(firstCalls, 0);
+        expect(secondCalls, 1);
+      });
+    });
+
+    group('didUpdateWidget when the controller changes', () {
+      testWidgets('moves from an internal controller to an external one and '
+          'back', (tester) async {
+        final external = AnimationController(
+          vsync: const TestVSync(),
+          duration: const Duration(milliseconds: 200),
+        );
+        addTearDown(external.dispose);
+        var finallyCalls = 0;
+        final ranges = _linearRanges();
+        Widget build({AnimationController? controller}) =>
+            _TestRangeSequenceWidget(
+              controller: controller,
+              ranges: ranges,
+              onFinally: () => finallyCalls++,
+              child: const SizedBox(),
+            );
+
+        // Internal: plays on its own.
+        await tester.pumpWidget(build());
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(_boxHeight(tester), closeTo(50, 1));
+
+        // External: follows the supplied controller, which is at rest.
+        await tester.pumpWidget(build(controller: external));
+        expect(_boxHeight(tester), 0);
+
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(_boxHeight(tester), 0);
+        expect(finallyCalls, 0);
+
+        external.value = 1;
+        await tester.pump();
+        expect(_boxHeight(tester), 100);
+        expect(finallyCalls, 1);
+
+        // Internal again: a new controller plays from the start.
+        await tester.pumpWidget(build());
+        expect(_boxHeight(tester), 0);
+
+        await tester.pumpAndSettle();
+        expect(_boxHeight(tester), 100);
+        expect(finallyCalls, 2);
+
+        // The external controller is no longer listened to.
+        external.value = 0;
+        await tester.pump();
+        expect(_boxHeight(tester), 100);
+        expect(finallyCalls, 2);
+      });
+    });
 
     testWidgets(
       'does not trigger onEnd when scrubbed backward or backward playback',

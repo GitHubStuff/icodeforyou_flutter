@@ -54,12 +54,13 @@ readonly HTML_DIR="coverage/all_html"
 
 # Generated sources removed from the merged tracefile before rendering.
 readonly GENERATED_PATTERNS=(
-  '*.g.dart'
-  '*.gr.dart'
-  '*.gen.dart'
-  '*.freezed.dart'
-  '*.mocks.dart'
   '*.config.dart'
+  '*.directories.dart'
+  '*.freezed.dart'
+  '*.g.dart'
+  '*.gen.dart'
+  '*.gr.dart'
+  '*.mocks.dart'
 )
 
 usage() {

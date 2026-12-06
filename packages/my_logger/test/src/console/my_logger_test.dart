@@ -400,5 +400,100 @@ void main() {
       expect(printed, hasLength(1));
       expect(printed.first, contains('Error:'));
     });
+
+    // Regression: the error used to be glued to the message with no
+    // separator, so the output read `...boomError: Exception: oops`.
+    test('write with error puts the error on its own line', () {
+      final printed = <String>[];
+      MyLogger.overrideForTesting(useReleaseOutput: true);
+
+      final returned = runZoned(
+        () => MyLogger.e(
+          'boom',
+          tag: 'test',
+          time: DateTime(2026, 1, 2, 3, 4, 5, 6),
+          error: Exception('oops'),
+          showColor: false,
+          showIcon: false,
+        ),
+        zoneSpecification: ZoneSpecification(
+          print: (_, _, _, line) => printed.add(line),
+        ),
+      );
+
+      const expected = '[test] 03:04:05.006 boom\nError: Exception: oops';
+      expect(printed, [expected]);
+      expect(returned, expected);
+      expect(returned, isNot(contains('boomError:')));
+    });
+
+    test(
+      'write with error and stack trace keeps the error after the trace',
+      () {
+        final printed = <String>[];
+        MyLogger.overrideForTesting(useReleaseOutput: true);
+
+        runZoned(
+          () => MyLogger.e(
+            'boom',
+            tag: 'test',
+            time: DateTime(2026, 1, 2, 3, 4, 5, 6),
+            error: Exception('oops'),
+            stackTrace: StackTrace.fromString('#0 main (file.dart:1:1)'),
+            showColor: false,
+            showIcon: false,
+          ),
+          zoneSpecification: ZoneSpecification(
+            print: (_, _, _, line) => printed.add(line),
+          ),
+        );
+
+        expect(printed, [
+          '[test] 03:04:05.006 boom\n'
+              '[test]  #0 main (file.dart:1:1)\n'
+              'Error: Exception: oops',
+        ]);
+      },
+    );
+
+    test('write without error has no error line', () {
+      final printed = <String>[];
+      MyLogger.overrideForTesting(useReleaseOutput: true);
+
+      runZoned(
+        () => MyLogger.d(
+          'hello',
+          tag: 'test',
+          time: DateTime(2026, 1, 2, 3, 4, 5, 6),
+          showColor: false,
+          showIcon: false,
+        ),
+        zoneSpecification: ZoneSpecification(
+          print: (_, _, _, line) => printed.add(line),
+        ),
+      );
+
+      expect(printed, ['[test] 03:04:05.006 hello']);
+    });
+
+    test('write uses the default tag when none is given', () {
+      final printed = <String>[];
+      MyLogger.overrideForTesting(useReleaseOutput: true);
+
+      runZoned(
+        () => MyLogger.e(
+          'boom',
+          time: DateTime(2026, 1, 2, 3, 4, 5, 6),
+          error: 'oops',
+          showColor: false,
+          showIcon: false,
+        ),
+        zoneSpecification: ZoneSpecification(
+          print: (_, _, _, line) => printed.add(line),
+        ),
+      );
+
+      expect(printed, ['[log] 03:04:05.006 boom\nError: oops']);
+    });
   });
 }

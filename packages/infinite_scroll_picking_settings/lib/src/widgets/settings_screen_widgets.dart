@@ -76,6 +76,38 @@ class _ErrorView extends StatelessWidget {
   }
 }
 
+// ── Failure banner ───────────────────────────────────────────────────────────
+
+/// Says why the last save or clear failed, without replacing the editor.
+class _FailureBanner extends StatelessWidget {
+  const _FailureBanner({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return ColoredBox(
+      color: scheme.errorContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            Icon(Icons.error_outline, color: scheme.onErrorContainer),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                message,
+                style: TextStyle(color: scheme.onErrorContainer),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // ── Generic UI primitives ────────────────────────────────────────────────────
 
 class _SectionHeader extends StatelessWidget {

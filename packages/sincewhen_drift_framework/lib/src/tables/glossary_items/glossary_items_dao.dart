@@ -67,6 +67,9 @@ class GlossaryItemsDao extends DatabaseAccessor<SinceWhenDatabase>
 
   /// Deletes the row matching [GlossaryItem.id]. Returns `true` when a
   /// row was deleted.
+  ///
+  /// Every tag link pointing at the entry is deleted with it
+  /// (`ON DELETE CASCADE`).
   Future<bool> deleteItem(GlossaryItem item) async {
     final rowsDeleted = await (delete(
       glossaryItems,

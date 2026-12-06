@@ -2,7 +2,7 @@
 name: icodeforyou_flutter
 publish_to: none
 description: "Collection of flutter packages"
-version: 9.8.6
+version: 9.8.7
 
 workspace:
   - packages/analog_clock_widget
@@ -10,7 +10,6 @@ workspace:
   - packages/app_navigation
   - packages/app_preferences
   - packages/archetypes
-  - packages/biometric_gate_service
   - packages/border_caption
   - packages/caption_switch
   - packages/color_grid
@@ -18,10 +17,9 @@ workspace:
   - packages/custom_errors
   - packages/custom_widgets
   - packages/data_grid
-  - packages/datetime_pickers
+  - packages/datetime_popover_pickers
   - packages/demo
   - packages/dual_selection
-  - packages/duration_widget
   - packages/ext_buildcontext
   - packages/ext_datetime
   - packages/ext_int

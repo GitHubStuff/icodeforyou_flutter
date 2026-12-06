@@ -7,23 +7,28 @@ import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 
 /// A transient popover presented over a translucent barrier.
 ///
-/// Present it with [show]. The returned future completes with the value
-/// the [child] pops with, or with `null` when [duration] elapses or the
-/// user taps the barrier while [barrierDismissible] is `true`.
+/// Present it with [show], the only way to create one: the popover owns
+/// the route it is shown on, so it cannot be placed in a widget tree
+/// directly. The returned future completes with the value the [child] pops
+/// with, or with `null` when [duration] elapses or the user taps the
+/// barrier while [barrierDismissible] is `true`.
 ///
 /// The [child] is fully interactive: taps on it never dismiss the popover,
 /// only taps on the barrier around it do. When [barrierDismissible] is
 /// `false` the system back button and back gesture are blocked as well, so
 /// nothing but [duration] (or the [child] itself) can dismiss it.
+///
+/// [duration] always ends the popover. If another route covers it when
+/// the deadline passes (a second popover, or a dialog or menu opened by
+/// the [child]), it is removed from underneath and the covering route is
+/// left in place.
 class PopoverToast<T> extends StatefulWidget {
-  /// Creates the popover content; prefer [show] to present it.
-  const PopoverToast({
+  const PopoverToast._({
     required this.child,
-    this.duration = defaultDuration,
-    this.barrierDismissible = true,
-    this.alignment = Alignment.center,
-    this.barrierColor = defaultBarrierColor,
-    super.key,
+    required this.duration,
+    required this.barrierDismissible,
+    required this.alignment,
+    required this.barrierColor,
   });
 
   /// How long the popover stays visible when not dismissed earlier.
@@ -72,7 +77,7 @@ class PopoverToast<T> extends StatefulWidget {
       context: context,
       barrierColor: Colors.transparent,
       transitionDuration: _transitionDuration,
-      pageBuilder: (_, _, _) => PopoverToast<T>(
+      pageBuilder: (_, _, _) => PopoverToast<T>._(
         duration: duration,
         barrierDismissible: barrierDismissible,
         alignment: alignment,
@@ -101,17 +106,30 @@ class _PopoverToastState<T> extends State<PopoverToast<T>> {
     super.dispose();
   }
 
-  /// Pops this popover unless it has already been popped.
+  /// Dismisses this popover unless it has already been dismissed.
   ///
   /// The route stays in the tree for the exit transition after it is
-  /// popped, so a timer or tap landing in that window must not pop again
-  /// or it would take the route underneath with it.
+  /// popped, so a timer or tap landing in that window must do nothing or
+  /// it would take the route underneath with it.
+  ///
+  /// When this popover is the top-most route it is popped, which plays the
+  /// exit transition. When another route covers it, it is removed from
+  /// underneath instead, leaving the covering route untouched. Both paths
+  /// complete the future returned by [PopoverToast.show] with `null`.
   void _dismiss() {
-    final route = ModalRoute.of(context);
-    if (route == null || !route.isCurrent) {
+    // The private constructor guarantees this widget is built by [show],
+    // so it always sits inside a route.
+    final route = ModalRoute.of(context)!;
+    if (!route.isActive) {
       return;
     }
-    Navigator.of(context).pop();
+
+    final navigator = Navigator.of(context);
+    if (route.isCurrent) {
+      navigator.pop();
+    } else {
+      navigator.removeRoute(route);
+    }
   }
 
   @override

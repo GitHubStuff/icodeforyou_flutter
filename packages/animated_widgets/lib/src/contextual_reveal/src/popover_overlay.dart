@@ -7,13 +7,13 @@ class _PopoverOverlay {
     required this._child,
     required this.parentKey,
     required this.opacity,
-    required this.theme,
+    required this._theme,
   });
 
   final GlobalKey parentKey;
   final Animation<double> opacity;
-  final ContextualRevealTheme theme;
 
+  ContextualRevealTheme _theme;
   Widget _child;
   bool _interactive = false;
   VoidCallback? _onDismissRegionTap;
@@ -26,6 +26,21 @@ class _PopoverOverlay {
   set child(Widget value) {
     _child = value;
     _entry?.markNeedsBuild();
+  }
+
+  /// Restyles the popover, including one that is already on screen.
+  ///
+  /// The owner learns about a new theme while the tree is being built,
+  /// when an overlay entry may not be marked dirty, so a visible entry is
+  /// rebuilt right after the current frame.
+  // ignore: avoid_setters_without_getters, ignore: document_ignores
+  set theme(ContextualRevealTheme value) {
+    if (identical(value, _theme)) return;
+    _theme = value;
+    if (_entry == null) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _entry?.markNeedsBuild(),
+    );
   }
 
   void insertNonInteractive(BuildContext context, {VoidCallback? onTap}) {
@@ -71,6 +86,7 @@ class _PopoverOverlay {
       final contentHeight = contentRect?.height ?? 0.0;
       final contentWidth = contentRect?.width ?? 0.0;
 
+      final theme = _theme;
       final spaceAbove = parentRect.top - theme.popoverGap;
       final prefersAbove = spaceAbove >= contentHeight;
 

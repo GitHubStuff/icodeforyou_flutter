@@ -12,7 +12,7 @@ part '_log_formatters.dart';
 part '_default_log_formatter.dart';
 part '_default_log_filter.dart';
 part '_debug_log_output.dart';
-part '_release_log_output.dart';
+part 'release_log_output.dart';
 
 /// A structured, level-based logger with optional Crashlytics integration.
 ///

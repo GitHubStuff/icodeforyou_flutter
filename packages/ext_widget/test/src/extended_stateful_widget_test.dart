@@ -63,6 +63,25 @@ class _RecordingState extends ExtendedStatefulWidget<_RecordingWidget> {
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
+/// Mounts or drops a [_RecordingWidget] on demand, so a test can dispose
+/// the recording state at a moment of its choosing.
+class _Host extends StatefulWidget {
+  const _Host();
+
+  @override
+  State<_Host> createState() => _HostState();
+}
+
+class _HostState extends State<_Host> {
+  bool _showsChild = false;
+
+  void showChild(bool value) => setState(() => _showsChild = value);
+
+  @override
+  Widget build(BuildContext context) =>
+      _showsChild ? const _RecordingWidget() : const SizedBox.shrink();
+}
+
 Future<void> _sendLifecycle(
   WidgetTester tester,
   AppLifecycleState state,
@@ -108,6 +127,38 @@ void main() {
         expect(state.firstLayoutContexts, hasLength(1));
       });
 
+      testWidgets('skips afterFirstLayout when the state is disposed before '
+          'its first frame ends', (tester) async {
+        await tester.pumpWidget(const _Host());
+        final host = tester.state<_HostState>(find.byType(_Host));
+        final binding = tester.binding;
+        late _RecordingState state;
+
+        // Registered before the state exists, so it runs ahead of the
+        // state's own post-frame callback and disposes the state first.
+        binding.addPostFrameCallback((_) {
+          state = tester.state<_RecordingState>(
+            find.byType(_RecordingWidget),
+          );
+          host.showChild(false);
+          binding.buildOwner!
+            ..buildScope(binding.rootElement!)
+            ..finalizeTree();
+        });
+
+        host.showChild(true);
+        await tester.pump();
+
+        expect(state.mounted, isFalse);
+        expect(state.firstLayoutContexts, isEmpty);
+        expect(tester.takeException(), isNull);
+
+        await tester.pump();
+
+        expect(state.firstLayoutContexts, isEmpty);
+        expect(find.byType(_RecordingWidget), findsNothing);
+      });
+
       testWidgets('registers the state as a WidgetsBindingObserver', (
         tester,
       ) async {
@@ -134,20 +185,6 @@ void main() {
         await tester.pump();
 
         expect(state.metricsChanges, 1);
-      });
-
-      testWidgets('schedules a post-frame callback that completes without '
-          'error', (tester) async {
-        await tester.pumpWidget(const _RecordingWidget());
-        final state = tester.state<_RecordingState>(
-          find.byType(_RecordingWidget),
-        );
-
-        state.didChangeMetrics();
-        await tester.pump();
-
-        expect(state.metricsChanges, 1);
-        expect(tester.takeException(), isNull);
       });
     });
 

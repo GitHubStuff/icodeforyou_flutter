@@ -1,5 +1,4 @@
 // packages/analog_clock_widget/lib/src/clock_painter.dart
-// ignore_for_file: lines_longer_than_80_chars
 
 part of 'analog_clock.dart';
 
@@ -43,10 +42,10 @@ class _ClockPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     _initializeDimensions(size);
 
-    // Only draw ticks if clock is large enough to be readable
-    if (_radius >= _ClockConstants.minimumRadius) {
-      _drawTicks(canvas);
-    }
+    // Size is validated once, by the AnalogClock constructor. The canvas
+    // radius here is already inset by the border and padding, so it must
+    // not be compared against the widget-level minimum.
+    _drawTicks(canvas);
 
     // Draw numbers if enabled and style permits
     if (configuration.style.showNumbers) {
@@ -441,7 +440,8 @@ class _ClockPainter extends CustomPainter {
 
   /// Calculates the end position of a hand given its length and angle.
   Offset _calculateHandEndPosition(double length, double angle) {
-    // Subtract rotation offset to convert from 3 o'clock to 12 o'clock reference
+    // Subtract rotation offset to convert from 3 o'clock to 12 o'clock
+    // reference.
     final adjustedAngle = angle - _ClockConstants.twelveOClockRotationOffset;
     return Offset(
       _center.dx + length * cos(adjustedAngle),
@@ -477,10 +477,7 @@ class _ClockPainter extends CustomPainter {
 
   /// Calculates the current angle for the minute hand.
   double _calculateMinuteAngle() {
-    final minuteSweep = _radius < _ClockConstants.minimumRadius
-        ? 0.0
-        : (dateTime.second / _ClockConstants.secondsPerMinute -
-              _ClockConstants.minuteSweepOffset);
+    final minuteSweep = dateTime.second / _ClockConstants.secondsPerMinute;
     return (dateTime.minute + minuteSweep) * _ClockConstants.radiansPerTick;
   }
 

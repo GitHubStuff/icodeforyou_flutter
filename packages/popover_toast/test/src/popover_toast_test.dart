@@ -9,6 +9,9 @@ const _showButton = 'show';
 const _content = 'content';
 const _popButton = 'pop';
 const _popValue = 'done';
+const _coverButton = 'cover';
+const _coverContent = 'cover content';
+const _secondContent = 'second content';
 
 /// Far from the centred content, so a tap here lands on the barrier.
 const _barrierPoint = Offset(10, 10);
@@ -67,6 +70,18 @@ Widget _poppingChild() => Builder(
   builder: (context) => GestureDetector(
     onTap: () => Navigator.of(context).pop(_popValue),
     child: const Text(_popButton),
+  ),
+);
+
+/// A child that pushes an opaque page over the popover when tapped.
+Widget _coveringChild() => Builder(
+  builder: (context) => GestureDetector(
+    onTap: () => Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        pageBuilder: (_, _, _) => const Scaffold(body: Text(_coverContent)),
+      ),
+    ),
+    child: const Text(_coverButton),
   ),
 );
 
@@ -255,6 +270,94 @@ void main() {
         expect(find.byType(PopoverToast<String>), findsNothing);
         expect(find.text(_showButton), findsOneWidget);
         expect(tester.takeException(), isNull);
+      });
+    });
+
+    group('when another route covers it', () {
+      testWidgets('duration removes it from underneath and completes with '
+          'null', (tester) async {
+        const duration = Duration(seconds: 3);
+        var completed = false;
+        Object? value = _popValue;
+
+        final result = await _present<String>(
+          tester,
+          duration: duration,
+          child: _coveringChild(),
+        );
+        unawaited(
+          result.then((v) {
+            completed = true;
+            value = v;
+          }),
+        );
+
+        await tester.tap(find.text(_coverButton));
+        await tester.pumpAndSettle();
+
+        expect(find.text(_coverContent), findsOneWidget);
+        expect(
+          find.byType(PopoverToast<String>, skipOffstage: false),
+          findsOneWidget,
+        );
+        expect(completed, isFalse);
+
+        await tester.pump(duration);
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byType(PopoverToast<String>, skipOffstage: false),
+          findsNothing,
+        );
+        expect(completed, isTrue);
+        expect(value, isNull);
+        expect(find.text(_coverContent), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        _navigator(tester).pop();
+        await tester.pumpAndSettle();
+
+        expect(find.text(_coverContent), findsNothing);
+        expect(find.text(_showButton), findsOneWidget);
+      });
+
+      testWidgets('a non-dismissible popover under a second popover still '
+          'ends at its own duration', (tester) async {
+        const firstDuration = Duration(seconds: 2);
+        const secondDuration = Duration(seconds: 6);
+
+        await _present<void>(
+          tester,
+          duration: firstDuration,
+          barrierDismissible: false,
+          child: const Text(_content),
+        );
+
+        final hostContext = tester.element(find.text(_showButton));
+        unawaited(
+          PopoverToast.show<void>(
+            hostContext,
+            duration: secondDuration,
+            child: const Text(_secondContent),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(PopoverToast<void>), findsNWidgets(2));
+
+        await tester.pump(firstDuration);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(PopoverToast<void>), findsOneWidget);
+        expect(find.text(_content), findsNothing);
+        expect(find.text(_secondContent), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        await tester.pump(secondDuration);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(PopoverToast<void>), findsNothing);
+        expect(find.text(_showButton), findsOneWidget);
       });
     });
 

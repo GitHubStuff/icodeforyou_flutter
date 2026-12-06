@@ -1,12 +1,14 @@
 // packages/infinite_scroll_picking_settings/lib/src/settings/settings_cubit.dart
-// ignore_for_file: public_member_api_docs, always_use_package_imports
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../picker_visual_settings/picker_visual_settings.dart';
-import 'settings_holder.dart';
-import 'settings_repository.dart';
-import 'settings_state/settings_state.dart';
+import 'package:infinite_scroll_picking_settings/infinite_scroll_picking_settings.dart'
+    show
+        PickerVisualSettings,
+        SettingsHolder,
+        SettingsRepository,
+        SettingsState;
+import 'package:infinite_scroll_picking_settings/src/settings/settings_state/settings_state.dart'
+    show SettingsLoaded;
 
 /// Orchestrates the settings screen's edit-preview-save lifecycle, mediating
 /// between in-memory edits, the persistence layer, and the app-wide
@@ -20,15 +22,23 @@ import 'settings_state/settings_state.dart';
 /// State transitions:
 /// * ctor → `loaded(holder.value, clean)`
 /// * `loaded(*)` → [updateSettings] → `loaded(working, dirty)` (preview only)
-/// * `loaded(dirty)` → [save] → `loaded(working, clean)` | `error`
+/// * `loaded(dirty)` → [save] → `loaded(working, clean)`
 ///                              ↳ on success: holder.update(working)
+///                              ↳ on failure: same state + `errorMessage`
 /// * `loaded(*)` → [reset] → `loaded(defaults, dirty)` (preview only)
-/// * `loaded(*)` → [clearPersisted] → `loaded(defaults, clean)` | `error`
+/// * `loaded(*)` → [clearPersisted] → `loaded(defaults, clean)`
 ///                                   ↳ on success: holder.update(defaults)
+///                                   ↳ on failure: same state + `errorMessage`
+///
+/// A failed [save] or [clearPersisted] never discards the working copy:
+/// the cubit stays in `loaded` with its settings and dirty flag intact,
+/// so the user can retry. The next successful action or edit clears the
+/// message.
 ///
 /// The cubit doesn't know whether the [SettingsRepository] is backed by
 /// `app_preferences`, Hive, a file, or a fake — DIP keeps it that way.
 class SettingsCubit extends Cubit<SettingsState> {
+  ///
   SettingsCubit({
     required SettingsHolder holder,
     required this._repository,
@@ -56,8 +66,9 @@ class SettingsCubit extends Cubit<SettingsState> {
 
   /// Persists the current in-memory settings, then propagates them to the
   /// holder so every live picker rebuilds. Repository write happens first;
-  /// on failure the holder is **not** updated and `error` is emitted. No-op
-  /// unless the cubit is in `loaded` state.
+  /// on failure the holder is **not** updated and the working copy stays
+  /// loaded and dirty, with `errorMessage` set. No-op unless the cubit is
+  /// in `loaded` state.
   Future<void> save() async {
     final current = state;
     if (current is! SettingsLoaded) {
@@ -69,7 +80,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       _holder.update(current.settings);
       emit(SettingsState.loaded(settings: current.settings));
     } on Exception catch (e) {
-      emit(SettingsState.error(message: 'Failed to save settings: $e'));
+      _emitFailure('Failed to save settings: $e');
     }
   }
 
@@ -85,8 +96,9 @@ class SettingsCubit extends Cubit<SettingsState> {
   }
 
   /// Clears the persisted settings, resets the holder to defaults, and
-  /// emits `loaded(defaults, clean)`. On failure, emits `error` and the
-  /// holder is left untouched.
+  /// emits `loaded(defaults, clean)`. On failure the holder is left
+  /// untouched and the working copy stays loaded as it was, with
+  /// `errorMessage` set.
   Future<void> clearPersisted() async {
     try {
       await _repository.clear();
@@ -94,7 +106,21 @@ class SettingsCubit extends Cubit<SettingsState> {
       _holder.update(defaults);
       emit(const SettingsState.loaded(settings: defaults));
     } on Exception catch (e) {
-      emit(SettingsState.error(message: 'Failed to clear settings: $e'));
+      _emitFailure('Failed to clear settings: $e');
     }
+  }
+
+  /// Reports a failed repository call without losing the working copy.
+  ///
+  /// Reads the state as it is now, not as it was before the call, so
+  /// edits made while the call was in flight survive as well. Only when
+  /// there are no settings to keep does it fall back to `error`.
+  void _emitFailure(String message) {
+    final current = state;
+    emit(
+      current is SettingsLoaded
+          ? current.copyWith(errorMessage: message)
+          : SettingsState.error(message: message),
+    );
   }
 }

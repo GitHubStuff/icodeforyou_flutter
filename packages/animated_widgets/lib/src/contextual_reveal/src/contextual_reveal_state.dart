@@ -9,8 +9,19 @@ class _ContextualRevealState extends State<ContextualReveal>
   late final AnimationController _controller;
   late final Animation<double> _opacity;
   late final GlobalKey _parentKey;
-  late _PopoverOverlay _popover;
   Timer? _tapTimer;
+
+  /// The one popover this state ever owns.
+  ///
+  /// It is created on first use, in [didChangeDependencies], and restyled
+  /// in place from then on. Replacing it would orphan an overlay entry
+  /// that is on screen, leaving it there for good.
+  late final _PopoverOverlay _popover = _PopoverOverlay(
+    child: widget.tapChild,
+    parentKey: _parentKey,
+    opacity: _opacity,
+    theme: ContextualRevealTheme.of(context),
+  );
 
   @override
   void initState() {
@@ -23,17 +34,12 @@ class _ContextualRevealState extends State<ContextualReveal>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _popover = _PopoverOverlay(
-      child: widget.tapChild,
-      parentKey: _parentKey,
-      opacity: _opacity,
-      theme: ContextualRevealTheme.of(context),
-    );
+    _popover.theme = ContextualRevealTheme.of(context);
   }
 
   @override
   void dispose() {
-    _tapTimer?.cancel();
+    _cancelTapTimer();
     _popover.remove();
     _controller.dispose();
     super.dispose();
@@ -51,9 +57,19 @@ class _ContextualRevealState extends State<ContextualReveal>
     _tapTimer = Timer(theme.showDuration, () => _fadeOut(_popover.remove));
   }
 
+  /// Stops the tap popover's auto-dismiss.
+  ///
+  /// The popover is shared by all gestures, so a gesture that takes it
+  /// over must call this, or the tap's timer would dismiss its content.
+  void _cancelTapTimer() {
+    _tapTimer?.cancel();
+    _tapTimer = null;
+  }
+
   // --- long press / click hold ---
 
   void _onLongPressStart() {
+    _cancelTapTimer();
     _popover
       ..child = widget.longChild
       ..insertNonInteractive(context);
@@ -78,6 +94,7 @@ class _ContextualRevealState extends State<ContextualReveal>
   }
 
   void _showDoublePopover() {
+    _cancelTapTimer();
     _popover
       ..child = _DismissWrapper(
         child: widget.doubleChild,
@@ -160,7 +177,7 @@ class _ContextualRevealState extends State<ContextualReveal>
   }
 
   void _fadeOut(VoidCallback onComplete) {
-    _tapTimer?.cancel();
+    _cancelTapTimer();
     final theme = ContextualRevealTheme.of(context);
     _controller.duration = theme.fadeOutDuration;
     unawaited(_controller.reverse().whenComplete(onComplete));

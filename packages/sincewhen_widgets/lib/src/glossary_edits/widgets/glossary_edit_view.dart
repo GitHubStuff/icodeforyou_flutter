@@ -13,11 +13,17 @@ import 'package:sincewhen_widgets/sincewhen_widgets.dart'
         GlossaryEditCubit,
         GlossaryEditInitial,
         GlossaryEditPopover,
+        GlossaryEditSaveFailure,
+        GlossaryEditSaving,
         GlossaryEditState,
         GlossaryItemCreateDialog;
 
 // Number of colors in the grid
 const int _kDefaultColorCount = 15;
+
+// Shown in the editor when the glossary rejects the item.
+const String _kSaveFailureMessage =
+    'Not saved. The tag, description and color must each be unique.';
 
 /// {@template glossary_edit_view}
 /// Presentational view for editing glossary colors and tags.
@@ -28,12 +34,24 @@ const int _kDefaultColorCount = 15;
 ///   are generated.
 /// * [GlossaryEditColorList]: Displays a [ColorGrid] with the generated
 ///   color palette.
-/// * [GlossaryEditPopover]: Listens for dialog invocation while keeping the
-///   underlying presentation stable.
+/// * [GlossaryEditPopover]: Opens the [GlossaryItemCreateDialog] while
+///   keeping the underlying presentation stable.
+/// * [GlossaryEditSaving]: Keeps the underlying presentation stable while
+///   the item is stored.
+/// * [GlossaryEditSaveFailure]: Reopens the [GlossaryItemCreateDialog] with
+///   the rejected input and an error message, so nothing the user typed is
+///   lost.
 /// {@endtemplate}
 class GlossaryEditView extends StatelessWidget {
   /// {@macro glossary_edit_view}
   const GlossaryEditView({super.key});
+
+  /// Whether [state] belongs to the dialog flow, which is drawn on top of
+  /// whatever the view already shows.
+  static bool _isDialogFlow(GlossaryEditState state) =>
+      state is GlossaryEditPopover ||
+      state is GlossaryEditSaving ||
+      state is GlossaryEditSaveFailure;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +61,9 @@ class GlossaryEditView extends StatelessWidget {
       ),
       body: Center(
         child: BlocConsumer<GlossaryEditCubit, GlossaryEditState>(
-          listenWhen: (previous, current) => current is GlossaryEditPopover,
+          listenWhen: (previous, current) =>
+              current is GlossaryEditPopover ||
+              current is GlossaryEditSaveFailure,
           listener: (context, state) {
             if (state is GlossaryEditPopover) {
               unawaited(
@@ -54,8 +74,18 @@ class GlossaryEditView extends StatelessWidget {
                 ),
               );
             }
+            if (state is GlossaryEditSaveFailure) {
+              unawaited(
+                _handlePopoverRequest(
+                  context,
+                  colorArgb: state.glossaryItem.colorArgb,
+                  timestamp: state.glossaryItem.createdTimestamp,
+                  rejected: state.glossaryItem,
+                ),
+              );
+            }
           },
-          buildWhen: (previous, current) => current is! GlossaryEditPopover,
+          buildWhen: (previous, current) => !_isDialogFlow(current),
           builder: (context, state) {
             return switch (state) {
               //
@@ -79,8 +109,10 @@ class GlossaryEditView extends StatelessWidget {
                     .read<GlossaryEditCubit>()
                     .requestNewId(usingColor: colorValue),
               ),
-              // Fallback if initial state was directly popover
-              GlossaryEditPopover() => const SizedBox.shrink(),
+              // Fallback if the first state was part of the dialog flow
+              GlossaryEditPopover() ||
+              GlossaryEditSaving() ||
+              GlossaryEditSaveFailure() => const SizedBox.shrink(),
             };
           },
         ),
@@ -88,10 +120,15 @@ class GlossaryEditView extends StatelessWidget {
     );
   }
 
+  /// Opens the editor and hands its result to the cubit.
+  ///
+  /// When [rejected] is given, the editor starts with that item's text and
+  /// explains that it was not saved.
   Future<void> _handlePopoverRequest(
     BuildContext context, {
     required int colorArgb,
     required int timestamp,
+    GlossaryItem? rejected,
   }) async {
     final cubit = context.read<GlossaryEditCubit>();
 
@@ -99,6 +136,9 @@ class GlossaryEditView extends StatelessWidget {
       context,
       createdTimestamp: timestamp,
       colorArgb: colorArgb,
+      initialTag: rejected?.tag ?? '',
+      initialDescr: rejected?.descr ?? '',
+      errorText: rejected == null ? null : _kSaveFailureMessage,
     );
 
     await cubit.editComplete(glossaryItem: item);

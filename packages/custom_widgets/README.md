@@ -1,3 +1,5 @@
+<!-- packages/custom_widgets/README.md -->
+
 # custom_widgets
 
 General-purpose Flutter widgets shared across the `icodeforyou_flutter` monorepo. Each widget makes a small set of opinionated decisions — sizing, theming, lifecycle ownership — so app code composes instead of re-deciding.
@@ -76,7 +78,21 @@ DirectionalSliderAndButtons(
 
 ## expanding_textfield
 
-A multiline input that grows with its content from `minLines` (default 4) to `maxLines` (default 10, nullable for unbounded). Defaults to a bold 18pt monospace style, `TextInputType.multiline`, a newline input action, autofocus, and autocorrect off. The outline color follows the theme primary unless `borderColor` overrides it.
+A multiline input that grows with its content from `minLines` (default 4) to `maxLines` (default 10, nullable for unbounded). Defaults to a bold 18pt monospace style, `TextInputType.multiline`, a newline input action, and autocorrect off. The outline color follows the theme primary unless `borderColor` overrides it.
+
+The field shows no label and does not take focus on its own. Pass `labelText` for a caption that floats on the top border, and set `autofocus: true` on the one field of a route that should get the keyboard first.
+
+### Usage
+
+```dart
+ExpandingTextField(
+  controller: _notes, // caller-owned TextEditingController
+  onChanged: (text) => cubit.notesChanged(text),
+  labelText: 'Notes',
+  hintText: 'Anything worth remembering...',
+  autofocus: true,
+)
+```
 
 ## orientation_flex
 

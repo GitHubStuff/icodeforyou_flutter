@@ -25,8 +25,16 @@ import 'package:sequenced_animations/src/core/range_sequence_widget.dart'
 /// ```dart
 /// SequencedGrow(
 ///   ranges: const <AnimationRange>[
-///     AnimationRange(begin: 1.0, end: 1.5, duration: Duration(ms: 300)),
-///     AnimationRange(begin: 1.5, end: 1.0, duration: Duration(ms: 200)),
+///     AnimationRange(
+///       begin: 1.0,
+///       end: 1.5,
+///       duration: Duration(milliseconds: 300),
+///     ),
+///     AnimationRange(
+///       begin: 1.5,
+///       end: 1.0,
+///       duration: Duration(milliseconds: 200),
+///     ),
 ///   ],
 ///   alignment: Alignment.center,
 ///   child: const FlutterLogo(size: 100),

@@ -8,9 +8,11 @@ A customizable, real-time analog clock widget for Flutter.
 - Three clock face styles: Classic, Modern, Minimal
 - Three hand styles: Traditional, Modern (tapered), Sleek
 - Timezone support via UTC offset
-- Theme-aware with full color customization
+- Theme-aware with full color customization; follows theme changes
+  (for example light to dark) while on screen
 - Dependency injection for testing
-- Efficient rendering with configuration caching
+- Efficient rendering: only the clock face rebuilds on each tick, and the
+  painter repaints only when the time or the configuration changes
 
 ## Installation
 
@@ -92,43 +94,43 @@ AnalogClock(
 
 ### AnalogClock
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `radius` | `double` | `30.0` | Clock radius in pixels (min: 30) |
-| `utcMinuteOffset` | `int?` | `null` | UTC offset in minutes |
-| `style` | `ClockStyle` | `ClockStyle.defaultStyle` | Visual configuration |
-| `timeProvider` | `TimeProvider?` | `SystemTimeProvider` | Time source (testing) |
-| `themeProvider` | `ThemeProvider?` | `FlutterThemeProvider` | Theme source (testing) |
+| Parameter         | Type             | Default                   | Description                      |
+| ----------------- | ---------------- | ------------------------- | -------------------------------- |
+| `radius`          | `double`         | `30.0`                    | Clock radius in pixels (min: 30) |
+| `utcMinuteOffset` | `int?`           | `null`                    | UTC offset in minutes            |
+| `style`           | `ClockStyle`     | `ClockStyle.defaultStyle` | Visual configuration             |
+| `timeProvider`    | `TimeProvider?`  | `SystemTimeProvider`      | Time source (testing)            |
+| `themeProvider`   | `ThemeProvider?` | `FlutterThemeProvider`    | Theme source (testing)           |
 
 ### ClockStyle
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `faceColor` | `Color?` | Theme `primaryFixed` | Clock face background |
-| `borderColor` | `Color?` | Theme `secondary` | Border and tick color |
-| `hourHandColor` | `Color?` | Theme `secondary` | Hour hand color |
-| `minuteHandColor` | `Color?` | Hour hand color | Minute hand color |
-| `secondHandColor` | `Color?` | Hour hand color | Second hand color |
-| `showNumbers` | `bool` | `true` | Display hour numbers |
-| `showSecondHand` | `bool` | `true` | Display second hand |
-| `faceStyle` | `ClockFaceStyle` | `classic` | Face style |
-| `handStyle` | `HandStyle` | `traditional` | Hand style |
+| Property          | Type             | Default              | Description           |
+| ----------------- | ---------------- | -------------------- | --------------------- |
+| `faceColor`       | `Color?`         | Theme `primaryFixed` | Clock face background |
+| `borderColor`     | `Color?`         | Theme `secondary`    | Border and tick color |
+| `hourHandColor`   | `Color?`         | Theme `secondary`    | Hour hand color       |
+| `minuteHandColor` | `Color?`         | Hour hand color      | Minute hand color     |
+| `secondHandColor` | `Color?`         | Hour hand color      | Second hand color     |
+| `showNumbers`     | `bool`           | `true`               | Display hour numbers  |
+| `showSecondHand`  | `bool`           | `true`               | Display second hand   |
+| `faceStyle`       | `ClockFaceStyle` | `classic`            | Face style            |
+| `handStyle`       | `HandStyle`      | `traditional`        | Hand style            |
 
 ### ClockFaceStyle
 
-| Value | Description |
-|-------|-------------|
+| Value     | Description                          |
+| --------- | ------------------------------------ |
 | `classic` | 60 tick marks, longer marks at hours |
-| `modern` | 12 hour marks only, rounded caps |
-| `minimal` | Dots at 12, 3, 6, 9 only |
+| `modern`  | 12 hour marks only, rounded caps     |
+| `minimal` | Dots at 12, 3, 6, 9 only             |
 
 ### HandStyle
 
-| Value | Description |
-|-------|-------------|
+| Value         | Description                    |
+| ------------- | ------------------------------ |
 | `traditional` | Simple lines with rounded caps |
-| `modern` | Tapered shape, wider at base |
-| `sleek` | Thin elegant lines |
+| `modern`      | Tapered shape, wider at base   |
+| `sleek`       | Thin elegant lines             |
 
 ## Testing
 

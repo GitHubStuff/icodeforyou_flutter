@@ -17,7 +17,7 @@ import 'package:flutter/material.dart';
 /// * [didChangeAppLifecycleState] — invoked when the app moves between
 ///   foreground, background, inactive, hidden, and detached.
 /// * [didChangeMetrics] — invoked when the window size, orientation, insets,
-///   or padding change.
+///   or padding change. Inherited unchanged from [WidgetsBindingObserver].
 /// * [didChangePlatformBrightness] — invoked when the OS switches between
 ///   light and dark mode.
 /// * [didChangeTextScaleFactor] — invoked when the user changes the system
@@ -85,8 +85,20 @@ abstract class ExtendedStatefulWidget<T extends StatefulWidget> extends State<T>
     final instance = WidgetsBinding.instance;
     reportTextScaleFactor(instance.platformDispatcher.textScaleFactor);
     instance
-      ..addPostFrameCallback((_) => afterFirstLayout(context))
+      ..addPostFrameCallback(_onFirstFrame)
       ..addObserver(this);
+  }
+
+  /// Forwards the first frame to [afterFirstLayout], unless this state was
+  /// disposed before that frame ended.
+  ///
+  /// A state can be created and disposed within a single frame (a lazily
+  /// built list child that is laid out and then discarded, for example).
+  /// Reading [context] on such a state throws, so the check has to happen
+  /// here, before the hook is invoked.
+  void _onFirstFrame(Duration _) {
+    if (!mounted) return;
+    afterFirstLayout(context);
   }
 
   /// Called when the application's lifecycle state changes.
@@ -100,29 +112,6 @@ abstract class ExtendedStatefulWidget<T extends StatefulWidget> extends State<T>
   /// See [AppLifecycleState] for the full set of states and their meanings.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {}
-
-  /// Called when the application's window metrics change — size, device
-  /// pixel ratio, orientation, view insets, or padding.
-  ///
-  /// At the moment this fires, [MediaQuery] has **not** yet rebuilt with the
-  /// new values. This implementation schedules a post-frame callback so that
-  /// any work depending on fresh `MediaQuery` data runs after the framework
-  /// has propagated the change. The scheduled callback is currently a no-op
-  /// placeholder; subclasses that need the updated metrics should override
-  /// this method, call `super.didChangeMetrics()`, and schedule their own
-  /// post-frame callback.
-  ///
-  /// Subclasses overriding this method must call `super.didChangeMetrics()`.
-  @mustCallSuper
-  @override
-  void didChangeMetrics() {
-    super.didChangeMetrics();
-    // Add a post-frame callback to ensure MediaQuery has updated
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      // Now it's safe to read the updated MediaQuery
-      //eg: context.read<MediaQueryCubit>().refresh(context);
-    });
-  }
 
   /// Called when the platform's brightness changes, i.e. the OS switches
   /// between light and dark mode.
@@ -175,9 +164,9 @@ abstract class ExtendedStatefulWidget<T extends StatefulWidget> extends State<T>
   /// Because the frame has already completed, it is safe to call
   /// `Navigator.of(context)`, `ScaffoldMessenger.of(context)`, and similar.
   ///
-  /// Guard against the widget having been unmounted before the callback runs
-  /// (for example, if it was pushed and immediately popped) by checking
-  /// [State.mounted] before touching the tree.
+  /// Never invoked on a state that was disposed before its first frame
+  /// ended, so [context] is always safe to use on entry. Re-check
+  /// [State.mounted] after any `await` inside an override.
   ///
   /// The default implementation does nothing; there is no need to call
   /// `super` from an override.
