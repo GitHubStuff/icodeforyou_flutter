@@ -1,8 +1,9 @@
 // packages/splash_framework/lib/src/splash_screen.dart
-import 'package:custom_widgets/custom_widgets.dart' show SolidScreenColor;
 import 'package:flutter/material.dart' show CircularProgressIndicator;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:solid_screen_color/solid_screen_color.dart'
+    show SolidScreenColor;
 import 'package:splash_framework/src/cubit/splash_cubit.dart' show SplashCubit;
 import 'package:splash_framework/src/cubit/splash_state.dart'
     show SplashComplete, SplashError, SplashState, SplashWaiting;

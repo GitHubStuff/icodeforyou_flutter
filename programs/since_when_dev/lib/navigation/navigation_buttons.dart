@@ -3,7 +3,8 @@
 // <repo-relative path — give it to me and I'll fill this in>
 import 'package:app_navigation/app_navigation.dart'
     show NavButtonProperties, NavSlot;
-import 'package:custom_widgets/custom_widgets.dart' show DefaultWelcomeScreen;
+import 'package:demo/default_home_screen/default_welcome_screen.dart'
+    show DefaultWelcomeScreen;
 import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 import 'package:since_when_dev/example_menu_screen/shared_search_body.dart'

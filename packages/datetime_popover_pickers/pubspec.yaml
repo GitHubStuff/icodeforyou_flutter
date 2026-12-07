@@ -9,7 +9,6 @@ environment:
   sdk: ^3.13.7
 
 dependencies:
-  extensions: ^1.0.4
   flutter:
     sdk: flutter
   gap: ^3.1.0

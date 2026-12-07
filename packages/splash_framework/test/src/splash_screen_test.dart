@@ -2,10 +2,11 @@
 
 import 'dart:async';
 
-import 'package:custom_widgets/custom_widgets.dart' show SolidScreenColor;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:splash_framework/src/splash_screen.dart';
+import 'package:solid_screen_color/solid_screen_color.dart'
+    show SolidScreenColor;
+import 'package:splash_framework/src/splash_screen.dart' show SplashScreen;
 
 void main() {
   group('SplashScreen', () {

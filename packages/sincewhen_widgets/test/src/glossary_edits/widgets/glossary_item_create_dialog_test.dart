@@ -1,10 +1,11 @@
 // packages/sincewhen_widgets/test/src/glossary_edits/widgets/glossary_item_create_dialog_test.dart
 
-import 'package:custom_widgets/custom_widgets.dart'
-    show ExpandingTextField, IceChip;
+import 'package:expanding_textfield/expanding_textfield.dart'
+    show ExpandingTextField;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ice_chip/ice_chip.dart' show IceChip;
 import 'package:sincewhen_models/sincewhen_models.dart' show GlossaryItem;
 import 'package:sincewhen_widgets/sincewhen_widgets.dart'
     show GlossaryItemCreateDialog;

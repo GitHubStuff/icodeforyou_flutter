@@ -1,5 +1,5 @@
 // packages/sincewhen_widgets/lib/src/glossary_edits/cubit/glossary_edit_cubit.dart
-import 'package:extensions/extensions.dart' show ColorExt;
+import 'package:ext_color/ext_color.dart' show ColorExt;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:random_color_generator/random_color_generator.dart'

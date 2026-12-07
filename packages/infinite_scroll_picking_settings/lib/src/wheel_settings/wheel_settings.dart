@@ -1,8 +1,7 @@
 // packages/infinite_scroll_picking_settings/lib/src/wheel_settings/wheel_settings.dart
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:infinite_scroll_picking_settings/src/json/duration_json_converter.dart'
-    show DurationJsonConverter;
+import 'package:json_converts/json_converts.dart' show DurationJsonConverter;
 
 part 'wheel_settings.freezed.dart';
 part 'wheel_settings.g.dart';

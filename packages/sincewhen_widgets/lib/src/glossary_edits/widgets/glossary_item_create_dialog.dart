@@ -1,11 +1,12 @@
 // packages/sincewhen_widgets/lib/src/glossary_edits/widgets/glossary_item_create_dialog.dart
 
-import 'package:custom_widgets/custom_widgets.dart'
-    show ExpandingTextField, IceChip;
+import 'package:expanding_textfield/expanding_textfield.dart'
+    show ExpandingTextField;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart' show Gap;
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:ice_chip/ice_chip.dart' show IceChip;
 import 'package:sincewhen_models/sincewhen_models.dart' show GlossaryItem;
 
 const int _minTagLength = 3;

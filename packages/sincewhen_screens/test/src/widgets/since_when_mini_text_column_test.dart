@@ -1,6 +1,7 @@
 // packages/sincewhen_screens/test/src/widgets/since_when_mini_text_column_test.dart
 
-import 'package:custom_widgets/custom_widgets.dart' show ExpandingTextField;
+import 'package:expanding_textfield/expanding_textfield.dart'
+    show ExpandingTextField;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gap/gap.dart';

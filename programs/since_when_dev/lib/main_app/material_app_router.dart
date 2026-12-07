@@ -2,7 +2,7 @@
 import 'dart:async';
 
 import 'package:app_navigation/app_navigation.dart' show NavigationCubit;
-import 'package:custom_widgets/custom_widgets.dart'
+import 'package:crash_screen/crash_screen.dart'
     show CrashScreen, CrashScreenArgs;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

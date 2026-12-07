@@ -18,7 +18,6 @@ dependencies:
   caption_switch: ^1.0.0
   color_grid: ^1.0.0
   counter_ring: ^1.0.0
-  custom_widgets: ^1.0.0
   data_grid: ^1.0.0
   datetime_popover_pickers: ^1.0.0
   demo: ^1.0.0
@@ -27,7 +26,6 @@ dependencies:
   ext_int: ^1.0.0
   ext_string: ^1.0.0
   ext_widget: ^1.0.0
-  extensions: ^1.0.0
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.2

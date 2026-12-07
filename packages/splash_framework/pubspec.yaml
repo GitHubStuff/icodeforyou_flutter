@@ -10,10 +10,10 @@ environment:
   sdk: ^3.13.7
 
 dependencies:
-  custom_widgets: ^1.0.0
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.2
+  solid_screen_color: ^1.0.0
 
 dev_dependencies:
   bloc_test: ^10.0.0
