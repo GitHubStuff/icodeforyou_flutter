@@ -215,6 +215,7 @@ class PositionPopover<T> extends StatelessWidget {
   /// before the push and never after the `await`.
   Future<void> _open(BuildContext context) async {
     final anchor = _anchorRect(context);
+    if (anchor == null) return;
     hapticIntensity.trigger();
     final result = await Navigator.of(context).push<T>(
       PositionPopoverRoute<T>(
@@ -229,16 +230,21 @@ class PositionPopover<T> extends StatelessWidget {
     onResult?.call(result);
   }
 
-  /// Returns the trigger's rectangle in the overlay's coordinate space.
+  /// Returns the trigger's rectangle in the overlay's coordinate space, or
+  /// `null` if the trigger is unmounted, not yet laid out, or has no
+  /// ancestor [Navigator] overlay.
   ///
   /// [context] must belong to the [_Trigger], so the anchor covers
   /// [parent] alone and not the icons or the surrounding box. Measuring
   /// against the overlay, rather than the global space, keeps the anchor
   /// correct when the navigator itself is inset.
-  Rect _anchorRect(BuildContext context) {
-    final box = context.findRenderObject()! as RenderBox;
-    final overlay =
-        Navigator.of(context).overlay!.context.findRenderObject()! as RenderBox;
+  Rect? _anchorRect(BuildContext context) {
+    if (!context.mounted) return null;
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return null;
+    final overlay = Navigator.maybeOf(context)?.overlay?.context
+        .findRenderObject();
+    if (overlay is! RenderBox) return null;
     final topLeft = box.localToGlobal(Offset.zero, ancestor: overlay);
     return topLeft & box.size;
   }

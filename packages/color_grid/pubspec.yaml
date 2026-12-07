@@ -1,3 +1,4 @@
+# packages/color_grid/pubspec.yaml
 name: color_grid
 description: "Displays a grid of color options for use in the sincewhen_framework"
 version: 1.0.0

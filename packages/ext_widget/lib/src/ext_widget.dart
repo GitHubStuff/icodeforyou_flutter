@@ -31,31 +31,50 @@ const _kMaxOpacity = 1.0;
 extension ExtWidget on Widget {
   /// Makes this widget invisible while keeping its layout space.
   ///
-  /// When [shouldHide] is `true`, wraps the widget in an [Opacity] of `0`;
-  /// the widget still participates in layout and hit-testing is disabled
-  /// by [Opacity] at zero. Returns the widget unchanged otherwise.
+  /// When [shouldHide] is `true` the widget is not painted, receives no
+  /// pointer events and is dropped from the semantics tree, but it still
+  /// participates in layout and occupies the same space.
+  ///
+  /// The receiver is always wrapped in a [Visibility], whichever value
+  /// [shouldHide] has, so the tree keeps the same shape across the toggle
+  /// and the widget's element, state and running animations survive it.
   ///
   /// Use [remove] to also release the space.
-  Widget hide(bool shouldHide) => shouldHide ? withOpacity(_kMinOpacity) : this;
+  Widget hide(bool shouldHide) => Visibility(
+    visible: !shouldHide,
+    maintainSize: true,
+    maintainAnimation: true,
+    maintainState: true,
+    child: this,
+  );
 
   /// Collapses this widget to zero size immediately when [shouldRemove]
   /// is `true`, releasing the space it occupies in the layout.
   ///
-  /// The receiver stays in the tree as the child of a [SizedBox.shrink],
-  /// so its element and state are preserved across the toggle. Returns
-  /// the widget unchanged otherwise.
+  /// While removed the widget is not painted, receives no pointer events,
+  /// is dropped from the semantics tree and has its animations paused.
+  ///
+  /// The receiver is always wrapped in a [Visibility], whichever value
+  /// [shouldRemove] has, so the tree keeps the same shape across the
+  /// toggle and the widget's element and state survive it.
   ///
   /// Use [hide] to keep the space, or [removeAnimated] to animate.
-  Widget remove(bool shouldRemove) =>
-      shouldRemove ? SizedBox.shrink(child: this) : this;
+  Widget remove(bool shouldRemove) => Visibility(
+    visible: !shouldRemove,
+    maintainState: true,
+    child: this,
+  );
 
-  /// The same collapse as [remove], animated over [duration].
+  /// The same collapse as [remove], with the space closing over
+  /// [duration].
   ///
   /// [AnimatedSize] animates its own size to match its child whenever that
   /// child's measured size changes, clipping any overflow for the duration
-  /// of the transition. Swapping the child between the real widget and an
-  /// empty [SizedBox.shrink] therefore animates both the widget and the
-  /// space it uses open and closed. No [TickerProvider] is required.
+  /// of the transition. Removing the widget collapses it to zero size, so
+  /// the space it uses animates open and closed. No [TickerProvider] is
+  /// required.
+  ///
+  /// As with [remove], the widget's element and state survive the toggle.
   ///
   /// Note the content disappears the instant [shouldRemove] flips; only the
   /// gap closes over [duration]. Use [AnimatedCrossFade] if the content
@@ -71,17 +90,24 @@ extension ExtWidget on Widget {
     curve: curve,
     alignment: alignment,
     clipBehavior: clipBehavior,
-    child: shouldRemove ? const SizedBox.shrink() : this,
+    child: remove(shouldRemove),
   );
 
+  /// Scales this widget to fit inside a square box of [side] logical
+  /// pixels.
   ///
+  /// The widget keeps its aspect ratio: it is scaled up or down until it
+  /// is as large as possible while still fitting the box, and is never
+  /// distorted. When it is not square, [alignment] positions it within the
+  /// space left over; it is centred by default.
+  ///
+  /// The result always occupies exactly [side] by [side].
   Widget squareFit({
     required double side,
     AlignmentGeometry alignment = Alignment.center,
   }) => SizedBox.square(
     dimension: side,
     child: FittedBox(
-      fit: BoxFit.fill,
       alignment: alignment,
       child: this,
     ),
@@ -99,14 +125,18 @@ extension ExtWidget on Widget {
   ///
   /// [width] is the stroke width in logical pixels, [radius] the corner
   /// radius (`0` for square corners), and [style] the stroke style.
-  /// The border is painted inside the widget's bounds and does not add
-  /// to its size.
+  ///
+  /// The border is painted in front of the widget, inside its bounds, so
+  /// it stays visible over an opaque child and does not add to the
+  /// widget's size. It covers the outer [width] pixels of the widget; add
+  /// padding first if the content must stay clear of the stroke.
   Widget withBorder(
     Color color, {
     double width = _kDefaultBorderWidth,
     double radius = _kDefaultBorderRadius,
     BorderStyle style = BorderStyle.solid,
   }) => DecoratedBox(
+    position: DecorationPosition.foreground,
     decoration: BoxDecoration(
       border: Border.all(color: color, width: width, style: style),
       borderRadius: BorderRadius.circular(radius),
@@ -116,9 +146,10 @@ extension ExtWidget on Widget {
 
   /// Renders this widget at [opacity], from `0.0` (invisible) to `1.0`.
   ///
-  /// Throws an [ArgumentError] if [opacity] is outside that range.
+  /// Throws an [ArgumentError] if [opacity] is outside that range or is
+  /// not a number.
   Widget withOpacity(double opacity) {
-    if (opacity < _kMinOpacity || opacity > _kMaxOpacity) {
+    if (opacity.isNaN || opacity < _kMinOpacity || opacity > _kMaxOpacity) {
       throw ArgumentError.value(
         opacity,
         'opacity',
@@ -163,8 +194,8 @@ extension ExtWidget on Widget {
 
   /// Adds per-side padding and paints [color] behind the padded area.
   ///
-  /// Unlike [withPadding] followed by [withBackground], the colour fills
-  /// the padding as well as the widget.
+  /// The colour fills the padding as well as the widget, the same result
+  /// as [withPadding] followed by [withBackground].
   Widget withWrap({
     double left = _kNoInset,
     double right = _kNoInset,

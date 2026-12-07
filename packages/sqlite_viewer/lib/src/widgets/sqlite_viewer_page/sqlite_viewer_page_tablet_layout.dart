@@ -83,23 +83,7 @@ class _TabletLayout extends StatelessWidget {
           child: Column(
             children: [
               Expanded(child: _buildMainContent(context, state)),
-              if (showQueryInput) const SqlCommand(),
-              //if (showQueryInput)
-              // SqliteViewerQueryInput(
-              //   onExecute: (sql) {
-              //     unawaited(
-              //       context.read<SqliteViewerCubit>().executeQuery(sql),
-              //     );
-              //   },
-              //   isExecuting: state is QueryExecuting,
-              //   initialQuery: switch (state) {
-              //     QueryResultLoaded(:final query) => query,
-              //     QueryFailed(:final query) => query,
-              //     _ => null,
-              //   },
-              //   maxLines: 3,
-              //   minLines: 2,
-              //),
+              if (showQueryInput) _QueryCommandBar(state: state),
             ],
           ),
         ),

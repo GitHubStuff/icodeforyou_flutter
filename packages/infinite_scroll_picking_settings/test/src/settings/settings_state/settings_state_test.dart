@@ -37,6 +37,46 @@ void main() {
       const loaded = state as SettingsLoaded;
       expect(loaded.settings, const PickerVisualSettings());
       expect(loaded.isDirty, isFalse);
+      expect(loaded.errorMessage, isNull);
+    });
+
+    test('loaded can carry the message of a failed save or clear', () {
+      const failed = SettingsState.loaded(
+        settings: PickerVisualSettings(),
+        isDirty: true,
+        errorMessage: 'disk full',
+      );
+      const loaded = failed as SettingsLoaded;
+
+      expect(loaded.errorMessage, 'disk full');
+      expect(loaded.isDirty, isTrue);
+      expect(
+        failed,
+        isNot(
+          equals(
+            const SettingsState.loaded(
+              settings: PickerVisualSettings(),
+              isDirty: true,
+            ),
+          ),
+        ),
+      );
+    });
+
+    test('copyWith adds a message and keeps settings and isDirty', () {
+      const dirty = SettingsLoaded(
+        settings: PickerVisualSettings(startingIndex: 4),
+        isDirty: true,
+      );
+
+      expect(
+        dirty.copyWith(errorMessage: 'disk full'),
+        const SettingsState.loaded(
+          settings: PickerVisualSettings(startingIndex: 4),
+          isDirty: true,
+          errorMessage: 'disk full',
+        ),
+      );
     });
 
     test('loaded equality covers both settings and isDirty', () {

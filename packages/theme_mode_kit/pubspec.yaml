@@ -10,6 +10,7 @@ environment:
   flutter: ">=3.47.9"
 
 dependencies:
+  custom_errors: ^1.1.0
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.2

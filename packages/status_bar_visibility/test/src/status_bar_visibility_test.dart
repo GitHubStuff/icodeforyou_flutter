@@ -1,5 +1,7 @@
 // packages/status_bar_visibility/test/src/status_bar_visibility_test.dart
 
+import 'dart:async' show Completer;
+
 import 'package:custom_errors/custom_errors.dart'
     show AlreadyInitializedError, NotInitializedError, PluginError;
 import 'package:flutter/services.dart' show PlatformException;
@@ -18,6 +20,10 @@ class _FakeAndroidPlatform extends StatusBarAndroidPlatform {
   /// When non-null, [setVisibility] completes with this error.
   Object? error;
 
+  /// When non-null, [setVisibility] stays pending until this completes,
+  /// which holds a call in flight.
+  Completer<void>? gate;
+
   final List<bool> received = <bool>[];
 
   @override
@@ -25,6 +31,8 @@ class _FakeAndroidPlatform extends StatusBarAndroidPlatform {
     received.add(isHidden);
     final failure = error;
     if (failure != null) return Future<void>.error(failure);
+    final pending = gate;
+    if (pending != null) return pending.future;
     return Future<void>.value();
   }
 }
@@ -97,7 +105,16 @@ void main() {
 
   group('isBarHidden', () {
     test('throws NotInitializedError before initialize', () {
-      expect(sut.isBarHidden, throwsA(isA<NotInitializedError>()));
+      expect(
+        sut.isBarHidden,
+        throwsA(
+          isA<NotInitializedError>().having(
+            (e) => e.message,
+            'message',
+            'StatusBarVisibility',
+          ),
+        ),
+      );
     });
 
     test('returns true after initialize(isHidden: true)', () async {
@@ -176,7 +193,13 @@ void main() {
 
       await expectLater(
         sut.initialize(isHidden: true),
-        throwsA(isA<PluginError>()),
+        throwsA(
+          isA<PluginError>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('StatusBarVisibility'), contains('NO_ACTIVITY')),
+          ),
+        ),
       );
 
       expect(sut.isInitialized(), isFalse);
@@ -207,6 +230,56 @@ void main() {
 
       expect(sut.isInitialized(), isFalse);
     });
+
+    test('throws AlreadyInitializedError while another call is in flight, '
+        'and the first call still completes', () async {
+      OSPlatform.override(to: OSPlatform.android);
+      final gate = Completer<void>();
+      androidPlatform.gate = gate;
+
+      final first = sut.initialize(isHidden: true);
+
+      await expectLater(
+        sut.initialize(isHidden: false),
+        throwsA(isA<AlreadyInitializedError>()),
+      );
+      expect(sut.isInitialized(), isFalse);
+      expect(androidPlatform.received, <bool>[true]);
+
+      gate.complete();
+
+      expect(await first, isTrue);
+      expect(androidPlatform.received, <bool>[true]);
+      expect(sut.isInitialized(), isTrue);
+      expect(sut.isBarHidden(), isTrue);
+    });
+
+    test('can be called again after the plugin threw', () async {
+      OSPlatform.override(to: OSPlatform.android);
+      androidPlatform.error = PlatformException(code: 'NO_ACTIVITY');
+      await expectLater(
+        sut.initialize(isHidden: true),
+        throwsA(isA<PluginError>()),
+      );
+      androidPlatform.error = null;
+
+      final result = await sut.initialize(isHidden: false);
+
+      expect(result, isTrue);
+      expect(sut.isInitialized(), isTrue);
+      expect(sut.isBarHidden(), isFalse);
+    });
+
+    test('can be called again after an unsupported platform', () async {
+      OSPlatform.override(to: OSPlatform.linux);
+      expect(await sut.initialize(isHidden: true), isFalse);
+      OSPlatform.override(to: OSPlatform.android);
+
+      final result = await sut.initialize(isHidden: true);
+
+      expect(result, isTrue);
+      expect(sut.isInitialized(), isTrue);
+    });
   });
 
   group('setStatusBarVisibility', () {
@@ -215,7 +288,13 @@ void main() {
 
       await expectLater(
         sut.setStatusBarVisibility(isHidden: true),
-        throwsA(isA<NotInitializedError>()),
+        throwsA(
+          isA<NotInitializedError>().having(
+            (e) => e.message,
+            'message',
+            'StatusBarVisibility',
+          ),
+        ),
       );
 
       expect(androidPlatform.received, isEmpty);
@@ -255,17 +334,21 @@ void main() {
 
       await expectLater(
         sut.setStatusBarVisibility(isHidden: false),
-        throwsA(isA<PluginError>()),
+        throwsA(
+          isA<PluginError>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('StatusBarVisibility'), contains('NO_ACTIVITY')),
+          ),
+        ),
       );
 
       expect(sut.isInitialized(), isTrue);
       expect(sut.isBarHidden(), isTrue);
     });
 
-    test('returns false and keeps the last value when the platform becomes '
-        'unsupported', () async {
-      // Pins current behavior: the dispatch result overwrites
-      // _isInitialized while _isHidden keeps its previous value.
+    test('returns false, stays initialized and keeps the last value when '
+        'the platform becomes unsupported', () async {
       OSPlatform.override(to: OSPlatform.android);
       await sut.initialize(isHidden: true);
       OSPlatform.override(to: OSPlatform.linux);
@@ -274,7 +357,7 @@ void main() {
 
       expect(result, isFalse);
       expect(androidPlatform.received, <bool>[true]);
-      expect(sut.isInitialized(), isFalse);
+      expect(sut.isInitialized(), isTrue);
       expect(sut.isBarHidden(), isTrue);
     });
   });

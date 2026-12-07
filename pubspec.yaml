@@ -2,39 +2,50 @@
 name: icodeforyou_flutter
 publish_to: none
 description: "Collection of flutter packages"
-version: 9.8.6
+version: 9.8.29
 
 workspace:
   - packages/analog_clock_widget
-  - packages/animated_widgets
+  - packages/anchored
+  - packages/animated_checkbox
   - packages/app_navigation
   - packages/app_preferences
   - packages/archetypes
-  - packages/biometric_gate_service
   - packages/border_caption
+  - packages/boundary_timer
   - packages/caption_switch
   - packages/color_grid
+  - packages/contextual_reveal
   - packages/counter_ring
+  - packages/crash_screen
   - packages/custom_errors
-  - packages/custom_widgets
   - packages/data_grid
-  - packages/datetime_pickers
+  - packages/datetime_delta
+  - packages/datetime_popover_pickers
   - packages/demo
+  - packages/dip_scale
   - packages/dual_selection
-  - packages/duration_widget
+  - packages/expanding_textfield
   - packages/ext_buildcontext
+  - packages/ext_color
   - packages/ext_datetime
+  - packages/ext_duration
   - packages/ext_int
+  - packages/ext_iterable
   - packages/ext_string
   - packages/ext_widget
-  - packages/extensions
+  - packages/extended_stateful_widget
   - packages/haptic_intensity
+  - packages/ice_chip
   - packages/icodeforyou_lints
   - packages/infinite_scroll_picking
   - packages/infinite_scroll_picking_settings
+  - packages/json_converts
   - packages/launch_splash_screen
+  - packages/length_colored_border_field
   - packages/my_logger
   - packages/neon
+  - packages/orientation_flex
   - packages/ping_pong
   - packages/place_holder_widget
   - packages/platform_logs
@@ -52,7 +63,9 @@ workspace:
   - packages/sincewhen_models
   - packages/sincewhen_screens
   - packages/sincewhen_widgets
+  - packages/slide_indexed_stack
   - packages/sliders
+  - packages/solid_screen_color
   - packages/spinners
   - packages/splash_framework
   - packages/sqlite_viewer
@@ -63,6 +76,9 @@ workspace:
   - packages/theme_mode_kit
   - packages/three_d_sphere
   - packages/time_spans
+  - packages/timed_widget
+  - packages/uniform_cluster
+  - packages/uninherited_text
   - plugins/status_bar_android
   - plugins/status_bar_android/example
   - plugins/status_bar_ios

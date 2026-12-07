@@ -1,10 +1,11 @@
 // packages/sincewhen_widgets/test/src/glossary_edits/widgets/glossary_item_create_dialog_test.dart
 
-import 'package:custom_widgets/custom_widgets.dart'
-    show ExpandingTextField, IceChip;
+import 'package:expanding_textfield/expanding_textfield.dart'
+    show ExpandingTextField;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ice_chip/ice_chip.dart' show IceChip;
 import 'package:sincewhen_models/sincewhen_models.dart' show GlossaryItem;
 import 'package:sincewhen_widgets/sincewhen_widgets.dart'
     show GlossaryItemCreateDialog;
@@ -51,7 +52,12 @@ void main() {
 
   /// Pumps a host screen and opens the dialog through
   /// [GlossaryItemCreateDialog.show], recording what it resolves with.
-  Future<void> openDialog(WidgetTester tester) async {
+  Future<void> openDialog(
+    WidgetTester tester, {
+    String initialTag = '',
+    String initialDescr = '',
+    String? errorText,
+  }) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -63,6 +69,9 @@ void main() {
                     context,
                     createdTimestamp: createdTimestamp,
                     colorArgb: colorArgb,
+                    initialTag: initialTag,
+                    initialDescr: initialDescr,
+                    errorText: errorText,
                   );
                   completed = true;
                 },
@@ -123,6 +132,10 @@ void main() {
           );
           expect(dialog.createdTimestamp, createdTimestamp);
           expect(dialog.colorArgb, colorArgb);
+          expect(dialog.initialTag, isEmpty);
+          expect(dialog.initialDescr, isEmpty);
+          expect(dialog.errorText, isNull);
+          expect(tagText(tester), isEmpty);
 
           final chip = tester.widget<IceChip>(chipFinder);
           expect(chip.backgroundColor, const Color(colorArgb));
@@ -141,6 +154,77 @@ void main() {
 
         expect(dialogFinder, findsOneWidget);
         expect(completed, isFalse);
+      });
+    });
+
+    group('a rejected draft', () {
+      const errorText = 'Not saved. That tag is already in use.';
+
+      testWidgets(
+        'starts with the given tag and description, shows the error in '
+        'the error color, and enables Add',
+        (tester) async {
+          await openDialog(
+            tester,
+            initialTag: 'WORK',
+            initialDescr: 'Work related items',
+            errorText: errorText,
+          );
+
+          expect(tagText(tester), 'WORK');
+          expect(
+            find.descendant(of: chipFinder, matching: find.text('WORK')),
+            findsOneWidget,
+          );
+          expect(
+            find.descendant(
+              of: descrFieldFinder,
+              matching: find.text('Work related items'),
+            ),
+            findsOneWidget,
+          );
+
+          final error = tester.widget<Text>(find.text(errorText));
+          final theme = Theme.of(tester.element(dialogFinder));
+          expect(error.style?.color, theme.colorScheme.error);
+
+          expect(addEnabled(tester), isTrue);
+        },
+      );
+
+      testWidgets(
+        'returns the corrected item when the tag is changed and Add is '
+        'pressed',
+        (tester) async {
+          await openDialog(
+            tester,
+            initialTag: 'WORK',
+            initialDescr: 'Work related items',
+            errorText: errorText,
+          );
+
+          await enterTag(tester, 'office');
+          await tapButton(tester, addFinder);
+
+          expect(dialogFinder, findsNothing);
+          expect(
+            result,
+            const GlossaryItem(
+              id: 0,
+              createdTimestamp: createdTimestamp,
+              tag: 'OFFICE',
+              colorArgb: colorArgb,
+              descr: 'Work related items',
+            ),
+          );
+        },
+      );
+
+      testWidgets('shows no error text when none is given', (tester) async {
+        await openDialog(tester, initialTag: 'WORK');
+
+        expect(tagText(tester), 'WORK');
+        expect(find.text(errorText), findsNothing);
       });
     });
 

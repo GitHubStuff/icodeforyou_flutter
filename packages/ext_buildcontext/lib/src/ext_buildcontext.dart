@@ -1,6 +1,5 @@
 // packages/ext_buildcontext/lib/src/ext_buildcontext.dart
 
-import 'package:ext_buildcontext/ext_buildcontext.dart' show WindowSizeCategory;
 import 'package:flutter/widgets.dart';
 
 /// Convenience accessors on [BuildContext] for keyboard state, render-box
@@ -31,16 +30,5 @@ extension ExtBuildContext on BuildContext {
   Offset? widgetGlobalOffset() {
     final box = findRenderObject();
     return box is RenderBox ? box.localToGlobal(Offset.zero) : null;
-  }
-
-  /// The [WindowSizeCategory] for the current layout width.
-  ///
-  /// Resolution selects the first category whose
-  /// [WindowSizeCategory.upperBound]  strictly exceeds the available width;
-  /// the widest category uses [double.infinity], so every width resolves
-  /// to exactly one category.
-  WindowSizeCategory get windowSizeCategory {
-    final width = MediaQuery.sizeOf(this).width;
-    return WindowSizeCategory.values.firstWhere((c) => width < c.upperBound);
   }
 }

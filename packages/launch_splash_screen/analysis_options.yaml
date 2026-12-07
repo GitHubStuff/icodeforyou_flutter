@@ -1,4 +1,4 @@
-# packages/launch_splash_screen}}/analysis_options.yaml
+# packages/launch_splash_screen/analysis_options.yaml
 include: package:icodeforyou_lints/analysis_options.yaml
 analyzer:
   errors:

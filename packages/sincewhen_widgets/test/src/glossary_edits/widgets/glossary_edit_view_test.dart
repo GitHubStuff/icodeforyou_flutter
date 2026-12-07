@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:sincewhen_models/sincewhen_models.dart' show GlossaryItem;
 import 'package:sincewhen_widgets/sincewhen_widgets.dart'
     show
         GlossaryEditColorList,
@@ -15,6 +16,8 @@ import 'package:sincewhen_widgets/sincewhen_widgets.dart'
         GlossaryEditCubit,
         GlossaryEditInitial,
         GlossaryEditPopover,
+        GlossaryEditSaveFailure,
+        GlossaryEditSaving,
         GlossaryEditState,
         GlossaryEditView,
         GlossaryItemCreateDialog;
@@ -25,6 +28,15 @@ class _MockGlossaryEditCubit extends MockCubit<GlossaryEditState>
 void main() {
   const colorArgb = 0xFF112233;
   const timestamp = 1700000000000000;
+  const saveFailureMessage =
+      'Not saved. The tag, description and color must each be unique.';
+  const rejectedItem = GlossaryItem(
+    id: 0,
+    createdTimestamp: timestamp,
+    tag: 'WORK',
+    colorArgb: colorArgb,
+    descr: 'Work related items',
+  );
 
   late GlossaryEditCubit mockCubit;
 
@@ -210,6 +222,193 @@ void main() {
           ),
         ).captured;
         expect(captured.single, isNull);
+      },
+    );
+
+    testWidgets(
+      'opens the editor empty and without an error message for '
+      'GlossaryEditPopover',
+      (tester) async {
+        final controller = StreamController<GlossaryEditState>();
+        addTearDown(controller.close);
+
+        whenListen(
+          mockCubit,
+          controller.stream,
+          initialState: const GlossaryEditInitial(),
+        );
+
+        await tester.pumpWidget(buildSubject());
+
+        controller.add(const GlossaryEditPopover(colorArgb, timestamp));
+        await tester.pumpAndSettle();
+
+        final dialog = tester.widget<GlossaryItemCreateDialog>(
+          find.byType(GlossaryItemCreateDialog),
+        );
+        expect(dialog.initialTag, isEmpty);
+        expect(dialog.initialDescr, isEmpty);
+        expect(dialog.errorText, isNull);
+        expect(find.text(saveFailureMessage), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'keeps the current presentation and opens no dialog when '
+      'GlossaryEditSaving is emitted',
+      (tester) async {
+        final controller = StreamController<GlossaryEditState>();
+        addTearDown(controller.close);
+
+        whenListen(
+          mockCubit,
+          controller.stream,
+          initialState: const GlossaryEditInitial(),
+        );
+
+        await tester.pumpWidget(buildSubject());
+
+        controller.add(const GlossaryEditSaving());
+        await tester.pumpAndSettle();
+
+        expect(
+          find.widgetWithText(ElevatedButton, 'Load Color Grid'),
+          findsOneWidget,
+        );
+        expect(find.byType(GlossaryItemCreateDialog), findsNothing);
+      },
+    );
+
+    // Regression: a rejected insert used to vanish without a trace. The view
+    // must hand the user's input back together with the reason.
+    testWidgets(
+      'reopens the editor with the rejected input and an error message '
+      'when GlossaryEditSaveFailure is emitted, keeps the underlying view, '
+      'and resubmits on Add',
+      (tester) async {
+        final controller = StreamController<GlossaryEditState>();
+        addTearDown(controller.close);
+
+        whenListen(
+          mockCubit,
+          controller.stream,
+          initialState: const GlossaryEditInitial(),
+        );
+        when(
+          () => mockCubit.editComplete(
+            glossaryItem: any(named: 'glossaryItem'),
+          ),
+        ).thenAnswer((_) async {});
+
+        await tester.pumpWidget(buildSubject());
+
+        controller.add(const GlossaryEditSaveFailure(rejectedItem));
+        await tester.pumpAndSettle();
+
+        final dialogFinder = find.byType(GlossaryItemCreateDialog);
+        expect(dialogFinder, findsOneWidget);
+
+        final dialog = tester.widget<GlossaryItemCreateDialog>(dialogFinder);
+        expect(dialog.colorArgb, colorArgb);
+        expect(dialog.createdTimestamp, timestamp);
+        expect(dialog.initialTag, 'WORK');
+        expect(dialog.initialDescr, 'Work related items');
+        expect(dialog.errorText, saveFailureMessage);
+
+        // The user sees what they typed and why it was not saved.
+        expect(find.text(saveFailureMessage), findsOneWidget);
+        expect(find.text('Work related items'), findsOneWidget);
+
+        // buildWhen blocked the rebuild, so the initial view is still there.
+        expect(
+          find.widgetWithText(ElevatedButton, 'Load Color Grid'),
+          findsOneWidget,
+        );
+
+        final addFinder = find.widgetWithText(FilledButton, 'Add');
+        await tester.ensureVisible(addFinder);
+        await tester.pumpAndSettle();
+        await tester.tap(addFinder);
+        await tester.pumpAndSettle();
+
+        expect(dialogFinder, findsNothing);
+
+        final captured = verify(
+          () => mockCubit.editComplete(
+            glossaryItem: captureAny(named: 'glossaryItem'),
+          ),
+        ).captured;
+        expect(captured.single, rejectedItem);
+      },
+    );
+
+    testWidgets(
+      'calls editComplete with null when the reopened editor is cancelled',
+      (tester) async {
+        final controller = StreamController<GlossaryEditState>();
+        addTearDown(controller.close);
+
+        whenListen(
+          mockCubit,
+          controller.stream,
+          initialState: const GlossaryEditInitial(),
+        );
+        when(
+          () => mockCubit.editComplete(
+            glossaryItem: any(named: 'glossaryItem'),
+          ),
+        ).thenAnswer((_) async {});
+
+        await tester.pumpWidget(buildSubject());
+
+        controller.add(const GlossaryEditSaveFailure(rejectedItem));
+        await tester.pumpAndSettle();
+
+        final cancelFinder = find.widgetWithText(OutlinedButton, 'Cancel');
+        await tester.ensureVisible(cancelFinder);
+        await tester.tap(cancelFinder);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(GlossaryItemCreateDialog), findsNothing);
+
+        final captured = verify(
+          () => mockCubit.editComplete(
+            glossaryItem: captureAny(named: 'glossaryItem'),
+          ),
+        ).captured;
+        expect(captured.single, isNull);
+      },
+    );
+
+    testWidgets(
+      'renders an empty fallback and shows no dialog when the initial '
+      'state is GlossaryEditSaving',
+      (tester) async {
+        when(() => mockCubit.state).thenReturn(const GlossaryEditSaving());
+
+        await tester.pumpWidget(buildSubject());
+
+        expect(find.byType(ElevatedButton), findsNothing);
+        expect(find.byType(CircularProgressIndicator), findsNothing);
+        expect(find.byType(ColorGrid), findsNothing);
+        expect(find.byType(GlossaryItemCreateDialog), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'renders an empty fallback and shows no dialog when the initial '
+      'state is GlossaryEditSaveFailure',
+      (tester) async {
+        when(
+          () => mockCubit.state,
+        ).thenReturn(const GlossaryEditSaveFailure(rejectedItem));
+
+        await tester.pumpWidget(buildSubject());
+
+        expect(find.byType(ElevatedButton), findsNothing);
+        expect(find.byType(CircularProgressIndicator), findsNothing);
+        expect(find.byType(ColorGrid), findsNothing);
+        expect(find.byType(GlossaryItemCreateDialog), findsNothing);
       },
     );
   });

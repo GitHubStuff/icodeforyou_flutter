@@ -55,7 +55,7 @@ void main() {
         final storage = AsyncStorage();
 
         expect(
-          () => storage.initialize(),
+          storage.initialize,
           throwsA(isA<AlreadyInitializedError>()),
         );
       });

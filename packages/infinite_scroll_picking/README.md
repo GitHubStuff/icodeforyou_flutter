@@ -248,22 +248,22 @@ state.
 
 | Property         | Type                                       | Notes                                              |
 | ---------------- | ------------------------------------------ | -------------------------------------------------- |
-| `config`         | `InfiniteScrollPickerConfig<T, K>`         | Items, starting index, picker id, framing.        |
+| `config`         | `InfiniteScrollPickerConfig<T, K>`         | Items, starting index, picker id, framing.         |
 | `label`          | `Widget`                                   | Shown to the left of the wheel — typically `Text`. |
 | `itemBuilder`    | `Widget Function(T item, bool isSelected)` | Builds each slot. `isSelected` is true for center. |
-| `onItemSelected` | `void Function(K pickerId, T item)`        | Fires when the centered item changes (debounced). |
-| `controller`     | `InfiniteScrollPickerController?`          | Optional — picker creates one if null.            |
+| `onItemSelected` | `void Function(K pickerId, T item)`        | Fires when the centered item changes (debounced).  |
+| `controller`     | `InfiniteScrollPickerController?`          | Optional — picker creates one if null.             |
 
 ### `InfiniteScrollPickerController`
 
-| Member                             | Returns         | Notes                                                                     |
-| ---------------------------------- | --------------- | ------------------------------------------------------------------------- |
-| `currentIndex`                     | `int?`          | Real index in `[0, items.length)`, or `null` if not attached.             |
-| `jumpToIndex(int)`                 | `void`          | Snaps to the index. Wraps via modulo.                                     |
-| `animateToIndex(int, {duration, curve})` | `Future<void>` | Animates via the shortest wrap-around path.                            |
-| `reset({duration, curve})`         | `Future<void>`  | Returns to the config's `startingIndex`. `duration: null` snaps.          |
-| `addListener(VoidCallback)`        | `void`          | (Inherited from `ChangeNotifier`.) Fires on each committed selection.    |
-| `dispose()`                        | `void`          | Caller-owned lifecycle when an external controller is supplied.           |
+| Member                                   | Returns        | Notes                                                                 |
+| ---------------------------------------- | -------------- | --------------------------------------------------------------------- |
+| `currentIndex`                           | `int?`         | Real index in `[0, items.length)`, or `null` if not attached.         |
+| `jumpToIndex(int)`                       | `void`         | Snaps to the index. Wraps via modulo.                                 |
+| `animateToIndex(int, {duration, curve})` | `Future<void>` | Animates via the shortest wrap-around path.                           |
+| `reset({duration, curve})`               | `Future<void>` | Returns to the config's `startingIndex`. `duration: null` snaps.      |
+| `addListener(VoidCallback)`              | `void`         | (Inherited from `ChangeNotifier`.) Fires on each committed selection. |
+| `dispose()`                              | `void`         | Caller-owned lifecycle when an external controller is supplied.       |
 
 ## Behavior notes
 
@@ -273,8 +273,10 @@ state.
 - **`startingIndex` must be in range.** `0 <= startingIndex < items.length`.
 - **Updating the config.** When the picker rebuilds with new
   `config.items` (different content or length) or a new `startingIndex`, the
-  underlying scroll controller is rebuilt and the selection resets. Identity
-  and `==` fast-paths skip the rebuild when nothing actually changed.
+  wheel is rebuilt around a new scroll controller: it snaps to `startingIndex`
+  and the selection resets to match. `onItemSelected` is not called for this
+  reset. Identity and `==` fast-paths skip the rebuild when nothing actually
+  changed.
 - **`mounted` guard.** A debounced selection that fires after the picker is
   unmounted is dropped silently — the controller's `notifyListeners` is also
   skipped in that case.

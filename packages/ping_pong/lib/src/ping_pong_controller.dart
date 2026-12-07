@@ -64,6 +64,9 @@ class PingPongController extends ChangeNotifier {
   bool get isConfigured => _config != null;
 
   /// Whether every ball in the list is currently on screen.
+  ///
+  /// `true` for an empty list, which has no ball left to spawn. `false`
+  /// until the arena has been laid out for the first time.
   bool get allSpawned => _config != null && _queue.isEmpty;
 
   /// How many balls are currently on screen.
@@ -80,6 +83,9 @@ class PingPongController extends ChangeNotifier {
   ///
   /// Spawning starts over from the first spec on the next [advance]
   /// if the controller is running. The running state is unchanged.
+  ///
+  /// A configuration with no specs is valid: it leaves the arena empty,
+  /// and [advance] then spawns, evicts and reports nothing.
   ///
   /// Throws a [BallTooLargeError] if any ball could never fit inside
   /// the arena; the previous configuration, if any, is kept.

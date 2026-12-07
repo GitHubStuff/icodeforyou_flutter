@@ -6,6 +6,51 @@ import 'package:ext_datetime/ext_datetime.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+/// Length in microseconds of every fixed-length [DateTimeUnit].
+const _fixedUnitMicroseconds = <DateTimeUnit, int>{
+  DateTimeUnit.hour: Duration.microsecondsPerHour,
+  DateTimeUnit.minute: Duration.microsecondsPerMinute,
+  DateTimeUnit.second: Duration.microsecondsPerSecond,
+  DateTimeUnit.msec: Duration.microsecondsPerMillisecond,
+  DateTimeUnit.usec: 1,
+};
+
+/// How far into the repeated wall-clock span the probe instants sit.
+const _intoRepeat = Duration(
+  minutes: 10,
+  seconds: 20,
+  milliseconds: 300,
+  microseconds: 400,
+);
+
+/// Two local instants from the 2026 daylight-saving fall-back of the zone the
+/// tests run in: `first` lies in the first pass through the repeated
+/// wall-clock span, `second` in the second pass. Both show identical clock
+/// fields, yet they are different instants.
+///
+/// Returns `null` when the local zone has no fall-back in 2026 (UTC, for
+/// instance), in which case the daylight-saving tests skip themselves.
+({DateTime first, DateTime second})? _repeatedHourInstants() {
+  // Every real UTC offset is a multiple of 15 minutes and transitions happen
+  // on whole local hours, so stepping by 15 minutes lands exactly on one.
+  const step = Duration(minutes: 15);
+  const stepsPerYear = 366 * 24 * 4;
+
+  var earlier = DateTime.utc(2026).toLocal();
+  for (var i = 0; i < stepsPerYear; i++) {
+    final later = earlier.add(step);
+    final shift = earlier.timeZoneOffset - later.timeZoneOffset;
+    if (shift > Duration.zero) {
+      return (
+        first: later.subtract(shift).add(_intoRepeat),
+        second: later.add(_intoRepeat),
+      );
+    }
+    earlier = later;
+  }
+  return null;
+}
+
 void main() {
   group('ExtDateTime', () {
     setUp(ExtDateTime.reset);
@@ -508,6 +553,78 @@ void main() {
           }
         }
       });
+
+      test('hour and finer depend only on the clock fields', () {
+        // The same fields in UTC and in the local zone are different
+        // instants, but each is equally far from its own boundary.
+        final local = DateTime(2026, 1, 15, 10, 30, 45, 123, 456);
+        for (final unit in _fixedUnitMicroseconds.keys) {
+          expect(local.next(unit), dt.next(unit), reason: 'next($unit)');
+        }
+      });
+
+      test('hour and finer never exceed one unit', () {
+        final instants = [
+          dt,
+          DateTime.utc(2026),
+          DateTime.utc(2026, 12, 31, 23, 59, 59, 999, 999),
+          DateTime(2026, 1, 15, 10, 30, 45, 123, 456),
+        ];
+        for (final instant in instants) {
+          for (final MapEntry(key: unit, value: length)
+              in _fixedUnitMicroseconds.entries) {
+            expect(
+              instant.next(unit),
+              inInclusiveRange(1, length),
+              reason: '$instant next($unit)',
+            );
+          }
+        }
+      });
+
+      test(
+        'both passes through a daylight-saving repeated hour count forward',
+        () {
+          final repeated = _repeatedHourInstants();
+          if (repeated == null) {
+            markTestSkipped('The local zone has no fall-back in 2026.');
+            return;
+          }
+          final (:first, :second) = repeated;
+
+          // Guard the fixture: identical clock fields, different instants.
+          expect(first.isUtc, isFalse);
+          expect(second.isUtc, isFalse);
+          expect(second.isAfter(first), isTrue);
+          expect(second.hour, first.hour);
+          expect(second.minute, first.minute);
+          expect(second.second, first.second);
+          expect(second.millisecond, first.millisecond);
+          expect(second.microsecond, first.microsecond);
+
+          for (final instant in [first, second]) {
+            final reason = 'offset ${instant.timeZoneOffset}';
+
+            // Zone-independent: these depend only on [_intoRepeat].
+            expect(instant.next(DateTimeUnit.usec), 1, reason: reason);
+            expect(instant.next(DateTimeUnit.msec), 600, reason: reason);
+            expect(instant.next(DateTimeUnit.second), 699600, reason: reason);
+            expect(
+              instant.next(DateTimeUnit.minute),
+              39699600,
+              reason: reason,
+            );
+
+            // The hour figure depends on the zone's shift, so only its range
+            // is pinned: positive, and never longer than one hour.
+            expect(
+              instant.next(DateTimeUnit.hour),
+              inInclusiveRange(1, Duration.microsecondsPerHour),
+              reason: reason,
+            );
+          }
+        },
+      );
     });
 
     group('repeatEvery', () {
@@ -830,6 +947,85 @@ void main() {
           DateTime.utc(2026),
         );
       });
+
+      test('usec returns the receiver itself', () {
+        expect(utc.truncate(atDateTimeUnit: DateTimeUnit.usec), same(utc));
+      });
+
+      test('local truncation at minute and finer matches the constructor', () {
+        final local = DateTime(2026, 7, 19, 13, 47, 58, 321, 654);
+        expect(
+          local.truncate(atDateTimeUnit: DateTimeUnit.minute),
+          DateTime(2026, 7, 19, 13, 47),
+        );
+        expect(
+          local.truncate(atDateTimeUnit: DateTimeUnit.second),
+          DateTime(2026, 7, 19, 13, 47, 58),
+        );
+        expect(
+          local.truncate(atDateTimeUnit: DateTimeUnit.msec),
+          DateTime(2026, 7, 19, 13, 47, 58, 321),
+        );
+      });
+
+      test('hour and finer step back by less than one unit', () {
+        final instants = [
+          utc,
+          DateTime.utc(2026, 12, 31, 23, 59, 59, 999, 999),
+          DateTime(2026, 7, 19, 13, 47, 58, 321, 654),
+        ];
+        for (final instant in instants) {
+          for (final MapEntry(key: unit, value: length)
+              in _fixedUnitMicroseconds.entries) {
+            final truncated = instant.truncate(atDateTimeUnit: unit);
+            expect(
+              instant.difference(truncated).inMicroseconds,
+              inInclusiveRange(0, length - 1),
+              reason: '$instant truncate($unit)',
+            );
+          }
+        }
+      });
+
+      test(
+        'both passes through a daylight-saving repeated hour stay in place',
+        () {
+          final repeated = _repeatedHourInstants();
+          if (repeated == null) {
+            markTestSkipped('The local zone has no fall-back in 2026.');
+            return;
+          }
+
+          for (final instant in [repeated.first, repeated.second]) {
+            final reason = 'offset ${instant.timeZoneOffset}';
+            int steppedBack(DateTimeUnit unit) => instant
+                .difference(instant.truncate(atDateTimeUnit: unit))
+                .inMicroseconds;
+
+            // Zone-independent: these depend only on [_intoRepeat].
+            expect(steppedBack(DateTimeUnit.usec), 0, reason: reason);
+            expect(steppedBack(DateTimeUnit.msec), 400, reason: reason);
+            expect(steppedBack(DateTimeUnit.second), 300400, reason: reason);
+            expect(steppedBack(DateTimeUnit.minute), 20300400, reason: reason);
+
+            // The hour figure depends on the zone's shift, so only its range
+            // is pinned: never forward, and by less than one hour.
+            expect(
+              steppedBack(DateTimeUnit.hour),
+              inInclusiveRange(0, Duration.microsecondsPerHour - 1),
+              reason: reason,
+            );
+
+            for (final unit in _fixedUnitMicroseconds.keys) {
+              expect(
+                instant.truncate(atDateTimeUnit: unit).isUtc,
+                isFalse,
+                reason: '$reason truncate($unit)',
+              );
+            }
+          }
+        },
+      );
     });
   });
 }

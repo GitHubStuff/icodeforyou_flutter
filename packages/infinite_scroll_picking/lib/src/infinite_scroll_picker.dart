@@ -101,9 +101,11 @@ class _InfiniteScrollPickerState<T, K> extends State<InfiniteScrollPicker<T, K>>
       _attachController(widget.controller);
     }
 
-    // If the items list or starting index changed, rebuild the wheel's
-    // controller and reset the selection. Comparing by identity first is
-    // a cheap fast-path for the common case where nothing changed.
+    // If the items list or starting index changed, replace the wheel's
+    // scroll controller and reset the selection. The wheel is keyed on the
+    // controller (see build), so it is rebuilt around the new one and
+    // starts at the new initial item. Comparing by identity first is a
+    // cheap fast-path for the common case where nothing changed.
     final itemsChanged =
         !identical(oldWidget.config.items, widget.config.items) &&
         !_listEquals(oldWidget.config.items, widget.config.items);
@@ -125,9 +127,6 @@ class _InfiniteScrollPickerState<T, K> extends State<InfiniteScrollPicker<T, K>>
   void dispose() {
     _debounceTimer?.cancel();
     _detachController();
-    if (_ownsController) {
-      _controller.dispose();
-    }
     _scrollController.dispose();
     _selectedIndex.dispose();
     super.dispose();
@@ -146,8 +145,15 @@ class _InfiniteScrollPickerState<T, K> extends State<InfiniteScrollPicker<T, K>>
     _controller._attach(this);
   }
 
+  /// Releases the current controller: unbinds it from this picker and, if
+  /// the picker created it, disposes it.
+  ///
+  /// A caller-supplied controller is only unbound; its owner disposes it.
   void _detachController() {
     _controller._detach(this);
+    if (_ownsController) {
+      _controller.dispose();
+    }
   }
 
   // ── Wheel callback ────────────────────────────────────────────────────────
@@ -240,6 +246,12 @@ class _InfiniteScrollPickerState<T, K> extends State<InfiniteScrollPicker<T, K>>
           children: [
             Expanded(child: widget.label),
             InfiniteScrollWheel<T>(
+              // A scroll view reads `initialItem` only when it creates its
+              // scroll position, and it keeps that position when it is
+              // handed a different controller of the same type. Keying
+              // the wheel on the controller gives every new controller a
+              // new wheel, and so a position seeded from its initial item.
+              key: ObjectKey(_scrollController),
               scrollController: _scrollController,
               items: _config.items,
               wheelConfig: _wheelConfig,

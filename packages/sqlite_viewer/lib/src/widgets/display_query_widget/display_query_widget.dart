@@ -1,8 +1,8 @@
 // packages/sqlite_viewer/lib/src/widgets/display_query_widget/display_query_widget.dart
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
-
-import 'package:sqlite_viewer/src/models/text_handling.dart';
+import 'package:sqlite_viewer/sqlite_viewer.dart' show TextHandling;
 
 part 'display_query_widget_layout.dart';
 part 'display_query_widget_cells.dart';
@@ -161,7 +161,10 @@ class DisplayQueryWidgetState extends State<DisplayQueryWidget> {
   void didUpdateWidget(DisplayQueryWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
 
-    final columnsChanged = !_listEquals(oldWidget.columns, widget.columns);
+    final columnsChanged = !listEquals<String>(
+      oldWidget.columns,
+      widget.columns,
+    );
     final rowsChanged = oldWidget.rows.length != widget.rows.length;
     final showRowNumbersChanged =
         oldWidget.showRowNumbers != widget.showRowNumbers;
@@ -202,18 +205,6 @@ class DisplayQueryWidgetState extends State<DisplayQueryWidget> {
         _horizontalHeaderController.jumpTo(_horizontalBodyController.offset);
       }
     });
-  }
-
-  /// Shallow element-wise equality for two lists.
-  ///
-  /// Local stand-in for `package:collection`'s `listEquals` to avoid
-  /// pulling in the dependency for one comparison.
-  bool _listEquals<T>(List<T> a, List<T> b) {
-    if (a.length != b.length) return false;
-    for (var i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return true;
   }
 
   /// Builds the table: a frozen header above a scrollable body.

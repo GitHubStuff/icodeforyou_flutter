@@ -4,6 +4,8 @@
 /// suitable for Widget
 library;
 
+export 'default_home_screen/default_welcome_screen.dart'
+    show DefaultWelcomeScreen;
 export 'popover_toast_demo/static_child_demo.dart'
     show StaticChildDemo, ToastButton;
 export 'sequenced_animations_demo/sequenced_animations_demo.dart'

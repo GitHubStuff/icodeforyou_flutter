@@ -126,12 +126,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( PickerVisualSettings settings,  bool isDirty)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( PickerVisualSettings settings,  bool isDirty,  String? errorMessage)?  loaded,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SettingsInitial() when initial != null:
 return initial();case SettingsLoading() when loading != null:
 return loading();case SettingsLoaded() when loaded != null:
-return loaded(_that.settings,_that.isDirty);case SettingsError() when error != null:
+return loaded(_that.settings,_that.isDirty,_that.errorMessage);case SettingsError() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -150,12 +150,12 @@ return error(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( PickerVisualSettings settings,  bool isDirty)  loaded,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( PickerVisualSettings settings,  bool isDirty,  String? errorMessage)  loaded,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case SettingsInitial():
 return initial();case SettingsLoading():
 return loading();case SettingsLoaded():
-return loaded(_that.settings,_that.isDirty);case SettingsError():
+return loaded(_that.settings,_that.isDirty,_that.errorMessage);case SettingsError():
 return error(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -170,12 +170,12 @@ return error(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( PickerVisualSettings settings,  bool isDirty)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( PickerVisualSettings settings,  bool isDirty,  String? errorMessage)?  loaded,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case SettingsInitial() when initial != null:
 return initial();case SettingsLoading() when loading != null:
 return loading();case SettingsLoaded() when loaded != null:
-return loaded(_that.settings,_that.isDirty);case SettingsError() when error != null:
+return loaded(_that.settings,_that.isDirty,_that.errorMessage);case SettingsError() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -252,11 +252,12 @@ String toString() {
 
 
 class SettingsLoaded implements SettingsState {
-  const SettingsLoaded({required this.settings, this.isDirty = false});
+  const SettingsLoaded({required this.settings, this.isDirty = false, this.errorMessage});
   
 
  final  PickerVisualSettings settings;
 @JsonKey() final  bool isDirty;
+ final  String? errorMessage;
 
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
@@ -268,18 +269,18 @@ $SettingsLoadedCopyWith<SettingsLoaded> get copyWith => _$SettingsLoadedCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsLoaded&&(identical(other.settings, settings) || other.settings == settings)&&(identical(other.isDirty, isDirty) || other.isDirty == isDirty));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsLoaded&&(identical(other.settings, settings) || other.settings == settings)&&(identical(other.isDirty, isDirty) || other.isDirty == isDirty)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,settings,isDirty);
+    return Object.hash(runtimeType,settings,isDirty,errorMessage);
 }
 
 @override
 String toString() {
-    return 'SettingsState.loaded(settings: $settings, isDirty: $isDirty)';
+    return 'SettingsState.loaded(settings: $settings, isDirty: $isDirty, errorMessage: $errorMessage)';
 }
 
 
@@ -290,7 +291,7 @@ abstract mixin class $SettingsLoadedCopyWith<$Res> implements $SettingsStateCopy
   factory $SettingsLoadedCopyWith(SettingsLoaded value, $Res Function(SettingsLoaded) _then) = _$SettingsLoadedCopyWithImpl;
 @useResult
 $Res call({
- PickerVisualSettings settings, bool isDirty
+ PickerVisualSettings settings, bool isDirty, String? errorMessage
 });
 
 
@@ -307,11 +308,12 @@ class _$SettingsLoadedCopyWithImpl<$Res>
 
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? settings = null,Object? isDirty = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? settings = null,Object? isDirty = null,Object? errorMessage = freezed,}) {
   return _then(SettingsLoaded(
 settings: null == settings ? _self.settings : settings // ignore: cast_nullable_to_non_nullable
 as PickerVisualSettings,isDirty: null == isDirty ? _self.isDirty : isDirty // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

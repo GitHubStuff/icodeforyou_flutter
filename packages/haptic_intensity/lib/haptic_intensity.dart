@@ -172,9 +172,9 @@ enum HapticIntensity {
   /// )
   /// ```
   ///
-  /// The feedback fires on every invocation of the returned closure, and
-  /// fires even when this is [none] in the sense that the closure is still
-  /// created; only the platform call is skipped. [primary] is resolved at
+  /// The feedback fires on every invocation of the returned closure. When
+  /// this is [none] the closure is still created and [callback] still
+  /// runs; only the platform call is skipped. [primary] is resolved at
   /// each invocation, not when the closure is created, so a later change to
   /// [primaryTarget] is picked up by already-built widgets.
   ///

@@ -9,7 +9,7 @@ import 'package:intl/intl.dart' show DateFormat;
 extension ExtDateTime on DateTime {
   static int _lastMicroseconds = 0;
 
-  /// String pattern for dates displayed (Convience String)
+  /// String pattern for dates displayed (Convenience String)
   static const String uiPattern = 'EEE dd-MMM-yyyy h:mm:ss a';
 
   // static const String uiDate = 'EEE dd-MMM-yyyy';
@@ -38,8 +38,8 @@ extension ExtDateTime on DateTime {
 
   /// Formats this [DateTime].
   ///
-  /// With no argument the cached [displayPattern] formatter is used. Passing
-  /// [formatString] builds a one-off [DateFormat] for that pattern.
+  /// With no argument the [uiPattern] is used. Passing [formatString] formats
+  /// with that pattern instead. A [DateFormat] is built on every call.
   String toDisplay([String? formatString]) =>
       DateFormat(formatString ?? uiPattern).format(this);
 
@@ -84,12 +84,26 @@ extension ExtDateTime on DateTime {
   /// an instant already sitting exactly on a boundary reports one full unit,
   /// never `0`.
   ///
-  /// The boundary is built with the calendar constructor and the elapsed span
-  /// is measured with [DateTime.difference], so leap years, month lengths, and
-  /// daylight-saving transitions are all handled by [DateTime] itself. UTC vs.
-  /// local is preserved from `this`.
-  int next(DateTimeUnit unit) =>
-      _nextBoundary(unit).difference(this).inMicroseconds;
+  /// Year, month, and day boundaries are built with the calendar constructor
+  /// and the elapsed span is measured with [DateTime.difference], so leap
+  /// years, month lengths, and the length of a daylight-saving day are all
+  /// handled by [DateTime] itself. UTC vs. local is preserved from `this`.
+  ///
+  /// Hour and finer boundaries are fixed-length, so they are computed from
+  /// this instant's own clock fields instead. Rebuilding a local instant
+  /// through the calendar constructor is not safe for them: in the repeated
+  /// hour of a daylight-saving fall-back two different instants share the
+  /// same fields, and the constructor can only ever return one of them.
+  int next(DateTimeUnit unit) => switch (unit) {
+    DateTimeUnit.year => _until(_make(year + 1)),
+    DateTimeUnit.month => _until(_make(year, month + 1)),
+    DateTimeUnit.day => _until(_make(year, month, day + 1)),
+    DateTimeUnit.hour => Duration.microsecondsPerHour - _intoHour,
+    DateTimeUnit.minute => Duration.microsecondsPerMinute - _intoMinute,
+    DateTimeUnit.second => Duration.microsecondsPerSecond - _intoSecond,
+    DateTimeUnit.msec => Duration.microsecondsPerMillisecond - microsecond,
+    DateTimeUnit.usec => 1,
+  };
 
   /// Repeatedly waits until the next [dateTimeUnit] boundary and runs [task].
   ///
@@ -132,24 +146,22 @@ extension ExtDateTime on DateTime {
   /// All units finer than [atDateTimeUnit] are zeroed (or set to their
   /// minimum valid value). Preserves UTC vs. local time.
   ///
-  /// [DateTimeUnit] is declared coarsest-to-finest, so a unit is kept when
-  /// its index is at or below [atDateTimeUnit]'s. Year is the coarsest unit
-  /// and is therefore always kept.
-  DateTime truncate({DateTimeUnit atDateTimeUnit = DateTimeUnit.second}) {
-    final keep = atDateTimeUnit.index;
-    int at(DateTimeUnit unit, int value, [int floor = 0]) =>
-        unit.index <= keep ? value : floor;
-    return _make(
-      year,
-      at(DateTimeUnit.month, month, 1),
-      at(DateTimeUnit.day, day, 1),
-      at(DateTimeUnit.hour, hour),
-      at(DateTimeUnit.minute, minute),
-      at(DateTimeUnit.second, second),
-      at(DateTimeUnit.msec, millisecond),
-      at(DateTimeUnit.usec, microsecond),
-    );
-  }
+  /// Year, month, and day precision rebuild the instant with the calendar
+  /// constructor. Hour and finer precision instead step back by the time
+  /// already elapsed inside the unit, for the same reason given on [next]:
+  /// the calendar constructor cannot tell apart the two passes through the
+  /// repeated hour of a daylight-saving fall-back.
+  DateTime truncate({DateTimeUnit atDateTimeUnit = DateTimeUnit.second}) =>
+      switch (atDateTimeUnit) {
+        DateTimeUnit.year => _make(year),
+        DateTimeUnit.month => _make(year, month),
+        DateTimeUnit.day => _make(year, month, day),
+        DateTimeUnit.hour => _rewind(_intoHour),
+        DateTimeUnit.minute => _rewind(_intoMinute),
+        DateTimeUnit.second => _rewind(_intoSecond),
+        DateTimeUnit.msec => _rewind(microsecond),
+        DateTimeUnit.usec => this,
+      };
 
   /// The calendar constructor matching this instant's zone.
   DateTime Function(
@@ -164,38 +176,21 @@ extension ExtDateTime on DateTime {
   ])
   get _make => isUtc ? DateTime.utc : DateTime.new;
 
-  /// Builds the next boundary [DateTime] for [unit], preserving this instant's
-  /// UTC/local zone. Out-of-range component values (e.g. `second + 1 == 60`)
-  /// are normalised by the [DateTime] constructor, which cascades the rollover
-  /// up through minutes, hours, days, months, and years as needed.
-  DateTime _nextBoundary(DateTimeUnit unit) {
-    final make = _make;
-    return switch (unit) {
-      DateTimeUnit.year => make(year + 1),
-      DateTimeUnit.month => make(year, month + 1),
-      DateTimeUnit.day => make(year, month, day + 1),
-      DateTimeUnit.hour => make(year, month, day, hour + 1),
-      DateTimeUnit.minute => make(year, month, day, hour, minute + 1),
-      DateTimeUnit.second => make(year, month, day, hour, minute, second + 1),
-      DateTimeUnit.msec => make(
-        year,
-        month,
-        day,
-        hour,
-        minute,
-        second,
-        millisecond + 1,
-      ),
-      DateTimeUnit.usec => make(
-        year,
-        month,
-        day,
-        hour,
-        minute,
-        second,
-        millisecond,
-        microsecond + 1,
-      ),
-    };
-  }
+  /// Microseconds elapsed since the start of the current second.
+  int get _intoSecond =>
+      millisecond * Duration.microsecondsPerMillisecond + microsecond;
+
+  /// Microseconds elapsed since the start of the current minute.
+  int get _intoMinute => second * Duration.microsecondsPerSecond + _intoSecond;
+
+  /// Microseconds elapsed since the top of the current hour.
+  int get _intoHour => minute * Duration.microsecondsPerMinute + _intoMinute;
+
+  /// Microseconds from this instant until [boundary].
+  int _until(DateTime boundary) => boundary.difference(this).inMicroseconds;
+
+  /// This instant moved [microseconds] earlier on the absolute timeline,
+  /// keeping its UTC/local zone.
+  DateTime _rewind(int microseconds) =>
+      subtract(Duration(microseconds: microseconds));
 }

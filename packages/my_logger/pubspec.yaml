@@ -1,3 +1,4 @@
+# packages/my_logger/pubspec.yaml
 name: my_logger
 description: "A console logger with backend hooks"
 version: 1.0.0

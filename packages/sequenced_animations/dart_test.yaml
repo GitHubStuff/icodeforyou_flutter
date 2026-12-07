@@ -3,10 +3,10 @@ tags:
   golden:
     description: Writes PNG goldens. Platform-specific; run locally on macOS.
 
-# CI/CD do not create .png images that are the same as the imanages in
-# 'golden' tests. tests in the test/golden folder have a 'golden' tag in
-# test in the *_test.dat files with "tags: golden", these will not be run.
-# NOTE: To run the golden test locally or from melos comment out this line.
-# make sure to comment it out when done.
-
+# Golden tests are excluded from every normal run. PNGs rendered on CI do
+# not match the images committed from macOS, so the tests in test/golden
+# (tagged with "tags: golden" on their testWidgets calls) would fail there.
+#
+# To run them locally or from melos, comment out the line below, and
+# restore it when done. See test/golden/GOLDEN.md.
 exclude_tags: golden

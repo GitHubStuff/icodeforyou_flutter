@@ -1,4 +1,4 @@
-# packages/neon/dart_test.yaml
+# packages/template_dart/dart_test.yaml
 tags:
   golden:
     description: Writes PNG goldens. Platform-specific; run locally on macOS.

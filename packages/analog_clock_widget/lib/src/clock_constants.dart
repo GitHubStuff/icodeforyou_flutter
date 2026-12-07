@@ -1,5 +1,4 @@
 // packages/analog_clock_widget/lib/src/clock_constants.dart
-// ignore_for_file: lines_longer_than_80_chars
 
 part of 'analog_clock.dart';
 
@@ -44,9 +43,10 @@ class _ClockConstants {
   /// Radians the hour hand moves per minute (π/6 per hour / 60 minutes).
   static const double radiansPerMinuteForHourHand = pi / 360;
 
-  /// Rotation offset to convert from 3 o'clock reference to 12 o'clock reference.
+  /// Rotation offset to convert from 3 o'clock to 12 o'clock reference.
   ///
-  /// Standard trig starts at 3 o'clock (east), but clocks start at 12 o'clock (north).
+  /// Standard trig starts at 3 o'clock (east), while clocks start at
+  /// 12 o'clock (north).
   /// Subtracting π/2 (90°) rotates the coordinate system appropriately.
   static const double twelveOClockRotationOffset = pi / 2;
 
@@ -161,12 +161,6 @@ class _ClockConstants {
   // ═══════════════════════════════════════════════════════════════════════════
   // ANIMATION
   // ═══════════════════════════════════════════════════════════════════════════
-
-  /// Sweep offset for smooth minute hand movement.
-  ///
-  /// This creates a slight anticipation effect where the minute hand
-  /// begins moving toward the next position before the full minute.
-  static const double minuteSweepOffset = 0.16;
 
   /// Seconds in a minute (for sweep calculation).
   static const double secondsPerMinute = 60;

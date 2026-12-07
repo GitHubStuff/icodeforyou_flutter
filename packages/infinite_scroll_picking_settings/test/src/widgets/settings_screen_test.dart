@@ -212,9 +212,62 @@ void main() {
       expect(find.text('unsaved'), findsNothing);
     });
 
-    testWidgets('Save failure surfaces the error view and spares the holder', (
-      tester,
-    ) async {
+    // Regression: a failed save used to swap the whole editor for the
+    // error view, discarding the unsaved edits.
+    testWidgets(
+      'Save failure shows a banner, keeps the edits and the editor, and '
+      'spares the holder',
+      (tester) async {
+        when(() => repository.save(any())).thenThrow(Exception('disk full'));
+        final cubit = await pumpScreen(tester);
+        cubit.updateSettings(edited);
+        await tester.pumpAndSettle();
+
+        final saveButton = find.widgetWithText(TextButton, 'Save');
+        await tester.tap(saveButton);
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('Failed to save settings'), findsOneWidget);
+        expect(find.byIcon(Icons.error_outline), findsOneWidget);
+        verifyNever(() => holder.update(any()));
+
+        // The edits are still there, still unsaved, and Save still works.
+        final state = cubit.state as SettingsLoaded;
+        expect(state.settings, edited);
+        expect(state.isDirty, isTrue);
+        expect(find.byType(Slider), findsWidgets);
+        expect(find.text('unsaved'), findsOneWidget);
+        expect(tester.widget<TextButton>(saveButton).onPressed, isNotNull);
+      },
+    );
+
+    testWidgets(
+      'Save can be retried after a failure, which removes the banner',
+      (
+        tester,
+      ) async {
+        when(() => repository.save(any())).thenThrow(Exception('disk full'));
+        final cubit = await pumpScreen(tester);
+        cubit.updateSettings(edited);
+        await tester.pumpAndSettle();
+
+        final saveButton = find.widgetWithText(TextButton, 'Save');
+        await tester.tap(saveButton);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Failed to save settings'), findsOneWidget);
+
+        when(() => repository.save(any())).thenAnswer((_) async {});
+        await tester.tap(saveButton);
+        await tester.pumpAndSettle();
+
+        verify(() => holder.update(edited)).called(1);
+        expect(cubit.state, const SettingsState.loaded(settings: edited));
+        expect(find.textContaining('Failed to save settings'), findsNothing);
+        expect(find.byIcon(Icons.error_outline), findsNothing);
+      },
+    );
+
+    testWidgets('editing after a failure removes the banner', (tester) async {
       when(() => repository.save(any())).thenThrow(Exception('disk full'));
       final cubit = await pumpScreen(tester);
       cubit.updateSettings(edited);
@@ -222,9 +275,13 @@ void main() {
 
       await tester.tap(find.widgetWithText(TextButton, 'Save'));
       await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.error_outline), findsOneWidget);
 
-      expect(find.textContaining('Failed to save settings'), findsOneWidget);
-      verifyNever(() => holder.update(any()));
+      cubit.updateSettings(const PickerVisualSettings(startingIndex: 6));
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.error_outline), findsNothing);
+      expect(find.text('unsaved'), findsOneWidget);
     });
 
     testWidgets('Reset restores defaults as a dirty preview', (tester) async {
@@ -260,17 +317,28 @@ void main() {
       );
     });
 
-    testWidgets('Clear failure surfaces the error view and spares the holder', (
-      tester,
-    ) async {
-      when(() => repository.clear()).thenThrow(Exception('locked'));
-      await pumpScreen(tester);
+    testWidgets(
+      'Clear failure shows a banner, keeps the edits and the editor, and '
+      'spares the holder',
+      (tester) async {
+        when(() => repository.clear()).thenThrow(Exception('locked'));
+        final cubit = await pumpScreen(tester);
+        cubit.updateSettings(edited);
+        await tester.pumpAndSettle();
 
-      await tester.tap(find.byTooltip('Clear stored settings'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Clear stored settings'));
+        await tester.pumpAndSettle();
 
-      expect(find.textContaining('Failed to clear settings'), findsOneWidget);
-      verifyNever(() => holder.update(any()));
-    });
+        expect(find.textContaining('Failed to clear settings'), findsOneWidget);
+        expect(find.byIcon(Icons.error_outline), findsOneWidget);
+        verifyNever(() => holder.update(any()));
+
+        final state = cubit.state as SettingsLoaded;
+        expect(state.settings, edited);
+        expect(state.isDirty, isTrue);
+        expect(find.byType(Slider), findsWidgets);
+        expect(find.text('unsaved'), findsOneWidget);
+      },
+    );
   });
 }

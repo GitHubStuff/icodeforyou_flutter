@@ -275,8 +275,8 @@ class _TickConfiguration {
   final ClockFaceStyle style;
 }
 
-/// Special testing helpers
-///
+/// Returns the hash code of `_ClockColors` resolved from [colorScheme]
+/// and [style] for testing.
 @visibleForTesting
 int debugClockColorsHash({
   required ColorScheme colorScheme,
@@ -286,15 +286,17 @@ int debugClockColorsHash({
   return c.hashCode;
 }
 
+/// Returns the hash code of `_ClockDimensions` computed from [radius]
+/// for testing.
 @visibleForTesting
-// ignore: public_member_api_docs  document_ignores
 int debugClockDimensionsHash(double radius) {
   final d = _ClockDimensions.fromRadius(radius);
   return d.hashCode;
 }
 
+/// Returns the hash code of `_ClockConfiguration` resolved from [radius],
+/// [colorScheme], and [style] for testing.
 @visibleForTesting
-// ignore: public_member_api_docs  document_ignores
 int debugClockConfigurationHash({
   required double radius,
   required ColorScheme colorScheme,

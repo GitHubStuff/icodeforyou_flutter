@@ -130,6 +130,7 @@ class _SinceWhenMiniViewState extends State<_SinceWhenMiniView> {
   Future<void> _onPrimaryPressed() async {
     final navigator = Navigator.of(context);
     final result = await context.read<SinceWhenMiniCubit>().complete();
+    if (!mounted) return;
     navigator.pop<SinceWhenItem?>(result);
   }
 

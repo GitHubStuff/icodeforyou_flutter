@@ -12,8 +12,6 @@ String _abbr(String text) =>
 ///
 @immutable
 abstract final class PLog {
-  const PLog();
-
   static String _log(
     String message, {
     String tag = 'Tag',

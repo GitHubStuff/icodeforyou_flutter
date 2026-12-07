@@ -10,7 +10,7 @@ environment:
 
 dependencies:
   drift: ^2.35.3
-  extensions: ^1.0.0   # color.toInt()
+  ext_color: ^1.0.0
   flutter:
     sdk: flutter
   get_it: ^9.3.0

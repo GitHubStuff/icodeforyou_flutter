@@ -52,6 +52,9 @@ class SinceWhenItemsDao extends DatabaseAccessor<SinceWhenDatabase>
 
   /// Deletes the row matching [SinceWhenItem.id]. Returns `true` when a
   /// row was deleted.
+  ///
+  /// Every tag link pointing at the record is deleted with it
+  /// (`ON DELETE CASCADE`).
   Future<bool> deleteItem(SinceWhenItem item) async {
     final rowsDeleted = await (delete(
       sinceWhenItems,

@@ -1,12 +1,11 @@
 // packages/analog_clock_widget/lib/src/analog_clock.dart
-// ignore_for_file: public_member_api_docs
 
 import 'dart:async';
 import 'dart:math';
 
 import 'package:analog_clock_widget/src/clock_style.dart' show ClockStyle;
-import 'package:ext_widget/ext_widget.dart'
-    show ExtWidget, ExtendedStatefulWidget;
+import 'package:ext_widget/ext_widget.dart' show ExtWidget;
+import 'package:extended_stateful_widget/extended_stateful_widget.dart' show ExtendedStatefulWidget;
 import 'package:flutter/material.dart';
 
 part 'clock_constants.dart';
@@ -15,23 +14,63 @@ part 'clock_painter.dart';
 part 'clock_services.dart';
 part 'clock_state.dart';
 
+/// Default radius of an [AnalogClock] in logical pixels.
 const double defaultRadius = 30;
 
-enum ClockFaceStyle { classic, modern, minimal }
+/// Visual preset controlling tick marks and numeral rendering on a clock face.
+enum ClockFaceStyle {
+  /// Traditional face with all 60 ticks and longer hour marks.
+  classic,
 
-enum HandStyle { traditional, modern, sleek }
+  /// Contemporary face with light-weight numerals and modern tick marks.
+  modern,
 
+  /// Minimalist face with sparse ticks and no hour numerals.
+  minimal,
+}
+
+/// Visual preset controlling the shape and thickness of clock hands.
+enum HandStyle {
+  /// Simple, uniform-width straight clock hands.
+  traditional,
+
+  /// Styled contemporary hands with modern proportions.
+  modern,
+
+  /// Slim, streamlined hands with a subtle center dot.
+  sleek,
+}
+
+/// Abstraction for supplying the current [DateTime] to an [AnalogClock].
+///
+/// Inject a custom implementation in tests to control clock time
+/// deterministically.
 abstract class TimeProvider {
+  /// Returns the current [DateTime].
   DateTime get now;
 }
 
+/// Callback that resolves a [ColorScheme] from the ambient [BuildContext].
 typedef ThemeProvider = ColorScheme Function(BuildContext context);
 
+/// Default [TimeProvider] backed by [DateTime.now].
+@immutable
 class SystemTimeProvider implements TimeProvider {
+  /// Creates a [SystemTimeProvider].
+  const SystemTimeProvider();
+
   @override
   DateTime get now => DateTime.now();
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || other.runtimeType == runtimeType;
+
+  @override
+  int get hashCode => runtimeType.hashCode;
 }
 
+/// Default [ThemeProvider] that reads [ThemeData.colorScheme] from [context].
 ColorScheme flutterThemeProvider(BuildContext context) =>
     Theme.of(context).colorScheme;
 
@@ -89,7 +128,7 @@ class AnalogClock extends StatefulWidget {
     this.style = ClockStyle.defaultStyle,
     TimeProvider? timeProvider,
     ThemeProvider? themeProvider,
-  }) : timeProvider = timeProvider ?? SystemTimeProvider(),
+  }) : timeProvider = timeProvider ?? const SystemTimeProvider(),
        themeProvider = themeProvider ?? flutterThemeProvider {
     if (radius < _ClockConstants.minimumRadius) {
       throw ArgumentError(
