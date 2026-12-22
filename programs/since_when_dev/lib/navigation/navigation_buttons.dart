@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 import 'package:since_when_dev/example_menu_screen/shared_search_body.dart'
     show SharedSearchBody;
-import 'package:theme_mode_kit/theme_mode_kit.dart' show ThemeSettingScreen;
 
 /// The destinations shown in the navigation dock.
 enum NavigationButtons implements NavButtonProperties {

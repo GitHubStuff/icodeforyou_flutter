@@ -13,8 +13,6 @@ import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.da
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   configureDependencies();
-  // Prepare key/value persistence before anything reads from it
-  await getIt<StorageAbstract>().initialize();
   // Hide the status bar
   await getIt<StatusBarVisibilityAbstract>().initialize(isHidden: true);
   runApp(const MaterialAppRouter());

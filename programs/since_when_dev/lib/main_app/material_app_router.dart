@@ -20,7 +20,7 @@ import 'package:since_when_dev/splash/default_splash_art.dart'
     show DefaultSplashArt;
 import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.dart'
     show StatusBarVisibilityAbstract;
-import 'package:theme_mode_kit/theme_mode_kit.dart' show ThemeModeCubit;
+import 'package:theme_mode_widget/theme_mode_widget.dart' show ThemeModeCubit;
 
 /// Upper bound on the splash; exceeding it is reported via `onFailure`.
 const _splashTimeout = Duration(seconds: 3);
