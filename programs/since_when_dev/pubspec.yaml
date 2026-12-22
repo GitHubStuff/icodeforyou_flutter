@@ -10,6 +10,7 @@ environment:
 dependencies:
   analog_clock_widget: ^1.0.0
   app_navigation: ^1.0.0
+  app_preferences: ^1.0.0
   caption_switch: ^1.0.0
   crash_screen: ^1.0.0
   demo: ^1.0.0
@@ -25,17 +26,14 @@ dependencies:
   ping_pong: ^1.0.0
   place_holder_widget: ^1.0.1
   platform_utils: ^1.0.0
-  pref_kit: ^1.0.0
   prism_bubble_widget: ^1.0.0
   sequenced_animations: ^1.0.0
   shared_preferences: ^2.5.5
   sincewhen_widgets: ^1.0.0
   sliders: ^1.0.0
   spinners: ^1.0.0
-  splash_framework: ^1.0.0
   status_bar_visibility: ^1.0.0
   status_bar_visibility_abstract: ^1.0.0
-  theme_mode_kit: ^1.0.0
   
 
 dev_dependencies:

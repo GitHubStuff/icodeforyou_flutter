@@ -1,13 +1,12 @@
 // programs/since_when_dev/lib/main_app/configure_dependencies.dart
 
 import 'package:get_it/get_it.dart' show GetIt;
-import 'package:pref_kit/pref_kit.dart' show AsyncStorage, StorageAbstract;
 import 'package:status_bar_visibility/status_bar_visibility.dart'
     show StatusBarVisibility;
 import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.dart'
     show StatusBarVisibilityAbstract;
 import 'package:theme_mode_kit/theme_mode_kit.dart'
-    show ThemeModeCubit, ThemeModeStorage;
+    show ThemeModeCubit, ThemeModeStorage, ThemeModeStorageAbstract;
 
 /// The application's service locator.
 final GetIt getIt = GetIt.instance;
@@ -35,7 +34,9 @@ void configureDependencies({GetIt? locator}) {
 /// [StorageAbstract]. Calling `initialize` is a startup action and is
 /// not done here.
 void _registerStorage(GetIt container) {
-  container.registerSingleton<StorageAbstract>(AsyncStorage());
+  container.registerSingleton<ThemeModeStorageAbstract>(
+    ThemeModeStorage(storage: null),
+  );
 }
 
 /// Controls the visibility of the StatusBar

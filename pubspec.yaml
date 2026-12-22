@@ -2,7 +2,7 @@
 name: icodeforyou_flutter
 publish_to: none
 description: "Collection of flutter packages"
-version: 9.8.29
+version: 9.8.40
 
 workspace:
   - packages/analog_clock_widget
@@ -11,6 +11,7 @@ workspace:
   - packages/app_navigation
   - packages/app_preferences
   - packages/archetypes
+  - packages/async_storage
   - packages/border_caption
   - packages/boundary_timer
   - packages/caption_switch
@@ -53,7 +54,6 @@ workspace:
   - packages/platform_utils
   - packages/popover_toast
   - packages/position_popover
-  - packages/pref_kit
   - packages/prism_bubble_widget
   - packages/random_color_generator
   - packages/remind_me
@@ -67,13 +67,12 @@ workspace:
   - packages/sliders
   - packages/solid_screen_color
   - packages/spinners
-  - packages/splash_framework
   - packages/sqlite_viewer
   - packages/stacking_widgets
   - packages/status_bar_visibility
   - packages/status_bar_visibility_abstract
   - packages/template_dart
-  - packages/theme_mode_kit
+  - packages/theme_mode_widget
   - packages/three_d_sphere
   - packages/time_spans
   - packages/timed_widget

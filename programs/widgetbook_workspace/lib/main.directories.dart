@@ -4,171 +4,129 @@
 
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_workspace/packages/analog_clock_widget/face_and_hand_matrix.usecase.dart'
-    as analog_clock_widget_face_and_hand_matrix_usecase;
+    as analog_clock_widget_face_and_hand_matrix;
 import 'package:widgetbook_workspace/packages/analog_clock_widget/injected_providers.usecase.dart'
-    as analog_clock_widget_injected_providers_usecase;
+    as analog_clock_widget_injected_providers;
 import 'package:widgetbook_workspace/packages/analog_clock_widget/playground.usecase.dart'
-    as analog_clock_widget_playground_usecase;
+    as analog_clock_widget_playground;
 import 'package:widgetbook_workspace/packages/analog_clock_widget/sizing.usecase.dart'
-    as analog_clock_widget_sizing_usecase;
+    as analog_clock_widget_sizing;
 import 'package:widgetbook_workspace/packages/analog_clock_widget/themed_presets.usecase.dart'
-    as analog_clock_widget_themed_presets_usecase;
+    as analog_clock_widget_themed_presets;
 import 'package:widgetbook_workspace/packages/analog_clock_widget/timezones.usecase.dart'
-    as analog_clock_widget_timezones_usecase;
+    as analog_clock_widget_timezones;
 import 'package:widgetbook_workspace/packages/analog_clock_widget/toggles.usecase.dart'
-    as analog_clock_widget_toggles_usecase;
-import 'package:widgetbook_workspace/packages/animated_widgets/animated_checkbox/animated_checkbox.usecase.dart'
-    as animated_widgets_animated_checkbox_animated_checkbox_usecase;
-import 'package:widgetbook_workspace/packages/animated_widgets/contextual_reveal/contextual_reveal.usecase.dart'
-    as animated_widgets_contextual_reveal_contextual_reveal_usecase;
-import 'package:widgetbook_workspace/packages/animated_widgets/length_colored_border_field/length_colored_border_field.usecase.dart'
-    as animated_widgets_length_colored_border_field_length_colored_border_field_usecase;
-import 'package:widgetbook_workspace/packages/animated_widgets/pill_widget/pill_widget.usecase.dart'
-    as animated_widgets_pill_widget_pill_widget_usecase;
-import 'package:widgetbook_workspace/packages/animated_widgets/timed_widget/timed_widget.usecase.dart'
-    as animated_widgets_timed_widget_timed_widget_usecase;
+    as analog_clock_widget_toggles;
 import 'package:widgetbook_workspace/packages/app_navigation/dock_screen.usecase.dart'
-    as app_navigation_dock_screen_usecase;
+    as app_navigation_dock_screen;
 import 'package:widgetbook_workspace/packages/app_navigation/more_nav_button.usecase.dart'
-    as app_navigation_more_nav_button_usecase;
+    as app_navigation_more_nav_button;
 import 'package:widgetbook_workspace/packages/app_navigation/nav_button.usecase.dart'
-    as app_navigation_nav_button_usecase;
+    as app_navigation_nav_button;
 import 'package:widgetbook_workspace/packages/app_navigation/rail_screen.usecase.dart'
-    as app_navigation_rail_screen_usecase;
+    as app_navigation_rail_screen;
 import 'package:widgetbook_workspace/packages/app_preferences/abstract_preferences_interface.usecase.dart'
-    as app_preferences_abstract_preferences_interface_usecase;
+    as app_preferences_abstract_preferences_interface;
 import 'package:widgetbook_workspace/packages/app_preferences/hive_init_mode.usecase.dart'
-    as app_preferences_hive_init_mode_usecase;
+    as app_preferences_hive_init_mode;
 import 'package:widgetbook_workspace/packages/app_preferences/hive_preferences.usecase.dart'
-    as app_preferences_hive_preferences_usecase;
+    as app_preferences_hive_preferences;
 import 'package:widgetbook_workspace/packages/app_preferences/mock_preferences.usecase.dart'
-    as app_preferences_mock_preferences_usecase;
+    as app_preferences_mock_preferences;
 import 'package:widgetbook_workspace/packages/border_caption/border_caption.usecase.dart'
-    as border_caption_border_caption_usecase;
+    as border_caption_border_caption;
 import 'package:widgetbook_workspace/packages/caption_switch/caption_switch.usecase.dart'
-    as caption_switch_caption_switch_usecase;
+    as caption_switch_caption_switch;
 import 'package:widgetbook_workspace/packages/color_grid/color_grid.usecase.dart'
-    as color_grid_color_grid_usecase;
+    as color_grid_color_grid;
 import 'package:widgetbook_workspace/packages/counter_ring/counter_ring.usecase.dart'
-    as counter_ring_counter_ring_usecase;
+    as counter_ring_counter_ring;
 import 'package:widgetbook_workspace/packages/counter_ring/range_progress_ring.usecase.dart'
-    as counter_ring_range_progress_ring_usecase;
+    as counter_ring_range_progress_ring;
 import 'package:widgetbook_workspace/packages/custom_errors/custom_errors.usecase.dart'
-    as custom_errors_custom_errors_usecase;
-import 'package:widgetbook_workspace/packages/custom_widgets/crash_screen/crash_screen.usecase.dart'
-    as custom_widgets_crash_screen_crash_screen_usecase;
-import 'package:widgetbook_workspace/packages/custom_widgets/default_welcome_screen/default_welcome_screen.usecase.dart'
-    as custom_widgets_default_welcome_screen_default_welcome_screen_usecase;
-import 'package:widgetbook_workspace/packages/custom_widgets/expanding_textfield/expanding_textfield.usecase.dart'
-    as custom_widgets_expanding_textfield_expanding_textfield_usecase;
-import 'package:widgetbook_workspace/packages/custom_widgets/ice_chip/ice_chip/ice_chip.usecase.dart'
-    as custom_widgets_ice_chip_ice_chip_ice_chip_usecase;
-import 'package:widgetbook_workspace/packages/custom_widgets/orientation_flex/orientation_flex.usecase.dart'
-    as custom_widgets_orientation_flex_orientation_flex_usecase;
-import 'package:widgetbook_workspace/packages/custom_widgets/slide_index_stack/slide_index_stack.usecase.dart'
-    as custom_widgets_slide_index_stack_slide_index_stack_usecase;
-import 'package:widgetbook_workspace/packages/custom_widgets/solid_screen_color/solid_screen_color.usecase.dart'
-    as custom_widgets_solid_screen_color_solid_screen_color_usecase;
-import 'package:widgetbook_workspace/packages/custom_widgets/uniform_cluster/button_pair.usecase.dart'
-    as custom_widgets_uniform_cluster_button_pair_usecase;
-import 'package:widgetbook_workspace/packages/custom_widgets/uniform_cluster/uniform_cluster.usecase.dart'
-    as custom_widgets_uniform_cluster_uniform_cluster_usecase;
-import 'package:widgetbook_workspace/packages/custom_widgets/uninhertied_text/uninherited_text.usecase.dart'
-    as custom_widgets_uninhertied_text_uninherited_text_usecase;
+    as custom_errors_custom_errors;
 import 'package:widgetbook_workspace/packages/data_grid/data_grid.usecase.dart'
-    as data_grid_data_grid_usecase;
+    as data_grid_data_grid;
 import 'package:widgetbook_workspace/packages/datetime_popover_pickers/date_picker.usecase.dart'
-    as datetime_popover_pickers_date_picker_usecase;
+    as datetime_popover_pickers_date_picker;
 import 'package:widgetbook_workspace/packages/datetime_popover_pickers/fat_picker.usecase.dart'
-    as datetime_popover_pickers_fat_picker_usecase;
+    as datetime_popover_pickers_fat_picker;
 import 'package:widgetbook_workspace/packages/datetime_popover_pickers/time_picker.usecase.dart'
-    as datetime_popover_pickers_time_picker_usecase;
+    as datetime_popover_pickers_time_picker;
 import 'package:widgetbook_workspace/packages/dual_selection/dual_selection.usecase.dart'
-    as dual_selection_dual_selection_usecase;
+    as dual_selection_dual_selection;
 import 'package:widgetbook_workspace/packages/dual_selection/single_selection.usecase.dart'
-    as dual_selection_single_selection_usecase;
-import 'package:widgetbook_workspace/packages/duration_widget/duration_widget.usecase.dart'
-    as duration_widget_duration_widget_usecase;
-import 'package:widgetbook_workspace/packages/duration_widget/ticking_duration_widget.usecase.dart'
-    as duration_widget_ticking_duration_widget_usecase;
+    as dual_selection_single_selection;
 import 'package:widgetbook_workspace/packages/ext_buildcontext/ext_buildcontext.usecase.dart'
-    as ext_buildcontext_ext_buildcontext_usecase;
+    as ext_buildcontext_ext_buildcontext;
 import 'package:widgetbook_workspace/packages/ext_buildcontext/window_size_category.usecase.dart'
-    as ext_buildcontext_window_size_category_usecase;
-import 'package:widgetbook_workspace/packages/ext_datetime/boundary_timer.usecase.dart'
-    as ext_datetime_boundary_timer_usecase;
-import 'package:widgetbook_workspace/packages/ext_datetime/datetime_delta.usecase.dart'
-    as ext_datetime_datetime_delta_usecase;
+    as ext_buildcontext_window_size_category;
 import 'package:widgetbook_workspace/packages/ext_datetime/datetime_unit.usecase.dart'
-    as ext_datetime_datetime_unit_usecase;
+    as ext_datetime_datetime_unit;
 import 'package:widgetbook_workspace/packages/ext_datetime/ext_datetime.usecase.dart'
-    as ext_datetime_ext_datetime_usecase;
+    as ext_datetime_ext_datetime;
 import 'package:widgetbook_workspace/packages/ext_int/ext_int.usecase.dart'
-    as ext_int_ext_int_usecase;
+    as ext_int_ext_int;
 import 'package:widgetbook_workspace/packages/ext_string/ext_string.usecase.dart'
-    as ext_string_ext_string_usecase;
-import 'package:widgetbook_workspace/packages/ext_widget/extended_stateful_widget.usecase.dart'
-    as ext_widget_extended_stateful_widget_usecase;
-import 'package:widgetbook_workspace/packages/extensions/color_ext/color_pair.usecase.dart'
-    as extensions_color_ext_color_pair_usecase;
+    as ext_string_ext_string;
 import 'package:widgetbook_workspace/packages/infinite_scroll_picking/lib/src/infinite_scroll_picker.usecase.dart'
-    as infinite_scroll_picking_lib_src_infinite_scroll_picker_usecase;
+    as infinite_scroll_picking_infinite_scroll_picker;
 import 'package:widgetbook_workspace/packages/infinite_scroll_picking_settings/settings_screen.usecase.dart'
-    as infinite_scroll_picking_settings_settings_screen_usecase;
+    as infinite_scroll_picking_settings_settings_screen;
 import 'package:widgetbook_workspace/packages/neon/neon_border.usecase.dart'
-    as neon_neon_border_usecase;
+    as neon_neon_border;
 import 'package:widgetbook_workspace/packages/neon/neon_text.usecase.dart'
-    as neon_neon_text_usecase;
+    as neon_neon_text;
 import 'package:widgetbook_workspace/packages/ping_pong/ping_pong.usecase.dart'
-    as ping_pong_ping_pong_usecase;
+    as ping_pong_ping_pong;
 import 'package:widgetbook_workspace/packages/position_popover/position_popover.usecase.dart'
-    as position_popover_position_popover_usecase;
+    as position_popover_position_popover;
 import 'package:widgetbook_workspace/packages/prism_bubble_widget/animated_prism_bubble.usecase.dart'
-    as prism_bubble_widget_animated_prism_bubble_usecase;
+    as prism_bubble_widget_animated_prism_bubble;
 import 'package:widgetbook_workspace/packages/prism_bubble_widget/dynamic_prism_bubble.usecase.dart'
-    as prism_bubble_widget_dynamic_prism_bubble_usecase;
+    as prism_bubble_widget_dynamic_prism_bubble;
 import 'package:widgetbook_workspace/packages/prism_bubble_widget/prism_bubble_widget.usecase.dart'
-    as prism_bubble_widget_prism_bubble_widget_usecase;
+    as prism_bubble_widget_prism_bubble_widget;
 import 'package:widgetbook_workspace/packages/random_color_generator/random_color_generator.usecase.dart'
-    as random_color_generator_random_color_generator_usecase;
+    as random_color_generator_random_color_generator;
 import 'package:widgetbook_workspace/packages/remind_me/notification_permission_status.usecase.dart'
-    as remind_me_notification_permission_status_usecase;
+    as remind_me_notification_permission_status;
 import 'package:widgetbook_workspace/packages/remind_me/remind_me.usecase.dart'
-    as remind_me_remind_me_usecase;
+    as remind_me_remind_me;
 import 'package:widgetbook_workspace/packages/settings_widget/settings_widget.usecase.dart'
-    as settings_widget_settings_widget_usecase;
+    as settings_widget_settings_widget;
 import 'package:widgetbook_workspace/packages/sincewhen_screens/sincewhen_mini/since_when_mini.usecase.dart'
-    as sincewhen_screens_sincewhen_mini_since_when_mini_usecase;
+    as sincewhen_screens_sincewhen_mini_since_when_mini;
 import 'package:widgetbook_workspace/packages/sincewhen_screens/widgets/event_timestamp_row.usecase.dart'
-    as sincewhen_screens_widgets_event_timestamp_row_usecase;
+    as sincewhen_screens_widgets_event_timestamp_row;
 import 'package:widgetbook_workspace/packages/sincewhen_screens/widgets/since_when_mini_action_bar.usecase.dart'
-    as sincewhen_screens_widgets_since_when_mini_action_bar_usecase;
+    as sincewhen_screens_widgets_since_when_mini_action_bar;
 import 'package:widgetbook_workspace/packages/sincewhen_screens/widgets/since_when_mini_text_column.usecase.dart'
-    as sincewhen_screens_widgets_since_when_mini_text_column_usecase;
+    as sincewhen_screens_widgets_since_when_mini_text_column;
 import 'package:widgetbook_workspace/packages/sincewhen_screens/widgets/sincewhen_mini_timestamp_column.usecase.dart'
-    as sincewhen_screens_widgets_sincewhen_mini_timestamp_column_usecase;
+    as sincewhen_screens_widgets_sincewhen_mini_timestamp_column;
 import 'package:widgetbook_workspace/packages/sincewhen_screens/widgets/timestamp_row.usecase.dart'
-    as sincewhen_screens_widgets_timestamp_row_usecase;
+    as sincewhen_screens_widgets_timestamp_row;
 import 'package:widgetbook_workspace/packages/sincewhen_widgets/glossary_card.usecase.dart'
-    as sincewhen_widgets_glossary_card_usecase;
+    as sincewhen_widgets_glossary_card;
 import 'package:widgetbook_workspace/packages/sincewhen_widgets/glossary_item_create_dialog.usecase.dart'
-    as sincewhen_widgets_glossary_item_create_dialog_usecase;
+    as sincewhen_widgets_glossary_item_create_dialog;
 import 'package:widgetbook_workspace/packages/sliders/hslider_with_buttons.usecase.dart'
-    as sliders_hslider_with_buttons_usecase;
+    as sliders_hslider_with_buttons;
 import 'package:widgetbook_workspace/packages/sliders/slider_button.usecase.dart'
-    as sliders_slider_button_usecase;
+    as sliders_slider_button;
 import 'package:widgetbook_workspace/packages/spinners/platform_spinner.usecase.dart'
-    as spinners_platform_spinner_usecase;
+    as spinners_platform_spinner;
 import 'package:widgetbook_workspace/packages/spinners/spin_widget.usecase.dart'
-    as spinners_spin_widget_usecase;
-import 'package:widgetbook_workspace/packages/splash_framework/splash_screen.usecase.dart'
-    as splash_framework_splash_screen_usecase;
+    as spinners_spin_widget;
 import 'package:widgetbook_workspace/packages/sqlite_viewer/lib/src/widgets/sqlite_viewer_page/sqlite_viewer_page.usecase.dart'
-    as sqlite_viewer_lib_src_widgets_sqlite_viewer_page_sqlite_viewer_page_usecase;
+    as sqlite_viewer_widgets_sqlite_viewer_page_sqlite_viewer_page;
 import 'package:widgetbook_workspace/packages/stacking_widgets/stacking_widgets.usecase.dart'
-    as stacking_widgets_stacking_widgets_usecase;
+    as stacking_widgets_stacking_widgets;
+import 'package:widgetbook_workspace/packages/theme_mode_widget/theme_mode_widget.usecase.dart'
+    as theme_mode_widget_theme_mode_widget;
 import 'package:widgetbook_workspace/packages/three_d_sphere/three_d_sphere.usecase.dart'
-    as three_d_sphere_three_d_sphere_usecase;
+    as three_d_sphere_three_d_sphere;
 
 final directories = <WidgetbookNode>[
   WidgetbookFolder(
@@ -179,96 +137,35 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Face × Hand matrix',
-            builder: analog_clock_widget_face_and_hand_matrix_usecase
+            builder: analog_clock_widget_face_and_hand_matrix
                 .faceAndHandMatrixAnalogClockUseCase,
           ),
           WidgetbookUseCase(
             name: 'Injected providers (frozen time)',
-            builder: analog_clock_widget_injected_providers_usecase
+            builder: analog_clock_widget_injected_providers
                 .injectedProvidersAnalogClockUseCase,
           ),
           WidgetbookUseCase(
             name: 'Playground',
-            builder: analog_clock_widget_playground_usecase
-                .playgroundAnalogClockUseCase,
+            builder:
+                analog_clock_widget_playground.playgroundAnalogClockUseCase,
           ),
           WidgetbookUseCase(
             name: 'Sizing (radius ladder)',
-            builder:
-                analog_clock_widget_sizing_usecase.sizingAnalogClockUseCase,
+            builder: analog_clock_widget_sizing.sizingAnalogClockUseCase,
           ),
           WidgetbookUseCase(
             name: 'Themed presets',
-            builder: analog_clock_widget_themed_presets_usecase
+            builder: analog_clock_widget_themed_presets
                 .themedPresetsAnalogClockUseCase,
           ),
           WidgetbookUseCase(
             name: 'Toggles (numbers × second hand)',
-            builder:
-                analog_clock_widget_toggles_usecase.togglesAnalogClockUseCase,
+            builder: analog_clock_widget_toggles.togglesAnalogClockUseCase,
           ),
           WidgetbookUseCase(
             name: 'World clocks (timezones)',
-            builder: analog_clock_widget_timezones_usecase
-                .timezonesAnalogClockUseCase,
-          ),
-        ],
-      ),
-    ],
-  ),
-  WidgetbookFolder(
-    name: 'animated_widgets',
-    children: [
-      WidgetbookComponent(
-        name: 'AnimatedCheckbox',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder:
-                animated_widgets_animated_checkbox_animated_checkbox_usecase
-                    .animatedCheckboxUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'ContextualReveal',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder:
-                animated_widgets_contextual_reveal_contextual_reveal_usecase
-                    .contextualRevealUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'LengthColoredBorderField',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder:
-                animated_widgets_length_colored_border_field_length_colored_border_field_usecase
-                    .lengthColoredBorderFieldUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'PillWidget',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder: animated_widgets_pill_widget_pill_widget_usecase
-                .buildPillWidgetUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'TimedWidget',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder: animated_widgets_timed_widget_timed_widget_usecase
-                .buildTimedWidgetUseCase,
+            builder: analog_clock_widget_timezones.timezonesAnalogClockUseCase,
           ),
         ],
       ),
@@ -282,17 +179,15 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder:
-                app_navigation_dock_screen_usecase.buildDockScreenInteractive,
+            builder: app_navigation_dock_screen.buildDockScreenInteractive,
           ),
           WidgetbookUseCase(
             name: 'Narrow',
-            builder: app_navigation_dock_screen_usecase.buildDockScreenNarrow,
+            builder: app_navigation_dock_screen.buildDockScreenNarrow,
           ),
           WidgetbookUseCase(
             name: 'Overflow Selected',
-            builder: app_navigation_dock_screen_usecase
-                .buildDockScreenOverflowSelected,
+            builder: app_navigation_dock_screen.buildDockScreenOverflowSelected,
           ),
         ],
       ),
@@ -301,13 +196,13 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: app_navigation_more_nav_button_usecase
-                .buildMoreNavButtonInteractive,
+            builder:
+                app_navigation_more_nav_button.buildMoreNavButtonInteractive,
           ),
           WidgetbookUseCase(
             name: 'State Gallery',
-            builder: app_navigation_more_nav_button_usecase
-                .buildMoreNavButtonStateGallery,
+            builder:
+                app_navigation_more_nav_button.buildMoreNavButtonStateGallery,
           ),
         ],
       ),
@@ -316,18 +211,15 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Content Gallery',
-            builder:
-                app_navigation_nav_button_usecase.buildNavButtonContentGallery,
+            builder: app_navigation_nav_button.buildNavButtonContentGallery,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder:
-                app_navigation_nav_button_usecase.buildNavButtonInteractive,
+            builder: app_navigation_nav_button.buildNavButtonInteractive,
           ),
           WidgetbookUseCase(
             name: 'State Gallery',
-            builder:
-                app_navigation_nav_button_usecase.buildNavButtonStateGallery,
+            builder: app_navigation_nav_button.buildNavButtonStateGallery,
           ),
         ],
       ),
@@ -336,17 +228,15 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder:
-                app_navigation_rail_screen_usecase.buildRailScreenInteractive,
+            builder: app_navigation_rail_screen.buildRailScreenInteractive,
           ),
           WidgetbookUseCase(
             name: 'Overflow Selected',
-            builder: app_navigation_rail_screen_usecase
-                .buildRailScreenOverflowSelected,
+            builder: app_navigation_rail_screen.buildRailScreenOverflowSelected,
           ),
           WidgetbookUseCase(
             name: 'Short',
-            builder: app_navigation_rail_screen_usecase.buildRailScreenShort,
+            builder: app_navigation_rail_screen.buildRailScreenShort,
           ),
         ],
       ),
@@ -360,17 +250,17 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Contract — absent keys',
-            builder: app_preferences_abstract_preferences_interface_usecase
+            builder: app_preferences_abstract_preferences_interface
                 .abstractPreferencesContractAbsent,
           ),
           WidgetbookUseCase(
             name: 'Contract — structural ops',
-            builder: app_preferences_abstract_preferences_interface_usecase
+            builder: app_preferences_abstract_preferences_interface
                 .abstractPreferencesContractStructural,
           ),
           WidgetbookUseCase(
             name: 'Contract — type filtering',
-            builder: app_preferences_abstract_preferences_interface_usecase
+            builder: app_preferences_abstract_preferences_interface
                 .abstractPreferencesContractTyping,
           ),
         ],
@@ -380,8 +270,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Overview',
-            builder:
-                app_preferences_hive_init_mode_usecase.hiveInitModeOverview,
+            builder: app_preferences_hive_init_mode.hiveInitModeOverview,
           ),
         ],
       ),
@@ -390,8 +279,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Playground',
-            builder: app_preferences_hive_preferences_usecase
-                .hivePreferencesPlayground,
+            builder: app_preferences_hive_preferences.hivePreferencesPlayground,
           ),
         ],
       ),
@@ -400,13 +288,12 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Playground',
-            builder: app_preferences_mock_preferences_usecase
-                .mockPreferencesPlayground,
+            builder: app_preferences_mock_preferences.mockPreferencesPlayground,
           ),
           WidgetbookUseCase(
             name: 'Test helpers',
-            builder: app_preferences_mock_preferences_usecase
-                .mockPreferencesTestHelpers,
+            builder:
+                app_preferences_mock_preferences.mockPreferencesTestHelpers,
           ),
         ],
       ),
@@ -420,42 +307,41 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Alignment gallery',
-            builder: border_caption_border_caption_usecase
+            builder: border_caption_border_caption
                 .alignmentGalleryBorderCaptionUseCase,
           ),
           WidgetbookUseCase(
             name: 'Both borders',
-            builder: border_caption_border_caption_usecase
-                .bothBordersBorderCaptionUseCase,
+            builder:
+                border_caption_border_caption.bothBordersBorderCaptionUseCase,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: border_caption_border_caption_usecase
-                .interactiveBorderCaptionUseCase,
+            builder:
+                border_caption_border_caption.interactiveBorderCaptionUseCase,
           ),
           WidgetbookUseCase(
             name: 'Interactive child',
-            builder: border_caption_border_caption_usecase
+            builder: border_caption_border_caption
                 .interactiveChildBorderCaptionUseCase,
           ),
           WidgetbookUseCase(
             name: 'Long label',
-            builder: border_caption_border_caption_usecase
-                .longLabelBorderCaptionUseCase,
+            builder:
+                border_caption_border_caption.longLabelBorderCaptionUseCase,
           ),
           WidgetbookUseCase(
             name: 'On a Card',
-            builder: border_caption_border_caption_usecase
-                .onACardBorderCaptionUseCase,
+            builder: border_caption_border_caption.onACardBorderCaptionUseCase,
           ),
           WidgetbookUseCase(
             name: 'Outlined form section',
-            builder: border_caption_border_caption_usecase
+            builder: border_caption_border_caption
                 .outlinedFormSectionBorderCaptionUseCase,
           ),
           WidgetbookUseCase(
             name: 'Outlined interactive',
-            builder: border_caption_border_caption_usecase
+            builder: border_caption_border_caption
                 .outlinedInteractiveBorderCaptionUseCase,
           ),
         ],
@@ -470,17 +356,16 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Custom caption widget',
-            builder: caption_switch_caption_switch_usecase
+            builder: caption_switch_caption_switch
                 .customCaptionWidgetCaptionSwitchUseCase,
           ),
           WidgetbookUseCase(
             name: 'Disabled',
-            builder: caption_switch_caption_switch_usecase
-                .disabledCaptionSwitchUseCase,
+            builder: caption_switch_caption_switch.disabledCaptionSwitchUseCase,
           ),
           WidgetbookUseCase(
             name: 'Interactive (text)',
-            builder: caption_switch_caption_switch_usecase
+            builder: caption_switch_caption_switch
                 .interactiveTextCaptionSwitchUseCase,
           ),
         ],
@@ -495,7 +380,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder: color_grid_color_grid_usecase.buildColorGridUseCase,
+            builder: color_grid_color_grid.buildColorGridUseCase,
           ),
         ],
       ),
@@ -509,13 +394,13 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: counter_ring_counter_ring_usecase
-                .buildCounterRingInteractiveUseCase,
+            builder:
+                counter_ring_counter_ring.buildCounterRingInteractiveUseCase,
           ),
           WidgetbookUseCase(
             name: 'Preset Gallery',
-            builder: counter_ring_counter_ring_usecase
-                .buildCounterRingPresetGalleryUseCase,
+            builder:
+                counter_ring_counter_ring.buildCounterRingPresetGalleryUseCase,
           ),
         ],
       ),
@@ -524,12 +409,12 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: counter_ring_range_progress_ring_usecase
+            builder: counter_ring_range_progress_ring
                 .buildRangeProgressRingInteractiveUseCase,
           ),
           WidgetbookUseCase(
             name: 'Preset Gallery',
-            builder: counter_ring_range_progress_ring_usecase
+            builder: counter_ring_range_progress_ring
                 .buildRangeProgressRingPresetGalleryUseCase,
           ),
         ],
@@ -544,130 +429,15 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'AlreadyInitializedError',
-            builder: custom_errors_custom_errors_usecase
-                .alreadyInitializedErrorUseCase,
+            builder: custom_errors_custom_errors.alreadyInitializedErrorUseCase,
           ),
           WidgetbookUseCase(
             name: 'NotInitializedError',
-            builder:
-                custom_errors_custom_errors_usecase.notInitializedErrorUseCase,
+            builder: custom_errors_custom_errors.notInitializedErrorUseCase,
           ),
           WidgetbookUseCase(
             name: 'PluginError',
-            builder: custom_errors_custom_errors_usecase.pluginErrorUseCase,
-          ),
-        ],
-      ),
-    ],
-  ),
-  WidgetbookFolder(
-    name: 'custom_widgets',
-    children: [
-      WidgetbookComponent(
-        name: 'ButtonPair',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder: custom_widgets_uniform_cluster_button_pair_usecase
-                .buttonPairUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'CrashScreen',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder: custom_widgets_crash_screen_crash_screen_usecase
-                .buildCrashScreenUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'DefaultWelcomeScreen',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder:
-                custom_widgets_default_welcome_screen_default_welcome_screen_usecase
-                    .buildDefaultWelcomeScreenUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'ExpandingTextField',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder:
-                custom_widgets_expanding_textfield_expanding_textfield_usecase
-                    .expandingTextFieldUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'IceChip',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default (widget child)',
-            builder: custom_widgets_ice_chip_ice_chip_ice_chip_usecase
-                .buildIceChipDefaultUseCase,
-          ),
-          WidgetbookUseCase(
-            name: 'Text',
-            builder: custom_widgets_ice_chip_ice_chip_ice_chip_usecase
-                .buildIceChipTextUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'OrientationFlex',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Login / Register',
-            builder: custom_widgets_orientation_flex_orientation_flex_usecase
-                .buildOrientationFlexUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'SlideIndexedStack',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder: custom_widgets_slide_index_stack_slide_index_stack_usecase
-                .buildSlideIndexedStackUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'SolidScreenColor',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder:
-                custom_widgets_solid_screen_color_solid_screen_color_usecase
-                    .buildSolidScreenColorUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'UniformCluster',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder: custom_widgets_uniform_cluster_uniform_cluster_usecase
-                .uniformClusterUseCase,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'UninheritedText',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder: custom_widgets_uninhertied_text_uninherited_text_usecase
-                .buildUninheritedTextUseCase,
+            builder: custom_errors_custom_errors.pluginErrorUseCase,
           ),
         ],
       ),
@@ -681,7 +451,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder: data_grid_data_grid_usecase.buildDataGridUseCase,
+            builder: data_grid_data_grid.buildDataGridUseCase,
           ),
         ],
       ),
@@ -695,23 +465,23 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: datetime_popover_pickers_date_picker_usecase
-                .buildDatePickerInteractive,
+            builder:
+                datetime_popover_pickers_date_picker.buildDatePickerInteractive,
           ),
           WidgetbookUseCase(
             name: 'Leap Day',
-            builder: datetime_popover_pickers_date_picker_usecase
-                .buildDatePickerLeapDay,
+            builder:
+                datetime_popover_pickers_date_picker.buildDatePickerLeapDay,
           ),
           WidgetbookUseCase(
             name: 'Narrow Year Range',
-            builder: datetime_popover_pickers_date_picker_usecase
+            builder: datetime_popover_pickers_date_picker
                 .buildDatePickerNarrowYearRange,
           ),
           WidgetbookUseCase(
             name: 'Size Gallery',
-            builder: datetime_popover_pickers_date_picker_usecase
-                .buildDatePickerSizeGallery,
+            builder:
+                datetime_popover_pickers_date_picker.buildDatePickerSizeGallery,
           ),
         ],
       ),
@@ -720,18 +490,18 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: datetime_popover_pickers_fat_picker_usecase
-                .buildFatPickerInteractive,
+            builder:
+                datetime_popover_pickers_fat_picker.buildFatPickerInteractive,
           ),
           WidgetbookUseCase(
             name: 'Seconds Gallery',
-            builder: datetime_popover_pickers_fat_picker_usecase
+            builder: datetime_popover_pickers_fat_picker
                 .buildFatPickerSecondsGallery,
           ),
           WidgetbookUseCase(
             name: 'Size Gallery',
-            builder: datetime_popover_pickers_fat_picker_usecase
-                .buildFatPickerSizeGallery,
+            builder:
+                datetime_popover_pickers_fat_picker.buildFatPickerSizeGallery,
           ),
         ],
       ),
@@ -740,23 +510,23 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: datetime_popover_pickers_time_picker_usecase
-                .buildTimePickerInteractive,
+            builder:
+                datetime_popover_pickers_time_picker.buildTimePickerInteractive,
           ),
           WidgetbookUseCase(
             name: 'Midnight And Noon',
-            builder: datetime_popover_pickers_time_picker_usecase
+            builder: datetime_popover_pickers_time_picker
                 .buildTimePickerMidnightAndNoon,
           ),
           WidgetbookUseCase(
             name: 'Seconds Gallery',
-            builder: datetime_popover_pickers_time_picker_usecase
+            builder: datetime_popover_pickers_time_picker
                 .buildTimePickerSecondsGallery,
           ),
           WidgetbookUseCase(
             name: 'Size Gallery',
-            builder: datetime_popover_pickers_time_picker_usecase
-                .buildTimePickerSizeGallery,
+            builder:
+                datetime_popover_pickers_time_picker.buildTimePickerSizeGallery,
           ),
         ],
       ),
@@ -770,7 +540,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: dual_selection_dual_selection_usecase
+            builder: dual_selection_dual_selection
                 .buildDualSelectionInteractiveUseCase,
           ),
         ],
@@ -780,83 +550,23 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Bounded Scrollable Body',
-            builder: dual_selection_single_selection_usecase
+            builder: dual_selection_single_selection
                 .buildSingleSelectionScrollableBodyUseCase,
           ),
           WidgetbookUseCase(
             name: 'Defaults',
-            builder: dual_selection_single_selection_usecase
+            builder: dual_selection_single_selection
                 .buildSingleSelectionDefaultsUseCase,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: dual_selection_single_selection_usecase
+            builder: dual_selection_single_selection
                 .buildSingleSelectionInteractiveUseCase,
           ),
           WidgetbookUseCase(
             name: 'Square Corners, No Border',
-            builder: dual_selection_single_selection_usecase
+            builder: dual_selection_single_selection
                 .buildSingleSelectionSquareNoBorderUseCase,
-          ),
-        ],
-      ),
-    ],
-  ),
-  WidgetbookFolder(
-    name: 'duration_widget',
-    children: [
-      WidgetbookComponent(
-        name: 'DurationWidget',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Adaptive Gallery',
-            builder: duration_widget_duration_widget_usecase
-                .buildDurationWidgetAdaptiveGallery,
-          ),
-          WidgetbookUseCase(
-            name: 'Always Show Days Gallery',
-            builder: duration_widget_duration_widget_usecase
-                .buildDurationWidgetAlwaysShowDaysGallery,
-          ),
-          WidgetbookUseCase(
-            name: 'Interactive',
-            builder: duration_widget_duration_widget_usecase
-                .buildDurationWidgetInteractive,
-          ),
-          WidgetbookUseCase(
-            name: 'Narrow',
-            builder: duration_widget_duration_widget_usecase
-                .buildDurationWidgetNarrow,
-          ),
-          WidgetbookUseCase(
-            name: 'Past And Future',
-            builder: duration_widget_duration_widget_usecase
-                .buildDurationWidgetPastAndFuture,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'TickingDurationWidget',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Form Gallery',
-            builder: duration_widget_ticking_duration_widget_usecase
-                .buildTickingDurationWidgetFormGallery,
-          ),
-          WidgetbookUseCase(
-            name: 'Interactive',
-            builder: duration_widget_ticking_duration_widget_usecase
-                .buildTickingDurationWidgetInteractive,
-          ),
-          WidgetbookUseCase(
-            name: 'Interval Gallery',
-            builder: duration_widget_ticking_duration_widget_usecase
-                .buildTickingDurationWidgetIntervalGallery,
-          ),
-          WidgetbookUseCase(
-            name: 'Through Zero',
-            builder: duration_widget_ticking_duration_widget_usecase
-                .buildTickingDurationWidgetThroughZero,
           ),
         ],
       ),
@@ -870,16 +580,15 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'isKeyboardOpen / hideKeyboard',
-            builder: ext_buildcontext_ext_buildcontext_usecase.keyboardUseCase,
+            builder: ext_buildcontext_ext_buildcontext.keyboardUseCase,
           ),
           WidgetbookUseCase(
             name: 'orientation',
-            builder:
-                ext_buildcontext_ext_buildcontext_usecase.orientationUseCase,
+            builder: ext_buildcontext_ext_buildcontext.orientationUseCase,
           ),
           WidgetbookUseCase(
             name: 'widgetBounds / widgetGlobalOffset',
-            builder: ext_buildcontext_ext_buildcontext_usecase.geometryUseCase,
+            builder: ext_buildcontext_ext_buildcontext.geometryUseCase,
           ),
         ],
       ),
@@ -888,17 +597,17 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Breakpoint Gallery',
-            builder: ext_buildcontext_window_size_category_usecase
+            builder: ext_buildcontext_window_size_category
                 .buildWindowSizeCategoryBreakpointGallery,
           ),
           WidgetbookUseCase(
             name: 'Current Window',
-            builder: ext_buildcontext_window_size_category_usecase
+            builder: ext_buildcontext_window_size_category
                 .buildWindowSizeCategoryCurrentWindow,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: ext_buildcontext_window_size_category_usecase
+            builder: ext_buildcontext_window_size_category
                 .buildWindowSizeCategoryInteractive,
           ),
         ],
@@ -909,62 +618,15 @@ final directories = <WidgetbookNode>[
     name: 'ext_datetime',
     children: [
       WidgetbookComponent(
-        name: 'BoundaryTimer',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Fails On Third Tick',
-            builder: ext_datetime_boundary_timer_usecase
-                .buildBoundaryTimerFailsOnThirdTick,
-          ),
-          WidgetbookUseCase(
-            name: 'Interactive',
-            builder: ext_datetime_boundary_timer_usecase
-                .buildBoundaryTimerInteractive,
-          ),
-          WidgetbookUseCase(
-            name: 'Stops After Five',
-            builder: ext_datetime_boundary_timer_usecase
-                .buildBoundaryTimerStopsAfterFive,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
-        name: 'DateTimeDelta',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Calendar Gallery',
-            builder: ext_datetime_datetime_delta_usecase
-                .buildDateTimeDeltaCalendarGallery,
-          ),
-          WidgetbookUseCase(
-            name: 'Direction Gallery',
-            builder: ext_datetime_datetime_delta_usecase
-                .buildDateTimeDeltaDirectionGallery,
-          ),
-          WidgetbookUseCase(
-            name: 'Interactive',
-            builder: ext_datetime_datetime_delta_usecase
-                .buildDateTimeDeltaInteractive,
-          ),
-          WidgetbookUseCase(
-            name: 'Window Gallery',
-            builder: ext_datetime_datetime_delta_usecase
-                .buildDateTimeDeltaWindowGallery,
-          ),
-        ],
-      ),
-      WidgetbookComponent(
         name: 'DateTimeUnit',
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder:
-                ext_datetime_datetime_unit_usecase.buildDateTimeUnitInteractive,
+            builder: ext_datetime_datetime_unit.buildDateTimeUnitInteractive,
           ),
           WidgetbookUseCase(
             name: 'Sublist Gallery',
-            builder: ext_datetime_datetime_unit_usecase
-                .buildDateTimeUnitSublistGallery,
+            builder: ext_datetime_datetime_unit.buildDateTimeUnitSublistGallery,
           ),
         ],
       ),
@@ -973,27 +635,27 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'isLeapYear',
-            builder: ext_datetime_ext_datetime_usecase.isLeapYearUseCase,
+            builder: ext_datetime_ext_datetime.isLeapYearUseCase,
           ),
           WidgetbookUseCase(
             name: 'isWithin',
-            builder: ext_datetime_ext_datetime_usecase.isWithinUseCase,
+            builder: ext_datetime_ext_datetime.isWithinUseCase,
           ),
           WidgetbookUseCase(
             name: 'next',
-            builder: ext_datetime_ext_datetime_usecase.nextUseCase,
+            builder: ext_datetime_ext_datetime.nextUseCase,
           ),
           WidgetbookUseCase(
             name: 'toDisplay / timeStamp',
-            builder: ext_datetime_ext_datetime_usecase.toDisplayUseCase,
+            builder: ext_datetime_ext_datetime.toDisplayUseCase,
           ),
           WidgetbookUseCase(
             name: 'truncate',
-            builder: ext_datetime_ext_datetime_usecase.truncateUseCase,
+            builder: ext_datetime_ext_datetime.truncateUseCase,
           ),
           WidgetbookUseCase(
             name: 'unique',
-            builder: ext_datetime_ext_datetime_usecase.uniqueUseCase,
+            builder: ext_datetime_ext_datetime.uniqueUseCase,
           ),
         ],
       ),
@@ -1007,15 +669,15 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'toColor',
-            builder: ext_int_ext_int_usecase.toColorUseCase,
+            builder: ext_int_ext_int.toColorUseCase,
           ),
           WidgetbookUseCase(
             name: 'toSpeech / toSimpleSpeech',
-            builder: ext_int_ext_int_usecase.toSpeechUseCase,
+            builder: ext_int_ext_int.toSpeechUseCase,
           ),
           WidgetbookUseCase(
             name: 'toUtc',
-            builder: ext_int_ext_int_usecase.toUtcUseCase,
+            builder: ext_int_ext_int.toUtcUseCase,
           ),
         ],
       ),
@@ -1029,13 +691,12 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: ext_string_ext_string_usecase
-                .buildMicrosecondsInteractiveUseCase,
+            builder: ext_string_ext_string.buildMicrosecondsInteractiveUseCase,
           ),
           WidgetbookUseCase(
             name: 'Preset Gallery',
-            builder: ext_string_ext_string_usecase
-                .buildMicrosecondsPresetGalleryUseCase,
+            builder:
+                ext_string_ext_string.buildMicrosecondsPresetGalleryUseCase,
           ),
         ],
       ),
@@ -1044,52 +705,11 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder:
-                ext_string_ext_string_usecase.buildPixelSizeInteractiveUseCase,
+            builder: ext_string_ext_string.buildPixelSizeInteractiveUseCase,
           ),
           WidgetbookUseCase(
             name: 'Preset Gallery',
-            builder: ext_string_ext_string_usecase
-                .buildPixelSizePresetGalleryUseCase,
-          ),
-        ],
-      ),
-    ],
-  ),
-  WidgetbookFolder(
-    name: 'ext_widget',
-    children: [
-      WidgetbookComponent(
-        name: 'ExtendedStatefulWidget<StatefulWidget>',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Hook Event Log',
-            builder: ext_widget_extended_stateful_widget_usecase
-                .buildExtendedStatefulWidgetHookEventLogUseCase,
-          ),
-          WidgetbookUseCase(
-            name: 'Initial Values',
-            builder: ext_widget_extended_stateful_widget_usecase
-                .buildExtendedStatefulWidgetInitialValuesUseCase,
-          ),
-        ],
-      ),
-    ],
-  ),
-  WidgetbookFolder(
-    name: 'extensions',
-    children: [
-      WidgetbookComponent(
-        name: 'ColorPair',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Interactive',
-            builder:
-                extensions_color_ext_color_pair_usecase.colorPairInteractive,
-          ),
-          WidgetbookUseCase(
-            name: 'Preset Gallery',
-            builder: extensions_color_ext_color_pair_usecase.colorPairGallery,
+            builder: ext_string_ext_string.buildPixelSizePresetGalleryUseCase,
           ),
         ],
       ),
@@ -1103,9 +723,8 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder:
-                infinite_scroll_picking_lib_src_infinite_scroll_picker_usecase
-                    .infiniteScrollPickerUseCase,
+            builder: infinite_scroll_picking_infinite_scroll_picker
+                .infiniteScrollPickerUseCase,
           ),
         ],
       ),
@@ -1119,7 +738,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder: infinite_scroll_picking_settings_settings_screen_usecase
+            builder: infinite_scroll_picking_settings_settings_screen
                 .settingsScreenUseCase,
           ),
         ],
@@ -1134,23 +753,23 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Colour Gallery',
-            builder: neon_neon_border_usecase.buildNeonBorderColourGallery,
+            builder: neon_neon_border.buildNeonBorderColourGallery,
           ),
           WidgetbookUseCase(
             name: 'Extension',
-            builder: neon_neon_border_usecase.buildNeonBorderExtension,
+            builder: neon_neon_border.buildNeonBorderExtension,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: neon_neon_border_usecase.buildNeonBorderInteractive,
+            builder: neon_neon_border.buildNeonBorderInteractive,
           ),
           WidgetbookUseCase(
             name: 'Radius Gallery',
-            builder: neon_neon_border_usecase.buildNeonBorderRadiusGallery,
+            builder: neon_neon_border.buildNeonBorderRadiusGallery,
           ),
           WidgetbookUseCase(
             name: 'Width Gallery',
-            builder: neon_neon_border_usecase.buildNeonBorderWidthGallery,
+            builder: neon_neon_border.buildNeonBorderWidthGallery,
           ),
         ],
       ),
@@ -1159,19 +778,19 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Colour Gallery',
-            builder: neon_neon_text_usecase.buildNeonTextColourGallery,
+            builder: neon_neon_text.buildNeonTextColourGallery,
           ),
           WidgetbookUseCase(
             name: 'Distance Gallery',
-            builder: neon_neon_text_usecase.buildNeonTextDistanceGallery,
+            builder: neon_neon_text.buildNeonTextDistanceGallery,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: neon_neon_text_usecase.buildNeonTextInteractive,
+            builder: neon_neon_text.buildNeonTextInteractive,
           ),
           WidgetbookUseCase(
             name: 'Overflow Gallery',
-            builder: neon_neon_text_usecase.buildNeonTextOverflowGallery,
+            builder: neon_neon_text.buildNeonTextOverflowGallery,
           ),
         ],
       ),
@@ -1185,7 +804,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: ping_pong_ping_pong_usecase.interactivePingPong,
+            builder: ping_pong_ping_pong.interactivePingPong,
           ),
         ],
       ),
@@ -1199,17 +818,17 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Alignment Gallery',
-            builder: position_popover_position_popover_usecase
+            builder: position_popover_position_popover
                 .buildPositionPopoverAlignmentGalleryUseCase,
           ),
           WidgetbookUseCase(
             name: 'Date Field',
-            builder: position_popover_position_popover_usecase
+            builder: position_popover_position_popover
                 .buildPositionPopoverDateFieldUseCase,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: position_popover_position_popover_usecase
+            builder: position_popover_position_popover
                 .buildPositionPopoverInteractiveUseCase,
           ),
         ],
@@ -1224,7 +843,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder: prism_bubble_widget_animated_prism_bubble_usecase
+            builder: prism_bubble_widget_animated_prism_bubble
                 .buildAnimatedPrismBubbleUseCase,
           ),
         ],
@@ -1234,7 +853,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder: prism_bubble_widget_dynamic_prism_bubble_usecase
+            builder: prism_bubble_widget_dynamic_prism_bubble
                 .buildDynamicPrismBubbleUseCase,
           ),
         ],
@@ -1244,17 +863,17 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Custom (Knobs)',
-            builder: prism_bubble_widget_prism_bubble_widget_usecase
+            builder: prism_bubble_widget_prism_bubble_widget
                 .buildCustomPrismBubbleUseCase,
           ),
           WidgetbookUseCase(
             name: 'Factory Dark',
-            builder: prism_bubble_widget_prism_bubble_widget_usecase
+            builder: prism_bubble_widget_prism_bubble_widget
                 .buildDarkFactoryPrismBubbleUseCase,
           ),
           WidgetbookUseCase(
             name: 'Factory Light',
-            builder: prism_bubble_widget_prism_bubble_widget_usecase
+            builder: prism_bubble_widget_prism_bubble_widget
                 .buildLightFactoryPrismBubbleUseCase,
           ),
         ],
@@ -1269,7 +888,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Palette',
-            builder: random_color_generator_random_color_generator_usecase
+            builder: random_color_generator_random_color_generator
                 .randomColorGeneratorUseCase,
           ),
         ],
@@ -1284,12 +903,12 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'All states overview',
-            builder: remind_me_notification_permission_status_usecase
+            builder: remind_me_notification_permission_status
                 .notificationPermissionStatusOverview,
           ),
           WidgetbookUseCase(
             name: 'State picker',
-            builder: remind_me_notification_permission_status_usecase
+            builder: remind_me_notification_permission_status
                 .notificationPermissionStatusPicker,
           ),
         ],
@@ -1299,7 +918,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'API reference',
-            builder: remind_me_remind_me_usecase.remindMeApiReference,
+            builder: remind_me_remind_me.remindMeApiReference,
           ),
         ],
       ),
@@ -1313,8 +932,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder:
-                settings_widget_settings_widget_usecase.settingsWidgetUseCase,
+            builder: settings_widget_settings_widget.settingsWidgetUseCase,
           ),
         ],
       ),
@@ -1328,12 +946,12 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Empty',
-            builder: sincewhen_screens_widgets_event_timestamp_row_usecase
+            builder: sincewhen_screens_widgets_event_timestamp_row
                 .buildEventTimestampRowEmptyUseCase,
           ),
           WidgetbookUseCase(
             name: 'With value',
-            builder: sincewhen_screens_widgets_event_timestamp_row_usecase
+            builder: sincewhen_screens_widgets_event_timestamp_row
                 .buildEventTimestampRowWithValueUseCase,
           ),
         ],
@@ -1343,12 +961,12 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Create flow',
-            builder: sincewhen_screens_sincewhen_mini_since_when_mini_usecase
+            builder: sincewhen_screens_sincewhen_mini_since_when_mini
                 .buildSinceWhenMiniCreateFlowUseCase,
           ),
           WidgetbookUseCase(
             name: 'Edit flow',
-            builder: sincewhen_screens_sincewhen_mini_since_when_mini_usecase
+            builder: sincewhen_screens_sincewhen_mini_since_when_mini
                 .buildSinceWhenMiniEditFlowUseCase,
           ),
         ],
@@ -1358,9 +976,8 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder:
-                sincewhen_screens_widgets_since_when_mini_action_bar_usecase
-                    .buildSinceWhenMiniActionBarUseCase,
+            builder: sincewhen_screens_widgets_since_when_mini_action_bar
+                .buildSinceWhenMiniActionBarUseCase,
           ),
         ],
       ),
@@ -1369,15 +986,13 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Empty',
-            builder:
-                sincewhen_screens_widgets_since_when_mini_text_column_usecase
-                    .buildSinceWhenMiniTextColumnEmptyUseCase,
+            builder: sincewhen_screens_widgets_since_when_mini_text_column
+                .buildSinceWhenMiniTextColumnEmptyUseCase,
           ),
           WidgetbookUseCase(
             name: 'Pre-filled',
-            builder:
-                sincewhen_screens_widgets_since_when_mini_text_column_usecase
-                    .buildSinceWhenMiniTextColumnPreFilledUseCase,
+            builder: sincewhen_screens_widgets_since_when_mini_text_column
+                .buildSinceWhenMiniTextColumnPreFilledUseCase,
           ),
         ],
       ),
@@ -1386,15 +1001,13 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Create mode',
-            builder:
-                sincewhen_screens_widgets_sincewhen_mini_timestamp_column_usecase
-                    .buildSinceWhenMiniTimestampColumnCreateUseCase,
+            builder: sincewhen_screens_widgets_sincewhen_mini_timestamp_column
+                .buildSinceWhenMiniTimestampColumnCreateUseCase,
           ),
           WidgetbookUseCase(
             name: 'Edit mode',
-            builder:
-                sincewhen_screens_widgets_sincewhen_mini_timestamp_column_usecase
-                    .buildSinceWhenMiniTimestampColumnEditUseCase,
+            builder: sincewhen_screens_widgets_sincewhen_mini_timestamp_column
+                .buildSinceWhenMiniTimestampColumnEditUseCase,
           ),
         ],
       ),
@@ -1403,7 +1016,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: sincewhen_screens_widgets_timestamp_row_usecase
+            builder: sincewhen_screens_widgets_timestamp_row
                 .buildTimestampRowUseCase,
           ),
         ],
@@ -1418,8 +1031,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder:
-                sincewhen_widgets_glossary_card_usecase.defaultGlossaryCard,
+            builder: sincewhen_widgets_glossary_card.defaultGlossaryCard,
           ),
         ],
       ),
@@ -1428,12 +1040,12 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder: sincewhen_widgets_glossary_item_create_dialog_usecase
+            builder: sincewhen_widgets_glossary_item_create_dialog
                 .glossaryItemCreateDialogDefaultUseCase,
           ),
           WidgetbookUseCase(
             name: 'Inline Presentation',
-            builder: sincewhen_widgets_glossary_item_create_dialog_usecase
+            builder: sincewhen_widgets_glossary_item_create_dialog
                 .glossaryItemCreateDialogInlineUseCase,
           ),
         ],
@@ -1448,13 +1060,13 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Gallery',
-            builder: sliders_hslider_with_buttons_usecase
-                .buildHSliderWithButtonsGallery,
+            builder:
+                sliders_hslider_with_buttons.buildHSliderWithButtonsGallery,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: sliders_hslider_with_buttons_usecase
-                .buildHSliderWithButtonsInteractive,
+            builder:
+                sliders_hslider_with_buttons.buildHSliderWithButtonsInteractive,
           ),
         ],
       ),
@@ -1463,11 +1075,11 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Gallery',
-            builder: sliders_slider_button_usecase.buildSliderButtonGallery,
+            builder: sliders_slider_button.buildSliderButtonGallery,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: sliders_slider_button_usecase.buildSliderButtonInteractive,
+            builder: sliders_slider_button.buildSliderButtonInteractive,
           ),
         ],
       ),
@@ -1481,13 +1093,11 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Gallery',
-            builder:
-                spinners_platform_spinner_usecase.buildPlatformSpinnerGallery,
+            builder: spinners_platform_spinner.buildPlatformSpinnerGallery,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: spinners_platform_spinner_usecase
-                .buildPlatformSpinnerInteractive,
+            builder: spinners_platform_spinner.buildPlatformSpinnerInteractive,
           ),
         ],
       ),
@@ -1496,26 +1106,11 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Controlled',
-            builder: spinners_spin_widget_usecase.buildSpinWidgetControlled,
+            builder: spinners_spin_widget.buildSpinWidgetControlled,
           ),
           WidgetbookUseCase(
             name: 'Interactive',
-            builder: spinners_spin_widget_usecase.buildSpinWidgetInteractive,
-          ),
-        ],
-      ),
-    ],
-  ),
-  WidgetbookFolder(
-    name: 'splash_framework',
-    children: [
-      WidgetbookComponent(
-        name: 'SplashScreen',
-        useCases: [
-          WidgetbookUseCase(
-            name: 'Default',
-            builder:
-                splash_framework_splash_screen_usecase.buildSplashScreenUseCase,
+            builder: spinners_spin_widget.buildSpinWidgetInteractive,
           ),
         ],
       ),
@@ -1529,9 +1124,8 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder:
-                sqlite_viewer_lib_src_widgets_sqlite_viewer_page_sqlite_viewer_page_usecase
-                    .sqliteViewerPageUseCase,
+            builder: sqlite_viewer_widgets_sqlite_viewer_page_sqlite_viewer_page
+                .sqliteViewerPageUseCase,
           ),
         ],
       ),
@@ -1545,8 +1139,28 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Default',
-            builder: stacking_widgets_stacking_widgets_usecase
-                .buildStackingWidgetsUseCase,
+            builder:
+                stacking_widgets_stacking_widgets.buildStackingWidgetsUseCase,
+          ),
+        ],
+      ),
+    ],
+  ),
+  WidgetbookFolder(
+    name: 'theme_mode_widget',
+    children: [
+      WidgetbookComponent(
+        name: 'ThemeModeWidget',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Gallery',
+            builder:
+                theme_mode_widget_theme_mode_widget.buildThemeModeWidgetGallery,
+          ),
+          WidgetbookUseCase(
+            name: 'Interactive',
+            builder: theme_mode_widget_theme_mode_widget
+                .buildThemeModeWidgetInteractive,
           ),
         ],
       ),
@@ -1560,8 +1174,7 @@ final directories = <WidgetbookNode>[
         useCases: [
           WidgetbookUseCase(
             name: 'Parametric',
-            builder:
-                three_d_sphere_three_d_sphere_usecase.buildThreeDSphereUseCase,
+            builder: three_d_sphere_three_d_sphere.buildThreeDSphereUseCase,
           ),
         ],
       ),

@@ -1,15 +1,14 @@
 // packages/app_preferences/lib/src/hive/hive_preferences.dart
-// ignore_for_file: always_use_package_imports, comment_references
 
 import 'dart:io';
 
+import 'package:app_preferences/app_preferences.dart'
+    show AbstractPreferencesInterface;
+import 'package:app_preferences/src/hive/hive_init_mode.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-
-import '../abstract_preferences_interface.dart';
-import 'hive_init_mode.dart';
 
 /// [Hive]-backed implementation of [AbstractPreferencesInterface].
 ///

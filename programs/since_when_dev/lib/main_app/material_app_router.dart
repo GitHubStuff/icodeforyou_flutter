@@ -18,7 +18,6 @@ import 'package:since_when_dev/navigation/navigation_chooser.dart'
     show NavigationChooser;
 import 'package:since_when_dev/splash/default_splash_art.dart'
     show DefaultSplashArt;
-import 'package:splash_framework/splash_framework.dart' show SplashScreen;
 import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.dart'
     show StatusBarVisibilityAbstract;
 import 'package:theme_mode_kit/theme_mode_kit.dart' show ThemeModeCubit;

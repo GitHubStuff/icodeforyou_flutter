@@ -1,10 +1,9 @@
 // packages/app_preferences/lib/src/platform/platform_preferences.dart
-// ignore_for_file: comment_references, always_use_package_imports
 
+import 'package:app_preferences/app_preferences.dart'
+    show AbstractPreferencesInterface;
 import 'package:shared_preferences/shared_preferences.dart'
     show SharedPreferencesAsync;
-
-import '../abstract_preferences_interface.dart';
 
 /// Platform-native implementation of [AbstractPreferencesInterface].
 ///
