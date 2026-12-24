@@ -1,4 +1,4 @@
-// packages/timed_widget/test/timed_widget_test.dart
+// packages/timed_widget/test/src/timed_widget_test.dart
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timed_widget/timed_widget.dart' show TimedWidget;

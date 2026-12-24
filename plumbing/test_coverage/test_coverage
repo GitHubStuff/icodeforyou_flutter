@@ -1,7 +1,7 @@
 #!/bin/zsh
 # test_coverage - running tests with LCOV coverage across the icodeforyou_flutter monorepo
 
-readonly VERSION='1.0.0-beta'
+readonly VERSION='1.0.0'
 
 readonly TAGLINE='running tests with LCOV coverage across the monorepo'
 

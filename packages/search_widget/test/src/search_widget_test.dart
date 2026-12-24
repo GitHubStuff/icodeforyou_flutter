@@ -1,8 +1,9 @@
 // packages/search_widget/test/src/search_widget_test.dart
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/cupertino.dart'
+    show CupertinoApp, CupertinoIcons, CupertinoPageScaffold;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:platform_tools/platform_tools.dart' show OSPlatform;
 import 'package:search_widget/search_widget.dart';
 import 'package:search_widget/src/fields/cupertino_search_field.dart'
     show CupertinoSearchField;
@@ -13,21 +14,30 @@ import 'package:speech_input/speech_input.dart' show SpeechInputError;
 
 import 'util/speech_input_mock.dart';
 
+const _cupertinoPlatforms = [
+  OSPlatform.iOS,
+  OSPlatform.macOS,
+  OSPlatform.web,
+  OSPlatform.windows,
+];
+
+const _materialPlatforms = [OSPlatform.android, OSPlatform.linux];
+
 const _bothLooks = TargetPlatformVariant({
   TargetPlatform.iOS,
   TargetPlatform.android,
 });
 
-bool get _isApple => defaultTargetPlatform == TargetPlatform.iOS;
+bool get _isCupertino => _cupertinoPlatforms.contains(OSPlatform.current);
 
 Finder get _searchIcon =>
-    find.byIcon(_isApple ? CupertinoIcons.search : Icons.search);
+    find.byIcon(_isCupertino ? CupertinoIcons.search : Icons.search);
 Finder get _idleMicrophone =>
-    find.byIcon(_isApple ? CupertinoIcons.mic : Icons.mic_none);
+    find.byIcon(_isCupertino ? CupertinoIcons.mic : Icons.mic_none);
 Finder get _openMicrophone =>
-    find.byIcon(_isApple ? CupertinoIcons.mic_fill : Icons.mic);
+    find.byIcon(_isCupertino ? CupertinoIcons.mic_fill : Icons.mic);
 Finder get _disabledMicrophone =>
-    find.byIcon(_isApple ? CupertinoIcons.mic_slash : Icons.mic_off);
+    find.byIcon(_isCupertino ? CupertinoIcons.mic_slash : Icons.mic_off);
 Finder get _field => find.byType(EditableText);
 
 void main() {
@@ -42,6 +52,8 @@ void main() {
     submissions = [];
     errors = [];
   });
+
+  tearDown(OSPlatform.override);
 
   Future<void> pumpSearch(WidgetTester tester) => tester.pumpWidget(
     MaterialApp(
@@ -72,24 +84,53 @@ void main() {
   String textOf(WidgetTester tester) =>
       tester.widget<EditableText>(_field).controller.text;
 
-  testWidgets(
-    'looks Cupertino on Apple platforms',
-    (tester) async {
+  group('look', () {
+    test('accounts for every platform', () {
+      expect([
+        ..._cupertinoPlatforms,
+        ..._materialPlatforms,
+        OSPlatform.fuchsia,
+      ], unorderedEquals(OSPlatform.values));
+    });
+
+    for (final platform in _cupertinoPlatforms) {
+      testWidgets(
+        'is Cupertino on ${platform.name}, without a Material ancestor',
+        (tester) async {
+          OSPlatform.override(to: platform);
+
+          await tester.pumpWidget(
+            CupertinoApp(
+              home: CupertinoPageScaffold(
+                child: Center(child: SearchWidget(speechInput: speechInput)),
+              ),
+            ),
+          );
+
+          expect(tester.takeException(), isNull);
+          expect(find.byType(CupertinoSearchField), findsOneWidget);
+        },
+      );
+    }
+
+    for (final platform in _materialPlatforms) {
+      testWidgets('is Material on ${platform.name}', (tester) async {
+        OSPlatform.override(to: platform);
+
+        await pumpSearch(tester);
+
+        expect(find.byType(MaterialSearchField), findsOneWidget);
+      });
+    }
+
+    testWidgets('throws UnimplementedError on fuchsia', (tester) async {
+      OSPlatform.override(to: OSPlatform.fuchsia);
+
       await pumpSearch(tester);
 
-      expect(find.byType(CupertinoSearchField), findsOneWidget);
-    },
-    variant: const TargetPlatformVariant({
-      TargetPlatform.iOS,
-      TargetPlatform.macOS,
-    }),
-  );
-
-  testWidgets('looks Material elsewhere', (tester) async {
-    await pumpSearch(tester);
-
-    expect(find.byType(MaterialSearchField), findsOneWidget);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+      expect(tester.takeException(), isUnimplementedError);
+    });
+  });
 
   testWidgets('fills the width less 8 points a side', (tester) async {
     await pumpSearch(tester);

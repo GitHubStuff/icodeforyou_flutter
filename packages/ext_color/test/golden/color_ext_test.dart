@@ -1,4 +1,4 @@
-// packages/ext_color/test/golden/ext_color_golden_test.dart
+// packages/ext_color/test/golden/color_ext_test.dart
 import 'package:ext_color/ext_color.dart' show ColorExt;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

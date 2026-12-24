@@ -1,4 +1,4 @@
-// packages/extensions/lib/duration/duration_ext.dart
+// packages/ext_duration/lib/src/duration_ext.dart
 import 'dart:core' show Duration;
 
 /// {@template duration_ext.dart}

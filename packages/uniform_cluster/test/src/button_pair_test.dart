@@ -1,4 +1,4 @@
-// packages/custom_widgets/test/src/uniform_cluster/button_pair_test.dart
+// packages/uniform_cluster/test/src/button_pair_test.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

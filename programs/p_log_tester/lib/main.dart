@@ -1,4 +1,4 @@
-// programs/plog_tester/lib/main.dart
+// programs/p_log_tester/lib/main.dart
 
 import 'package:flutter/material.dart';
 import 'package:p_log/p_log.dart' show PLog;

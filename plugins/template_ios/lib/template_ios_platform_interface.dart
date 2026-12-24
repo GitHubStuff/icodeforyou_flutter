@@ -36,7 +36,5 @@ abstract class TemplateIosPlatform extends PlatformInterface {
   ///
   /// Throws an [UnimplementedError] if the platform-specific subclass does not
   /// override this method.
-  Future<String?> getPlatformVersion() {
-    throw UnimplementedError('platformVersion() has not been implemented.');
-  }
+  Future<String?> getPlatformVersion();
 }

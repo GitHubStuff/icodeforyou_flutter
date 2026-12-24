@@ -1,10 +1,10 @@
 // packages/search_widget/lib/src/search_widget.dart
 import 'dart:async' show unawaited;
 
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder;
+import 'package:platform_tools/platform_tools.dart' show OSPlatform;
 import 'package:search_widget/src/dictation/dictation_cubit.dart'
     show DictationCubit;
 import 'package:search_widget/src/dictation/dictation_status.dart'
@@ -19,9 +19,11 @@ import 'package:speech_input/speech_input.dart'
 
 /// A rounded search field that can be typed or dictated into.
 ///
-/// Fills its parent's width, less 8 points on each side. Looks Cupertino on
-/// Apple platforms and Material elsewhere, where it needs a `Material`
-/// ancestor.
+/// Fills its parent's width, less 8 points on each side.
+///
+/// Looks Material on Android and Linux, where it needs a `Material` ancestor.
+/// Looks Cupertino on iOS, macOS, web and Windows. Fuchsia throws an
+/// [UnimplementedError].
 ///
 /// * The magnify icon clears the text, ends dictation and closes the
 ///   keyboard. On an empty, inactive field it opens the keyboard instead.
@@ -85,9 +87,13 @@ class _SearchWidgetState extends State<SearchWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final buildField = switch (defaultTargetPlatform) {
-      TargetPlatform.iOS || TargetPlatform.macOS => CupertinoSearchField.new,
-      _ => MaterialSearchField.new,
+    final buildField = switch (OSPlatform.current) {
+      OSPlatform.android || OSPlatform.linux => MaterialSearchField.new,
+      OSPlatform.iOS ||
+      OSPlatform.macOS ||
+      OSPlatform.web ||
+      OSPlatform.windows => CupertinoSearchField.new,
+      OSPlatform.fuchsia => throw UnimplementedError(),
     };
     return Padding(
       padding: _insets,

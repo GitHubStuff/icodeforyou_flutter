@@ -66,7 +66,7 @@ class _SplashWidgetState extends State<SplashWidget>
   static const Color _black = Color(0xFF000000);
 
   /// Full clockwise turns. A whole number leaves the content upright.
-  static const double _turns = 1000;
+  static const double _turns = 10;
 
   late final AnimationController _controller;
 

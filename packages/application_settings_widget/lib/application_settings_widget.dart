@@ -1,24 +1,28 @@
 // packages/application_settings_widget/lib/application_settings_widget.dart
-/// Local root export
+/// Settings screens that follow the look of the host platform.
 library;
 
-import 'package:application_settings_widget/application_settings_widget.dart'
+import 'package:application_settings_widget/src/cupertino_settings.dart'
+    show CupertinoSettings;
+import 'package:application_settings_widget/src/material_settings.dart'
     show MaterialSettings;
-import 'package:application_settings_widget/src/cupertino_settings.dart';
 import 'package:flutter/widgets.dart';
 import 'package:platform_tools/platform_tools.dart' show OSPlatform;
 import 'package:search_widget/search_widget.dart' show SearchWidget;
-import 'package:speech_input/speech_input.dart';
+import 'package:speech_input/speech_input.dart' show SpeechInput;
 
 export 'src/cupertino_settings.dart';
 export 'src/material_settings.dart';
 
+/// Shows the settings screen that suits [OSPlatform.current].
 ///
+/// Android and Linux get [MaterialSettings]. iOS, macOS, web and Windows get
+/// [CupertinoSettings]. Fuchsia throws an [UnimplementedError].
 final class ApplicationSettingsWidget extends StatelessWidget {
-  ///
+  /// Creates the settings screen for the current platform.
   const ApplicationSettingsWidget({super.key});
 
-  /// For Navigaation
+  /// Navigation table name.
   static const String route = '/application_settings_widget';
 
   @override

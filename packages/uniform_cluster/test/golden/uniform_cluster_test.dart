@@ -1,4 +1,4 @@
-// packages/uniform_cluster/test/golden/uniform_cluster_golden_test.dart
+// packages/uniform_cluster/test/golden/uniform_cluster_test.dart
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:uniform_cluster/uniform_cluster.dart' show UniformCluster;

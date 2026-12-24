@@ -1,9 +1,8 @@
 // packages/anchored/test/src/anchored_test.dart
 
+import 'package:anchored/anchored.dart' show Anchored;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../lib/anchored.dart' show Anchored;
 
 void main() {
   const anchorKey = Key('anchor');

@@ -1,4 +1,4 @@
-// packages/crash_screen/test/golden/crash_screen_golden_test.dart
+// packages/crash_screen/test/golden/crash_screen_test.dart
 
 import 'package:crash_screen/crash_screen.dart' show CrashScreen;
 import 'package:flutter/material.dart';

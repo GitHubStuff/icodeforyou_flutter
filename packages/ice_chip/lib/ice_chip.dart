@@ -1,4 +1,4 @@
-// packages/ice_chip/lib/src/ice_chip.dart
+// packages/ice_chip/lib/ice_chip.dart
 import 'package:ext_color/ext_color.dart' show ColorExt;
 import 'package:flutter/material.dart';
 

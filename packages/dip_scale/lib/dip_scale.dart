@@ -1,4 +1,4 @@
-// packages/dip_scale/lib/src/dip_scale.dart
+// packages/dip_scale/lib/dip_scale.dart
 
 /// A spacing value, in logical pixels.
 ///

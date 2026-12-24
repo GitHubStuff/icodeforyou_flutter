@@ -1,5 +1,4 @@
 # packages/expanding_textfield/test/analysis_options.yaml
-
 include: ../analysis_options.yaml
 
 analyzer:

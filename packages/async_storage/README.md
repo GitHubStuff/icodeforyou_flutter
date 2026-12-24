@@ -1,41 +1,40 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
-
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
-
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+<!-- packages/async_storage/README.md -->
 
 # AsyncStorage
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+Asynchronous key-value storage of atomic values, behind one contract.
 
-## Features
+| Class                  | Backed by                     | Values survive a restart |
+| ---------------------- | ----------------------------- | ------------------------ |
+| `AsyncStorage`         | `SharedPreferencesAsync`      | Yes                      |
+| `AsyncStorageInMemory` | A `Map` owned by the instance | No                       |
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
-
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+Both implement `AsyncStorageAbstract`. Depend on that contract and choose the
+implementation where the app, or the test, is composed.
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
 ```dart
-const like = 'sample';
+import 'package:async_storage/async_storage.dart';
+
+Future<void> saveTheme(AsyncStorageAbstract storage) =>
+    storage.setString('theme', value: 'dark');
 ```
 
-## Additional information
+On a device:
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+```dart
+await saveTheme(AsyncStorage());
+```
+
+In a test, with no platform plugin to register:
+
+```dart
+final storage = AsyncStorageInMemory();
+
+await saveTheme(storage);
+
+expect(await storage.getString('theme'), 'dark');
+```
+
+`getString` completes with `null` when nothing is stored under the key.

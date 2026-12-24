@@ -1,7 +1,15 @@
 # search_widget
 
-A rounded search field that can be typed or dictated into. Cupertino look on
-iOS and macOS, Material look everywhere else.
+A rounded search field that can be typed or dictated into.
+
+| Platform | Look |
+| --- | --- |
+| Android, Linux | Material |
+| iOS, macOS, web, Windows | Cupertino |
+| Fuchsia | Throws `UnimplementedError` |
+
+The platform comes from `OSPlatform.current` in `platform_tools`, so web looks
+Cupertino whatever operating system hosts the browser.
 
 ## Usage
 

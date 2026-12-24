@@ -1,3 +1,5 @@
+// packages/p_log/lib/src/log_properties.dart
+
 import 'package:p_log/src/terminal_colors.dart' show TerminalColor;
 
 ///

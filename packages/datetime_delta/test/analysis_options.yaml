@@ -1,5 +1,4 @@
 # packages/datetime_delta/test/analysis_options.yaml
-
 include: ../analysis_options.yaml
 
 analyzer:

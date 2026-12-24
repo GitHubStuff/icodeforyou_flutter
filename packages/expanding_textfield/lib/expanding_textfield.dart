@@ -1,4 +1,4 @@
-// packages/expanding_textfield/lib/src/expanding_textfield.dart
+// packages/expanding_textfield/lib/expanding_textfield.dart
 
 import 'package:flutter/material.dart';
 

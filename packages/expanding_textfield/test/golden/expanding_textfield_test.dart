@@ -1,4 +1,4 @@
-// packages/expanding_textfield/test/golden/expanding_textfield_golden_test.dart
+// packages/expanding_textfield/test/golden/expanding_textfield_test.dart
 
 import 'package:expanding_textfield/expanding_textfield.dart'
     show ExpandingTextField;

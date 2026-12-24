@@ -1,4 +1,4 @@
-// packages/p_log/test/p_log_test.dart
+// packages/p_log/test/src/p_log_test.dart
 
 import 'package:test/test.dart';
 

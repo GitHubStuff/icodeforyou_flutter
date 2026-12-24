@@ -1,4 +1,4 @@
-// packages/solid_screen_color/test/golden/solid_screen_color_golden_test.dart
+// packages/solid_screen_color/test/golden/solid_screen_color_test.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solid_screen_color/solid_screen_color.dart'

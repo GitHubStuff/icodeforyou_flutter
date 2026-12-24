@@ -1,4 +1,4 @@
-// packages/orientation_flex/test/golden/orientation_flex_golden_test.dart
+// packages/orientation_flex/test/golden/orientation_flex_test.dart
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:orientation_flex/orientation_flex.dart' show OrientationFlex;

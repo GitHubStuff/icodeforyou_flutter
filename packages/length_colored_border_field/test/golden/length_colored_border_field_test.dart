@@ -1,4 +1,4 @@
-// packages/length_colored_border_field/test/golden/length_colored_border_field_golden_test.dart
+// packages/length_colored_border_field/test/golden/length_colored_border_field_test.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:length_colored_border_field/src/color_point.dart'

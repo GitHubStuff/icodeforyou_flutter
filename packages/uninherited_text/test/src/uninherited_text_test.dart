@@ -1,4 +1,4 @@
-// packages/custom_widgets/test/src/uninherited_text/uninherited_text_test.dart
+// packages/uninherited_text/test/src/uninherited_text_test.dart
 //
 // Constructed WITHOUT `const` so the constructor line executes at
 // runtime and registers in LCOV; const invocations are canonicalized

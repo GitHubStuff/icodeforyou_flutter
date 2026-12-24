@@ -1,4 +1,4 @@
-// packages/uninherited_text/test/golden/uninherited_text_golden_test.dart
+// packages/uninherited_text/test/golden/uninherited_text_test.dart
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:uninherited_text/uninherited_text.dart' show UninheritedText;
