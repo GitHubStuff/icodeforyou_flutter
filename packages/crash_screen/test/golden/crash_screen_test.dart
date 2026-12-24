@@ -11,9 +11,6 @@ void main() {
   /// Fixed error text, so the image never depends on a runtime message.
   const error = 'StateError: golden crash';
 
-  /// Fixed route; only its presence matters, it is never navigated to.
-  const resumePath = '/home';
-
   /// Fixed trace text. A live [StackTrace.current] changes with every
   /// run and machine, which would break the comparison.
   final stackTrace = StackTrace.fromString(
@@ -35,8 +32,8 @@ void main() {
           home: CrashScreen(
             error: error,
             stackTrace: stackTrace,
-            resumePath: resumePath,
             onReport: () {},
+            onResume: () {},
           ),
         ),
       );

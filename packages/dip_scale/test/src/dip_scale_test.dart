@@ -1,7 +1,7 @@
 // packages/dip_scale/test/src/dip_scale_test.dart
 
 import 'package:dip_scale/dip_scale.dart' show DipScale;
-import 'package:dip_scale/src/dip_scale.dart' show Spacing;
+import 'package:dip_scale/dip_scale.dart' show Spacing;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

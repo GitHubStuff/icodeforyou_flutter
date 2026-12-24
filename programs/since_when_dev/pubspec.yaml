@@ -11,6 +11,7 @@ dependencies:
   analog_clock_widget: ^1.0.0
   app_navigation: ^1.0.0
   app_preferences: ^1.0.0
+  application_settings_widget: ^1.0.0
   async_storage: ^1.0.0
   caption_switch: ^1.0.0
   crash_screen: ^1.0.0
@@ -32,6 +33,7 @@ dependencies:
   shared_preferences: ^2.5.5
   sincewhen_widgets: ^1.0.0
   sliders: ^1.0.0
+  speach_input: ^1.0.0
   spinners: ^1.0.0
   status_bar_visibility: ^1.0.0
   status_bar_visibility_abstract: ^1.0.0

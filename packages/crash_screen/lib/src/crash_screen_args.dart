@@ -9,7 +9,7 @@ final class CrashScreenArgs {
   const CrashScreenArgs({
     required this.error,
     this.stackTrace,
-    this.resumePath,
+    this.onResume,
   });
 
   /// The error to display.
@@ -18,6 +18,6 @@ final class CrashScreenArgs {
   /// Optional stack trace accompanying [error].
   final StackTrace? stackTrace;
 
-  /// go_router location to resume to; null means no escape is offered.
-  final String? resumePath;
+  /// Optional callback to leave the crash; null means no escape is offered.
+  final VoidCallback? onResume;
 }

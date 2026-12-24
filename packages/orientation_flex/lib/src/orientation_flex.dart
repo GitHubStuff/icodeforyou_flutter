@@ -1,7 +1,7 @@
 // packages/orientation_flex/lib/src/orientation_flex.dart
 
 import 'package:flutter/widgets.dart';
-import 'package:orientation_flex/orientation_flex.dart' show AspectShape;
+import 'package:orientation_flex/src/aspect_shape.dart' show AspectShape;
 
 /// A [Flex] whose [Flex.direction] is selected from the current viewport's
 /// [AspectShape].
@@ -20,7 +20,7 @@ import 'package:orientation_flex/orientation_flex.dart' show AspectShape;
 ///   its long-to-short side ratio is within [squareTolerance] of `1:1`.
 ///
 /// Because the trigger (viewport shape) is decoupled from the result
-/// (the [Axis]  to lay out along), a portrait-style layout can be requested
+/// (the [Axis] to lay out along), a portrait-style layout can be requested
 /// even in landscape — for example `forLandscape: Axis.vertical`.
 ///
 /// All remaining parameters are passed straight through to the underlying
@@ -103,6 +103,8 @@ class OrientationFlex extends StatelessWidget {
   final VerticalDirection verticalDirection;
 
   /// Passed to [Flex.textBaseline].
+  ///
+  /// Required when [crossAxisAlignment] is [CrossAxisAlignment.baseline].
   final TextBaseline? textBaseline;
 
   @override

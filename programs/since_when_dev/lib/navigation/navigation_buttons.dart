@@ -3,6 +3,8 @@
 // <repo-relative path — give it to me and I'll fill this in>
 import 'package:app_navigation/app_navigation.dart'
     show NavButtonProperties, NavSlot;
+import 'package:application_settings_widget/application_settings_widget.dart'
+    show ApplicationSettingsWidget;
 import 'package:demo/default_home_screen/default_welcome_screen.dart'
     show DefaultWelcomeScreen;
 import 'package:flutter/material.dart';
@@ -36,7 +38,7 @@ enum NavigationButtons implements NavButtonProperties {
     iconData: Icons.settings_outlined,
     caption: 'Settings',
     haptic: HapticIntensity.primary,
-    viewBuilder: ThemeSettingScreen.new,
+    viewBuilder: ApplicationSettingsWidget.new,
   ),
 
   /// The search destination.

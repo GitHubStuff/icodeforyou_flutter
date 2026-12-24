@@ -64,8 +64,21 @@ Future<void> tearDownSplash(WidgetTester tester) =>
 void main() {
   group('construction', () {
     testWidgets('defaults splashDuration to 750ms', (tester) async {
-      final completer = Completer<void>();
-      final log = await pumpSplash(tester, tasks: [() => completer.future]);
+      // Built here rather than with pumpSplash, which always passes a
+      // splashDuration and would hide the default.
+      final log = CallbackLog();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: LaunchSplashScreen(
+            timeoutDuration: timeout,
+            backgroundTasks: [() => Completer<void>().future],
+            spinner: const SizedBox(key: spinnerKey),
+            onCompleted: log.onCompleted,
+            onFailure: log.onFailure,
+            child: const SizedBox(key: childKey),
+          ),
+        ),
+      );
 
       await tester.pump(const Duration(milliseconds: 749));
       expect(find.byKey(spinnerKey), findsNothing);

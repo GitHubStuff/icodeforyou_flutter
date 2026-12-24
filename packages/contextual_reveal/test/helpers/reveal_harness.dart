@@ -41,13 +41,20 @@ Finder get closeControl => find.byIcon(Icons.close);
 /// The reveal sits at [alignment] in the body of a [Scaffold]. [theme],
 /// when given, is registered as an extension of a [ThemeData] of the
 /// given [brightness]. [tapContent] replaces the default tap content.
+/// [overlayInsets] holds the app's [Navigator], and so its [Overlay], away
+/// from the edges of the window.
 Widget buildHost({
   ContextualRevealPresentation presentation = .dialog,
   ContextualRevealTheme? theme,
   Brightness brightness = .light,
   Alignment alignment = Alignment.center,
   Widget? tapContent,
+  EdgeInsets overlayInsets = EdgeInsets.zero,
 }) => MaterialApp(
+  builder: (_, navigator) => Padding(
+    padding: overlayInsets,
+    child: navigator,
+  ),
   theme: ThemeData(brightness: brightness, extensions: [?theme]),
   home: Scaffold(
     body: Align(

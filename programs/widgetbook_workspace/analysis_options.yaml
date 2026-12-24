@@ -4,6 +4,7 @@ analyzer:
   errors:
     always_use_package_imports: ignore
     avoid_positional_boolean_parameters: ignore
+    avoid_private_typedef_functions: ignore
     avoid_redundant_argument_values: ignore
     avoid_types_on_closure_parameters: ignore
     comment_references: ignore

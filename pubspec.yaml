@@ -2,7 +2,7 @@
 name: icodeforyou_flutter
 publish_to: none
 description: "Collection of flutter packages"
-version: 9.8.40
+version: 9.8.46
 
 workspace:
   - packages/analog_clock_widget
@@ -10,6 +10,7 @@ workspace:
   - packages/animated_checkbox
   - packages/app_navigation
   - packages/app_preferences
+  - packages/application_settings_widget
   - packages/archetypes
   - packages/async_storage
   - packages/border_caption
@@ -44,12 +45,11 @@ workspace:
   - packages/json_converts
   - packages/launch_splash_screen
   - packages/length_colored_border_field
-  - packages/my_logger
   - packages/neon
   - packages/orientation_flex
+  - packages/p_log
   - packages/ping_pong
   - packages/place_holder_widget
-  - packages/platform_logs
   - packages/platform_tools
   - packages/platform_utils
   - packages/popover_toast
@@ -57,6 +57,7 @@ workspace:
   - packages/prism_bubble_widget
   - packages/random_color_generator
   - packages/remind_me
+  - packages/search_widget
   - packages/sequenced_animations
   - packages/settings_widget
   - packages/sincewhen_drift_framework
@@ -66,7 +67,9 @@ workspace:
   - packages/slide_indexed_stack
   - packages/sliders
   - packages/solid_screen_color
+  - packages/speech_input
   - packages/spinners
+  - packages/splash_widget
   - packages/sqlite_viewer
   - packages/stacking_widgets
   - packages/status_bar_visibility
@@ -84,9 +87,10 @@ workspace:
   - plugins/status_bar_ios/example
   - plugins/template_ios
   - plugins/template_ios/example
+  - programs/p_log_tester
   - programs/since_when_dev
   - programs/widgetbook_workspace
-
+ 
 environment:
   flutter: ">=3.47.0"
   sdk: ^3.13.7

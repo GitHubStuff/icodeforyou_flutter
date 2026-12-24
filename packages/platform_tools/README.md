@@ -1,41 +1,41 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# platform_tools
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
-
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-# package name
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+Platform detection for Flutter applications.
 
 ## Features
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
-
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+- `OSPlatform`: one exhaustive enum for Android, Fuchsia, iOS, Linux, macOS,
+  web and Windows.
+- `UnsupportedPlatformException`: reports a platform that an operation cannot
+  handle.
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
 ```dart
-const like = 'sample';
+import 'package:platform_tools/platform_tools.dart';
+
+String storageName() => switch (OSPlatform.current) {
+  OSPlatform.web => 'session',
+  OSPlatform.android || OSPlatform.iOS => 'secure',
+  OSPlatform.linux || OSPlatform.macOS || OSPlatform.windows => 'file',
+  OSPlatform.fuchsia => throw const UnsupportedPlatformException(
+    OSPlatform.fuchsia,
+  ),
+};
 ```
 
-## Additional information
+`OSPlatform.current` returns `OSPlatform.web` in every browser, whatever
+operating system hosts it. `OSPlatform.isMobile()` is `true` only for native
+Android and iOS.
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+## Testing
+
+Force a platform with `OSPlatform.override`, and clear it in `tearDown`:
+
+```dart
+setUp(() => OSPlatform.override(to: OSPlatform.iOS));
+tearDown(OSPlatform.override);
+```
+
+The override works only where asserts are enabled (debug builds and
+`flutter test`). In profile and release builds it does nothing.

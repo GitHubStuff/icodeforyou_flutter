@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart' show Gap;
-import 'package:go_router/go_router.dart';
 
 /// Padding around the crash report content.
 const _kContentPadding = EdgeInsets.all(24);
@@ -15,8 +14,8 @@ const double _kSectionGap = 12;
 ///
 /// Displays [error] (and optionally [stackTrace]) as selectable text so
 /// the user can copy it for a help desk report. System back gestures and
-/// buttons are blocked. If [resumePath] is non-null, a resume button is
-/// shown that routes there via `context.go`, replacing the broken
+/// buttons are blocked. If [onResume] is non-null, a resume button is
+/// shown; the callback decides where to go, and should replace the broken
 /// navigation stack. If [onReport] is non-null, a report button is shown;
 /// wire this to a crash-reporting service later without changing this
 /// widget.
@@ -26,12 +25,12 @@ final class CrashScreen extends StatelessWidget {
   const CrashScreen({
     required this.error,
     this.stackTrace,
-    this.resumePath,
+    this.onResume,
     this.onReport,
     super.key,
   });
 
-  /// Used by GoRoute for navigation
+  /// The name to register this screen under in the app's routes.
   static const route = '/crash_screen';
 
   /// The error to display.
@@ -40,8 +39,8 @@ final class CrashScreen extends StatelessWidget {
   /// Optional stack trace accompanying [error].
   final StackTrace? stackTrace;
 
-  /// go_router location to resume to; null means no escape is offered.
-  final String? resumePath;
+  /// Optional callback to leave the crash; null means no escape is offered.
+  final VoidCallback? onResume;
 
   /// Optional callback to report the crash; null hides the report button.
   final VoidCallback? onReport;
@@ -49,7 +48,6 @@ final class CrashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final resume = resumePath;
 
     return PopScope(
       canPop: false,
@@ -80,17 +78,18 @@ final class CrashScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Gap(_kSectionGap),
-                if (onReport != null)
+                if (onReport != null) ...[
+                  const Gap(_kSectionGap),
                   OutlinedButton.icon(
                     onPressed: onReport,
                     icon: const Icon(Icons.bug_report_outlined),
                     label: const Text('Report'),
                   ),
-                if (resume != null) ...[
+                ],
+                if (onResume != null) ...[
                   const Gap(_kSectionGap),
                   FilledButton.icon(
-                    onPressed: () => context.go(resume),
+                    onPressed: onResume,
                     icon: const Icon(Icons.refresh),
                     label: const Text('Resume'),
                   ),

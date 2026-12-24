@@ -18,9 +18,10 @@ import 'package:since_when_dev/gen/assets.gen.dart' show Assets;
 ///  * [SequencedGrow], which animates the widget's scale factor.
 class DefaultSplashArt extends StatelessWidget {
   /// Creates a [DefaultSplashArt] animation widget.
-  const DefaultSplashArt({
-    super.key,
-  });
+  const DefaultSplashArt({super.key});
+
+  /// Name for navigation route
+  static const String route = '/default_splash_art';
 
   static const double _iconDimension = 240;
 

@@ -1,25 +1,29 @@
 <!-- packages/place_holder_widget/README.md -->
 
-# PlaceHolderWidget
+# place_holder_widget
 
-A single, dependency-free Flutter widget that renders a centered
+A Flutter widget, and a ready-made screen, that show a centered
 "under construction" placeholder image. Drop it into any slot in a layout
 that is not built yet, or use it as the visual fallback while real content
 is still loading.
 
-![PlaceHolderWidget rendered at 800×600](test/golden/goldens/place_holder_widget.png)
+![PlaceholderWidget rendered at 800×600](test/golden/goldens/place_holder_widget.png)
 
 ## Features
 
-- `PlaceHolderWidget` — a `const`, stateless widget with no required
-  parameters.
+- `PlaceholderWidget` — a `const`, stateless widget with no required
+  parameters. An optional `header` goes above the image; an optional `body`
+  replaces it.
+- `PlaceholderScreen` — the same content in a `Scaffold`, for use as a route.
+  `PlaceholderScreen.withString` makes the header from a string.
 - Centers the bundled `assets/placeholder512x512.png` inside its parent
-  using `BoxFit.contain`, so it scales down cleanly into any box.
+  using `BoxFit.contain`. It is drawn at up to 256×256 logical pixels and
+  scales down into a smaller box, also below a header.
 - Decodes the image at a fixed 256×256 physical pixels (`cacheWidth` /
   `cacheHeight`) to keep the in-memory footprint small regardless of the
   size it is drawn at.
-- Depends only on `flutter/widgets.dart` — no Material or Cupertino
-  requirement, so it works in any widget tree.
+- `PlaceholderWidget` needs no Material or Cupertino ancestor, so it works in
+  any widget tree. `PlaceholderScreen` uses Material.
 - Asset access goes through a generated `Assets` class (`flutter_gen`),
   so the asset path is type-checked rather than a string literal.
 
@@ -27,12 +31,7 @@ is still loading.
 
 This package lives in the `icodeforyou_flutter` monorepo and is resolved
 through the pub workspace (`resolution: workspace`). Add it to the
-consuming package's `pubspec.yaml`:
-
-```yaml
-dependencies:
-  place_holder_widget: ^1.0.0
-```
+`dependencies` of the consuming package's `pubspec.yaml`.
 
 Then bootstrap from the monorepo root:
 
@@ -57,15 +56,35 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: PlaceHolderWidget(),
+      body: PlaceholderWidget(),
     );
   }
 }
 ```
 
-The widget fills whatever constraints it is given and centers the image
-inside them, so it can be used as a full-screen body, a tab page, or a
-small card child without any extra sizing.
+Add a header, a body of your own, or both:
+
+```dart
+const PlaceholderWidget(
+  header: Text('Reports'),
+  body: Icon(Icons.bar_chart, size: 128),
+)
+```
+
+Or use the ready-made screen as a route:
+
+```dart
+MaterialApp(
+  home: const HomePage(),
+  routes: {
+    PlaceholderScreen.route: (_) => PlaceholderScreen.withString('Reports'),
+  },
+)
+```
+
+The widget fills whatever constraints it is given, less 8 pixels on the left
+and right, and centers its content inside them. It can be used as a
+full-screen body, a tab page, or a small card child without any extra sizing.
 
 ## Additional information
 

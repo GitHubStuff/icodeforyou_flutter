@@ -14,18 +14,27 @@ import 'package:length_colored_border_field/src/color_point_ramp.dart'
 /// [maxLength] characters. When [maxLength] is null, no counter renders
 /// and no cap applies.
 ///
+/// Length is counted in user-perceived characters, as [TextField.maxLength]
+/// does, so an emoji counts as one.
+///
 /// If [controller] is null, the widget creates and disposes its own
 /// [TextEditingController]. If [controller] is supplied, the caller owns
-/// its lifecycle.
+/// its lifecycle. When a rebuild takes a supplied controller away, the text
+/// carries over to a controller that the widget owns.
 class LengthColoredBorderField extends StatefulWidget {
   /// Creates a [LengthColoredBorderField] driven by [ramp].
+  ///
+  /// [maxLength], when supplied, must be greater than zero.
   const LengthColoredBorderField({
     required this.ramp,
     this.controller,
     this.style,
     this.maxLength,
     super.key,
-  });
+  }) : assert(
+         maxLength == null || maxLength > 0,
+         'maxLength must be greater than zero',
+       );
 
   /// The ramp mapping text length to border color.
   final ColorPointRamp ramp;
@@ -64,8 +73,8 @@ class _LengthSnapshot extends Equatable {
 }
 
 class _LengthColoredBorderFieldState extends State<LengthColoredBorderField> {
-  late final TextEditingController _controller;
-  late final bool _ownsController;
+  late TextEditingController _controller;
+  late bool _ownsController;
   late _LengthSnapshot _snapshot;
 
   @override
@@ -80,7 +89,9 @@ class _LengthColoredBorderFieldState extends State<LengthColoredBorderField> {
   @override
   void didUpdateWidget(LengthColoredBorderField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.ramp != oldWidget.ramp) _syncSnapshot();
+    if (widget.controller != oldWidget.controller) _replaceController();
+    // A build always follows didUpdateWidget, so no setState is needed.
+    _snapshot = _resolveSnapshot();
   }
 
   @override
@@ -92,8 +103,20 @@ class _LengthColoredBorderFieldState extends State<LengthColoredBorderField> {
     super.dispose();
   }
 
+  void _replaceController() {
+    final previous = _controller;
+    final ownedPrevious = _ownsController;
+
+    previous.removeListener(_syncSnapshot);
+    _ownsController = widget.controller == null;
+    _controller =
+        widget.controller ?? TextEditingController.fromValue(previous.value);
+    _controller.addListener(_syncSnapshot);
+    if (ownedPrevious) previous.dispose();
+  }
+
   _LengthSnapshot _resolveSnapshot() {
-    final length = _controller.text.length;
+    final length = _controller.text.characters.length;
     return _LengthSnapshot(
       length: length,
       borderColor: widget.ramp.colorFor(length),
@@ -109,6 +132,7 @@ class _LengthColoredBorderFieldState extends State<LengthColoredBorderField> {
   @override
   Widget build(BuildContext context) {
     final borderColor = _snapshot.borderColor;
+    final maxLength = widget.maxLength;
     final enabled = OutlineInputBorder(
       borderSide: BorderSide(color: borderColor),
     );
@@ -119,12 +143,12 @@ class _LengthColoredBorderFieldState extends State<LengthColoredBorderField> {
     final field = TextField(
       controller: _controller,
       style: widget.style,
-      maxLength: widget.maxLength,
+      maxLength: maxLength,
       // Hide the default below-field counter; we render our own on the border.
       buildCounter: _hiddenCounter,
-      inputFormatters: widget.maxLength == null
+      inputFormatters: maxLength == null
           ? null
-          : [LengthLimitingTextInputFormatter(widget.maxLength)],
+          : [LengthLimitingTextInputFormatter(maxLength)],
       decoration: InputDecoration(
         border: enabled,
         enabledBorder: enabled,
@@ -132,22 +156,24 @@ class _LengthColoredBorderFieldState extends State<LengthColoredBorderField> {
       ),
     );
 
-    if (widget.maxLength == null) return field;
-
+    // The Stack is there with or without a counter, so the field keeps its
+    // state (focus, scroll offset) when maxLength is switched on or off.
     return Stack(
       clipBehavior: Clip.none,
+      fit: StackFit.passthrough,
       children: [
         field,
-        Positioned(
-          top: -8,
-          right: 12,
-          child: _CounterPill(
-            length: _snapshot.length,
-            maxLength: widget.maxLength!,
-            color: borderColor,
-            background: Theme.of(context).scaffoldBackgroundColor,
+        if (maxLength != null)
+          Positioned(
+            top: -8,
+            right: 12,
+            child: _CounterPill(
+              length: _snapshot.length,
+              maxLength: maxLength,
+              color: borderColor,
+              background: Theme.of(context).scaffoldBackgroundColor,
+            ),
           ),
-        ),
       ],
     );
   }

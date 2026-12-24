@@ -89,7 +89,7 @@ void main() {
 
         expect(result.years, isNull);
         expect(result.months, isNull);
-        expect(result.days, 4);
+        expect(result.days, 794);
         expect(result.hours, 21);
         expect(result.minutes, 45);
         expect(result.seconds, 0);
@@ -311,6 +311,43 @@ void main() {
           endTime: DateTime.utc(2024, 1, 15, 10, 30),
         );
         expect(delta.toString(), '-2y 2mo 4d 21h 45m');
+      });
+    });
+
+    group('toString of a delta counted from a finer unit', () {
+      const expected = {
+        DateTimeUnit.year: '2y 2mo 4d 21h 45m 42s',
+        DateTimeUnit.month: '26mo 4d 21h 45m 42s',
+        DateTimeUnit.day: '794d 21h 45m 42s',
+        DateTimeUnit.hour: '19077h 45m 42s',
+        DateTimeUnit.minute: '1144665m 42s',
+        DateTimeUnit.second: '68679942s',
+      };
+
+      for (final MapEntry(key: first, value: text) in expected.entries) {
+        test('from ${first.name}', () {
+          final start = DateTime.utc(2024, 1, 15, 10, 30);
+          final end = DateTime.utc(2026, 3, 20, 8, 15, 42);
+          final forwards = DateTimeDelta.delta(
+            startTime: start,
+            endTime: end,
+            firstDateTimeUnit: first,
+          );
+          final backwards = DateTimeDelta.delta(
+            startTime: end,
+            endTime: start,
+            firstDateTimeUnit: first,
+          );
+          expect(forwards.toString(), text);
+          expect(backwards.toString(), '-$text');
+        });
+      }
+
+      test('identical instants render 0', () {
+        final instant = DateTime.utc(2024, 2, 29);
+        final delta = DateTimeDelta.delta(startTime: instant, endTime: instant);
+        expect(delta.toString(), '0');
+        expect(delta.days, 0);
       });
     });
 

@@ -2,12 +2,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:length_colored_border_field/src/color_point.dart'
-    show ColorPoint;
-import 'package:length_colored_border_field/src/color_point_ramp.dart'
-    show ColorPointRamp;
-import 'package:length_colored_border_field/src/length_colored_border_field.dart'
-    show LengthColoredBorderField;
+// Imported through the barrel, so the test fails if it stops exporting a type
+// that a caller needs.
+import 'package:length_colored_border_field/length_colored_border_field.dart'
+    show ColorPoint, ColorPointRamp, LengthColoredBorderField;
 
 const _red = Color(0xFFFF0000);
 const _blue = Color(0xFF0000FF);
@@ -130,6 +128,32 @@ void main() {
         expect(find.text('5/5'), findsOneWidget);
         expect(_enabledBorderColor(tester), _blue); // length 5 >= 3
       });
+
+      testWidgets('counts user-perceived characters, not UTF-16 units', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          _app(LengthColoredBorderField(ramp: _redBlueRamp(), maxLength: 5)),
+        );
+
+        await tester.enterText(find.byType(TextField), '👍👍'); // 4 units
+        await tester.pump();
+
+        expect(find.text('2/5'), findsOneWidget);
+        expect(_enabledBorderColor(tester), _red); // length 2 < 3
+      });
+
+      test('asserts when maxLength is not greater than zero', () {
+        for (final maxLength in [0, -1]) {
+          expect(
+            () => LengthColoredBorderField(
+              ramp: _redBlueRamp(),
+              maxLength: maxLength,
+            ),
+            throwsAssertionError,
+          );
+        }
+      });
     });
 
     group('controller ownership', () {
@@ -164,6 +188,94 @@ void main() {
     });
 
     group('didUpdateWidget', () {
+      testWidgets('switches to a new caller-owned controller', (tester) async {
+        final first = TextEditingController(text: 'a');
+        final second = TextEditingController(text: 'abcd');
+        addTearDown(first.dispose);
+        addTearDown(second.dispose);
+
+        Widget field(TextEditingController controller) => _app(
+          LengthColoredBorderField(
+            ramp: _redBlueRamp(),
+            controller: controller,
+            maxLength: 5,
+          ),
+        );
+
+        await tester.pumpWidget(field(first));
+        expect(find.text('1/5'), findsOneWidget);
+
+        await tester.pumpWidget(field(second));
+        expect(_field(tester).controller, same(second));
+        expect(find.text('4/5'), findsOneWidget);
+        expect(_enabledBorderColor(tester), _blue);
+
+        // The old controller no longer drives the field; the new one does.
+        first.text = 'ab';
+        await tester.pump();
+        expect(find.text('4/5'), findsOneWidget);
+
+        second.text = 'ab';
+        await tester.pump();
+        expect(find.text('2/5'), findsOneWidget);
+        expect(_enabledBorderColor(tester), _red);
+      });
+
+      testWidgets('keeps the text when the caller takes its controller away, '
+          'and drops its own when one is supplied', (tester) async {
+        final controller = TextEditingController(text: 'abc');
+        addTearDown(controller.dispose);
+
+        await tester.pumpWidget(
+          _app(
+            LengthColoredBorderField(
+              ramp: _redBlueRamp(),
+              controller: controller,
+            ),
+          ),
+        );
+        await tester.pumpWidget(
+          _app(LengthColoredBorderField(ramp: _redBlueRamp())),
+        );
+
+        final owned = _field(tester).controller!;
+        expect(owned, isNot(same(controller)));
+        expect(owned.text, 'abc');
+        expect(_enabledBorderColor(tester), _blue);
+
+        await tester.pumpWidget(
+          _app(
+            LengthColoredBorderField(
+              ramp: _redBlueRamp(),
+              controller: controller,
+            ),
+          ),
+        );
+
+        expect(_field(tester).controller, same(controller));
+        // The widget disposed the controller that it owned.
+        expect(() => owned.addListener(() {}), throwsFlutterError);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('keeps focus and text when maxLength is added', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          _app(LengthColoredBorderField(ramp: _redBlueRamp())),
+        );
+        await tester.enterText(find.byType(TextField), 'ab');
+        final before = tester.state(find.byType(TextField));
+
+        await tester.pumpWidget(
+          _app(LengthColoredBorderField(ramp: _redBlueRamp(), maxLength: 5)),
+        );
+
+        expect(tester.state(find.byType(TextField)), same(before));
+        expect(find.text('ab'), findsOneWidget);
+        expect(find.text('2/5'), findsOneWidget);
+      });
+
       testWidgets('recolors when the ramp changes, holds otherwise', (
         tester,
       ) async {
@@ -172,13 +284,13 @@ void main() {
         );
         expect(_enabledBorderColor(tester), _red); // length 0
 
-        // New ramp -> different color at length 0 -> setState.
+        // New ramp -> different color at length 0.
         await tester.pumpWidget(
           _app(LengthColoredBorderField(ramp: _greenBlueRamp())),
         );
         expect(_enabledBorderColor(tester), _green);
 
-        // Equal ramp (same content) + a style change -> ramp-unchanged branch.
+        // Equal ramp (same content) + a style change -> same color.
         await tester.pumpWidget(
           _app(
             LengthColoredBorderField(
@@ -189,8 +301,7 @@ void main() {
         );
         expect(_enabledBorderColor(tester), _green);
 
-        // Different ramp but identical color at length 0 -> ramp changed,
-        // color stable, so no setState.
+        // Different ramp but identical color at length 0 -> same color.
         await tester.pumpWidget(
           _app(LengthColoredBorderField(ramp: _greenRedRamp())),
         );

@@ -3,7 +3,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gap/gap.dart' show Gap;
-import 'package:place_holder_widget/place_holder_widget.dart';
+import 'package:place_holder_widget/place_holder_widget.dart'
+    show PlaceholderWidget;
 
 void main() {
   const placeholderAsset = 'assets/placeholder512x512.png';
@@ -144,7 +145,10 @@ void main() {
             headerGap,
           ),
         );
-        expect(column.children[2], isA<Image>());
+        expect(
+          column.children[2],
+          isA<Flexible>().having((it) => it.child, 'child', isA<Image>()),
+        );
       });
 
       testWidgets('stacks header, gap and body in a column', (tester) async {
@@ -160,8 +164,46 @@ void main() {
         expect(column.children, hasLength(3));
         expect(column.children[0], same(header));
         expect(column.children[1], isA<Gap>());
-        expect(column.children[2], same(body));
+        expect(
+          column.children[2],
+          isA<Flexible>().having((it) => it.child, 'child', same(body)),
+        );
         expect(inPlaceholder(find.byType(Image)), findsNothing);
+      });
+
+      testWidgets('shrinks the content to the height the header leaves', (
+        tester,
+      ) async {
+        const surface = Size(200, 100);
+        await tester.binding.setSurfaceSize(surface);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        await pumpPlaceholder(
+          tester,
+          const PlaceholderWidget(
+            header: SizedBox(key: headerKey, height: 20),
+            body: SizedBox(key: bodyKey, height: 256),
+          ),
+        );
+
+        // An overflowing column would report an exception.
+        expect(tester.takeException(), isNull);
+        expect(tester.getRect(find.byKey(headerKey)).top, 0);
+        expect(tester.getRect(find.byKey(bodyKey)).bottom, surface.height);
+      });
+
+      testWidgets('lays out inside a parent of unbounded height', (
+        tester,
+      ) async {
+        await pumpPlaceholder(
+          tester,
+          const SingleChildScrollView(
+            child: PlaceholderWidget(header: header, body: body),
+          ),
+        );
+
+        expect(tester.takeException(), isNull);
+        expect(find.byKey(bodyKey), findsOneWidget);
       });
 
       testWidgets('centers the column on both axes', (tester) async {

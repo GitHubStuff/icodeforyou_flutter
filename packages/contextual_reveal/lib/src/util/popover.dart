@@ -5,7 +5,9 @@ part of '../contextual_reveal.dart';
 /// The popover that shows revealed content beside the anchor.
 ///
 /// Owns a single [OverlayEntry] and places it above the anchor when the
-/// content fits there, otherwise below it. The popover has two modes:
+/// content fits there, otherwise below it. All placement is measured in
+/// the coordinates of the [Overlay] that holds the entry, which need not
+/// fill the window. The popover has two modes:
 ///
 /// * Passive, started by [showPassive]: the content only displays.
 ///   Nothing outside it is blocked.
@@ -117,31 +119,34 @@ class _Popover {
   /// rebuilt right after that frame to place it properly.
   void _show(BuildContext context) {
     if (_entry != null) return; // coverage:ignore-line
-    final anchorRect = _globalRectOf(anchorKey);
-    if (anchorRect == null) return; // coverage:ignore-line
-    _entry = _buildEntry(anchorRect, MediaQuery.sizeOf(context));
-    Overlay.of(context).insert(_entry!);
+    final overlay = Overlay.of(context);
+    final overlayBox = overlay.context.findRenderObject()! as RenderBox;
+    final anchorBox = _boxOf(anchorKey);
+    if (anchorBox == null) return; // coverage:ignore-line
+    final anchorOrigin = anchorBox.localToGlobal(
+      Offset.zero,
+      ancestor: overlayBox,
+    );
+    _entry = _buildEntry(anchorOrigin & anchorBox.size, overlayBox.size);
+    overlay.insert(_entry!);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _entry?.markNeedsBuild(),
     );
   }
 
-  /// The bounds, in global coordinates, of the widget identified by
-  /// [key], or `null` when that widget is not laid out.
-  Rect? _globalRectOf(GlobalKey key) {
-    final box = key.currentContext?.findRenderObject() as RenderBox?;
-    if (box == null) return null; // coverage:ignore-line
-    return box.localToGlobal(Offset.zero) & box.size;
-  }
+  /// The render box of the widget identified by [key], or `null` when
+  /// that widget is not in the tree.
+  RenderBox? _boxOf(GlobalKey key) =>
+      key.currentContext?.findRenderObject() as RenderBox?;
 
-  /// The top-left corner of the content, in global coordinates.
+  /// The top-left corner of the content, in the overlay's coordinates.
   ///
   /// The content sits above [anchorRect] when it fits there with the
   /// theme's gap, otherwise below it. Its left edge follows the anchor's
   /// left edge, pulled back as far as needed to keep the content inside
-  /// [screenSize].
-  Offset _contentOffset(Rect anchorRect, Size screenSize) {
-    final contentSize = _globalRectOf(_contentKey)?.size ?? Size.zero;
+  /// [overlaySize].
+  Offset _contentOffset(Rect anchorRect, Size overlaySize) {
+    final contentSize = _boxOf(_contentKey)?.size ?? Size.zero;
     final gap = _theme.popoverGap;
     final fitsAbove = anchorRect.top - gap >= contentSize.height;
     final top = fitsAbove
@@ -149,19 +154,19 @@ class _Popover {
         : anchorRect.bottom + gap;
     final left = anchorRect.left.clamp(
       0.0,
-      (screenSize.width - contentSize.width).clamp(0.0, double.infinity),
+      (overlaySize.width - contentSize.width).clamp(0.0, double.infinity),
     );
     return Offset(left, top);
   }
 
   /// Builds the entry that draws the barrier and the content.
   ///
-  /// [anchorRect] and [screenSize] are captured when the popover is
+  /// [anchorRect] and [overlaySize] are captured when the popover is
   /// shown. The content, the theme and the mode are read on every
   /// build, so changing them only needs the entry marked for rebuild.
-  OverlayEntry _buildEntry(Rect anchorRect, Size screenSize) => OverlayEntry(
+  OverlayEntry _buildEntry(Rect anchorRect, Size overlaySize) => OverlayEntry(
     builder: (_) {
-      final offset = _contentOffset(anchorRect, screenSize);
+      final offset = _contentOffset(anchorRect, overlaySize);
       return Stack(
         children: [
           if (_interactive)

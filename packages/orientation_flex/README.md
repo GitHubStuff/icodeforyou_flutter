@@ -1,41 +1,76 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+<!-- packages/orientation_flex/README.md -->
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+# orientation_flex
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-# OrientationFlex
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+A `Flex` that switches between row and column with the shape of the viewport.
 
 ## Features
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+- **`OrientationFlex`** lays its children out in a column in portrait and in a
+  row in landscape. Each direction can be changed.
+- **One signal for rotation and resizing.** It follows `MediaQuery.sizeOf`, so
+  it updates when a device rotates and when a window is resized.
+- **Square viewports** have a direction of their own, with an adjustable
+  tolerance.
+- **`AspectShape`** classifies any `Size` as `landscape`, `portrait` or
+  `square`, for layout decisions outside the widget.
 
 ## Getting started
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+Add `orientation_flex` to the `dependencies` of the consuming package's
+`pubspec.yaml`, then import it:
+
+```dart
+import 'package:orientation_flex/orientation_flex.dart';
+```
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
 ```dart
-const like = 'sample';
+const OrientationFlex(
+  spacing: 16,
+  children: [
+    Expanded(child: Preview()),
+    Expanded(child: Controls()),
+  ],
+)
 ```
 
-## Additional information
+### Choosing the directions
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+| Parameter      | Used when the viewport is | Default           |
+| -------------- | ------------------------- | ----------------- |
+| `forPortrait`  | taller than wide          | `Axis.vertical`   |
+| `forLandscape` | wider than tall           | `Axis.horizontal` |
+| `forSquare`    | square                    | `Axis.vertical`   |
+
+`squareTolerance` is how far the long side may exceed the short side and still
+count as square, as a fraction: `0.05` allows 5%. The default, `0`, accepts
+only an exact square.
+
+The other parameters are those of `Flex`. `mainAxisAlignment` and
+`crossAxisAlignment` follow the chosen direction, so the physical axis they act
+on swaps with it.
+
+The shape is that of the whole viewport, not of the space the widget is given.
+Use a `LayoutBuilder` with `AspectShape.fromSize` for the latter.
+
+### Classifying a size
+
+```dart
+AspectShape.fromSize(const Size(800, 600)); // landscape
+AspectShape.fromSize(
+  const Size(1000, 997),
+  squareTolerance: 0.05,
+); // square
+```
+
+## Testing
+
+Run the suite with coverage from `packages/orientation_flex`:
+
+```sh
+flutter test --coverage
+```
+
+The golden tests are excluded by default; see `test/golden/GOLDEN.md`.

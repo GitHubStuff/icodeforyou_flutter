@@ -1,0 +1,19 @@
+# packages/speech_input/pubspec.yaml
+name: speech_input
+description: "Speech-to-text behind an abstract contract"
+publish_to: none
+resolution: workspace
+version: 1.0.0
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  speech_to_text:
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0

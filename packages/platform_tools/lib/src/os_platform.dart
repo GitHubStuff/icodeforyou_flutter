@@ -42,7 +42,9 @@ import 'package:flutter/foundation.dart'
 ///   OSPlatform.macOS ||
 ///   OSPlatform.windows =>
 ///     FileStorage(),
-///   OSPlatform.fuchsia => throw UnsupportedError('Fuchsia'),
+///   OSPlatform.fuchsia => throw const UnsupportedPlatformException(
+///     OSPlatform.fuchsia,
+///   ),
 /// };
 /// ```
 ///
@@ -70,10 +72,10 @@ enum OSPlatform {
 
   /// Google Fuchsia.
   ///
-  /// Recognized by the framework but not yet supported by this
-  /// application — capability getters throw [UnsupportedError] for it.
-  /// It is included so that the mapping from [TargetPlatform] stays
-  /// exhaustive and the compiler flags any future framework additions.
+  /// [current] resolves to this value like any other; nothing in this
+  /// package throws for it. It is included so that the mapping from
+  /// [TargetPlatform] stays exhaustive. Callers that do not support
+  /// Fuchsia decide for themselves how to reject it.
   ///
   /// Mapped from [TargetPlatform.fuchsia].
   fuchsia,
@@ -118,16 +120,16 @@ enum OSPlatform {
   /// The active override set via [override], or `null` when runtime
   /// resolution is in effect.
   ///
-  /// Static mutable state is a deliberate trade-off: [current] must be a
-  /// static getter to be usable from `const` constructors and top-level
-  /// code, and a static getter cannot receive injected dependencies. The
-  /// override exists solely so that tests can control the result.
+  /// Static mutable state is a deliberate trade-off: [current] is a static
+  /// getter so that it can be read anywhere without an instance, and a
+  /// static getter cannot receive injected dependencies. The override
+  /// exists solely so that tests can control the result.
   static OSPlatform? _platformOverride;
 
   /// Resolves the platform the application is running on right now.
   ///
   /// This is a getter rather than a method because it is conceptually a
-  /// property: it has no side effects, is cheap (a constant check and a
+  /// property: it has no side effects, is cheap (two checks and a
   /// `switch`), and returns the same value for the same process state.
   /// This matches the framework's own [defaultTargetPlatform].
   ///

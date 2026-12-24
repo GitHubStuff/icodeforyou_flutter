@@ -1,7 +1,7 @@
-// packages/extensions/test/duration/duration_ext_test.dart
+// packages/ext_duration/test/src/duration_ext_test.dart
 
 import 'package:ext_duration/ext_duration.dart' show DurationExt;
-import 'package:flutter_test/flutter_test.dart';
+import 'package:test/test.dart';
 
 void main() {
   group('DurationExt', () {

@@ -8,8 +8,13 @@ import 'package:json_annotation/json_annotation.dart';
 ///
 /// Use this when a model field is an optional [Color] and you want
 /// `json_serializable` to handle it transparently. The color is stored as its
-/// 32-bit ARGB value (see [Color.toInt]) so that it round-trips cleanly through
-/// JSON, while `null` is preserved on both sides of the conversion.
+/// 32-bit ARGB value (see [ColorExt.toInt]), while `null` is preserved on both
+/// sides of the conversion.
+///
+/// A color made from 8-bit channels, such as `Color(0xFF112233)`, round-trips
+/// exactly. A color with finer channel values, such as one from [Color.from]
+/// or [Color.withValues], comes back rounded to 8 bits per channel. The result
+/// is always in the sRGB color space.
 ///
 /// Annotate the field with the converter:
 ///

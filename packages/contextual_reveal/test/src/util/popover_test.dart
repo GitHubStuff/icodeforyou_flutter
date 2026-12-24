@@ -104,6 +104,62 @@ void main() {
       });
     });
 
+    group('placement in an overlay smaller than the window', () {
+      const overlayInsets = EdgeInsets.only(left: 200, top: 100, right: 50);
+
+      testWidgets('sits above the anchor when it fits there', (tester) async {
+        await tester.pumpWidget(buildHost(overlayInsets: overlayInsets));
+
+        await tapAnchor(tester);
+
+        final anchorRect = tester.getRect(anchor);
+        final contentRect = tester.getRect(find.text(tapLabel));
+        expect(
+          contentRect.bottom,
+          moreOrLessEquals(anchorRect.top - defaults.popoverGap),
+        );
+        expect(contentRect.left, moreOrLessEquals(anchorRect.left));
+      });
+
+      testWidgets('sits below an anchor at the top of the overlay', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          buildHost(
+            alignment: Alignment.topCenter,
+            overlayInsets: overlayInsets,
+          ),
+        );
+
+        await tapAnchor(tester);
+
+        final anchorRect = tester.getRect(anchor);
+        final contentRect = tester.getRect(find.text(tapLabel));
+        expect(
+          contentRect.top,
+          moreOrLessEquals(anchorRect.bottom + defaults.popoverGap),
+        );
+        expect(contentRect.left, moreOrLessEquals(anchorRect.left));
+      });
+
+      testWidgets('is pulled back to stay inside the overlay', (tester) async {
+        const contentKey = Key('wide content');
+        await tester.pumpWidget(
+          buildHost(
+            alignment: Alignment.centerRight,
+            tapContent: SizedBox(key: contentKey, width: 300, height: 20),
+            overlayInsets: overlayInsets,
+          ),
+        );
+
+        await tapAnchor(tester);
+
+        final overlayRect = tester.getRect(find.byType(Navigator));
+        final contentRect = tester.getRect(find.byKey(contentKey));
+        expect(contentRect.right, moreOrLessEquals(overlayRect.right));
+      });
+    });
+
     group('passive mode', () {
       testWidgets('leaves the content on screen when it is tapped', (
         tester,

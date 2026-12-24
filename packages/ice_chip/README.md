@@ -1,41 +1,64 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+<!-- packages/ice_chip/README.md -->
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+# ice_chip
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-# IceChip
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+A pill-shaped, tappable chip with a solid fill and an optional border.
 
 ## Features
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+- **Any content.** `IceChip` takes a widget; `IceChip.text` takes a string
+  and upper-cases it.
+- **Readable label.** Text and icons are black or white, whichever contrasts
+  with `backgroundColor`, unless they set their own color.
+- **Theme-aware border.** Black in a light theme, white in a dark theme.
+- **Stable size.** Hiding the border does not resize the chip.
+- **No selection state.** Every tap calls `onPress`; the chip always looks
+  the same.
 
 ## Getting started
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+Add `ice_chip` to the `dependencies` of the consuming package's
+`pubspec.yaml`, then import it:
+
+```dart
+import 'package:ice_chip/ice_chip.dart';
+```
+
+`IceChip` needs a `Material` ancestor, such as a `Scaffold`.
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
 ```dart
-const like = 'sample';
+IceChip.text(
+  'Vanilla',
+  backgroundColor: Colors.lightBlue.shade100,
+  showBorder: true,
+  onPress: () => debugPrint('tapped'),
+)
 ```
 
-## Additional information
+```dart
+IceChip(
+  const Icon(Icons.ac_unit),
+  backgroundColor: Colors.indigo,
+  showBorder: false,
+  onPress: () => debugPrint('tapped'),
+)
+```
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+| Parameter          | Meaning                                          |
+| ------------------ | ------------------------------------------------ |
+| `child` or `label` | the content; an empty `label` fails an assertion |
+| `backgroundColor`  | the fill; it wins over a `ChipThemeData.color`   |
+| `showBorder`       | whether the 3-pixel border is visible            |
+| `onPress`          | called on every tap                              |
+
+## Testing
+
+Run the suite with coverage from `packages/ice_chip`:
+
+```sh
+flutter test --coverage
+```
+
+The golden test is excluded by default; see `test/golden/GOLDEN.md`.

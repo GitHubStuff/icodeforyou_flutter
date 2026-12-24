@@ -1,4 +1,6 @@
 // packages/ext_color/test/src/color_ext_test.dart
+import 'dart:ui' show ColorSpace;
+
 import 'package:ext_color/ext_color.dart' show ColorExt;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -113,6 +115,20 @@ void main() {
         const color = Color(0xFFFFFFFF);
 
         expect(color.toInt(), 0xFFFFFFFF);
+      });
+
+      // Regression: channels were not clamped, so a wide-gamut value
+      // overflowed into the neighbouring channel.
+      test('clamps wide-gamut channels', () {
+        const color = Color.from(
+          alpha: 1,
+          red: -0.2,
+          green: 1.2,
+          blue: 0,
+          colorSpace: ColorSpace.extendedSRGB,
+        );
+
+        expect(color.toInt(), 0xFF00FF00);
       });
     });
 

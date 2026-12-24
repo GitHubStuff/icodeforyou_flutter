@@ -54,19 +54,24 @@ class LaunchSplashScreen extends StatelessWidget {
     required this.spinner,
     required this.onCompleted,
     required this.onFailure,
-    required this.splashDuration,
     required this.child,
+    this.splashDuration = const Duration(milliseconds: 750),
     this.backgroundTasks = const [],
     super.key,
   });
 
   /// How long [child] is shown before [spinner] may appear.
+  ///
+  /// Defaults to 750 milliseconds.
   final Duration splashDuration;
 
   /// How long [backgroundTasks] may run before [onFailure] is called.
   final Duration timeoutDuration;
 
   /// The splash content.
+  ///
+  /// It is stretched to fill the splash, so wrap content that has a size of
+  /// its own in a [Center].
   final Widget child;
 
   /// Shown centred over [child] while tasks outlast [splashDuration].

@@ -1,4 +1,4 @@
-// packages/ext_color/lib/src/ext_color.dart
+// packages/ext_color/lib/src/color_ext.dart
 import 'package:flutter/material.dart'
     show Brightness, Color, Colors, HSLColor, ThemeData;
 
@@ -8,19 +8,21 @@ extension ColorExt on Color {
   bool equals(Color other) =>
       a == other.a && r == other.r && g == other.g && b == other.b;
 
-  /// Returns white or black depending on which has better contrast
-  /// against this color.
+  /// Returns a color that reads clearly on top of this one: [forLight] or
+  /// black when this color is light, [forDark] or white when it is dark.
+  ///
+  /// Light and dark follow [ThemeData.estimateBrightnessForColor], which
+  /// favors white text on mid-tones where black has the higher WCAG ratio.
   Color contrastingColor({Color? forDark, Color? forLight}) =>
       ThemeData.estimateBrightnessForColor(this) == Brightness.light
       ? forLight ?? const Color(0xFF000000)
       : forDark ?? const Color(0xFFFFFFFF);
 
   /// Returns the color as a 32-bit ARGB integer.
-  int toInt() =>
-      ((a * 255).round() << 24) |
-      ((r * 255).round() << 16) |
-      ((g * 255).round() << 8) |
-      (b * 255).round();
+  ///
+  /// Channels outside 0.0 to 1.0, which wide-gamut colors can hold, are
+  /// clamped to that range.
+  int toInt() => toARGB32();
 
   /// Returns this color with its opacity set to [alpha] (0.0–1.0).
   /// Defaults to 0.25 when no value is given.

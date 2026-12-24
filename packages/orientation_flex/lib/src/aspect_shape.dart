@@ -1,5 +1,8 @@
 // packages/orientation_flex/lib/src/aspect_shape.dart
 
+/// @docImport 'package:flutter/painting.dart';
+library;
+
 import 'dart:math' as math;
 import 'dart:ui' show Size;
 
@@ -59,7 +62,7 @@ enum AspectShape {
     return width > height ? AspectShape.landscape : AspectShape.portrait;
   }
 
-  /// The default [squareTolerance] used by [AspectShape.fromSize].
+  /// The default `squareTolerance` used by [AspectShape.fromSize].
   ///
   /// A value of `0.0` treats only an exact `1:1` viewport as [square]. This is
   /// the single source of truth for the default; callers that need to match it

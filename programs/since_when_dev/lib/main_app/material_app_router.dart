@@ -89,7 +89,7 @@ class MaterialAppRouter extends StatelessWidget {
 /// Route table. Created once so [MaterialApp.router] keeps the same
 /// [GoRouter] across theme rebuilds.
 final GoRouter _router = GoRouter(
-  initialLocation: SplashScreen.route,
+  initialLocation: DefaultSplashArt.route,
   routes: [
     _splashRoute,
     _landingPageRoute(
@@ -111,7 +111,7 @@ GoRoute _crashRoute = GoRoute(
     return CrashScreen(
       error: args?.error ?? 'Unknown error',
       stackTrace: args?.stackTrace,
-      resumePath: args?.resumePath,
+      onResume: args?.onResume,
       onReport: null,
     );
   },
@@ -145,7 +145,7 @@ GoRoute _landingPageRoute(Widget landingPage) => GoRoute(
 /// `context.go`, leaving [HomeScreen] as the sole root of the stack.
 /// Failure handling is not yet wired; failures are only logged.
 final GoRoute _splashRoute = GoRoute(
-  path: SplashScreen.route,
+  path: DefaultSplashArt.route,
   builder: (_, _) => LaunchSplashScreen(
     splashDuration: _splashDuration,
     timeoutDuration: _splashTimeout,

@@ -1,24 +1,24 @@
-// packages/extensions/lib/color/color_pair.dart
+// packages/ext_color/lib/src/color_pair.dart
 import 'package:flutter/material.dart';
 
-/// Managers color as a pair, for a single truth for dart and light colors
+/// Manages a color as a pair: one source of truth for its dark and light forms.
 class ColorPair {
   /// Creates a color pair of two colors
   const ColorPair({required this.dark, required this.light});
 
-  /// Color for a when Brightness.dark
+  /// Color used when the theme is [Brightness.dark].
   final Color dark;
 
-  /// Color for a when Brightness.light
+  /// Color used when the theme is [Brightness.light].
   final Color light;
 
-  /// Return the color base if the the current theme is light or dark
+  /// Returns [dark] or [light] to match the brightness of the current theme.
   Color current(BuildContext context) => isDark(context) ? dark : light;
 
-  /// Depending on theme returns true/false based on Brightness
+  /// Whether the current theme is [Brightness.dark].
   bool isDark(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark;
 
-  /// Depending on theme returns true/false based on Brightness
+  /// Whether the current theme is [Brightness.light].
   bool isLight(BuildContext context) => !isDark(context);
 }

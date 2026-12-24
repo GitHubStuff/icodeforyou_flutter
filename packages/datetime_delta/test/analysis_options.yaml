@@ -8,6 +8,7 @@ analyzer:
     avoid_relative_lib_imports: ignore
     avoid_types_on_closure_parameters: ignore
     cascade_invocations: ignore
+    curly_braces_in_flow_control_structures: ignore
     document_ignores: ignore
     lines_longer_than_80_chars: ignore
     prefer_int_literals: ignore

@@ -1,0 +1,20 @@
+# packages/splash_widget/pubspec.yaml
+name: splash_widget
+description: "Splash that grows, fades and spins its content on black"
+publish_to: none
+resolution: workspace
+version: 1.0.0
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sequenced_animations: ^1.0.0
+  status_bar_visibility_abstract: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0

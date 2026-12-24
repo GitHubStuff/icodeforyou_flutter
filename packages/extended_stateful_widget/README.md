@@ -1,41 +1,110 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+<!-- packages/extended_stateful_widget/README.md -->
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+# extended_stateful_widget
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-# ExtendedStatefulWidget
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+A `State` base class that registers itself as a `WidgetsBindingObserver` and
+exposes the callbacks as overridable hooks.
 
 ## Features
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+`ExtendedStatefulWidget<T>` replaces `State<T>`. It adds the observer in
+`initState`, removes it in `dispose`, and provides these hooks:
+
+| Hook                          | When it is called                               |
+| ----------------------------- | ----------------------------------------------- |
+| `afterFirstLayout`            | at most once, after the first frame is painted  |
+| `didChangeAppLifecycleState`  | the app is resumed, hidden, paused and so on    |
+| `didChangeMetrics`            | the window size, orientation or insets change   |
+| `didChangePlatformBrightness` | the OS switches between light and dark mode     |
+| `didChangeTextScaleFactor`    | the system font scale changes                   |
+| `reportTextScaleFactor`       | in `initState`, then on every font scale change |
+
+Every hook is optional. The other `WidgetsBindingObserver` callbacks, such
+as `didChangeLocales`, can be overridden as well.
 
 ## Getting started
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+Add `extended_stateful_widget` to the `dependencies` of the consuming
+package's `pubspec.yaml`, then import it:
+
+```dart
+import 'package:extended_stateful_widget/extended_stateful_widget.dart';
+```
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
+Extend `ExtendedStatefulWidget` where you would extend `State`. The widget
+itself is still an ordinary `StatefulWidget`.
 
 ```dart
-const like = 'sample';
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends ExtendedStatefulWidget<HomePage> {
+  double? _textScaleFactor;
+
+  @override
+  void afterFirstLayout(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Welcome')),
+    );
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      // Persist unsaved work.
+    }
+  }
+
+  @override
+  void reportTextScaleFactor(double? textScaleFactor) {
+    setState(() => _textScaleFactor = textScaleFactor);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(body: Text('Text scale: $_textScaleFactor'));
+  }
+}
 ```
 
-## Additional information
+### Calling super
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+| Member                     | `super` call    |
+| -------------------------- | --------------- |
+| `initState`                | required, first |
+| `dispose`                  | required, last  |
+| `didChangeTextScaleFactor` | required        |
+| every other hook           | not needed      |
+
+### afterFirstLayout
+
+Not called when the state is disposed before its first frame ends. Check
+`mounted` after any `await` inside an override.
+
+The `context` belongs to the state, so lookups start above it:
+`Scaffold.of(context)` does not find a `Scaffold` returned by the state's own
+`build`. `ScaffoldMessenger.of(context)` and `Navigator.of(context)` work.
+
+### reportTextScaleFactor
+
+The first call arrives during `super.initState()`, before the rest of the
+subclass's `initState` has run. An override must not read `late` fields
+assigned there, nor use inherited lookups such as `MediaQuery.of(context)`.
+Calling `setState` is allowed.
+
+The value comes from the platform, so a `MediaQuery` that overrides the text
+scaler further down the tree has no effect on it.
+
+## Testing
+
+Run the suite with coverage from `packages/extended_stateful_widget`:
+
+```sh
+flutter test --coverage
+```

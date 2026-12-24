@@ -11,10 +11,6 @@ import 'package:ext_datetime/ext_datetime.dart' show DateTimeUnit;
 /// months, days, hours, minutes, seconds, milliseconds, and microseconds —
 /// the way a person would describe it ("2 years, 3 months, 4 days ago").
 ///
-/// The result honours real calendar rules: month lengths vary, February has
-/// 28 or 29 days, and borrowing cascades correctly from microseconds all the
-/// way up to years.
-///
 /// ## Usage
 ///
 /// ```dart
@@ -25,6 +21,20 @@ import 'package:ext_datetime/ext_datetime.dart' show DateTimeUnit;
 /// // delta.years == 2, delta.months == 2, delta.days == 4,
 /// // delta.hours == 21, delta.minutes == 45, delta.seconds == 0
 /// ```
+///
+/// ## Calendar rule
+///
+/// A month has passed when the same day and time of a later month is
+/// reached. When that month has no such day, the date rolls over into the
+/// following month, exactly as the [DateTime.utc] constructor does: one month
+/// after 31 January 2026 is "31 February", which is 3 March.
+///
+/// The years and months are the most that fit, and everything finer is the
+/// exact time left over. Adding the components to the start, years and months
+/// first, therefore always gives the end again.
+///
+/// It follows that a year after 29 February is 1 March in a common year and
+/// 29 February in a leap year.
 ///
 /// ## UTC requirement
 ///
@@ -37,6 +47,18 @@ class DateTimeDifference {
   /// Private constructor: this class exposes only static members.
   DateTimeDifference._(); // coverage:ignore-line
 
+  /// How many of each unit make up one of the next coarser unit.
+  ///
+  /// Ordered coarsest to finest. Holds only the units whose size never varies,
+  /// so not the day, because months differ in length.
+  static const Map<DateTimeUnit, int> _perCoarserUnit = {
+    DateTimeUnit.hour: Duration.hoursPerDay,
+    DateTimeUnit.minute: Duration.minutesPerHour,
+    DateTimeUnit.second: Duration.secondsPerMinute,
+    DateTimeUnit.msec: Duration.millisecondsPerSecond,
+    DateTimeUnit.usec: Duration.microsecondsPerMillisecond,
+  };
+
   /// Returns the calendar difference between [startTime] and [endTime] as a
   /// [DateTimeDelta].
   ///
@@ -45,36 +67,24 @@ class DateTimeDifference {
   /// * [startTime] — the reference instant. Must be UTC.
   /// * [endTime] — the instant to compare against. Defaults to
   ///   `DateTime.now().toUtc()` when omitted. Must be UTC when supplied.
-  /// * [firstDateTimeUnit] — the coarsest unit to report. Units coarser than
-  ///   this are omitted from the result (their fields are `null`). Defaults
-  ///   to [DateTimeUnit.year], i.e. report everything.
+  /// * [firstDateTimeUnit] — the coarsest unit to report. The whole
+  ///   difference is counted from this unit down, so nothing is lost: two
+  ///   years counted from [DateTimeUnit.month] are 24 months. The fields of
+  ///   coarser units are `null`. Defaults to [DateTimeUnit.year].
   /// * [precision] — the finest unit to report. Units finer than this are
   ///   either zeroed or omitted, depending on [truncate]. Defaults to
   ///   [DateTimeUnit.second].
   /// * [truncate] — controls what happens to units finer than [precision].
   ///   When `true` (the default) they are reported as `0`; when `false` they
-  ///   are reported as `null`. Units coarser than [firstDateTimeUnit] are
-  ///   always `null` regardless of this flag.
+  ///   are reported as `null`. The reported units are rounded down either
+  ///   way.
   ///
   /// ### Direction
   ///
   /// The returned [DateTimeDelta.isFuture] is `true` when [endTime] is at or
   /// after [startTime], and `false` when [endTime] precedes it. The component
   /// magnitudes are always non-negative; direction is carried solely by
-  /// [DateTimeDelta.isFuture]. Internally the two instants are reordered so
-  /// the arithmetic always runs from the earlier to the later.
-  ///
-  /// ### Identical instants
-  ///
-  /// When [startTime] and [endTime] are the same moment, a [DateTimeDelta]
-  /// with no components set (only [DateTimeDelta.isFuture]) is returned
-  /// without running the component arithmetic.
-  ///
-  /// ### Calendar semantics
-  ///
-  /// Components are computed field-by-field with borrowing, so a day
-  /// shortfall borrows the length of the month *preceding* [endTime]'s month,
-  /// not a fixed 30 days. See [_calculateTimeDifference] for the algorithm.
+  /// [DateTimeDelta.isFuture]. Swapping the two instants changes nothing else.
   ///
   /// ### Errors
   ///
@@ -85,21 +95,26 @@ class DateTimeDifference {
   /// * [firstDateTimeUnit] is finer than [precision] — e.g. asking for
   ///   `firstDateTimeUnit: DateTimeUnit.minute` with
   ///   `precision: DateTimeUnit.hour` would leave nothing to report.
+  /// * The difference has more [DateTimeUnit.usec] than an [int] can hold.
+  ///   That takes over 292,000 years counted from [DateTimeUnit.usec].
+  ///
+  /// On the web an [int] is exact only up to 2^53, which is reached after 285
+  /// years counted from [DateTimeUnit.usec].
   ///
   /// ### Example
   ///
   /// ```dart
-  /// // Report only days and finer, down to minutes, dropping seconds.
+  /// // Report days and finer, down to minutes, omitting seconds.
   /// final delta = DateTimeDifference.delta(
-  ///   startTime: DateTime.utc(2026, 10, 1),
-  ///   endTime: DateTime.utc(2026, 10, 21, 14, 30, 45),
+  ///   startTime: DateTime.utc(2024, 1, 15, 10, 30),
+  ///   endTime: DateTime.utc(2026, 3, 20, 8, 15, 42),
   ///   firstDateTimeUnit: DateTimeUnit.day,
   ///   precision: DateTimeUnit.minute,
   ///   truncate: false,
   /// );
   /// // delta.years == null, delta.months == null,
-  /// // delta.days == 20, delta.hours == 14, delta.minutes == 30,
-  /// // delta.seconds == null (truncate: false)
+  /// // delta.days == 794, delta.hours == 21, delta.minutes == 45,
+  /// // delta.seconds == null
   /// ```
   static DateTimeDelta delta({
     required DateTime startTime,
@@ -133,17 +148,12 @@ class DateTimeDifference {
     }
 
     final isFuture = !resolvedEnd.isBefore(startTime);
-
-    if (startTime.isAtSameMomentAs(resolvedEnd)) {
-      return DateTimeDelta(isFuture: isFuture);
-    }
-
-    final (calcStart, calcEnd) = isFuture
+    final (earlier, later) = isFuture
         ? (startTime, resolvedEnd)
         : (resolvedEnd, startTime);
 
-    return _applyFiltering(
-      _calculateTimeDifference(calcStart, calcEnd),
+    return _applyWindow(
+      _countUnits(earlier, later, firstUnit: firstDateTimeUnit),
       firstDateTimeUnit: firstDateTimeUnit,
       precision: precision,
       isFuture: isFuture,
@@ -151,142 +161,158 @@ class DateTimeDifference {
     );
   }
 
-  /// Decomposes the span from [start] to [end] into calendar components.
+  /// Counts the time from [start] to [end] in [firstUnit] and every finer
+  /// unit.
   ///
   /// [start] must not be after [end]; [delta] guarantees this by reordering
   /// its inputs before calling here.
   ///
-  /// ### Algorithm
+  /// The dates and the times of day are subtracted separately. When [end]'s
+  /// time of day is the earlier one, the last day is incomplete, so one day is
+  /// borrowed from the date difference to keep the time difference positive.
   ///
-  /// Each component is first computed as a raw field subtraction
-  /// (`end.field - start.field`). Negative results are then resolved by
-  /// borrowing from the next coarser unit, cascading from finest to coarsest:
-  ///
-  /// 1. Negative microseconds borrow 1 millisecond (+1000 µs).
-  /// 2. Negative milliseconds borrow 1 second (+1000 ms).
-  /// 3. Negative seconds borrow 1 minute (+60 s).
-  /// 4. Negative minutes borrow 1 hour (+60 min).
-  /// 5. Negative hours borrow 1 day (+24 h).
-  /// 6. Negative days borrow 1 month at a time, adding the length of the
-  ///    month *preceding* the current borrow cursor, which starts at [end]'s
-  ///    month and walks backward on each pass. This runs in a loop because a
-  ///    single borrow is not always enough (e.g. a 31-day shortfall against a
-  ///    28-day February), and each successive borrow must consult the next
-  ///    earlier month. The `DateTime.utc(year, month, 0)` idiom resolves to
-  ///    the last day of the month before `month`, giving its length.
-  /// 7. Negative months borrow 1 year (+12 months).
-  ///
-  /// Every component in the returned map is therefore non-negative and
-  /// within its natural range.
-  ///
-  /// ### Returns
-  ///
-  /// A map with one entry per [DateTimeUnit].
-  static Map<DateTimeUnit, int> _calculateTimeDifference(
+  /// Returns one entry per [DateTimeUnit]. The entries for units coarser than
+  /// [firstUnit] are meaningless; [_applyWindow] leaves them out.
+  static Map<DateTimeUnit, int> _countUnits(
     DateTime start,
-    DateTime end,
-  ) {
-    var years = end.year - start.year;
-    var months = end.month - start.month;
-    var days = end.day - start.day;
-    var hours = end.hour - start.hour;
-    var minutes = end.minute - start.minute;
-    var seconds = end.second - start.second;
-    var milliseconds = end.millisecond - start.millisecond;
-    var microseconds = end.microsecond - start.microsecond;
+    DateTime end, {
+    required DateTimeUnit firstUnit,
+  }) {
+    final timeDifference = _timeOfDay(end) - _timeOfDay(start);
+    final borrowedDays = timeDifference.isNegative ? 1 : 0;
+    final time = timeDifference + Duration(days: borrowedDays);
 
-    if (microseconds < 0) {
-      milliseconds--;
-      microseconds += 1000;
-    }
-    if (milliseconds < 0) {
-      seconds--;
-      milliseconds += 1000;
-    }
-    if (seconds < 0) {
-      minutes--;
-      seconds += 60;
-    }
-    if (minutes < 0) {
-      hours--;
-      minutes += 60;
-    }
-    if (hours < 0) {
-      days--;
-      hours += 24;
-    }
+    final countsMonths = firstUnit.index <= DateTimeUnit.month.index;
+    final (months, days) = countsMonths
+        ? _monthsAndDays(start, end, borrowedDays: borrowedDays)
+        : (0, _dayNumber(end) - _dayNumber(start) - borrowedDays);
 
-    // Last day of the month preceding `end`'s month; walks back one month
-    // per borrow so repeated borrows consult successive earlier months.
-    var borrowMonth = DateTime.utc(end.year, end.month, 0);
-    while (days < 0) {
-      months--;
-      days += borrowMonth.day;
-      borrowMonth = DateTime.utc(borrowMonth.year, borrowMonth.month, 0);
-    }
-
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
-
-    return {
-      DateTimeUnit.year: years,
-      DateTimeUnit.month: months,
+    final countsYears = firstUnit == DateTimeUnit.year;
+    final counts = {
+      DateTimeUnit.year: countsYears ? months ~/ DateTime.monthsPerYear : 0,
+      DateTimeUnit.month: countsYears
+          ? months % DateTime.monthsPerYear
+          : months,
       DateTimeUnit.day: days,
-      DateTimeUnit.hour: hours,
-      DateTimeUnit.minute: minutes,
-      DateTimeUnit.second: seconds,
-      DateTimeUnit.msec: milliseconds,
-      DateTimeUnit.usec: microseconds,
+      DateTimeUnit.hour: time.inHours,
+      DateTimeUnit.minute: time.inMinutes % Duration.minutesPerHour,
+      DateTimeUnit.second: time.inSeconds % Duration.secondsPerMinute,
+      DateTimeUnit.msec: time.inMilliseconds % Duration.millisecondsPerSecond,
+      DateTimeUnit.usec:
+          time.inMicroseconds % Duration.microsecondsPerMillisecond,
     };
+
+    _carryDown(counts, to: firstUnit);
+    return counts;
   }
 
-  /// Projects the raw component map from [_calculateTimeDifference] onto a
-  /// [DateTimeDelta], applying the caller's reporting window.
+  /// Converts the counts of units coarser than [to] into [to] itself.
+  ///
+  /// Works one step at a time, days into hours and hours into minutes, and
+  /// stops at [to]. Does nothing when [to] is the day or coarser, because
+  /// [_countUnits] already counts those from the calendar.
+  static void _carryDown(
+    Map<DateTimeUnit, int> counts, {
+    required DateTimeUnit to,
+  }) {
+    for (final MapEntry(key: unit, value: size) in _perCoarserUnit.entries) {
+      if (unit.index > to.index) return;
+      final coarser = counts[DateTimeUnit.values[unit.index - 1]]!;
+      final total = coarser * size + counts[unit]!;
+      // An int that overflows wraps around, and no longer divides back.
+      if (total ~/ size != coarser) {
+        throw ArgumentError(
+          'The difference is too long to count in $to. '
+          'Use a coarser firstDateTimeUnit.',
+        );
+      }
+      counts[unit] = total;
+    }
+  }
+
+  /// The whole months from [start] to [end], and the whole days left over.
+  ///
+  /// The months and days are subtracted field by field. While the days are
+  /// negative, one month is given back and replaced by its days: first the
+  /// month before [end]'s, then the one before that. A single month is not
+  /// always enough. From 31 January 23:00 to 1 March the shortfall is 31 days,
+  /// which February alone cannot cover.
+  static (int months, int days) _monthsAndDays(
+    DateTime start,
+    DateTime end, {
+    required int borrowedDays,
+  }) {
+    var months =
+        (end.year - start.year) * DateTime.monthsPerYear +
+        end.month -
+        start.month;
+    var days = end.day - start.day - borrowedDays;
+
+    for (var month = end.month; days < 0; month--) {
+      months--;
+      // Day 0 is the last day of the month before.
+      days += DateTime.utc(end.year, month, 0).day;
+    }
+
+    return (months, days);
+  }
+
+  /// The number of days from 1 January 1970 to the date of [instant].
+  ///
+  /// Midnight UTC is always a whole number of days from the epoch, so the
+  /// division is exact. Milliseconds are used instead of [DateTime.difference]
+  /// because a [Duration] overflows before [DateTime] runs out of dates.
+  static int _dayNumber(DateTime instant) =>
+      DateTime.utc(
+        instant.year,
+        instant.month,
+        instant.day,
+      ).millisecondsSinceEpoch ~/
+      Duration.millisecondsPerDay;
+
+  /// The time since midnight at [instant].
+  static Duration _timeOfDay(DateTime instant) => Duration(
+    hours: instant.hour,
+    minutes: instant.minute,
+    seconds: instant.second,
+    milliseconds: instant.millisecond,
+    microseconds: instant.microsecond,
+  );
+
+  /// Projects the [counts] from [_countUnits] onto a [DateTimeDelta], keeping
+  /// only the units the caller asked for.
   ///
   /// For each [DateTimeUnit] the value is resolved as follows:
   ///
   /// * Units coarser than [firstDateTimeUnit] are **omitted** (`null`).
   /// * Units finer than [precision] are **zeroed** when [truncate] is `true`,
   ///   or **omitted** (`null`) when it is `false`.
-  /// * Every other unit carries its computed value from [differences].
+  /// * Every other unit carries its value from [counts].
   ///
   /// Coarseness is compared via [DateTimeUnit.index], which is declared
   /// coarsest-to-finest.
-  ///
-  /// [isFuture] is passed straight through to [DateTimeDelta.isFuture].
-  ///
-  /// This is a pure projection: it never alters magnitudes, only decides
-  /// which ones are visible.
-  static DateTimeDelta _applyFiltering(
-    Map<DateTimeUnit, int> differences, {
+  static DateTimeDelta _applyWindow(
+    Map<DateTimeUnit, int> counts, {
     required DateTimeUnit firstDateTimeUnit,
     required DateTimeUnit precision,
     required bool isFuture,
     required bool truncate,
   }) {
-    final firstIndex = firstDateTimeUnit.index;
-    final precisionIndex = precision.index;
-
-    /// Resolves the reported value for [unit] per the rules documented on
-    /// the enclosing method.
-    int? getValue(DateTimeUnit unit) {
-      final index = unit.index;
-      if (index < firstIndex) return null;
-      if (index > precisionIndex) return truncate ? 0 : null;
-      return differences[unit];
+    int? valueOf(DateTimeUnit unit) {
+      if (unit.index < firstDateTimeUnit.index) return null;
+      if (unit.index > precision.index) return truncate ? 0 : null;
+      return counts[unit];
     }
 
     return DateTimeDelta(
-      years: getValue(DateTimeUnit.year),
-      months: getValue(DateTimeUnit.month),
-      days: getValue(DateTimeUnit.day),
-      hours: getValue(DateTimeUnit.hour),
-      minutes: getValue(DateTimeUnit.minute),
-      seconds: getValue(DateTimeUnit.second),
-      milliseconds: getValue(DateTimeUnit.msec),
-      microseconds: getValue(DateTimeUnit.usec),
+      years: valueOf(DateTimeUnit.year),
+      months: valueOf(DateTimeUnit.month),
+      days: valueOf(DateTimeUnit.day),
+      hours: valueOf(DateTimeUnit.hour),
+      minutes: valueOf(DateTimeUnit.minute),
+      seconds: valueOf(DateTimeUnit.second),
+      milliseconds: valueOf(DateTimeUnit.msec),
+      microseconds: valueOf(DateTimeUnit.usec),
       isFuture: isFuture,
     );
   }

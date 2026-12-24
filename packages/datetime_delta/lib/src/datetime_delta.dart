@@ -7,12 +7,13 @@ import 'package:flutter/foundation.dart' show immutable;
 /// Immutable representation of the time delta between two [DateTime] objects.
 ///
 /// Each field is nullable — a `null` value indicates that unit was outside
-/// the requested [DateTimeUnit] range or precision.
+/// the requested [DateTimeUnit] range or precision. A unit inside the range is
+/// never `null`, so two identical instants give zeros.
 @immutable
 final class DateTimeDelta {
   /// Creates a [DateTimeDelta] with the given time components.
   ///
-  /// [isFuture] tests whether startTime is before endTime.
+  /// [isFuture] is `true` unless endTime is before startTime.
   const DateTimeDelta({
     required this.isFuture,
     this.years,
@@ -54,7 +55,7 @@ final class DateTimeDelta {
   /// requested range.
   final int? microseconds;
 
-  /// Whether startTime precedes endTime (i.e. the delta is in the future).
+  /// Whether endTime is at or after startTime.
   final bool isFuture;
 
   /// Calculates the time delta between [startTime] and an optional [endTime].
@@ -62,9 +63,16 @@ final class DateTimeDelta {
   /// Both [startTime] and [endTime] must be UTC — call [DateTime.toUtc]
   /// if needed.
   ///
-  /// [firstDateTimeUnit] sets the largest unit to compute.
-  /// [precision] sets the smallest unit to compute.
-  /// [truncate] controls whether sub-precision remainders are discarded.
+  /// [firstDateTimeUnit] sets the largest unit to compute. The whole
+  /// difference is counted from it down, so two years counted from
+  /// [DateTimeUnit.month] are 24 months.
+  /// [precision] sets the smallest unit to compute, rounding down.
+  /// [truncate] reports the units below [precision] as `0` when `true`, and as
+  /// `null` when `false`.
+  ///
+  /// A month has passed when the same day and time of a later month is
+  /// reached. A month without that day rolls over into the next, as in
+  /// [DateTime.utc], so a year after 29 February is 1 March in a common year.
   static DateTimeDelta delta({
     required DateTime startTime,
     DateTime? endTime,

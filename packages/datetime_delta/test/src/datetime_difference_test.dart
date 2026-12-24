@@ -6,49 +6,7 @@ import 'package:datetime_delta/src/helpers/datetime_difference.dart'
 import 'package:ext_datetime/ext_datetime.dart' show DateTimeUnit;
 import 'package:flutter_test/flutter_test.dart';
 
-/// Builds a fully-populated [DateTimeDelta] (every unit non-null) so a whole
-/// result can be asserted in one `expect`. Unspecified units default to zero.
-DateTimeDelta allUnits({
-  int years = 0,
-  int months = 0,
-  int days = 0,
-  int hours = 0,
-  int minutes = 0,
-  int seconds = 0,
-  int milliseconds = 0,
-  int microseconds = 0,
-  bool isFuture = true,
-}) => DateTimeDelta(
-  isFuture: isFuture,
-  years: years,
-  months: months,
-  days: days,
-  hours: hours,
-  minutes: minutes,
-  seconds: seconds,
-  milliseconds: milliseconds,
-  microseconds: microseconds,
-);
-
-/// Computes the delta at full (microsecond) precision so every component is
-/// visible.
-DateTimeDelta full(DateTime start, DateTime end) => DateTimeDifference.delta(
-  startTime: start,
-  endTime: end,
-  precision: DateTimeUnit.usec,
-);
-
-/// Reads the component of [delta] that corresponds to [unit].
-int? fieldOf(DateTimeDelta delta, DateTimeUnit unit) => switch (unit) {
-  DateTimeUnit.year => delta.years,
-  DateTimeUnit.month => delta.months,
-  DateTimeUnit.day => delta.days,
-  DateTimeUnit.hour => delta.hours,
-  DateTimeUnit.minute => delta.minutes,
-  DateTimeUnit.second => delta.seconds,
-  DateTimeUnit.msec => delta.milliseconds,
-  DateTimeUnit.usec => delta.microseconds,
-};
+import '../helpers/delta_helpers.dart';
 
 void main() {
   group('DateTimeDifference.delta', () {
@@ -228,30 +186,38 @@ void main() {
     });
 
     group('identical instants', () {
-      test('return a delta with every component null and isFuture true', () {
+      test('return zero for every component and isFuture true', () {
         final instant = DateTime.utc(2026, 10, 21, 12, 34, 56, 789, 123);
         final result = DateTimeDifference.delta(
           startTime: instant,
           endTime: instant,
         );
-        expect(result, const DateTimeDelta(isFuture: true));
+        expect(result, allUnits());
       });
 
-      test('stay null regardless of precision and truncate', () {
+      test('leave out the units outside the window', () {
         final instant = DateTime.utc(2026);
-        final truncated = DateTimeDifference.delta(
+        final result = DateTimeDifference.delta(
           startTime: instant,
           endTime: instant,
-          precision: DateTimeUnit.usec,
-        );
-        final untruncated = DateTimeDifference.delta(
-          startTime: instant,
-          endTime: instant,
-          precision: DateTimeUnit.year,
+          firstDateTimeUnit: DateTimeUnit.day,
+          precision: DateTimeUnit.hour,
           truncate: false,
         );
-        expect(truncated, const DateTimeDelta(isFuture: true));
-        expect(untruncated, const DateTimeDelta(isFuture: true));
+        expect(result, const DateTimeDelta(isFuture: true, days: 0, hours: 0));
+      });
+
+      test('match a difference too small for the precision', () {
+        final instant = DateTime.utc(2026);
+        final result = DateTimeDifference.delta(
+          startTime: instant,
+          endTime: instant,
+        );
+        final barelyLater = DateTimeDifference.delta(
+          startTime: instant,
+          endTime: instant.add(const Duration(microseconds: 1)),
+        );
+        expect(result, barelyLater);
       });
 
       test('two distinct but same-moment objects count as identical', () {
@@ -261,10 +227,7 @@ void main() {
           isUtc: true,
         );
         expect(identical(a, b), isFalse);
-        expect(
-          DateTimeDifference.delta(startTime: a, endTime: b),
-          const DateTimeDelta(isFuture: true),
-        );
+        expect(DateTimeDifference.delta(startTime: a, endTime: b), allUnits());
       });
 
       test('render as 0', () {
@@ -840,7 +803,7 @@ void main() {
         );
       });
 
-      test('month drops years', () {
+      test('month carries years into months', () {
         final result = DateTimeDifference.delta(
           startTime: start,
           endTime: end,
@@ -848,11 +811,11 @@ void main() {
           precision: DateTimeUnit.usec,
         );
         expect(result.years, isNull);
-        expect(result.months, 1);
+        expect(result.months, 13);
         expect(result.microseconds, 1);
       });
 
-      test('day drops years and months', () {
+      test('day carries years and months into days', () {
         final result = DateTimeDifference.delta(
           startTime: start,
           endTime: end,
@@ -861,10 +824,10 @@ void main() {
         );
         expect(result.years, isNull);
         expect(result.months, isNull);
-        expect(result.days, 1);
+        expect(result.days, 398);
       });
 
-      test('hour drops days and coarser', () {
+      test('hour carries days and coarser into hours', () {
         final result = DateTimeDifference.delta(
           startTime: start,
           endTime: end,
@@ -872,10 +835,10 @@ void main() {
           precision: DateTimeUnit.usec,
         );
         expect(result.days, isNull);
-        expect(result.hours, 1);
+        expect(result.hours, 9553);
       });
 
-      test('minute drops hours and coarser', () {
+      test('minute carries hours and coarser into minutes', () {
         final result = DateTimeDifference.delta(
           startTime: start,
           endTime: end,
@@ -883,10 +846,10 @@ void main() {
           precision: DateTimeUnit.usec,
         );
         expect(result.hours, isNull);
-        expect(result.minutes, 1);
+        expect(result.minutes, 573181);
       });
 
-      test('second drops minutes and coarser', () {
+      test('second carries minutes and coarser into seconds', () {
         final result = DateTimeDifference.delta(
           startTime: start,
           endTime: end,
@@ -894,10 +857,10 @@ void main() {
           precision: DateTimeUnit.usec,
         );
         expect(result.minutes, isNull);
-        expect(result.seconds, 1);
+        expect(result.seconds, 34390861);
       });
 
-      test('msec drops seconds and coarser', () {
+      test('msec carries seconds and coarser into milliseconds', () {
         final result = DateTimeDifference.delta(
           startTime: start,
           endTime: end,
@@ -905,10 +868,10 @@ void main() {
           precision: DateTimeUnit.usec,
         );
         expect(result.seconds, isNull);
-        expect(result.milliseconds, 1);
+        expect(result.milliseconds, 34390861001);
       });
 
-      test('usec reports only microseconds', () {
+      test('usec carries everything into microseconds', () {
         final result = DateTimeDifference.delta(
           startTime: start,
           endTime: end,
@@ -917,18 +880,19 @@ void main() {
         );
         expect(
           result,
-          const DateTimeDelta(isFuture: true, microseconds: 1),
+          const DateTimeDelta(isFuture: true, microseconds: 34390861001001),
         );
       });
 
-      test('dropping coarse units never redistributes their magnitude', () {
-        // Starting at days does NOT fold the year and month into the day count.
+      test('the finer components do not depend on the first unit', () {
         final result = DateTimeDifference.delta(
           startTime: start,
           endTime: end,
           firstDateTimeUnit: DateTimeUnit.day,
         );
-        expect(result.days, 1);
+        expect(result.hours, 1);
+        expect(result.minutes, 1);
+        expect(result.seconds, 1);
       });
 
       test('coarse units are null even with truncate true', () {
@@ -1177,7 +1141,7 @@ void main() {
           result,
           const DateTimeDelta(
             isFuture: true,
-            days: 1,
+            days: 398,
             hours: 0,
             minutes: 0,
             seconds: 0,
@@ -1195,7 +1159,7 @@ void main() {
           precision: DateTimeUnit.day,
           truncate: false,
         );
-        expect(result, const DateTimeDelta(isFuture: true, days: 1));
+        expect(result, const DateTimeDelta(isFuture: true, days: 398));
       });
 
       test('middle window (hour/second) without truncate', () {
@@ -1209,7 +1173,7 @@ void main() {
           result,
           const DateTimeDelta(
             isFuture: true,
-            hours: 1,
+            hours: 9553,
             minutes: 1,
             seconds: 1,
           ),
@@ -1227,7 +1191,7 @@ void main() {
           result,
           const DateTimeDelta(
             isFuture: true,
-            months: 1,
+            months: 13,
             days: 1,
             hours: 1,
             minutes: 1,
@@ -1248,23 +1212,13 @@ void main() {
         );
         expect(
           result,
-          const DateTimeDelta(isFuture: false, days: 1, hours: 1),
+          const DateTimeDelta(isFuture: false, days: 398, hours: 1),
         );
       });
 
       test('exhaustive matrix of every valid window and truncate flag', () {
-        final expected = allUnits(
-          years: 1,
-          months: 1,
-          days: 1,
-          hours: 1,
-          minutes: 1,
-          seconds: 1,
-          milliseconds: 1,
-          microseconds: 1,
-        );
-
         for (final first in DateTimeUnit.values) {
+          final expected = reference(start, end, first: first);
           for (final precision in DateTimeUnit.values) {
             if (first.index > precision.index) continue;
             for (final truncate in [true, false]) {
@@ -1362,7 +1316,7 @@ void main() {
         for (final (start, end) in pairs) {
           final delta = full(start, end);
           expect(delta.months, inInclusiveRange(0, 11), reason: '$start');
-          expect(delta.days, inInclusiveRange(0, 31), reason: '$start');
+          expect(delta.days, inInclusiveRange(0, 30), reason: '$start');
           expect(delta.hours, inInclusiveRange(0, 23), reason: '$start');
           expect(delta.minutes, inInclusiveRange(0, 59), reason: '$start');
           expect(delta.seconds, inInclusiveRange(0, 59), reason: '$start');

@@ -73,6 +73,19 @@ void main() {
 
         expect(() => _check(nodes), returnsNormally);
       });
+
+      // Regression: a null element was reported as an unknown dependency.
+      test('for a nullable iterable that contains null', () {
+        const items = <String?>['a', null];
+
+        expect(
+          () => items.checkForCycles(
+            idOf: (item) => item ?? 'root',
+            dependenciesOf: (item) => [if (item != null) 'root'],
+          ),
+          returnsNormally,
+        );
+      });
     });
 
     group('throws on a cycle', () {

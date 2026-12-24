@@ -188,6 +188,70 @@ void main() {
       expect(field.decoration!.hintText, 'type here');
     });
 
+    // Regression: TextInputType.text used to trip a TextField assertion,
+    // because the newline action requires the multiline keyboard.
+    for (final maxLines in [10, null]) {
+      testWidgets(
+        'treats a text keyboard as multiline when maxLines is $maxLines',
+        (tester) async {
+          final controller = TextEditingController();
+          addTearDown(controller.dispose);
+
+          await _pump(
+            tester,
+            ExpandingTextField(
+              controller: controller,
+              onChanged: (_) {},
+              maxLines: maxLines,
+              keyboardType: TextInputType.text,
+            ),
+          );
+
+          expect(tester.takeException(), isNull);
+          final field = tester.widget<TextField>(find.byType(TextField));
+          expect(field.keyboardType, TextInputType.multiline);
+        },
+      );
+    }
+
+    testWidgets('keeps a text keyboard on a single line field', (
+      tester,
+    ) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+
+      await _pump(
+        tester,
+        ExpandingTextField(
+          controller: controller,
+          onChanged: (_) {},
+          minLines: 1,
+          maxLines: 1,
+          keyboardType: TextInputType.text,
+        ),
+      );
+
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.keyboardType, TextInputType.text);
+    });
+
+    testWidgets('passes other keyboard types through', (tester) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+
+      await _pump(
+        tester,
+        ExpandingTextField(
+          controller: controller,
+          onChanged: (_) {},
+          keyboardType: TextInputType.url,
+        ),
+      );
+
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.keyboardType, TextInputType.url);
+    });
+
     testWidgets('defaults the border color to the theme primary', (
       tester,
     ) async {

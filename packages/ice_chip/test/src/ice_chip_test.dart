@@ -13,10 +13,11 @@ void main() {
     WidgetTester tester,
     IceChip chip, {
     Brightness brightness = Brightness.light,
+    ChipThemeData? chipTheme,
   }) {
     return tester.pumpWidget(
       MaterialApp(
-        theme: ThemeData(brightness: brightness),
+        theme: ThemeData(brightness: brightness, chipTheme: chipTheme),
         home: Scaffold(body: Center(child: chip)),
       ),
     );
@@ -24,6 +25,20 @@ void main() {
 
   FilterChip filterChip(WidgetTester tester) =>
       tester.widget<FilterChip>(find.byType(FilterChip));
+
+  Color? inheritedTextColor(WidgetTester tester, Finder finder) =>
+      DefaultTextStyle.of(tester.element(finder)).style.color;
+
+  Color? inheritedIconColor(WidgetTester tester, Finder finder) =>
+      IconTheme.of(tester.element(finder)).color;
+
+  Color? paintedFill(WidgetTester tester) {
+    final ink = tester.widget<Ink>(
+      find.descendant(of: find.byType(IceChip), matching: find.byType(Ink)),
+    );
+
+    return (ink.decoration! as ShapeDecoration).color;
+  }
 
   group('IceChip', () {
     testWidgets('renders the supplied child as the label', (tester) async {
@@ -103,6 +118,85 @@ void main() {
     });
   });
 
+  group('IceChip child color', () {
+    const childKey = ValueKey<String>('child');
+
+    testWidgets('is black on a light background in a dark theme', (
+      tester,
+    ) async {
+      await pumpChip(
+        tester,
+        IceChip(
+          const Icon(Icons.ac_unit, key: childKey),
+          backgroundColor: lightBackground,
+          showBorder: true,
+          onPress: () {},
+        ),
+        brightness: Brightness.dark,
+      );
+
+      final child = find.byKey(childKey);
+
+      expect(inheritedIconColor(tester, child), Colors.black);
+      expect(inheritedTextColor(tester, child), Colors.black);
+    });
+
+    testWidgets('is white on a dark background in a light theme', (
+      tester,
+    ) async {
+      await pumpChip(
+        tester,
+        IceChip(
+          const Icon(Icons.ac_unit, key: childKey),
+          backgroundColor: darkBackground,
+          showBorder: true,
+          onPress: () {},
+        ),
+      );
+
+      final child = find.byKey(childKey);
+
+      expect(inheritedIconColor(tester, child), Colors.white);
+      expect(inheritedTextColor(tester, child), Colors.white);
+    });
+  });
+
+  group('IceChip fill', () {
+    testWidgets('is backgroundColor', (tester) async {
+      await pumpChip(
+        tester,
+        IceChip.text(
+          'vanilla',
+          backgroundColor: lightBackground,
+          showBorder: true,
+          onPress: () {},
+        ),
+      );
+
+      expect(filterChip(tester).color, isNull);
+      expect(paintedFill(tester), lightBackground);
+    });
+
+    testWidgets('is backgroundColor even when the chip theme sets a color', (
+      tester,
+    ) async {
+      await pumpChip(
+        tester,
+        IceChip.text(
+          'vanilla',
+          backgroundColor: lightBackground,
+          showBorder: true,
+          onPress: () {},
+        ),
+        chipTheme: const ChipThemeData(
+          color: WidgetStatePropertyAll<Color?>(darkBackground),
+        ),
+      );
+
+      expect(paintedFill(tester), lightBackground);
+    });
+  });
+
   group('IceChip.text', () {
     testWidgets('upper-cases the label', (tester) async {
       await pumpChip(
@@ -130,9 +224,10 @@ void main() {
         ),
       );
 
-      final text = tester.widget<Text>(find.text('VANILLA'));
-
-      expect(text.style?.color, Colors.black);
+      expect(
+        inheritedTextColor(tester, find.text('VANILLA')),
+        Colors.black,
+      );
     });
 
     testWidgets('uses white text on a dark background', (tester) async {
@@ -146,9 +241,10 @@ void main() {
         ),
       );
 
-      final text = tester.widget<Text>(find.text('VANILLA'));
-
-      expect(text.style?.color, Colors.white);
+      expect(
+        inheritedTextColor(tester, find.text('VANILLA')),
+        Colors.white,
+      );
     });
 
     test('asserts when the label is empty', () {

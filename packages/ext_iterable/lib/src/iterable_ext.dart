@@ -1,4 +1,4 @@
-// packages/extensions/lib/iterable/iterable_ext.dart
+// packages/ext_iterable/lib/src/iterable_ext.dart
 
 /// Convenience helpers on [Iterable] for treating its elements as nodes in a
 /// dependency graph.
@@ -54,13 +54,14 @@ extension IterableExt<T> on Iterable<T> {
         ].join(' -> ');
         throw StateError('Circular dependency detected: $cycle');
       }
-      final T? item = byId[id];
-      if (item == null) {
+      if (!byId.containsKey(id)) {
         throw StateError('Unknown dependency "$id" during cycle check.');
       }
       visiting.add(id);
       path.add(id);
-      for (final dependency in dependenciesOf(item)) {
+      // The key is present, so a null here is a genuine element of a
+      // nullable T, which `!` would reject.
+      for (final dependency in dependenciesOf(byId[id] as T)) {
         visit(dependency, path);
       }
       path.removeLast();

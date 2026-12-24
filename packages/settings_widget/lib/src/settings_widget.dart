@@ -103,10 +103,8 @@ abstract final class SettingsWidget {
         child: SettingsSheet(
           title: title,
           entries: entries,
-          onDismiss: () => Navigator.of(
-            context,
-            rootNavigator: useRootNavigator,
-          ).pop(),
+          onDismiss: () =>
+              Navigator.of(context, rootNavigator: useRootNavigator).pop(),
           breakpoint: breakpoint,
         ),
       ),
