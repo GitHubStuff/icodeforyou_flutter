@@ -14,14 +14,17 @@ import 'package:speech_input/speech_input.dart' show SpeechInputError;
 
 import 'util/speech_input_mock.dart';
 
-const _cupertinoPlatforms = [
+const List<OSPlatform> _cupertinoPlatforms = [
   OSPlatform.iOS,
   OSPlatform.macOS,
   OSPlatform.web,
   OSPlatform.windows,
 ];
 
-const _materialPlatforms = [OSPlatform.android, OSPlatform.linux];
+const List<OSPlatform> _materialPlatforms = [
+  OSPlatform.android,
+  OSPlatform.linux,
+];
 
 const _bothLooks = TargetPlatformVariant({
   TargetPlatform.iOS,
