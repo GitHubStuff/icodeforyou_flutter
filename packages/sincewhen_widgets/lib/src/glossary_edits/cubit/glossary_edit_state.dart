@@ -1,6 +1,7 @@
 // packages/sincewhen_widgets/lib/src/glossary_edits/cubit/glossary_edit_state.dart
 import 'package:equatable/equatable.dart' show Equatable;
 import 'package:flutter/widgets.dart' show Color;
+import 'package:sincewhen_models/sincewhen_models.dart' show GlossaryItem;
 
 /// The base state for the glossary editing feature.
 ///
@@ -58,4 +59,32 @@ final class GlossaryEditPopover extends GlossaryEditState {
 
   @override
   List<Object?> get props => [colorArgb, timestamp];
+}
+
+/// The item the user approved is being written to the glossary.
+///
+/// Emitted for every save attempt, before the outcome is known.
+final class GlossaryEditSaving extends GlossaryEditState {
+  /// Creates a [GlossaryEditSaving] state.
+  const GlossaryEditSaving();
+
+  @override
+  List<Object?> get props => [];
+}
+
+/// The glossary rejected the item the user approved, so nothing was stored.
+///
+/// The tag, description and color of a glossary item must each be unique.
+/// The state carries the rejected [glossaryItem] so the UI can hand the
+/// user's input back for correction instead of discarding it.
+final class GlossaryEditSaveFailure extends GlossaryEditState {
+  /// Creates a [GlossaryEditSaveFailure] state for the rejected
+  /// [glossaryItem].
+  const GlossaryEditSaveFailure(this.glossaryItem);
+
+  /// The item that could not be stored.
+  final GlossaryItem glossaryItem;
+
+  @override
+  List<Object?> get props => [glossaryItem];
 }

@@ -39,25 +39,24 @@ void main() {
     required MockSqliteViewerSource source,
     required SqliteViewerCubit cubit,
     bool showQueryInput = true,
-  }) =>
-      pumpAt(
-        tester,
-        width: 900,
-        source: source,
-        cubit: cubit,
-        showQueryInput: showQueryInput,
-      );
+  }) => pumpAt(
+    tester,
+    width: 900,
+    source: source,
+    cubit: cubit,
+    showQueryInput: showQueryInput,
+  );
 
   Future<void> pumpDesktop(
     WidgetTester tester, {
     required MockSqliteViewerSource source,
     required SqliteViewerCubit cubit,
-  }) =>
-      pumpAt(tester, width: 1400, source: source, cubit: cubit);
+  }) => pumpAt(tester, width: 1400, source: source, cubit: cubit);
 
   group('TabletLayout state-driven body', () {
-    testWidgets('renders DisconnectedView from ViewerDisconnected',
-        (tester) async {
+    testWidgets('renders DisconnectedView from ViewerDisconnected', (
+      tester,
+    ) async {
       final source = createTestMockSource();
       final cubit = SqliteViewerCubit(source);
       await pumpTablet(tester, source: source, cubit: cubit);
@@ -73,8 +72,9 @@ void main() {
       await cubit.close();
     });
 
-    testWidgets('renders ErrorView from ViewerConnectionFailed',
-        (tester) async {
+    testWidgets('renders ErrorView from ViewerConnectionFailed', (
+      tester,
+    ) async {
       final source = createTestMockSource();
       final cubit = SqliteViewerCubit.seeded(
         source,
@@ -85,8 +85,9 @@ void main() {
       await cubit.close();
     });
 
-    testWidgets('renders sidebar + SelectTablePrompt for MetadataLoaded',
-        (tester) async {
+    testWidgets('renders sidebar + SelectTablePrompt for MetadataLoaded', (
+      tester,
+    ) async {
       final source = createTestMockSource();
       final cubit = SqliteViewerCubit.seeded(
         source,
@@ -112,8 +113,9 @@ void main() {
       await cubit.close();
     });
 
-    testWidgets('renders SqliteViewerTableDetail for TableDetailLoaded',
-        (tester) async {
+    testWidgets('renders SqliteViewerTableDetail for TableDetailLoaded', (
+      tester,
+    ) async {
       final source = createTestMockSource();
       final cubit = SqliteViewerCubit.seeded(
         source,
@@ -204,8 +206,9 @@ void main() {
       await cubit.close();
     });
 
-    testWidgets('renders QueryResultView for QueryResultLoaded',
-        (tester) async {
+    testWidgets('renders QueryResultView for QueryResultLoaded', (
+      tester,
+    ) async {
       final source = createTestMockSource();
       final cubit = SqliteViewerCubit.seeded(
         source,
@@ -240,8 +243,9 @@ void main() {
       await cubit.close();
     });
 
-    testWidgets('shows SqlCommand input bar when showQueryInput is true',
-        (tester) async {
+    testWidgets('shows SqlCommand input bar when showQueryInput is true', (
+      tester,
+    ) async {
       final source = createTestMockSource();
       final cubit = SqliteViewerCubit.seeded(
         source,
@@ -252,8 +256,85 @@ void main() {
       await cubit.close();
     });
 
-    testWidgets('hides SqlCommand input bar when showQueryInput is false',
-        (tester) async {
+    // Regression: the SqlCommand button did nothing, so `executeQuery`
+    // could not be reached from the UI.
+    testWidgets('running a query from SqlCommand executes it on the cubit', (
+      tester,
+    ) async {
+      final source = MockSqliteViewerSource(
+        selectResults: const {
+          'SELECT name FROM users': [
+            {'name': 'Ada'},
+          ],
+        },
+      );
+      final cubit = SqliteViewerCubit.seeded(
+        source,
+        const MetadataLoaded(metadata: testMetadata),
+      );
+      await pumpTablet(tester, source: source, cubit: cubit);
+
+      await tester.tap(find.byType(SqlCommand));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'SELECT name FROM users');
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, 'Run'));
+      await tester.pumpAndSettle();
+
+      expect(
+        cubit.state,
+        isA<QueryResultLoaded>()
+            .having((s) => s.query, 'query', 'SELECT name FROM users')
+            .having((s) => s.columns, 'columns', ['name'])
+            .having((s) => s.rows, 'rows', hasLength(1)),
+      );
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.text('1 rows'), findsOneWidget);
+      await cubit.close();
+    });
+
+    testWidgets('SqlCommand starts with the query of the current state', (
+      tester,
+    ) async {
+      final source = createTestMockSource();
+      final cubit = SqliteViewerCubit.seeded(
+        source,
+        const QueryResultLoaded(
+          metadata: testMetadata,
+          query: 'SELECT 1',
+          columns: [],
+          rows: [],
+        ),
+      );
+      await pumpTablet(tester, source: source, cubit: cubit);
+
+      expect(
+        tester.widget<SqlCommand>(find.byType(SqlCommand)).initialQuery,
+        'SELECT 1',
+      );
+      await cubit.close();
+    });
+
+    testWidgets('SqlCommand starts empty when no query has been run', (
+      tester,
+    ) async {
+      final source = createTestMockSource();
+      final cubit = SqliteViewerCubit.seeded(
+        source,
+        const MetadataLoaded(metadata: testMetadata),
+      );
+      await pumpTablet(tester, source: source, cubit: cubit);
+
+      expect(
+        tester.widget<SqlCommand>(find.byType(SqlCommand)).initialQuery,
+        isNull,
+      );
+      await cubit.close();
+    });
+
+    testWidgets('hides SqlCommand input bar when showQueryInput is false', (
+      tester,
+    ) async {
       final source = createTestMockSource();
       final cubit = SqliteViewerCubit.seeded(
         source,
@@ -335,21 +416,24 @@ void main() {
   });
 
   group('DesktopLayout (≥1200dp) reuses tablet layout', () {
-    testWidgets('renders MetadataPanel + SelectTablePrompt for MetadataLoaded',
-        (tester) async {
-      final source = createTestMockSource();
-      final cubit = SqliteViewerCubit.seeded(
-        source,
-        const MetadataLoaded(metadata: testMetadata),
-      );
-      await pumpDesktop(tester, source: source, cubit: cubit);
-      expect(find.byType(SqliteViewerMetadataPanel), findsOneWidget);
-      expect(find.text('Select a table from the sidebar'), findsOneWidget);
-      await cubit.close();
-    });
+    testWidgets(
+      'renders MetadataPanel + SelectTablePrompt for MetadataLoaded',
+      (tester) async {
+        final source = createTestMockSource();
+        final cubit = SqliteViewerCubit.seeded(
+          source,
+          const MetadataLoaded(metadata: testMetadata),
+        );
+        await pumpDesktop(tester, source: source, cubit: cubit);
+        expect(find.byType(SqliteViewerMetadataPanel), findsOneWidget);
+        expect(find.text('Select a table from the sidebar'), findsOneWidget);
+        await cubit.close();
+      },
+    );
 
-    testWidgets('renders ErrorView when ViewerConnectionFailed',
-        (tester) async {
+    testWidgets('renders ErrorView when ViewerConnectionFailed', (
+      tester,
+    ) async {
       final source = createTestMockSource();
       final cubit = SqliteViewerCubit.seeded(
         source,

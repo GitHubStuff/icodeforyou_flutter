@@ -1,40 +1,64 @@
-# SequencedAnimations.md — rendering the widgets to PNG
+<!-- packages/sequenced_animations/test/golden/GOLDEN.md -->
+
+# sequenced_animations golden tests
+
+How the render in `goldens/` is produced, and how to regenerate it.
 
 ## 1. Folder layout
 
 ```
 packages/sequenced_animations/
-  dart_test.yaml                       ← new (step 5)
+  dart_test.yaml                         ← registers and excludes the tag
   test/
-    analysis_options.yaml              ← exists
-    src/                               ← exists: unit/widget tests
-    golden/                            ← new
-      goldens/                         ← new, empty; the test fills it
+    analysis_options.yaml
+    src/
+      core/                              ← behaviour tests; feed LCOV
+      widgets/                           ← behaviour tests; feed LCOV
+    golden/
+      GOLDEN.md                          ← this file
+      sequenced_animations_test.dart     ← the golden test
+      goldens/
+        sequenced_grow.png               ← the render it writes
 ```
 
-Goldens live in their own folder so `test/src/` stays the pure behaviour
-suite that feeds the LCOV target.
+The golden test lives apart from `test/src/` so that folder stays the pure
+behaviour suite behind the coverage target.
 
 ## 2. The golden test
 
-One file, one PNG per scenario. A single `renderGolden` helper sets the
-surface size, enables shadows, paints on black, pumps, captures, and
-restores the shadow flag. Each test is one call to it.
+`test/golden/sequenced_animations_test.dart` holds one scenario:
 
-Three details that are easy to get wrong, all verified against
-Flutter 3.47 / `flutter_test`:
+| Test                                    | Output                       |
+| --------------------------------------- | ---------------------------- |
+| `SequencedAnimations renders correctly` | `goldens/sequenced_grow.png` |
 
-- **`tags` in the file /test/golden/sequenced_animations_golden_test.dart,
-  there is an example of how 'testWidgets()' has a tag. *NOTE:* Tags are
-  within testWidgets() NOT in `group`**
+It pumps a `SequencedGrow` around the text `Hi Friend`, with two ranges:
+scale `0` to `1.5` over 950 ms, then `1.5` back to `1` over 100 ms. No
+controller is passed, so the widget plays the sequence once on its own.
+The test settles and captures the `SequencedGrow`, so the PNG shows the
+**end state** of the sequence: the text at its natural size.
 
-To add a scenario: one more `testWidgets` with a `renderGolden` call and a
-new file name. Adjust `logicalSize` if a scenario clips — `SequencedAnimations` at
-`fontSize: 48` with `distance: 1` spreads its outer glow to 144 dp.
+Four details that are easy to get wrong:
 
-## 4. Register the tag
+- **The tag goes on `testWidgets`, not on a `group`.** The test passes
+  `tags: ['golden']` directly. A tag applied through `group` is not picked
+  up by the tag selectors used below.
+- **The surface size is fixed.** `setSurfaceSize(const Size(800, 600))`
+  makes the render the same size on every machine, and a tear-down resets
+  it.
+- **A golden is one frame.** `pumpAndSettle` runs the internal controller
+  to completion before the capture. To capture a moment part-way through,
+  drive the widget with an external `AnimationController`, set its `value`
+  and pump once, instead of settling.
+- **The image pre-cache step is for images only.** The test looks for an
+  `Image` under the `SequencedGrow` and pre-caches it inside `runAsync`,
+  because image decoding does not complete on the test's fake clock. The
+  current scenario's child is text, so the step finds nothing and does
+  nothing; it matters only for a scenario whose child contains an `Image`.
 
-**THIS IS AUTO-COPIED FROM THE BRICK
+## 3. The tag and its exclusion
+
+`dart_test.yaml` registers the tag and excludes it from every normal run:
 
 ```yaml
 # packages/sequenced_animations/dart_test.yaml
@@ -42,81 +66,85 @@ tags:
   golden:
     description: Writes PNG goldens. Platform-specific; run locally on macOS.
 
-# This is commented out to keep golden test running for CI/CD and lcov reporting
 exclude_tags: golden
 ```
 
-## 6. Generate the PNGs
+Rasterisation is not byte-identical between macOS and Linux, so a golden
+written on a Mac would fail on CI. Excluding the tag keeps the coverage run
+independent of a pixel comparison. The golden test adds no coverage and
+needs none; it is documentation, not verification.
 
-From the monorepo root:
-
-```sh
-melos exec --scope="sequenced_animations" -- fvm flutter test --update-goldens --tags golden
-```
-
-Or inside the package:
+Because the exclusion is in `dart_test.yaml`, the normal run needs no extra
+flag:
 
 ```sh
-cd packages/sequenced_animations
-fvm flutter test --update-goldens --tags golden
+fvm flutter test --coverage
 ```
 
-Expected tail of the output: `00:0x +5: All tests passed!`
+## 4. Regenerate the PNG
 
-Output:
+Run this on macOS after any change to how the widgets render.
 
+1. In `dart_test.yaml`, comment out the exclusion:
+
+   ```yaml
+   # exclude_tags: golden
+   ```
+
+2. Write the golden. From the monorepo root:
+
+   ```sh
+   melos exec --scope="sequenced_animations" -- fvm flutter test --update-goldens --tags golden
+   ```
+
+   Or from inside `packages/sequenced_animations`:
+
+   ```sh
+   fvm flutter test --update-goldens --tags golden
+   ```
+
+   The run ends with `All tests passed!` and overwrites
+   `test/golden/goldens/sequenced_grow.png`.
+
+3. Restore the exclusion in `dart_test.yaml`:
+
+   ```yaml
+   exclude_tags: golden
+   ```
+
+4. Commit the PNG.
+
+To compare against the committed PNG without rewriting it, do the same
+steps but leave out `--update-goldens`:
+
+```sh
+fvm flutter test --tags golden
 ```
-packages/sequenced_animations/test/golden/goldens/
-  sequenced_animations.png
-```
-
-Re-run after any change to the widgets; `--update-goldens` overwrites.
 
 ### If it says "No tests match the requested tag selectors"
 
-The tag is missing from the `testWidgets` calls. It cannot be applied via
-`group` (step 4).
+Either the exclusion in `dart_test.yaml` is still active (step 1), or a new
+test is missing `tags: ['golden']` on its `testWidgets` call.
 
-## 7. Keep goldens out of the coverage run
+## 5. Add a scenario
 
-Rasterisation is not byte-identical across macOS and Linux, and the glow
-makes neon especially sensitive to anti-aliasing differences. Exclude the tag
-from the normal run so the 100% LCOV gate never depends on a pixel diff:
+Add one more `testWidgets` to
+`test/golden/sequenced_animations_test.dart`:
 
-```sh
-fvm flutter test --exclude-tags golden --coverage
-```
+- pass `tags: golden`, the constant already declared at the top of `main`;
+- pump the widget to render (`SequencedGrow`, `SequencedOpacity` or
+  `SequencedRotation`) with the ranges the scenario needs;
+- settle to capture the end state, or drive an external controller to the
+  moment to capture;
+- capture with `matchesGoldenFile` under a new file name in `goldens/`.
 
-In the root `melos.yaml` test script:
+Then regenerate as in section 4.
 
-```yaml
-scripts:
-  test:
-    run: melos exec --dir-exists=test -- fvm flutter test --exclude-tags golden --coverage
-```
+## 6. Use the render
 
-The golden files contribute no coverage and require none; they are
-documentation, not verification.
-
-## 8. Commit the PNGs and use them
-
-Commit `test/golden/goldens/*.png` — they are the package's visual
-documentation. The `README.md` is still the pub template with every section
-reading `TODO`; replace it and embed the renders:
+`goldens/sequenced_grow.png` is the package's visual documentation. Embed
+it from the package `README.md` with a relative path:
 
 ```markdown
-# sequenced_animations
-
-Widgets for sequenced_animations
-
-## Quick reference
-
-```sh
-# Regenerate sequenced_animations's PNGs
-melos exec --scope="sequenced_animations" -- fvm flutter test --update-goldens --tags golden
-
-# Normal test + coverage run, goldens excluded
-melos run test
+![SequencedGrow at the end of its sequence](test/golden/goldens/sequenced_grow.png)
 ```
-
-Output folder: `packages/sequenced_animations/test/golden/goldens/`

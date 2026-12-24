@@ -1,9 +1,8 @@
 // packages/app_preferences/lib/src/mock/mock_preferences.dart
-// ignore_for_file: always_use_package_imports, comment_references
 
+import 'package:app_preferences/app_preferences.dart'
+    show AbstractPreferencesInterface;
 import 'package:meta/meta.dart';
-
-import '../abstract_preferences_interface.dart';
 
 /// In-memory implementation of [AbstractPreferencesInterface] for
 /// tests and dev.

@@ -10,8 +10,10 @@ Three parts:
   future version of `sincewhen_models` + `sincewhen_drift_framework`.
 
 Current spelling standard: `Timestamp` (never `TimeStamp`). Dev-mode
-schema policy: `schemaVersion` stays 1, no migrations — schema changes
-mean deleting persisted dev database files so `onCreate` rebuilds.
+schema policy: `schemaVersion` stays 1, no upgrade migrations — schema
+changes mean deleting persisted dev database files so `onCreate` rebuilds.
+The `MigrationStrategy` in `database.dart` exists only to enforce foreign
+keys on every open (`PRAGMA foreign_keys = ON` in `beforeOpen`).
 
 ---
 
@@ -19,31 +21,31 @@ mean deleting persisted dev database files so `onCreate` rebuilds.
 
 ## packages/sincewhen_models/
 
-| Path | Holds | Rules |
-|---|---|---|
-| `lib/src/models/` | One entity per table (`since_when_item.dart`, `glossary_item.dart`, `tag_item.dart`) | Pure Dart. `final class X extends Equatable`. Constructor parameter names MUST equal the table's column getter names. `copyWith` (sentinel pattern for nullable fields), `props`, `stringify => true`. NO drift, NO flutter, ever. |
-| `lib/src/repositories/` | One contract per table (`*_repository.dart`) | `abstract interface class`. Entities and Dart core types only in signatures. |
-| `lib/sincewhen_models.dart` | Barrel | Exports every model and contract, alphabetical. |
-| `pubspec.yaml` | — | `equatable` is the only runtime dependency. If a drift or flutter dependency ever appears here, stop — the architecture is broken. |
+| Path                        | Holds                                                                                | Rules                                                                                                                                                                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lib/src/models/`           | One entity per table (`since_when_item.dart`, `glossary_item.dart`, `tag_item.dart`) | Pure Dart. `final class X extends Equatable`. Constructor parameter names MUST equal the table's column getter names. `copyWith` (sentinel pattern for nullable fields), `props`, `stringify => true`. NO drift, NO flutter, ever. |
+| `lib/src/repositories/`     | One contract per table (`*_repository.dart`)                                         | `abstract interface class`. Entities and Dart core types only in signatures.                                                                                                                                                       |
+| `lib/sincewhen_models.dart` | Barrel                                                                               | Exports every model and contract, alphabetical.                                                                                                                                                                                    |
+| `pubspec.yaml`              | —                                                                                    | `equatable` is the only runtime dependency. If a drift or flutter dependency ever appears here, stop — the architecture is broken.                                                                                                 |
 
 ## packages/sincewhen_drift_framework/
 
-| Path | Holds | Rules |
-|---|---|---|
-| `lib/src/tables/<name>_items/` | Table + DAO pair (`<name>_items.dart`, `<name>_items_dao.dart`) | Table: `@UseRowClass(Entity)`, `.named('camelCase')` on every multi-word column (codebase standard). DAO: ALL drift statements live here — queries, companion mappers, nothing leaks out. |
-| `lib/src/repositories/` | One impl per contract (`drift_<name>_repository.dart`) | Pure delegation to the DAO. One line per method. NO drift statements — if you're writing `select(...)` here, it belongs in the DAO. |
-| `lib/src/database/` | `database.dart`, `database_opening.dart` | `@DriftDatabase(tables: [...], daos: [...])` registers every table/DAO pair. `schemaVersion` 1 while in dev. |
-| `lib/src/startup_methods.dart` | One `registerXxxDao` + one `registerXxxRepository` per table | Repositories register against the CONTRACT type from `sincewhen_models`, never the concrete impl. Alphabetical function order. |
-| `lib/src/sincewhen_startup.dart` | `SinceWhenStartup` facade + `SinceWhenConfiguration` sealed hierarchy | The only public startup surface. Calls every registration; apps never see individual `registerXxx` functions. |
-| `lib/sincewhen_drift_framework.dart` | Barrel | `show` combinators, alphabetical. Exports: database types, repository impls, the facade + configurations, tables/DAOs only where genuinely needed. `startup_methods.dart` is NOT exported. |
+| Path                                 | Holds                                                                 | Rules                                                                                                                                                                                                   |
+| ------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lib/src/tables/<name>_items/`       | Table + DAO pair (`<name>_items.dart`, `<name>_items_dao.dart`)       | Table: `@UseRowClass(Entity)`, `.named('camelCase')` on every multi-word column (codebase standard). DAO: ALL drift statements live here — queries, companion mappers, nothing leaks out.               |
+| `lib/src/repositories/`              | One impl per contract (`drift_<name>_repository.dart`)                | Pure delegation to the DAO. One line per method. NO drift statements — if you're writing `select(...)` here, it belongs in the DAO.                                                                     |
+| `lib/src/database/`                  | `database.dart`, `database_opening.dart`                              | `@DriftDatabase(tables: [...], daos: [...])` registers every table/DAO pair. `schemaVersion` 1 while in dev. `migration` turns foreign keys on in `beforeOpen`; keep that step when adding `onUpgrade`. |
+| `lib/src/startup_methods.dart`       | One `registerXxxDao` + one `registerXxxRepository` per table          | Repositories register against the CONTRACT type from `sincewhen_models`, never the concrete impl. Alphabetical function order.                                                                          |
+| `lib/src/sincewhen_startup.dart`     | `SinceWhenStartup` facade + `SinceWhenConfiguration` sealed hierarchy | The only public startup surface. Calls every registration; apps never see individual `registerXxx` functions.                                                                                           |
+| `lib/sincewhen_drift_framework.dart` | Barrel                                                                | `show` combinators, alphabetical. Exports: database types, repository impls, the facade + configurations, tables/DAOs only where genuinely needed. `startup_methods.dart` is NOT exported.              |
 
 ## programs/<app>/
 
-| Path | Holds | Rules |
-|---|---|---|
-| `lib/app/since_when_configurations.dart` | Program-specific configs (`SinceWhenDevConfigurations`) | Pure data: which `SinceWhenConfiguration` + file names. No logic. |
-| `lib/main.dart` | Composition root | The ONLY app file that imports `sincewhen_drift_framework`. Calls `SinceWhenStartup.start(resolver, configuration)` as a startup task. |
-| Everything else | Features, blocs, screens | Import `sincewhen_models` only. Resolve contracts (`SinceWhenRepository` etc.) from DI. An import of the framework outside `main.dart` is a leak. |
+| Path                                     | Holds                                                   | Rules                                                                                                                                             |
+| ---------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lib/app/since_when_configurations.dart` | Program-specific configs (`SinceWhenDevConfigurations`) | Pure data: which `SinceWhenConfiguration` + file names. No logic.                                                                                 |
+| `lib/main.dart`                          | Composition root                                        | The ONLY app file that imports `sincewhen_drift_framework`. Calls `SinceWhenStartup.start(resolver, configuration)` as a startup task.            |
+| Everything else                          | Features, blocs, screens                                | Import `sincewhen_models` only. Resolve contracts (`SinceWhenRepository` etc.) from DI. An import of the framework outside `main.dart` is a leak. |
 
 ---
 
@@ -94,6 +96,12 @@ selects. NOT touched: entity, table, database, startup, barrels.
 Table file only, then build_runner + dev-db wipe. If a FK target column
 gains/loses `unique()`, remember SQLite requires FK targets to be
 uniquely constrained.
+
+Foreign keys are enforced at runtime, so a new FK changes behaviour, not
+just the schema: inserts and updates that point at a missing parent row
+throw, and `onDelete: KeyAction.cascade` really deletes child rows. Tests
+that insert a child row must insert its parent rows first. Cover each new
+FK in `test/src/database/database_test.dart`.
 
 ---
 
@@ -265,6 +273,8 @@ minor bumps. Framework gains public API → bump its version likewise.
 - DI registers contracts, never impls.
 - Entity constructor param names == table column getters, exactly.
 - `Timestamp` spelling; `.named('camelCase')` on multi-word columns.
+- Foreign keys are enforced on every connection. Never remove the
+  `beforeOpen` step in `SinceWhenDatabase.migration`.
 - Apps: framework imported in `main.dart` only; features import
   `sincewhen_models` only.
 - `melos bootstrap` after any pubspec change; `build_runner` after any

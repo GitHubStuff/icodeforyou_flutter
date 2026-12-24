@@ -6,9 +6,10 @@ import 'package:flutter/widgets.dart' show ValueChanged, VoidCallback;
 
 /// The strength of haptic feedback a control gives when the user acts on it.
 ///
-/// Each value maps to exactly one [HapticFeedback] call, so a widget can
+/// Each strength maps to exactly one [HapticFeedback] call, so a widget can
 /// expose the feedback it gives as a single, declarative parameter instead
-/// of hard-coding a platform call:
+/// of hard-coding a platform call. The two values that are not strengths are
+/// [primary], which stands for another value, and [none], which is silent:
 ///
 /// ```dart
 /// class MyButton extends StatelessWidget {
@@ -43,10 +44,11 @@ import 'package:flutter/widgets.dart' show ValueChanged, VoidCallback;
 ///
 /// ## Platform behaviour
 ///
-/// Every call is fire-and-forget. [HapticFeedback] resolves to a no-op on
-/// platforms without a haptic engine (desktop, web, the simulator), and
-/// iOS and Android each interpret the impact strengths in their own way,
-/// so treat the levels as relative intent, not a guaranteed sensation.
+/// Every call is fire-and-forget. Nothing is felt on desktop or in the iOS
+/// simulator. On the web the browser's vibration API is used, so a phone
+/// whose browser supports it does vibrate. iOS and Android each interpret
+/// the impact strengths in their own way, so treat the levels as relative
+/// intent, not a guaranteed sensation.
 ///
 /// Use [none] to silence feedback while keeping the same wiring; it is the
 /// right default for controls that fire on every pointer move, such as a
@@ -172,9 +174,9 @@ enum HapticIntensity {
   /// )
   /// ```
   ///
-  /// The feedback fires on every invocation of the returned closure, and
-  /// fires even when this is [none] in the sense that the closure is still
-  /// created; only the platform call is skipped. [primary] is resolved at
+  /// The feedback fires on every invocation of the returned closure. When
+  /// this is [none] the closure is still created and [callback] still
+  /// runs; only the platform call is skipped. [primary] is resolved at
   /// each invocation, not when the closure is created, so a later change to
   /// [primaryTarget] is picked up by already-built widgets.
   ///

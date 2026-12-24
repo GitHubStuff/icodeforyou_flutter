@@ -44,6 +44,9 @@ class TagItemsDao extends DatabaseAccessor<SinceWhenDatabase>
 
   /// Inserts [item] and returns the persisted row, including its
   /// database-assigned [TagItem.id].
+  ///
+  /// Throws when the record or glossary entry it points at does not
+  /// exist, or when the same pair is already linked.
   Future<TagItem> insertItem(TagItem item) =>
       into(tagItems).insertReturning(_toInsertCompanion(item));
 

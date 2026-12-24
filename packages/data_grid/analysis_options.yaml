@@ -1,3 +1,5 @@
+# packages/data_grid/analysis_options.yaml
+include: package:icodeforyou_lints/analysis_options.yaml
 analyzer:
   exclude:
     - build/**
@@ -7,4 +9,3 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
-include: package:icodeforyou_lints/analysis_options.yaml

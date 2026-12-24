@@ -1,8 +1,10 @@
+<!-- packages/infinite_scroll_picking_settings/README.md -->
+
 # infinite_scroll_picking_settings
 
 Settings screen and persistable visual configuration for the
 `infinite_scroll_picking` package. This package owns everything about how a
-picker's appearance is *stored, edited, and distributed* app-wide, while the
+picker's appearance is _stored, edited, and distributed_ app-wide, while the
 picker package itself stays JSON-free and settings-unaware. The seam between
 the two is a pair of mapper extensions; the seam between this package and any
 storage technology is a three-method repository interface.
@@ -44,7 +46,7 @@ milliseconds), so sub-millisecond values survive storage exactly. The
 converter is applied at the class level, so every `Duration` field picks it
 up automatically.
 
-**`PickerVisualSettings`** carries everything defining how a picker *looks* —
+**`PickerVisualSettings`** carries everything defining how a picker _looks_ —
 frame paddings, frame corner radius, the embedded `WheelSettings`, and the
 `startingIndex` to land on. It deliberately does **not** carry `items` or
 `pickerId`: those are runtime concerns owned by the consumer and have no
@@ -126,18 +128,23 @@ final config = settings.toPickerConfig<int, String>(
 
 **`SettingsCubit`** orchestrates the edit-preview-save lifecycle over the
 sealed **`SettingsState`** (`initial` / `loading` / `loaded(settings,
-isDirty)` / `error(message)`). It constructs directly into `loaded(clean)`
+isDirty, errorMessage)` / `error(message)`). It constructs directly into `loaded(clean)`
 from the already-seeded holder — no async load on screen entry. The core
 invariant: edits live only in cubit state as previews; the holder — and
 therefore every live picker — updates only when `save()` succeeds.
 `reset()` previews defaults (dirty, uncommitted); `clearPersisted()` wipes
-the store and commits defaults; failures emit `error` and leave the holder
-untouched.
+the store and commits defaults. A failed save or clear leaves the holder
+untouched and keeps the cubit in `loaded` with the working copy and its
+dirty flag intact, adding only an `errorMessage` — nothing the user edited
+is lost, and the action can be retried. The next edit or successful action
+clears the message.
 
 **`SettingsScreen`** renders a live picker preview pinned at the top and a
 scrollable panel of slider sections below (frame, wheel dimensions,
 selection band, perspective & motion, picker), with Save/Reset/Clear in the
 AppBar and a current-values readout showing an "unsaved" chip when dirty.
+A failed save or clear shows a banner under the preview while the controls
+stay usable.
 Save is disabled while clean. The wheel-height sliders clamp against
 `itemExtent * 1.1` so no drag can ever construct an invalid settings
 object. The initial/loading arms of the screen are defensive only — the
@@ -167,7 +174,7 @@ BlocProvider(
 `test/` mirrors `lib/` one test file per source file — including one per
 `part` file of the screen library, since LCOV attributes lines per file.
 Conventions worth keeping: defensive screen arms are reached by forcing
-cubit state *before* pumping so the first build renders them (no
+cubit state _before_ pumping so the first build renders them (no
 stream-delivery races), and never `pumpAndSettle` an arm showing an
 indeterminate spinner; Material `Slider` drags start at the widget center
 and jump the thumb there, so only saturating drags are

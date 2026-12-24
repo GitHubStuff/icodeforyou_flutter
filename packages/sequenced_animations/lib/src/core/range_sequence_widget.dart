@@ -1,7 +1,8 @@
 // packages/sequenced_animations/lib/src/core/range_sequence_widget.dart
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/widgets.dart';
-import 'package:sequenced_animations/sequenced_animations.dart'
+import 'package:sequenced_animations/src/core/animation_range.dart'
     show AnimationRange;
 
 /// Base widget that drives an animatable property of [child] across an ordered
@@ -18,12 +19,27 @@ import 'package:sequenced_animations/sequenced_animations.dart'
 /// the end boundary of that respective range. [onFinally] executes when the
 /// driving controller reaches [AnimationStatus.completed].
 ///
+/// ## Rebuilding with new ranges
+///
+/// Supplying different [ranges] on a rebuild re-times the sequence in place:
+/// the controller and its playback position are kept, so a parent rebuild
+/// never restarts the animation. Give the widget a new [Key] to play a new
+/// sequence from the start.
+///
+/// ## Looping
+///
+/// Under [AnimationController.repeat] the controller's value never rests on
+/// `1.0` and its status never becomes [AnimationStatus.completed], so the
+/// last range's [AnimationRange.onEnd] and [onFinally] do not fire while
+/// looping.
+///
 /// Subclasses provide a corresponding [State] implementation extending
 /// [RangeSequenceState] and consume [RangeSequenceState.animation] in [build].
 abstract class RangeSequenceWidget extends StatefulWidget {
   /// Creates a [RangeSequenceWidget].
   ///
-  /// The [ranges] list must contain at least one [AnimationRange].
+  /// The [ranges] list must contain at least one [AnimationRange], and every
+  /// [AnimationRange.duration] must be greater than [Duration.zero].
   const RangeSequenceWidget({
     required this.child,
     required this.ranges,
@@ -68,6 +84,11 @@ abstract class RangeSequenceState<W extends RangeSequenceWidget>
   @protected
   Animation<double> get animation => _animation;
 
+  /// Index of the first range whose duration is not positive, or `-1` when
+  /// every duration is valid.
+  int get _firstInvalidDurationIndex =>
+      widget.ranges.indexWhere((range) => range.duration <= Duration.zero);
+
   @override
   void initState() {
     super.initState();
@@ -77,10 +98,13 @@ abstract class RangeSequenceState<W extends RangeSequenceWidget>
   @override
   void didUpdateWidget(W oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.controller != widget.controller ||
-        oldWidget.ranges != widget.ranges) {
+    if (oldWidget.controller != widget.controller) {
       _detach();
       _attach();
+      return;
+    }
+    if (!listEquals(oldWidget.ranges, widget.ranges)) {
+      _retime();
     }
   }
 
@@ -90,6 +114,8 @@ abstract class RangeSequenceState<W extends RangeSequenceWidget>
     super.dispose();
   }
 
+  /// Binds to the driving controller, creating an internal one when the
+  /// widget supplies none, and starts internal playback.
   void _attach() {
     final external = widget.controller;
     if (external == null) {
@@ -103,8 +129,7 @@ abstract class RangeSequenceState<W extends RangeSequenceWidget>
       _controller = external;
     }
 
-    _animation = _buildSequence().animate(_controller);
-    _boundaries = _buildBoundaries();
+    _configureSequence();
     _lastValue = _controller.value;
 
     _controller
@@ -120,6 +145,36 @@ abstract class RangeSequenceState<W extends RangeSequenceWidget>
       ..removeStatusListener(_onStatus);
     _internalController?.dispose();
     _internalController = null;
+  }
+
+  /// Applies changed ranges to the controller already in use.
+  ///
+  /// The controller and its playback position are kept. An internal
+  /// controller takes the new total duration, and one that is still playing
+  /// continues from where it is at the new pace. An external controller's
+  /// duration belongs to its owner and is left alone.
+  void _retime() {
+    _configureSequence();
+
+    final internal = _internalController;
+    if (internal == null) {
+      return;
+    }
+    internal.duration = RangeSequenceWidget.totalDuration(widget.ranges);
+    if (internal.isAnimating) {
+      internal.forward();
+    }
+  }
+
+  /// Builds the sequence and its range boundaries from the current ranges.
+  void _configureSequence() {
+    assert(
+      _firstInvalidDurationIndex == -1,
+      'ranges[$_firstInvalidDurationIndex].duration must be greater than '
+      'Duration.zero',
+    );
+    _animation = _buildSequence().animate(_controller);
+    _boundaries = _buildBoundaries();
   }
 
   TweenSequence<double> _buildSequence() => TweenSequence<double>([

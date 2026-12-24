@@ -9,8 +9,8 @@ import 'package:place_holder_widget/gen/assets.gen.dart';
 ///
 /// This widget renders [Assets.placeholder512x512] centered within its parent
 /// container. The image is scaled using [BoxFit.contain] and decoded at a
-/// constrained resolution of 256×256 pixels via [Image.cacheWidth] and
-/// [Image.cacheHeight] to reduce in-memory footprint.
+/// constrained resolution of 256×256 pixels to reduce in-memory footprint. It
+/// is drawn at up to 256×256 logical pixels, and smaller where space is short.
 ///
 /// Typically used as a visual fallback while content is loading or when an
 /// image asset is unavailable or just a placeholder widget.
@@ -18,11 +18,12 @@ class PlaceholderWidget extends StatelessWidget {
   /// Creates a [PlaceholderWidget].
   const PlaceholderWidget({super.key, this.header, this.body});
 
-  /// Optional header above the placeholder image
+  /// Optional header, shown above [body] or the placeholder image.
   final Widget? header;
 
-  /// Widget that makes up the body of the display, with a default of
-  /// 'Under Construction' widget in the packages /assets
+  /// Shown instead of the bundled "under construction" image.
+  ///
+  /// Below a [header] it gets at most the height that the header leaves.
   final Widget? body;
 
   @override
@@ -35,12 +36,15 @@ class PlaceholderWidget extends StatelessWidget {
   Widget _column() => (header == null)
       ? _asset()
       : Column(
+          // Together with the loose Flexible below, this lets the column sit in
+          // a parent of unbounded height, such as a scroll view.
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             header!,
             const Gap(8),
-            _asset(),
+            Flexible(child: _asset()),
           ],
         );
 

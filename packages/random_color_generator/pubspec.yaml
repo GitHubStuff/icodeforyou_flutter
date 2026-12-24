@@ -1,3 +1,4 @@
+# packages/random_color_generator/pubspec.yaml
 name: random_color_generator
 description: "Generates random colors and helper methods"
 version: 1.0.1

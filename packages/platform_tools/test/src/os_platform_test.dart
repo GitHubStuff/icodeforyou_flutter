@@ -1,92 +1,99 @@
 // packages/platform_tools/test/src/os_platform_test.dart
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:platform_tools/src/os_platform.dart';
+import 'package:platform_tools/platform_tools.dart' show OSPlatform;
+
+const Map<TargetPlatform, OSPlatform> _osPlatformByTarget = {
+  TargetPlatform.android: OSPlatform.android,
+  TargetPlatform.fuchsia: OSPlatform.fuchsia,
+  TargetPlatform.iOS: OSPlatform.iOS,
+  TargetPlatform.linux: OSPlatform.linux,
+  TargetPlatform.macOS: OSPlatform.macOS,
+  TargetPlatform.windows: OSPlatform.windows,
+};
+
+const Set<OSPlatform> _mobilePlatforms = {OSPlatform.android, OSPlatform.iOS};
 
 void main() {
   group('OSPlatform', () {
-    tearDown(OSPlatform.override);
-
-    test('resolves runtime platform when no override is set', () {
-      final expected = switch (defaultTargetPlatform) {
-        TargetPlatform.android => OSPlatform.android,
-        TargetPlatform.fuchsia => OSPlatform.fuchsia,
-        TargetPlatform.iOS => OSPlatform.iOS,
-        TargetPlatform.linux => OSPlatform.linux,
-        TargetPlatform.macOS => OSPlatform.macOS,
-        TargetPlatform.windows => OSPlatform.windows,
-      };
-
-      expect(OSPlatform.current, equals(expected));
+    tearDown(() {
+      OSPlatform.override();
+      debugDefaultTargetPlatformOverride = null;
     });
 
-    test('override takes precedence over runtime platform', () {
-      for (final platform in OSPlatform.values) {
-        OSPlatform.override(to: platform);
-        expect(OSPlatform.current, equals(platform));
+    group('current', () {
+      test('the expected mapping covers every TargetPlatform', () {
+        expect(
+          _osPlatformByTarget.keys,
+          unorderedEquals(TargetPlatform.values),
+        );
+      });
+
+      for (final MapEntry(key: target, value: expected)
+          in _osPlatformByTarget.entries) {
+        test('resolves TargetPlatform.${target.name} to $expected', () {
+          debugDefaultTargetPlatformOverride = target;
+
+          expect(OSPlatform.current, equals(expected));
+        });
       }
     });
 
-    test('clearing override restores default platform resolution', () {
-      OSPlatform.override(to: OSPlatform.fuchsia);
-      expect(OSPlatform.current, equals(OSPlatform.fuchsia));
+    group('override', () {
+      for (final platform in OSPlatform.values) {
+        test('forces current to $platform', () {
+          OSPlatform.override(to: platform);
 
-      OSPlatform.override();
+          expect(OSPlatform.current, equals(platform));
+        });
+      }
 
-      final expected = switch (defaultTargetPlatform) {
-        TargetPlatform.android => OSPlatform.android,
-        TargetPlatform.fuchsia => OSPlatform.fuchsia,
-        TargetPlatform.iOS => OSPlatform.iOS,
-        TargetPlatform.linux => OSPlatform.linux,
-        TargetPlatform.macOS => OSPlatform.macOS,
-        TargetPlatform.windows => OSPlatform.windows,
-      };
+      test('takes precedence over the target platform', () {
+        debugDefaultTargetPlatformOverride = TargetPlatform.linux;
 
-      expect(OSPlatform.current, equals(expected));
+        OSPlatform.override(to: OSPlatform.iOS);
+
+        expect(OSPlatform.current, equals(OSPlatform.iOS));
+      });
+
+      test('replaces a previous override', () {
+        OSPlatform.override(to: OSPlatform.web);
+
+        OSPlatform.override(to: OSPlatform.windows);
+
+        expect(OSPlatform.current, equals(OSPlatform.windows));
+      });
+
+      test('restores runtime resolution when called without an argument', () {
+        debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+        OSPlatform.override(to: OSPlatform.fuchsia);
+
+        OSPlatform.override();
+
+        expect(OSPlatform.current, equals(OSPlatform.macOS));
+      });
     });
 
     group('isMobile', () {
-      test('returns true for android and iOS', () {
-        OSPlatform.override(to: OSPlatform.android);
-        expect(OSPlatform.isMobile(), isTrue);
+      for (final platform in OSPlatform.values) {
+        final expected = _mobilePlatforms.contains(platform);
 
-        OSPlatform.override(to: OSPlatform.iOS);
-        expect(OSPlatform.isMobile(), isTrue);
-      });
-
-      test('returns false for desktop platforms, fuchsia, and web', () {
-        const nonMobilePlatforms = [
-          OSPlatform.fuchsia,
-          OSPlatform.linux,
-          OSPlatform.macOS,
-          OSPlatform.web,
-          OSPlatform.windows,
-        ];
-
-        for (final platform in nonMobilePlatforms) {
+        test('returns $expected for $platform', () {
           OSPlatform.override(to: platform);
-          expect(OSPlatform.isMobile(), isFalse);
-        }
-      });
-    });
 
-    test('exercises all TargetPlatform switch cases via debugDefaultTargetPlatformOverride', () {
-      const mappings = {
-        TargetPlatform.android: OSPlatform.android,
-        TargetPlatform.fuchsia: OSPlatform.fuchsia,
-        TargetPlatform.iOS: OSPlatform.iOS,
-        TargetPlatform.linux: OSPlatform.linux,
-        TargetPlatform.macOS: OSPlatform.macOS,
-        TargetPlatform.windows: OSPlatform.windows,
-      };
-
-      for (final entry in mappings.entries) {
-        debugDefaultTargetPlatformOverride = entry.key;
-        expect(OSPlatform.current, equals(entry.value));
+          expect(OSPlatform.isMobile(), equals(expected));
+        });
       }
 
-      debugDefaultTargetPlatformOverride = null;
+      test('follows the target platform when no override is set', () {
+        debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+        expect(OSPlatform.isMobile(), isTrue);
+
+        debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+        expect(OSPlatform.isMobile(), isFalse);
+      });
     });
   });
 }

@@ -30,8 +30,15 @@ import 'ping_pong_controller.dart' show PingPongController;
 ///
 /// A resize or rotation, a change to the ball list, or a change to the
 /// platform's reduced-motion setting clears the arena and restarts the
-/// spawn sequence. When reduced motion is on, every ball that fits is
-/// placed at once, nothing moves, and nothing is recycled.
+/// spawn sequence. The restart takes effect at the end of the frame that
+/// detects the change; until then the arena keeps drawing the balls it
+/// was already showing. When reduced motion is on, every ball that fits
+/// is placed at once, nothing moves, and nothing is recycled.
+///
+/// An empty list is an arena like any other, with no balls in it: the
+/// controller is cleared, nothing spawns, nothing is reported or felt,
+/// and [emptyMessage] is shown in place of the arena. Giving the widget
+/// balls again restarts the spawn sequence.
 class PingPong extends StatefulWidget {
   /// Creates the arena. [controller] is owned by the caller.
   const PingPong({
@@ -81,7 +88,7 @@ class PingPong extends StatefulWidget {
   /// Haptic fired as each ball is evicted to make room for another.
   final HapticIntensity haptic;
 
-  /// Text shown when [pingpongBall] is empty.
+  /// Text shown, in place of the arena, when [pingpongBall] is empty.
   final String emptyMessage;
 
   /// Whether a ball that cannot spawn evicts the oldest ball on screen.
@@ -101,7 +108,18 @@ class _PingPongState extends State<PingPong>
     with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
   Duration _lastElapsed = Duration.zero;
-  ArenaConfig? _config;
+
+  /// The arena most recently asked for by a build.
+  _Arena _requested = _Arena.none;
+
+  /// The arena the controller is actually running.
+  ///
+  /// The controller's balls carry indices into this arena's ball list,
+  /// so they are only ever resolved against [_applied], never against
+  /// `widget.pingpongBall`: the widget's list changes during build, but
+  /// the controller is not reconfigured until the frame ends.
+  _Arena _applied = _Arena.none;
+
   final List<_Exit> _exits = [];
 
   @override
@@ -116,7 +134,9 @@ class _PingPongState extends State<PingPong>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller == widget.controller) return;
     _detach(oldWidget.controller);
-    _config = null;
+    // Nothing has been applied to the new controller yet.
+    _requested = _Arena.none;
+    _applied = _Arena.none;
     _attach(widget.controller);
   }
 
@@ -129,12 +149,15 @@ class _PingPongState extends State<PingPong>
 
   @override
   Widget build(BuildContext context) {
-    if (widget.pingpongBall.isEmpty) {
-      return Center(child: Text(widget.emptyMessage));
-    }
     return LayoutBuilder(
       builder: (context, constraints) {
-        _configureIfChanged(context, constraints.biggest);
+        // Asked for whatever the list holds, an empty list included, so
+        // the controller never keeps simulating balls the widget no
+        // longer has.
+        _requestArena(context, constraints.biggest);
+        if (widget.pingpongBall.isEmpty) {
+          return Center(child: Text(widget.emptyMessage));
+        }
         return ListenableBuilder(
           listenable: widget.controller,
           builder: (_, _) => _buildArena(),
@@ -143,15 +166,22 @@ class _PingPongState extends State<PingPong>
     );
   }
 
+  /// The controller's balls, once this widget has configured it.
+  ///
+  /// A controller handed over mid-flight may still hold balls from an
+  /// arena this widget knows nothing about; they are not drawn.
+  List<BallState> get _liveBalls =>
+      _applied.isNone ? const [] : widget.controller.balls;
+
   Widget _buildArena() {
     return Stack(
       children: [
-        for (final ball in widget.controller.balls)
+        for (final ball in _liveBalls)
           Positioned(
             key: ValueKey(ball.index),
             left: ball.center.dx - ball.radius,
             top: ball.center.dy - ball.radius,
-            child: widget.pingpongBall[ball.index],
+            child: _applied.balls[ball.index],
           ),
         for (final exit in _exits)
           _ExitingBall(
@@ -163,26 +193,57 @@ class _PingPongState extends State<PingPong>
     );
   }
 
-  void _configureIfChanged(BuildContext context, Size bounds) {
-    final config = ArenaConfig(
-      bounds: bounds,
-      specs: [
-        for (final ball in widget.pingpongBall)
-          BallSpec(radius: ball.radius, speed: ball.speed ?? widget.speed),
-      ],
-      spawnInterval: widget.spawnInterval,
-      retryCap: widget.retryCap,
-      motionless: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
-      recycle: widget.recycle,
+  /// Records the arena this build asks for and, if the simulation has to
+  /// change, schedules the controller to be reconfigured after the frame.
+  void _requestArena(BuildContext context, Size bounds) {
+    final previous = _requested;
+    final requested = _Arena(
+      config: ArenaConfig(
+        bounds: bounds,
+        specs: [
+          for (final ball in widget.pingpongBall)
+            BallSpec(radius: ball.radius, speed: ball.speed ?? widget.speed),
+        ],
+        spawnInterval: widget.spawnInterval,
+        retryCap: widget.retryCap,
+        motionless: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
+        recycle: widget.recycle,
+      ),
+      // A copy, so a caller that later mutates its own list in place
+      // cannot change the balls a running arena resolves its indices
+      // against.
+      balls: List.unmodifiable(widget.pingpongBall),
     );
-    if (config == _config) return;
-    _config = config;
+    _requested = requested;
+
+    if (requested.config == _applied.config) {
+      // Same simulation. Only the ball widgets can differ, and they map
+      // one to one onto the running balls, so swap them in directly.
+      _applied = requested;
+      return;
+    }
+    // Already asked for: either still waiting for the frame to end, or
+    // refused by the controller, which reports that once and not again.
+    if (requested.config == previous.config) return;
+
     // The arena restarts, so any ball still shrinking away is dropped.
     _exits.clear();
     // Configuring notifies listeners, which is illegal mid-build.
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => widget.controller.configure(config),
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) => _applyRequested());
+  }
+
+  /// Reconfigures the controller with the latest requested arena and
+  /// makes it the one the controller's balls are resolved against.
+  ///
+  /// [_applied] is replaced only after the controller has accepted the
+  /// configuration: if it throws, the controller keeps its old balls and
+  /// they must keep resolving against the old ball list.
+  void _applyRequested() {
+    final requested = _requested;
+    final config = requested.config;
+    if (!mounted || config == null || config == _applied.config) return;
+    widget.controller.configure(config);
+    _applied = requested;
   }
 
   void _attach(PingPongController controller) {
@@ -219,7 +280,7 @@ class _PingPongState extends State<PingPong>
   void _onSpawned(int index) => widget.onSpawned?.call(index);
 
   void _onEvicted(BallState state) {
-    final ball = widget.pingpongBall[state.index];
+    final ball = _applied.balls[state.index];
     if (ball.exitDuration > Duration.zero) {
       setState(() => _exits.add(_Exit(state: state, ball: ball)));
     }
@@ -228,6 +289,23 @@ class _PingPongState extends State<PingPong>
   }
 
   void _removeExit(_Exit exit) => setState(() => _exits.remove(exit));
+}
+
+/// A simulation configuration paired with the ball widgets it was built
+/// from.
+///
+/// Index `i` of [balls] is the widget for spec `i` of [config], which is
+/// the index every `BallState` of that configuration carries.
+class _Arena {
+  const _Arena({required this.config, required this.balls});
+
+  /// No arena: nothing requested, or nothing applied to the controller.
+  static const none = _Arena(config: null, balls: []);
+
+  final ArenaConfig? config;
+  final List<PingPongBall> balls;
+
+  bool get isNone => config == null;
 }
 
 /// A snapshot of an evicted ball, captured so the exit animation keeps

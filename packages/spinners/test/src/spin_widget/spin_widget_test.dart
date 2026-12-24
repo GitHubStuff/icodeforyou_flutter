@@ -368,6 +368,31 @@ void main() {
         await _unmount(tester);
       });
 
+      testWidgets('is skipped when the display reports no refresh rate', (
+        tester,
+      ) async {
+        tester.view.display.refreshRate = 0;
+        addTearDown(tester.view.display.resetRefreshRate);
+
+        // 3600 rpm would trip both the warning and the assert at any real
+        // refresh rate.
+        final messages = await _capturingDebugPrint(() async {
+          await tester.pumpWidget(
+            _harness(
+              const SpinWidget(
+                rpm: 3600,
+                autoStart: true,
+                child: SizedBox.square(),
+              ),
+            ),
+          );
+        });
+
+        expect(messages, isEmpty);
+        expect(tester.takeException(), isNull);
+        await _unmount(tester);
+      });
+
       testWidgets('asserts above the 180° per frame aliasing limit', (
         tester,
       ) async {

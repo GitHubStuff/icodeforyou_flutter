@@ -94,13 +94,14 @@ readonly HTML_INDEX="${HTML_DIR}/index.html"
 # Machine-written files never count toward coverage. lcov --remove patterns,
 # matched against the rewritten SF: paths.
 readonly -a GENERATED_PATTERNS=(
-    '*.g.dart'
-    '*.gr.dart'
-    '*.gen.dart'
-    '*.freezed.dart'
-    '*.mocks.dart'
     '*.config.dart'
-    '*main.directories.dart'
+    '*.directories.dart'
+    '*.directories.g.dart'
+    '*.freezed.dart'
+    '*.g.dart'
+    '*.gen.dart'
+    '*.gr.dart'
+    '*.mocks.dart'
 )
 
 # lcov 2.x error categories that Dart tracefiles legitimately trigger:

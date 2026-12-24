@@ -157,6 +157,36 @@ void main() {
       expect(find.byType(SpinWidget), findsOneWidget);
     });
 
+    for (final (platform, asset) in <(OSPlatform, String)>[
+      (OSPlatform.fuchsia, 'fuchsia'),
+      (OSPlatform.linux, 'tux'),
+      (OSPlatform.web, 'web'),
+    ]) {
+      testWidgets(
+        'loads the ${platform.name} logo from the spinners package',
+        (tester) async {
+          await tester.pumpWidget(
+            buildBoilerplate(
+              PlatformSpinner(size: 40.0, osPlatform: platform),
+            ),
+          );
+
+          final image = tester.widget<Image>(find.byType(Image));
+          expect(
+            image.image,
+            isA<AssetImage>()
+                .having((p) => p.package, 'package', 'spinners')
+                .having((p) => p.assetName, 'assetName', 'assets/$asset.png')
+                .having(
+                  (p) => p.keyName,
+                  'keyName',
+                  'packages/spinners/assets/$asset.png',
+                ),
+          );
+        },
+      );
+    }
+
     testWidgets('renders Windows SpinWidget with glyph extension', (
       tester,
     ) async {

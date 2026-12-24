@@ -1,4 +1,4 @@
-# packages/popover_toast}}/analysis_options.yaml
+# packages/popover_toast/analysis_options.yaml
 include: package:icodeforyou_lints/analysis_options.yaml
 analyzer:
   exclude:

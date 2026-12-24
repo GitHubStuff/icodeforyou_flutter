@@ -1,3 +1,4 @@
+# packages/sqlite_viewer/pubspec.yaml
 name: sqlite_viewer
 description: "A Flutter widget for displaying SQLite query results in a spreadsheet-style view."
 version: 1.0.0+1
@@ -8,8 +9,6 @@ environment:
   sdk: ^3.13.7
 
 dependencies:
-  animated_widgets: ^1.0.0
-  custom_widgets: ^1.0.0
   equatable: ^2.1.0
   flutter:
     sdk: flutter

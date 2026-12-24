@@ -1,0 +1,26 @@
+# packages/uniform_cluster/pubspec.yaml
+name: uniform_cluster
+description: "Lays child widgets along an axis with uniform size and button-pair widget"
+publish_to: none
+resolution: workspace
+version: 1.0.0
+
+environment:
+  sdk: ^3.13.7
+
+  flutter: ">=3.47.0"
+
+dependencies:
+  dip_scale: ^1.0.0
+  flutter:
+    sdk: flutter
+  gap: ^3.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0
+
+flutter:
+  uses-material-design: true
+

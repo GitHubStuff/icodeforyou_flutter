@@ -1,5 +1,5 @@
 // packages/neon/lib/src/neon_border.dart
-import 'package:extensions/extensions.dart' show ColorExt;
+import 'package:ext_color/ext_color.dart' show ColorExt;
 import 'package:flutter/material.dart';
 
 /// Wraps [child] in a glowing neon tube border.

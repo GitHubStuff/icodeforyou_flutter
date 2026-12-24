@@ -1,6 +1,6 @@
 // packages/sincewhen_drift_framework/lib/src/glossary_items/color_collector.dart
 
-import 'package:extensions/color/color_ext.dart';
+import 'package:ext_color/ext_color.dart' show ColorExt;
 import 'package:random_color_generator/random_color_generator.dart'
     show RandomColorGenerator;
 import 'package:sincewhen_drift_framework/src/tables/glossary_items/glossary_items_dao.dart'

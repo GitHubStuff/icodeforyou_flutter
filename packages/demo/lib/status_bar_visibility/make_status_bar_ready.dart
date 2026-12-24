@@ -1,5 +1,4 @@
 // packages/demo/lib/status_bar_visibility/make_status_bar_ready.dart
-import 'dart:async' show unawaited;
 
 import 'package:demo/status_bar_visibility/status_bar_visibility_demo.dart'
     show StatusBarVisibilityDemo;
@@ -7,10 +6,17 @@ import 'package:flutter/material.dart';
 import 'package:status_bar_visibility/status_bar_visibility.dart'
     show StatusBarVisibility;
 
-/// Initialises [StatusBarVisibility] once, showing a spinner until
-/// it is ready, then hands the live instance to [StatusBarVisibilityDemo].
+/// Supplies a [StatusBarVisibilityDemo] with the real platform controller.
+///
+/// Creates one [StatusBarVisibility] for its lifetime and hands it to a
+/// centred [StatusBarVisibilityDemo]. It does not initialize the
+/// controller: initialization is one of the calls the demo exists to
+/// exercise, from its Initialize button.
+///
+/// Use it where the host has no controller of its own to pass in. Like the
+/// demo it wraps, it must be placed under a [Scaffold].
 class MakeStatusBarReady extends StatefulWidget {
-  /// Creates the gate widget
+  /// Creates the widget.
   const MakeStatusBarReady({super.key});
 
   @override
@@ -18,31 +24,13 @@ class MakeStatusBarReady extends StatefulWidget {
 }
 
 class _MakeStatusBarReadyState extends State<MakeStatusBarReady> {
-  bool _isReady = false;
-
-  late final StatusBarVisibility visibility;
-
-  @override
-  void initState() {
-    super.initState();
-    unawaited(_makeFramework());
-  }
+  /// Held in state so the same controller survives rebuilds.
+  final StatusBarVisibility _visibility = StatusBarVisibility();
 
   @override
   Widget build(BuildContext context) {
-    if (!_isReady) {
-      return const Center(child: CircularProgressIndicator.adaptive());
-    }
     return Center(
-      child: StatusBarVisibilityDemo(
-        controller: visibility,
-      ),
+      child: StatusBarVisibilityDemo(controller: _visibility),
     );
-  }
-
-  Future<void> _makeFramework() async {
-    visibility = StatusBarVisibility();
-    if (!mounted) return;
-    setState(() => _isReady = true);
   }
 }

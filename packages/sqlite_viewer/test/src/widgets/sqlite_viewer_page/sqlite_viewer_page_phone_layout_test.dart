@@ -397,6 +397,107 @@ void main() {
       expect(find.byType(SqlCommand), findsOneWidget);
       await cubit.close();
     });
+
+    // Regression: the Query tab's button did nothing, so `executeQuery`
+    // could not be reached from the UI.
+    testWidgets('running a query from the Query tab executes it on the cubit '
+        'and shows the result there', (tester) async {
+      final source = MockSqliteViewerSource(
+        selectResults: const {
+          'SELECT name FROM users': [
+            {'name': 'Ada'},
+          ],
+        },
+      );
+      final cubit = SqliteViewerCubit.seeded(
+        source,
+        const MetadataLoaded(metadata: testMetadata),
+      );
+      await pumpPhone(tester, source: source, cubit: cubit);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Query'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(SqlCommand));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'SELECT name FROM users');
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, 'Run'));
+      await tester.pumpAndSettle();
+
+      expect(
+        cubit.state,
+        isA<QueryResultLoaded>()
+            .having((s) => s.query, 'query', 'SELECT name FROM users')
+            .having((s) => s.columns, 'columns', ['name'])
+            .having((s) => s.rows, 'rows', hasLength(1)),
+      );
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.text('1 rows'), findsOneWidget);
+
+      // The editor now starts with the query that was just run.
+      expect(
+        tester.widget<SqlCommand>(find.byType(SqlCommand)).initialQuery,
+        'SELECT name FROM users',
+      );
+      await cubit.close();
+    });
+
+    testWidgets('a failed query offers the same query for another try', (
+      tester,
+    ) async {
+      final source = createTestMockSource();
+      final cubit = SqliteViewerCubit.seeded(
+        source,
+        const QueryFailed(
+          metadata: testMetadata,
+          query: 'SELECT nope',
+          failure: ViewerDatabaseNotOpen(),
+        ),
+      );
+      await pumpPhone(tester, source: source, cubit: cubit);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Query'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<SqlCommand>(find.byType(SqlCommand)).initialQuery,
+        'SELECT nope',
+      );
+      await cubit.close();
+    });
+
+    testWidgets('a running query is offered in the editor as well', (
+      tester,
+    ) async {
+      final source = createTestMockSource();
+      final cubit = SqliteViewerCubit.seeded(
+        source,
+        const QueryExecuting(metadata: testMetadata, query: 'SELECT slow'),
+      );
+      await pumpPhone(tester, source: source, cubit: cubit);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Query'),
+        ),
+      );
+      await tester.pump();
+
+      expect(
+        tester.widget<SqlCommand>(find.byType(SqlCommand)).initialQuery,
+        'SELECT slow',
+      );
+      await cubit.close();
+    });
   });
 
   group('PhoneLayout Data tab content', () {

@@ -1,4 +1,4 @@
-# packages/sized_spinner/pubspec.yaml
+# packages/spinners/pubspec.yaml
 name: spinners
 description: "Spinner with adjust size and platform specific"
 publish_to: none

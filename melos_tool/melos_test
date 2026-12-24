@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # melos_tool/melos_test
 # Unified test/coverage runner for the icodeforyou_flutter monorepo.
-# Version: 1.7.0
+# Version: 1.7.2
 #
 # Usage:
 #   melos_test test_one      <category> <name>   — single package/plugin/program
@@ -16,6 +16,24 @@
 #             (test_all and test_coverage)
 #             NO_HTML=true → merges write the tracefile only: no genhtml,
 #             no browser (coverage_merge and coverage_merge_all)
+#
+# 1.7.2 — untested code is no longer reported as "nothing to cover":
+#   * flutter test records only the libraries that a test loads, so a member
+#     whose tests never load its code also leaves an empty tracefile. When
+#     lib/ holds executable code, the member is now reported as "Untested",
+#     with its files listed. It does not fail the run: like any other low
+#     coverage, it is a gap in the tests and not a collection failure.
+#
+# 1.7.1 — packages with nothing to cover no longer fail:
+#   * An empty coverage/lcov.info after a passing run means the package has
+#     no executable lines (constants, typedefs). It is reported as "nothing
+#     to cover" and left out of the manifest. Only a missing file is still a
+#     collection failure. This replaces the exemption for programs, so all
+#     categories follow the same rule.
+#   * An empty tracefile still fails when tests import lib/ by relative
+#     path. Such libraries load under a file: URI, which flutter test does
+#     not count, so the file is empty even though there is code to cover.
+#   * The coverage summary lists the packages with nothing to cover.
 #
 # 1.7.0 — generated files excluded from coverage:
 #   * COVERAGE_EXCLUDED_FILES lists the file patterns (*.g.dart) that never
@@ -101,8 +119,9 @@ readonly VALID_CATEGORIES=(packages plugins programs)
 readonly COVERAGE_EXCLUDED=(
   packages/archetypes
   packages/demo
-  packages/icodeforyou_lints 
+  packages/icodeforyou_lints
   packages/platform_logs
+  programs/since_when_dev
 )
 
 # File patterns excluded from coverage in every workspace member, as lcov
@@ -218,6 +237,76 @@ strip_excluded_files() {
   fi
 }
 
+# Lists the Dart files under test/ that import or export lib/ by relative
+# path. Fails when there are none. Runs from inside the package directory.
+relative_lib_imports() {
+  grep -rlE --include='*.dart' \
+    "^[[:space:]]*(import|export)[[:space:]]+['\"](\.\./)+lib/" test
+}
+
+# Lists the Dart files under <dir>/lib that contain executable code: a
+# function body, an arrow or a return. Comments, type declarations, excluded
+# files and files marked coverage:ignore-file do not count.
+executable_sources() {
+  local file
+  local pattern
+  for file in "$1"/lib/**/*.dart(N); do
+    for pattern in "${COVERAGE_EXCLUDED_FILES[@]}"; do
+      [[ "$file" == ${~pattern} ]] && continue 2
+    done
+    grep -q 'coverage:ignore-file' "$file" && continue
+
+    if grep -vE '^[[:space:]]*(//|((abstract|base|final|interface|sealed|mixin)[[:space:]]+)*(class|enum|extension|mixin)[[:space:]])' "$file" \
+        | sed -e 's|/\*.*\*/||g' -e '/\/\*/,/\*\//d' \
+        | grep -E '=>|(^|[[:space:]])return([[:space:]]|;)|\)[[:space:]]*((async|sync)\*?[[:space:]]*)?\{' > /dev/null; then
+      print -r -- "$file"
+    fi
+  done
+}
+
+# Explain an empty tracefile after a passing run. Succeeds when the member
+# at <dir> has nothing to cover, fails when its code is untested.
+report_empty_tracefile() {
+  local dir="$1"
+  local sources
+  sources=$(executable_sources "$dir")
+
+  if [[ -z "$sources" ]]; then
+    print "ℹ️  Nothing to cover in ${dir} — no executable lines"
+    return 0
+  fi
+
+  print "⚠️  Untested: ${dir} has executable code, but its tests load none of it:"
+  print -r -- "$sources"
+  return 1
+}
+
+# Judge the coverage/lcov.info left by a passing run, and strip it. Succeeds
+# with an empty file when no executable lines were loaded; the caller explains
+# that with report_empty_tracefile. Runs from inside the package directory.
+# Args: <dir>
+validate_tracefile() {
+  local dir="$1"
+
+  if [[ ! -f coverage/lcov.info ]]; then
+    print -u2 "❌ Tests passed but coverage/lcov.info is missing — treating as failure"
+    return 1
+  fi
+
+  if [[ -s coverage/lcov.info ]]; then
+    strip_excluded_files
+    return
+  fi
+
+  local offenders
+  if offenders=$(relative_lib_imports); then
+    print -u2 "❌ No coverage recorded: these tests import lib/ by relative path."
+    print -u2 "   Import package:${dir:t}/... instead:"
+    print -u2 -- "$offenders"
+    return 1
+  fi
+}
+
 # Run tests in a single directory. Args: <dir> [--coverage]
 run_tests_in_dir() {
   local dir="$1"
@@ -260,17 +349,9 @@ run_tests_in_dir() {
   fi
 
   if [[ "$with_coverage" == "--coverage" ]]; then
-    if (( rc == 0 )) && [[ -s "coverage/lcov.info" ]]; then
-      strip_excluded_files
+    if (( rc == 0 )); then
+      validate_tracefile "$dir"
       rc=$?
-    fi
-    if (( rc == 0 )) && [[ ! -s "coverage/lcov.info" ]]; then
-      if [[ "$dir" == programs/* ]]; then
-        print -u2 "ℹ️  No executable coverage generated for program ${dir} — skipping tracefile"
-      else
-        print -u2 "❌ Tests passed but no coverage/lcov.info was produced — treating as failure"
-        rc=1
-      fi
     fi
     if (( rc != 0 )); then
       rm -rf coverage
@@ -321,8 +402,10 @@ action_test_one() {
     elif [[ -s "${target_dir}/coverage/lcov.info" ]]; then
       manifest_upsert "$category" "${target_dir}/coverage/lcov.info"
       print "✅ Done: ${name} (tracefile recorded in $(manifest_path "$category"))"
+    elif report_empty_tracefile "$target_dir"; then
+      print "✅ Done: ${name} (nothing to cover — no tracefile recorded)"
     else
-      print "✅ Done: ${name} (no tracefile generated)"
+      print "✅ Done: ${name} (tests passed, but its code is untested — no tracefile recorded)"
     fi
   else
     print "❌ Failed: ${name}"
@@ -410,6 +493,8 @@ action_test_coverage() {
   : > "$manifest"
 
   local failed_items=""
+  local -a uncoverable_items=()
+  local -a untested_items=()
   local total=0
   local tested=0
 
@@ -438,6 +523,10 @@ action_test_coverage() {
         local lcov_file="${target_dir}/coverage/lcov.info"
         if [[ -s "$lcov_file" ]]; then
           print -- "$lcov_file" >> "$manifest"
+        elif report_empty_tracefile "$target_dir"; then
+          uncoverable_items+=("$name")
+        else
+          untested_items+=("$name")
         fi
       else
         print "❌  Coverage run failed in ${name} — it will contribute NO data to merges"
@@ -467,6 +556,12 @@ action_test_coverage() {
   print "Total:  ${total}"
   print "Tested: ${tested}"
   print "Manifest: ${manifest} ($(wc -l < "$manifest" | tr -d ' ') tracefiles)"
+  if (( ${#uncoverable_items[@]} )); then
+    print "Nothing to cover: ${(j:,:)uncoverable_items}"
+  fi
+  if (( ${#untested_items[@]} )); then
+    print "⚠️  Untested: ${(j:,:)untested_items}"
+  fi
 
   if [[ -n "$failed_items" ]]; then
     print "❌ FAILED (no coverage data): ${failed_items}"

@@ -1,9 +1,9 @@
 // packages/neon/test/src/neon_text_test.dart
-import 'package:extensions/extensions.dart' show ColorExt;
+import 'package:ext_color/ext_color.dart' show ColorExt;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:neon/neon.dart';
+import 'package:neon/neon.dart' show NeonText;
 
 void main() {
   group('NeonText', () {
@@ -249,8 +249,14 @@ void main() {
       });
 
       test('accepts tint boundaries', () {
-        expect(() => const NeonText(label, color: base, tint: 0), returnsNormally);
-        expect(() => const NeonText(label, color: base, tint: 1), returnsNormally);
+        expect(
+          () => const NeonText(label, color: base, tint: 0),
+          returnsNormally,
+        );
+        expect(
+          () => const NeonText(label, color: base, tint: 1),
+          returnsNormally,
+        );
       });
 
       test('rejects distance below 0', () {

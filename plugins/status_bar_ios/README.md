@@ -9,11 +9,12 @@ dark from the launch screen through Flutter's first frame. iOS counterpart of
 ```dart
 import 'package:status_bar_ios/status_bar_ios.dart';
 
-await StatusBarIos.setStatusBar(isHidden: true);
-await StatusBarIos.setStatusBar(isHidden: false);
+await StatusBar.setVisibility(isHidden: true);
+await StatusBar.setVisibility(isHidden: false);
 ```
 
-Calls are no-ops on web and on every platform other than iOS.
+The plugin does not check the platform. Call it only on iOS: anywhere else the
+call completes with a `MissingPluginException`.
 
 ## App setup (required)
 
@@ -63,8 +64,8 @@ Color). This is the frame shown until `StatusBarFlutterViewController` draws.
 
 ## Errors
 
-`setStatusBar` completes with a `PlatformException` when the root view
-controller is not a `StatusBarFlutterViewController`:
+`StatusBar.setVisibility` completes with a `PlatformException` when the native
+side cannot change the status bar:
 
 | code            | meaning                                       |
 | --------------- | --------------------------------------------- |

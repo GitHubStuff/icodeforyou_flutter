@@ -1,3 +1,4 @@
+# packages/time_spans/pubspec.yaml
 name: time_spans
 description: "Calendar-aware durations, periods, and intervals"
 version: 1.0.0

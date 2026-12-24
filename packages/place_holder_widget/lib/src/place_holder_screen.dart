@@ -1,7 +1,7 @@
 // packages/place_holder_widget/lib/src/place_holder_screen.dart
 
 import 'package:flutter/material.dart';
-import 'package:place_holder_widget/place_holder_widget.dart'
+import 'package:place_holder_widget/src/place_holder_widget.dart'
     show PlaceholderWidget;
 
 /// A full-screen scaffold that presents a [PlaceholderWidget].
@@ -20,6 +20,7 @@ class PlaceholderScreen extends StatelessWidget {
   factory PlaceholderScreen.withString(String string, {Widget? body}) {
     final textWidget = Text(
       string,
+      textAlign: TextAlign.center,
       style: const TextStyle(
         fontSize: 32,
         fontWeight: FontWeight.bold,

@@ -9,9 +9,9 @@ environment:
   sdk: ^3.13.7
 
 dependencies:
-  custom_widgets: ^1.0.0
   datetime_popover_pickers: ^1.0.0
   equatable: ^2.1.0
+  expanding_textfield: ^1.0.0
   ext_datetime: ^1.0.0
   flutter:
     sdk: flutter

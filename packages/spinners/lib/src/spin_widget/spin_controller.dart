@@ -1,23 +1,23 @@
 // packages/spinners/lib/src/spin_widget/spin_controller.dart
 
 import 'package:flutter/foundation.dart';
-import 'constants.dart'
-    show degreesPerTurn;
+
+import 'constants.dart' show degreesPerTurn;
 
 /// Controls a [SpinWidget].
 ///
 /// Angles are expressed in degrees at the public boundary and in turns
 /// (`0.0 ..< 1.0`) internally. [rpm] is signed: a positive value spins
 /// clockwise, a negative value spins counter-clockwise. Zero is not a valid
-/// speed; use [stop] to stop.
+/// speed; use [stop] to stop. Neither is a value that is not finite.
 ///
 /// The owner that creates a [SpinController] is responsible for disposing it,
 /// exactly as with a [TextEditingController].
 class SpinController extends ChangeNotifier {
   /// Creates a controller with an initial signed [rpm].
-  SpinController({double rpm = 1})
-    : assert(rpm != 0, 'rpm must be non-zero; use stop() to stop.'),
-      _rpm = rpm;
+  ///
+  /// Throws an [ArgumentError] if [rpm] is zero or not finite.
+  SpinController({double rpm = 1}) : _rpm = _checkedRpm(rpm);
 
   double _rpm;
   double _baseTurns = 0;
@@ -30,10 +30,13 @@ class SpinController extends ChangeNotifier {
   /// Revolutions per minute. Positive is clockwise, negative is
   /// counter-clockwise. Changing it while spinning takes effect immediately
   /// without a visible jump.
+  ///
+  /// Setting it throws an [ArgumentError] if the value is zero or not
+  /// finite.
   double get rpm => _rpm;
 
   set rpm(double value) {
-    assert(value != 0, 'rpm must be non-zero; use stop() to stop.');
+    _checkedRpm(value);
     if (value == _rpm) {
       return;
     }
@@ -144,4 +147,19 @@ class SpinController extends ChangeNotifier {
   }
 
   static double _toTurns(double degrees) => (degrees / degreesPerTurn) % 1;
+
+  /// Returns [rpm] if it is a usable speed.
+  ///
+  /// Checked in every build mode: a zero or non-finite speed has no
+  /// [period], and would otherwise fail later with an unrelated error.
+  static double _checkedRpm(double rpm) {
+    if (rpm == 0 || !rpm.isFinite) {
+      throw ArgumentError.value(
+        rpm,
+        'rpm',
+        'must be finite and non-zero; use stop() to stop.',
+      );
+    }
+    return rpm;
+  }
 }

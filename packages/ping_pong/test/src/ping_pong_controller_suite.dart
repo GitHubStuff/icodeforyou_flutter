@@ -255,6 +255,70 @@ void main() {
       });
     });
 
+    group('an arena with no balls', () {
+      test('is configured, with nothing queued and everything spawned', () {
+        controller.configure(_arena(balls: 0));
+
+        expect(controller.isConfigured, isTrue);
+        expect(controller.allSpawned, isTrue);
+        expect(controller.queuedCount, 0);
+        expect(controller.displayedCount, 0);
+        expect(notifications, 1);
+      });
+
+      test('clears the balls of the arena it replaces', () {
+        controller
+          ..configure(_arena(balls: 2))
+          ..start()
+          ..advance(_interval);
+        expect(controller.displayedCount, 1);
+
+        controller.configure(_arena(balls: 0));
+
+        expect(controller.displayedCount, 0);
+        expect(controller.queuedCount, 0);
+        expect(controller.isRunning, isTrue);
+      });
+
+      test('never spawns, evicts or reports while moving', () {
+        final spawned = <int>[];
+        final evicted = <BallState>[];
+        controller
+          ..onSpawned = spawned.add
+          ..onEvicted = evicted.add
+          ..configure(_arena(balls: 0, recycle: true))
+          ..start()
+          ..advance(_interval)
+          ..advance(_interval);
+
+        expect(physics.spawnCalls, isEmpty);
+        expect(spawned, isEmpty);
+        expect(evicted, isEmpty);
+        expect(controller.displayedCount, 0);
+      });
+
+      test('never spawns or notifies under reduced motion', () {
+        controller
+          ..configure(_arena(balls: 0, motionless: true))
+          ..start();
+        notifications = 0;
+
+        controller.advance(_interval);
+
+        expect(physics.spawnCalls, isEmpty);
+        expect(notifications, 0);
+      });
+
+      test('is unaffected by reset', () {
+        controller
+          ..configure(_arena(balls: 0))
+          ..reset();
+
+        expect(controller.allSpawned, isTrue);
+        expect(controller.queuedCount, 0);
+      });
+    });
+
     group('start', () {
       test('sets isRunning and notifies', () {
         controller.start();

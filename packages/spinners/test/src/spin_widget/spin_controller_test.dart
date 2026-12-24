@@ -34,8 +34,29 @@ void main() {
         expect(ccw.isClockwise, isFalse);
       });
 
-      test('asserts on zero rpm', () {
-        expect(() => SpinController(rpm: 0), throwsAssertionError);
+      test('throws an ArgumentError on zero rpm', () {
+        expect(
+          () => SpinController(rpm: 0),
+          throwsA(
+            isA<ArgumentError>()
+                .having((e) => e.name, 'name', 'rpm')
+                .having((e) => e.invalidValue, 'invalidValue', 0),
+          ),
+        );
+      });
+
+      test('throws an ArgumentError on a non-finite rpm', () {
+        for (final rpm in <double>[
+          double.nan,
+          double.infinity,
+          double.negativeInfinity,
+        ]) {
+          expect(
+            () => SpinController(rpm: rpm),
+            throwsArgumentError,
+            reason: 'rpm: $rpm',
+          );
+        }
       });
     });
 
@@ -72,8 +93,31 @@ void main() {
         expect(notifications, 1);
       });
 
-      test('asserts on zero', () {
-        expect(() => controller.rpm = 0, throwsAssertionError);
+      test('throws an ArgumentError on zero and keeps the old value', () {
+        expect(
+          () => controller.rpm = 0,
+          throwsA(
+            isA<ArgumentError>().having((e) => e.name, 'name', 'rpm'),
+          ),
+        );
+        expect(controller.rpm, 1);
+        expect(notifications, 0);
+      });
+
+      test('throws an ArgumentError on a non-finite value', () {
+        for (final rpm in <double>[
+          double.nan,
+          double.infinity,
+          double.negativeInfinity,
+        ]) {
+          expect(
+            () => controller.rpm = rpm,
+            throwsArgumentError,
+            reason: 'rpm: $rpm',
+          );
+        }
+        expect(controller.rpm, 1);
+        expect(notifications, 0);
       });
     });
 

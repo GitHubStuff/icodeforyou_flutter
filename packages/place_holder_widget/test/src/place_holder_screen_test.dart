@@ -2,7 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:place_holder_widget/place_holder_widget.dart';
+import 'package:place_holder_widget/place_holder_widget.dart'
+    show PlaceholderScreen, PlaceholderWidget;
 
 void main() {
   const headerKey = Key('header');
@@ -77,6 +78,12 @@ void main() {
         expect(style.fontSize, 32);
         expect(style.fontWeight, FontWeight.bold);
         expect(style.color, Colors.deepPurpleAccent);
+      });
+
+      testWidgets('centers a header that wraps', (tester) async {
+        final screen = PlaceholderScreen.withString(title);
+
+        expect((screen.header! as Text).textAlign, TextAlign.center);
       });
 
       testWidgets('body defaults to null', (tester) async {

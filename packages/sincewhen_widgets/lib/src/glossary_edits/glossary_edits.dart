@@ -6,6 +6,8 @@ export 'cubit/glossary_edit_state.dart'
         GlossaryEditColorRequest,
         GlossaryEditInitial,
         GlossaryEditPopover,
+        GlossaryEditSaveFailure,
+        GlossaryEditSaving,
         GlossaryEditState;
 export 'widgets/glossary_card.dart' show GlossaryCard;
 export 'widgets/glossary_edit_view.dart' show GlossaryEditView;

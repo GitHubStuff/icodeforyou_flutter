@@ -1,0 +1,26 @@
+# packages/length_colored_border_field/pubspec.yaml
+name: length_colored_border_field
+description: "TextField with length controlling border color"
+publish_to: none
+resolution: workspace
+version: 1.0.0
+
+environment:
+  sdk: ^3.13.7
+  flutter: ">=3.47.0"
+
+dependencies:
+  equatable: ^2.1.0
+  flutter:
+    sdk: flutter
+  gap: ^3.1.0
+
+dev_dependencies:
+
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0
+
+flutter:
+  uses-material-design: true
+

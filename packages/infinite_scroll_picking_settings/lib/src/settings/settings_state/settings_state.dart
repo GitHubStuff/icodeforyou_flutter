@@ -13,9 +13,15 @@ part 'settings_state.freezed.dart';
 /// * [SettingsState.loading] — a load is in flight.
 /// * [SettingsState.loaded] — the settings are in memory and ready to
 ///   drive the UI. The `isDirty` flag is `true` when the in-memory value
-///   diverges from what's persisted.
-/// * [SettingsState.error] — load or save failed; the message is
-///   surfaced to the user.
+///   diverges from what's persisted. `errorMessage` is non-null when the
+///   last save or clear failed: the settings and `isDirty` are kept as
+///   they were, so nothing the user edited is lost and the action can be
+///   retried.
+/// * [SettingsState.error] — there are no settings to show; the message
+///   is surfaced to the user.
+///
+/// After changing this file, regenerate `settings_state.freezed.dart`
+/// with `build_runner`.
 @freezed
 sealed class SettingsState with _$SettingsState {
   const factory SettingsState.initial() = SettingsInitial;
@@ -25,6 +31,7 @@ sealed class SettingsState with _$SettingsState {
   const factory SettingsState.loaded({
     required PickerVisualSettings settings,
     @Default(false) bool isDirty,
+    String? errorMessage,
   }) = SettingsLoaded;
 
   const factory SettingsState.error({required String message}) = SettingsError;

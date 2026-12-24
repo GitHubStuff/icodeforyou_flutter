@@ -1,4 +1,4 @@
-<!-- plugins/status_bar_ios/INSTALL.md -->
+<!-- plugins/status_bar_ios/README-install.md -->
 
 # Installing `status_bar_ios` in a Flutter app
 
@@ -544,15 +544,16 @@ What you should see on a cold start (kill the app first, then tap its icon):
 ```dart
 import 'package:status_bar_ios/status_bar_ios.dart';
 
-// Hide (the default when isHidden is omitted).
+// Hide.
 await StatusBar.setVisibility(isHidden: true);
 
 // Show.
 await StatusBar.setVisibility(isHidden: false);
 ```
 
-On the web and on every platform other than iOS the call does nothing, so
-you can call it from shared code without `Platform` checks.
+The plugin does not check the platform. Call it only on iOS: on the web and
+on every other platform the `Future` completes with a
+`MissingPluginException`. Shared code must check the platform first.
 
 A minimal toggle button, to try it out:
 

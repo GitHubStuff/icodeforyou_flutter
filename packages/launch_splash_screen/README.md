@@ -1,3 +1,5 @@
+<!-- packages/launch_splash_screen/README.md -->
+
 # launch_splash_screen
 
 Shows a splash widget while launch tasks run, then hands off to the app.
@@ -26,19 +28,15 @@ where the app goes next is the caller's decision inside those callbacks.
 - **Exactly-once callbacks.** `onCompleted` and `onFailure` are terminal;
   late task completions and late errors are ignored.
 - **Testable core.** The timing logic lives in `LaunchSplashCubit`
-  (`flutter_bloc`), driven entirely by timers and futures, so it is tested
-  with `fake_async` and no widget tree.
+  (`flutter_bloc`), driven entirely by timers and futures, so it can be
+  tested without a widget tree.
 
 ## Getting started
 
 This package is not published; it lives in the `icodeforyou_flutter`
-monorepo and is resolved through the pub workspace.
-
-```yaml
-dependencies:
-  launch_splash_screen:
-    path: ../launch_splash_screen
-```
+monorepo and is resolved through the pub workspace. Add
+`launch_splash_screen` to the `dependencies` of the consuming package's
+`pubspec.yaml`.
 
 Constraint: `timeoutDuration` must be at least
 `splashDuration + minimumTimeoutMargin` (250 ms). Violating it is an
@@ -75,6 +73,9 @@ class App extends StatelessWidget {
   }
 }
 ```
+
+`child` is stretched to fill the splash. Wrap content that has a size of its
+own in a `Center`, as above.
 
 ### Task rules
 

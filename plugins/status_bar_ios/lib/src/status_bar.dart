@@ -10,13 +10,10 @@ import 'package:status_bar_ios/src/status_bar_ios_platform_interface.dart'
 /// platform where the iOS plugin is not registered, the call completes
 /// with a `MissingPluginException`.
 abstract final class StatusBar {
-  /// Sets the visibility of the iOS system status bar.
+  /// Hides the status bar when [isHidden] is `true`, shows it otherwise.
   ///
-  /// Set [isHidden] to `true` to hide the status bar, or `false` to display it.
-  /// Defaults to `true`.
-  ///
-  /// Throws an [UnsupportedError] if invoked on a non-iOS platform.
-  static Future<void> setVisibility({bool isHidden = true}) async {
-    return StatusBarIosPlatform.instance.setVisibility(isHidden: isHidden);
-  }
+  /// Completes with a `PlatformException` when the native side cannot
+  /// change the status bar.
+  static Future<void> setVisibility({required bool isHidden}) =>
+      StatusBarIosPlatform.instance.setVisibility(isHidden: isHidden);
 }

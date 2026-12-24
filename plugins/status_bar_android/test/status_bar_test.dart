@@ -1,5 +1,5 @@
 // plugins/status_bar_android/test/status_bar_test.dart
-// Version: 0.0.1-a StatusBarAndroid
+// Version: 0.0.2 StatusBarAndroid
 
 import 'package:flutter/foundation.dart'
     show TargetPlatform, debugDefaultTargetPlatformOverride;
@@ -96,11 +96,14 @@ void main() {
       expect(platform.receivedIsHidden, <bool>[false]);
     });
 
-    test('propagates a PlatformException from the implementation', () {
+    test('propagates a PlatformException from the implementation', () async {
       final exception = PlatformException(code: 'NO_ACTIVITY');
       StatusBarAndroidPlatform.instance = _RecordingPlatform(error: exception);
 
-      expect(StatusBar.setVisibility, throwsA(same(exception)));
+      await expectLater(
+        StatusBar.setVisibility(isHidden: true),
+        throwsA(same(exception)),
+      );
     });
 
     test('forwards on a non-Android platform instead of guarding', () async {

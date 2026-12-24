@@ -4,7 +4,6 @@ How to build/complete testing
 
 ## Complete test coverage
 
-
 ```zshz
 # writes package test to console
 ./melos_tool/melos_test test_coverage packages

@@ -9,7 +9,7 @@ environment:
   sdk: ^3.13.7
 
 dependencies:
-  extensions: ^1.0.0
+  ext_color: ^1.0.0
   flutter:
     sdk: flutter
 

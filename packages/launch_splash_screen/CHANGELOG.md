@@ -1,10 +1,18 @@
-# // packages/launch_splash_screen
+<!-- packages/launch_splash_screen/CHANGELOG.md -->
 
-## 1.0.9
+# Changelog
+
+## Unreleased
+
+- Fixed `splashDuration` being required: it now defaults to 750 ms, as the
+  README has always said. Existing callers are unaffected.
+- Documented that `child` is stretched to fill the splash.
+
+## 0.0.9
 
 - **BREAKING**: `LaunchFailureCallback` now receives a `StackTrace` as its
-  third parameter: `(BuildContext context, Object error,
-StackTrace stackTrace)`. Update every `onFailure` handler.
+  third parameter: `(BuildContext, Object, StackTrace)`. Update every
+  `onFailure` handler.
 - **BREAKING**: `LaunchSplashFailed` now carries a `stackTrace` and is
   constructed as `LaunchSplashFailed(error, stackTrace)`.
 - A task failure forwards the trace captured at the throw; a timeout

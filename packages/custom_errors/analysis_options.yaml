@@ -1,4 +1,4 @@
-# packages/custom_errors}}/analysis_options.yaml
+# packages/custom_errors/analysis_options.yaml
 include: package:icodeforyou_lints/analysis_options.yaml
 analyzer:
   errors:
