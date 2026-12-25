@@ -47,15 +47,11 @@ class _MyAppState extends State<MyApp> {
       platformVersion = 'Failed to get platform version.';
     }
 
-    // Discard update if the widget unmounted while the asynchronous call 
+    // Discard update if the widget unmounted while the asynchronous call
     // was in flight.
-    if (!mounted) {
-      return;
-    }
+    if (!mounted) return;
 
-    setState(() {
-      _platformVersion = platformVersion;
-    });
+    setState(() => _platformVersion = platformVersion);
   }
 
   @override

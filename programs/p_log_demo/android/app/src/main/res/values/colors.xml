@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- programs/p_log_demo/android/app/src/main/res/values/colors.xml -->
+<resources>
+    <!-- The one place to change the launch color. -->
+    <color name="launch_background">#000000</color>
+</resources>

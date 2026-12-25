@@ -54,6 +54,7 @@ dependencies:
   json_converts: ^1.0.0
   launch_splash_screen: ^1.0.0
   length_colored_border_field: ^1.0.0
+  message_ball: ^1.0.0
   # my_logger
   neon: ^1.0.0
   oktoast: ^3.4.0    # instead of debugPrint

@@ -4,16 +4,16 @@ Here's the standard flow.
 
 ## 1 — branch {checkout} from main
 
-You don't actually *clone* in git terminology here — you create a **branch** off main. Cloning is what you do to get the repo onto your machine in the first place.
+You don't actually _clone_ in git terminology here — you create a **branch** off main. Cloning is what you do to get the repo onto your machine in the first place.
 
-```bash
+````bash
 Or the modern equivalent:
 
 ```bash
 git switch main
 git pull
 git switch -c feature/my-new-thing
-```
+````
 
 ## 2 — Push the new branch to the remote
 
@@ -78,7 +78,7 @@ Many repos have "auto-delete head branches" enabled on the remote, in which case
 
 ## 5 - Resetting a repo
 
-Deleteding the hidden ```.git``` file at the root of the repo
+Deleteding the hidden `.git` file at the root of the repo
 
 ```zsh
 rm -rf .git

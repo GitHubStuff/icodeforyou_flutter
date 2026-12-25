@@ -1,3 +1,4 @@
+# programs/{{name.snakeCase()}}/pubspec.yaml
 name: {{name.snakeCase()}}
 description: "{{description}}"
 publish_to: none
@@ -11,12 +12,13 @@ dependencies:
   flutter:
     sdk: flutter
   gap: ^3.1.0
+  status_bar_android: ^1.0.0
+  status_bar_ios: ^1.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   icodeforyou_lints: ^1.0.0
-  island_control: ^1.0.0
 
 flutter:
   uses-material-design: true

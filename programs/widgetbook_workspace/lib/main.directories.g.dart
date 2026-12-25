@@ -126,6 +126,8 @@ import 'package:widgetbook_workspace/packages/launch_splash_screen/launch_splash
     as _widgetbook_workspace_packages_launch_splash_screen_launch_splash_screen_usecase;
 import 'package:widgetbook_workspace/packages/length_colored_border_field/length_colored_border_field.usecase.dart'
     as _widgetbook_workspace_packages_length_colored_border_field_length_colored_border_field_usecase;
+import 'package:widgetbook_workspace/packages/message_ball/message_ball.usecase.dart'
+    as _widgetbook_workspace_packages_message_ball_message_ball_usecase;
 import 'package:widgetbook_workspace/packages/neon/neon_border.usecase.dart'
     as _widgetbook_workspace_packages_neon_neon_border_usecase;
 import 'package:widgetbook_workspace/packages/neon/neon_text.usecase.dart'
@@ -869,6 +871,41 @@ final directories = <_widgetbook.WidgetbookNode>[
         builder:
             _widgetbook_workspace_packages_application_settings_widget_application_settings_widget_usecase
                 .buildMaterialSettingsKeyboardOpen,
+      ),
+    ],
+  ),
+  _widgetbook.WidgetbookComponent(
+    name: 'MessageBall',
+    useCases: [
+      _widgetbook.WidgetbookUseCase(
+        name: 'Bands',
+        builder:
+            _widgetbook_workspace_packages_message_ball_message_ball_usecase
+                .buildMessageBallBands,
+      ),
+      _widgetbook.WidgetbookUseCase(
+        name: 'Content',
+        builder:
+            _widgetbook_workspace_packages_message_ball_message_ball_usecase
+                .buildMessageBallContent,
+      ),
+      _widgetbook.WidgetbookUseCase(
+        name: 'Haptics',
+        builder:
+            _widgetbook_workspace_packages_message_ball_message_ball_usecase
+                .buildMessageBallHaptics,
+      ),
+      _widgetbook.WidgetbookUseCase(
+        name: 'Interactive',
+        builder:
+            _widgetbook_workspace_packages_message_ball_message_ball_usecase
+                .buildMessageBallInteractive,
+      ),
+      _widgetbook.WidgetbookUseCase(
+        name: 'Sizes',
+        builder:
+            _widgetbook_workspace_packages_message_ball_message_ball_usecase
+                .buildMessageBallSizes,
       ),
     ],
   ),

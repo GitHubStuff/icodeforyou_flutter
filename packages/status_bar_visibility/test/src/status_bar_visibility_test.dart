@@ -10,7 +10,7 @@ import 'package:platform_tools/platform_tools.dart' show OSPlatform;
 import 'package:status_bar_android/status_bar_android.dart'
     show StatusBarAndroidPlatform;
 import 'package:status_bar_ios/status_bar_ios.dart' show StatusBarIosPlatform;
-import 'package:status_bar_visibility/src/status_bar_visibility.dart';
+import 'package:status_bar_visibility/status_bar_visibility.dart' show StatusBarVisibility;
 
 /// Records every call made through the Android plugin's platform seam.
 ///

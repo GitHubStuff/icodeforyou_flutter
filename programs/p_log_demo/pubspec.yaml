@@ -1,0 +1,24 @@
+# programs/p_log_demo/pubspec.yaml
+name: p_log_demo
+description: "Demo plog"
+publish_to: none
+resolution: workspace
+version: 1.0.1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  gap: ^3.1.0
+  p_log: ^1.0.0
+  status_bar_visibility: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0
+
+flutter:
+  uses-material-design: true

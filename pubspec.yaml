@@ -2,7 +2,7 @@
 name: icodeforyou_flutter
 publish_to: none
 description: "Collection of flutter packages"
-version: 9.8.46
+version: 9.9.1
 
 workspace:
   - packages/analog_clock_widget
@@ -45,6 +45,7 @@ workspace:
   - packages/json_converts
   - packages/launch_splash_screen
   - packages/length_colored_border_field
+  - packages/message_ball
   - packages/neon
   - packages/orientation_flex
   - packages/p_log
@@ -87,10 +88,10 @@ workspace:
   - plugins/status_bar_ios/example
   - plugins/template_ios
   - plugins/template_ios/example
-  - programs/p_log_tester
+  - programs/p_log_demo
   - programs/since_when_dev
   - programs/widgetbook_workspace
- 
+
 environment:
   flutter: ">=3.47.0"
   sdk: ^3.13.7

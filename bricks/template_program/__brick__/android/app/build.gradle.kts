@@ -1,5 +1,5 @@
-// programs/{{name.snakeCase()}}/lib/main.dart
-// 
+// programs/{{name.snakeCase()}}/android/app/build.gradle.kts
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -18,7 +18,7 @@ android {
 
     defaultConfig {
         applicationId = "com.icodeforyou.{{name.snakeCase()}}"
-        // Status Bar Visibility required sdk=30
+        // status_bar_android requires Android 11 (API 30).
         minSdk = 30
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

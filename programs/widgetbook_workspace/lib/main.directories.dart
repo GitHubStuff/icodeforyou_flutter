@@ -117,6 +117,8 @@ import 'package:widgetbook_workspace/packages/launch_splash_screen/launch_splash
     as launch_splash_screen_launch_splash_screen;
 import 'package:widgetbook_workspace/packages/length_colored_border_field/length_colored_border_field.usecase.dart'
     as length_colored_border_field_length_colored_border_field;
+import 'package:widgetbook_workspace/packages/message_ball/message_ball.usecase.dart'
+    as message_ball_message_ball;
 import 'package:widgetbook_workspace/packages/neon/neon_border.usecase.dart'
     as neon_neon_border;
 import 'package:widgetbook_workspace/packages/neon/neon_text.usecase.dart'
@@ -188,7 +190,6 @@ import 'package:widgetbook_workspace/packages/theme_mode_widget/theme_mode_widge
 import 'package:widgetbook_workspace/packages/three_d_sphere/three_d_sphere.usecase.dart'
     as three_d_sphere_three_d_sphere;
 
-/// The Widgetbook navigation tree: one folder per package.
 final directories = <WidgetbookNode>[
   WidgetbookFolder(
     name: 'analog_clock_widget',
@@ -1494,6 +1495,36 @@ final directories = <WidgetbookNode>[
             name: 'Without limit',
             builder: length_colored_border_field_length_colored_border_field
                 .buildLengthColoredBorderFieldWithoutLimit,
+          ),
+        ],
+      ),
+    ],
+  ),
+  WidgetbookFolder(
+    name: 'message_ball',
+    children: [
+      WidgetbookComponent(
+        name: 'MessageBall',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Bands',
+            builder: message_ball_message_ball.buildMessageBallBands,
+          ),
+          WidgetbookUseCase(
+            name: 'Content',
+            builder: message_ball_message_ball.buildMessageBallContent,
+          ),
+          WidgetbookUseCase(
+            name: 'Haptics',
+            builder: message_ball_message_ball.buildMessageBallHaptics,
+          ),
+          WidgetbookUseCase(
+            name: 'Interactive',
+            builder: message_ball_message_ball.buildMessageBallInteractive,
+          ),
+          WidgetbookUseCase(
+            name: 'Sizes',
+            builder: message_ball_message_ball.buildMessageBallSizes,
           ),
         ],
       ),

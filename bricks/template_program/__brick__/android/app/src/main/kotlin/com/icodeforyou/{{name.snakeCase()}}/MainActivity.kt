@@ -1,5 +1,6 @@
+// programs/{{name.snakeCase()}}/android/app/src/main/kotlin/com/icodeforyou/{{name.snakeCase()}}/MainActivity.kt
 package com.icodeforyou.{{name.snakeCase()}}
 
-import com.icodeforyou.island_control_android.IslandFlutterActivity
+import io.flutter.embedding.android.FlutterActivity
 
-class MainActivity : IslandFlutterActivity()
+class MainActivity : FlutterActivity()

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- programs/p_log_demo/android/app/src/main/res/values-v31/styles.xml -->
+<resources>
+    <!-- Android 12+ launch window and system splash: solid color, no icon. A
+         transparent color is how the splash icon is turned off. The name must
+         match LaunchTheme in values/styles.xml; NormalTheme lives only there. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@color/launch_background</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowSplashScreenBackground">@color/launch_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+    </style>
+</resources>
