@@ -2,7 +2,7 @@
 import 'dart:async' show unawaited;
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ping_pong/ping_pong.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
@@ -38,7 +38,7 @@ Widget interactivePingPong(BuildContext context) {
 /// evicted to make room for another.
 class PingPongDemo extends StatefulWidget {
   /// Creates a demo arena holding [ballCount] balls.
-  const PingPongDemo({
+  const new({
     required this.ballCount,
     required this.recycle,
     super.key,
@@ -136,7 +136,7 @@ class _PingPongDemoState extends State<PingPongDemo> {
 }
 
 class _Controls extends StatelessWidget {
-  const _Controls({required this.controller});
+  const new({required this.controller});
 
   final PingPongController controller;
 
@@ -169,7 +169,7 @@ class _Controls extends StatelessWidget {
 }
 
 class _Status extends StatelessWidget {
-  const _Status({required this.controller});
+  const new({required this.controller});
 
   final PingPongController controller;
 

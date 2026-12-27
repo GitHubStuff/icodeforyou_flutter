@@ -30,7 +30,7 @@ enum FrameRefreshRate {
   // coverage:ignore-start
   /// Creates a refresh rate with its [fps] and precomputed frame
   /// interval in [microseconds].
-  const FrameRefreshRate(this.fps, this.microseconds);
+  new(this.fps, this.microseconds);
   // coverage:ignore-end
 
   /// The default frame interval used when no explicit rate is chosen.

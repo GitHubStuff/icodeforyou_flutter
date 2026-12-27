@@ -3,8 +3,8 @@
 
 import 'package:analog_clock_widget/analog_clock_widget.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -38,7 +38,7 @@ Widget timezonesAnalogClockUseCase(BuildContext context) {
 }
 
 class _CityClock extends StatelessWidget {
-  const _CityClock({
+  const new({
     required this.city,
     required this.radius,
     required this.style,
@@ -70,7 +70,7 @@ class _CityClock extends StatelessWidget {
 }
 
 class _City extends Equatable {
-  const _City(this.name, this.utcMinuteOffset);
+  const new(this.name, this.utcMinuteOffset);
 
   final String name;
   final int utcMinuteOffset;

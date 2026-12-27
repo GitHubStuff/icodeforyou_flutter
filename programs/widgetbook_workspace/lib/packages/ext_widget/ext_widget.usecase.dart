@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/ext_widget/ext_widget.usecase.dart
 import 'package:ext_widget/ext_widget.dart' show ExtWidget;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' show UseCase;
 
@@ -337,7 +337,7 @@ Widget chainingUseCase(BuildContext context) {
 class ExtWidgetShowcase extends StatelessWidget {
   /// Creates a showcase that stacks [children] vertically, with no gap
   /// between them, so a removed child leaves nothing behind.
-  const ExtWidgetShowcase({required this.children, super.key});
+  const new({required this.children, super.key});
 
   /// The samples to display, each at its own size.
   final List<Widget> children;
@@ -403,7 +403,7 @@ enum _AlignmentOption {
   bottomCenter(Alignment.bottomCenter),
   bottomRight(Alignment.bottomRight);
 
-  const _AlignmentOption(this.alignment);
+  new(this.alignment);
 
   final Alignment alignment;
 }
@@ -416,14 +416,14 @@ enum _CurveOption {
   easeInOut(Curves.easeInOut),
   bounceOut(Curves.bounceOut);
 
-  const _CurveOption(this.curve);
+  new(this.curve);
 
   final Curve curve;
 }
 
 /// Places [caption] above [child], with a gap around the pair.
 final class _Captioned extends StatelessWidget {
-  const _Captioned({required this.caption, required this.child});
+  const new({required this.caption, required this.child});
 
   final String caption;
 
@@ -451,7 +451,7 @@ final class _Captioned extends StatelessWidget {
 
 /// An opaque box of a fixed size with a centered [label].
 final class _Tile extends StatelessWidget {
-  const _Tile({required this.label, this.width = 120, this.height = 56});
+  const new({required this.label, this.width = 120, this.height = 56});
 
   final String label;
 
@@ -481,7 +481,7 @@ final class _Tile extends StatelessWidget {
 /// A button that counts its own taps, so a toggle that lost its state would
 /// reset it to zero.
 final class _Counter extends StatefulWidget {
-  const _Counter();
+  const new();
 
   @override
   State<_Counter> createState() => _CounterState();

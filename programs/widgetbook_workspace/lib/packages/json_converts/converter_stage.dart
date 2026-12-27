@@ -1,11 +1,11 @@
 // programs/widgetbook_workspace/lib/packages/json_converts/converter_stage.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Backdrop shared by the `json_converts` use cases.
 class ConverterStage extends StatelessWidget {
   /// Creates a stage that shows [children] below [title] and [hint].
-  const ConverterStage({
+  const new({
     required this.title,
     required this.hint,
     required this.children,
@@ -51,7 +51,7 @@ class ConverterStage extends StatelessWidget {
 /// A [label] and its [value] on one row, with an optional [leading] widget.
 class ResultTile extends StatelessWidget {
   /// Creates a row that shows [label] and [value].
-  const ResultTile({
+  const new({
     required this.label,
     required this.value,
     this.leading,

@@ -26,7 +26,7 @@ final class NavigationCubit extends Cubit<NavigationState>
     implements NavigationCubitInterface {
   /// {@macro navigation_cubit}
   /// Starts at [initialDestinationName] with the rail shown.
-  NavigationCubit({String initialDestinationName = ''})
+  new({String initialDestinationName = ''})
     : super(NavigationState(destinationName: initialDestinationName));
 
   /// Selects the destination with [name].

@@ -1,9 +1,9 @@
 // packages/demo/test/src/default_welcome_screen/src/default_welcome_screen_test.dart
 import 'package:analog_clock_widget/analog_clock_widget.dart' show AnalogClock;
 import 'package:demo/demo.dart' show DefaultWelcomeScreen;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gap/gap.dart' show Gap;
+import 'package:material_ui/material_ui.dart';
 import 'package:three_d_sphere/three_d_sphere.dart' show ThreeDSphere;
 
 void main() {

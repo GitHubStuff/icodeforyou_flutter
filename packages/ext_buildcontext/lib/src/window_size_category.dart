@@ -38,7 +38,7 @@ enum WindowSizeCategory {
   extraLarge(double.infinity);
 
   /// Creates a [WindowSizeCategory] with its exclusive [upperBound] width.
-  const WindowSizeCategory(this.upperBound);
+  new(this.upperBound);
 
   /// Exclusive upper-bound width in logical pixels (dp).
   ///

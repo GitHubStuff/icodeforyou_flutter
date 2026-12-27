@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/ext_datetime/datetime_unit.usecase.dart
 import 'package:ext_datetime/ext_datetime.dart' show DateTimeUnit;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -47,7 +47,7 @@ Widget buildDateTimeUnitSublistGallery(BuildContext context) {
 /// Draws every [DateTimeUnit] as a chip and highlights the members of
 /// [unit]'s `sublist()`.
 class _SublistDemo extends StatelessWidget {
-  const _SublistDemo({required this.unit});
+  const new({required this.unit});
 
   final DateTimeUnit unit;
 
@@ -80,7 +80,7 @@ class _SublistDemo extends StatelessWidget {
 
 /// A gallery entry: [child] above a [label] naming what it shows.
 class _Labelled extends StatelessWidget {
-  const _Labelled({required this.label, required this.child});
+  const new({required this.label, required this.child});
 
   final String label;
   final Widget child;
@@ -100,7 +100,7 @@ class _Labelled extends StatelessWidget {
 
 /// Centred, padded, scrollable backdrop shared by every use case.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 

@@ -63,7 +63,7 @@ enum PickerSize {
     groupSpacing: 24,
   );
 
-  const PickerSize({
+  new({
     required this.fontSize,
     required this.itemExtent,
     required this.visibleRows,

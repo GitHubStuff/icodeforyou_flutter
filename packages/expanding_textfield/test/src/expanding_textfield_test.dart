@@ -2,8 +2,8 @@
 
 import 'package:expanding_textfield/expanding_textfield.dart'
     show ExpandingTextField;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Pumps [field] inside a Material scaffold and returns the theme in use.
 Future<ThemeData> _pump(WidgetTester tester, Widget field) async {

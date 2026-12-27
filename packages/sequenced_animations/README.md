@@ -56,7 +56,7 @@ Leave out `controller` and the widget plays from the first range to the
 last as soon as it is built, then stops.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sequenced_animations/sequenced_animations.dart';
 
 class PopIn extends StatelessWidget {
@@ -125,7 +125,7 @@ Pass an `AnimationController` to take over playback. The controller's
 total duration with `RangeSequenceWidget.totalDuration`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sequenced_animations/sequenced_animations.dart';
 
 class Pulse extends StatefulWidget {

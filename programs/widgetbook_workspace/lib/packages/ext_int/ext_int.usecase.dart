@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/ext_int/ext_int.usecase.dart
 
 import 'package:ext_int/ext_int.dart' show ExtInt;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
@@ -14,7 +14,7 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 /// consistent, padded frame.
 class ExtIntShowcase extends StatelessWidget {
   /// Creates a showcase frame around [child].
-  const ExtIntShowcase({required this.child, super.key});
+  const new({required this.child, super.key});
 
   /// The use-case content to display.
   final Widget child;
@@ -178,7 +178,7 @@ Widget toUtcUseCase(BuildContext context) {
 
 /// A labelled expression/result pair used by the use cases above.
 class _ResultTile extends StatelessWidget {
-  const _ResultTile({
+  const new({
     required this.label,
     required this.value,
     required this.textTheme,

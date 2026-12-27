@@ -9,7 +9,7 @@ import 'package:equatable/equatable.dart' show Equatable;
 /// in logical pixels from the top left of the arena.
 class BallState extends Equatable {
   /// Creates the state of the ball with the given [id].
-  const BallState({
+  const new({
     required this.id,
     required this.radius,
     required this.speed,

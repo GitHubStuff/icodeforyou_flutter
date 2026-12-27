@@ -18,7 +18,7 @@ import 'package:equatable/equatable.dart' show Equatable;
 ///
 /// [LaunchSplashCompleted] and [LaunchSplashFailed] are terminal.
 sealed class LaunchSplashState extends Equatable {
-  const LaunchSplashState();
+  const new();
 
   @override
   List<Object?> get props => const [];
@@ -27,20 +27,20 @@ sealed class LaunchSplashState extends Equatable {
 /// The splash child is visible and the splash duration is still running.
 final class LaunchSplashShowing extends LaunchSplashState {
   /// Creates the initial state.
-  const LaunchSplashShowing();
+  const new();
 }
 
 /// The splash duration has elapsed but tasks are still running; the
 /// spinner is shown over the child.
 final class LaunchSplashWaiting extends LaunchSplashState {
   /// Creates the waiting state.
-  const LaunchSplashWaiting();
+  const new();
 }
 
 /// All tasks finished and the splash duration has elapsed.
 final class LaunchSplashCompleted extends LaunchSplashState {
   /// Creates the completed state.
-  const LaunchSplashCompleted();
+  const new();
 }
 
 /// A task threw, or the timeout elapsed before the tasks finished.
@@ -50,7 +50,7 @@ final class LaunchSplashCompleted extends LaunchSplashState {
 /// trace captured at that throw.
 final class LaunchSplashFailed extends LaunchSplashState {
   /// Creates the failed state carrying the cause and where it arose.
-  const LaunchSplashFailed(this.error, this.stackTrace);
+  const new(this.error, this.stackTrace);
 
   /// The cause of the failure.
   final Object error;

@@ -1,6 +1,6 @@
 // plugins/status_bar_ios/example/lib/main.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_ios/status_bar_ios.dart' show StatusBar;
 
 Future<void> main() async {
@@ -15,7 +15,7 @@ Future<void> main() async {
 /// Proof-of-concept app that toggles the status bar visibility.
 class StatusBarExampleApp extends StatelessWidget {
   /// Creates the example app.
-  const StatusBarExampleApp({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class StatusBarExampleApp extends StatelessWidget {
 /// Page with a single centered button that toggles the status bar.
 class StatusBarTogglePage extends StatefulWidget {
   /// Creates the toggle page.
-  const StatusBarTogglePage({super.key});
+  const new({super.key});
 
   @override
   State<StatusBarTogglePage> createState() => _StatusBarTogglePageState();

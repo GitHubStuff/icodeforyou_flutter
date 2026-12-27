@@ -123,7 +123,7 @@ be caught.
 
 ```dart
 import 'package:custom_errors/custom_errors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<void> saveThemeMode(ThemeStorage storage, ThemeMode mode) async {
   try {

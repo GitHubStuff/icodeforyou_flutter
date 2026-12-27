@@ -47,11 +47,11 @@ import 'package:sqlite_viewer/src/utils/query_validator.dart'
 /// ```
 class SqliteViewerCubit extends Cubit<SqliteViewerState> {
   /// Creates a viewer cubit with the given database 'source'.
-  SqliteViewerCubit(this._source) : super(const ViewerDisconnected());
+  new(this._source) : super(const ViewerDisconnected());
 
   /// Creates a cubit pre-seeded with [initialState] for testing.
   @visibleForTesting
-  SqliteViewerCubit.seeded(this._source, SqliteViewerState initialState)
+  new seeded(this._source, SqliteViewerState initialState)
     : super(initialState);
 
   /// Creates a cubit pre-seeded with [initialState] for use outside tests —
@@ -59,7 +59,7 @@ class SqliteViewerCubit extends Cubit<SqliteViewerState> {
   ///
   /// Identical to [SqliteViewerCubit.seeded] but without the
   /// [visibleForTesting] restriction.
-  SqliteViewerCubit.withState(this._source, SqliteViewerState initialState)
+  new withState(this._source, SqliteViewerState initialState)
     : super(initialState);
 
   final SqliteViewerAbstract _source;

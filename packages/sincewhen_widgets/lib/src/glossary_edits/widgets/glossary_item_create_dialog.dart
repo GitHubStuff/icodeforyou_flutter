@@ -2,11 +2,11 @@
 
 import 'package:expanding_textfield/expanding_textfield.dart'
     show ExpandingTextField;
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart' show Gap;
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 import 'package:ice_chip/ice_chip.dart' show IceChip;
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_models/sincewhen_models.dart' show GlossaryItem;
 
 const int _minTagLength = 3;
@@ -19,7 +19,7 @@ const double _buttonFontSize = 16;
 
 /// A [TextInputFormatter] that transforms incoming characters to upper case.
 class _UpperCaseTextFormatter extends TextInputFormatter {
-  const _UpperCaseTextFormatter();
+  const new();
 
   @override
   TextEditingValue formatEditUpdate(
@@ -46,7 +46,7 @@ class _UpperCaseTextFormatter extends TextInputFormatter {
 /// {@endtemplate}
 class GlossaryItemCreateDialog extends StatefulWidget {
   /// {@macro glossary_item_create_dialog}
-  const GlossaryItemCreateDialog({
+  const new({
     required this.createdTimestamp,
     required this.colorArgb,
     this.initialTag = '',

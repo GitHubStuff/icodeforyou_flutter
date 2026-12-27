@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/place_holder_widget/place_holder_screen.usecase.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:place_holder_widget/place_holder_widget.dart'
     show PlaceholderScreen;
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;

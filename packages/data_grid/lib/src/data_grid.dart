@@ -1,10 +1,9 @@
 // packages/data_grid/lib/src/data_grid.dart
 
-import 'dart:async' show unawaited;
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 
 /// Default width, in logical pixels, for a column with no override.
 const double _kDefaultColumnWidth = 120;
@@ -76,7 +75,7 @@ enum DataDensity {
   airy(3);
 
   /// Creates a density rung with its symmetric [VisualDensity] step.
-  const DataDensity(this._step);
+  new(this._step);
 
   final int _step;
 
@@ -113,11 +112,10 @@ enum DataDensity {
 /// coordinate, not a stable identity: sorting changes which data row a
 /// given number refers to. [rowData] is the row currently displayed at
 /// that position.
-typedef DataGridRowTapCallback =
-    void Function(
-      int rowNumber,
-      Map<String, Object?> rowData,
-    );
+typedef DataGridRowTapCallback = void Function(
+  int rowNumber,
+  Map<String, Object?> rowData,
+);
 
 /// {@template data_grid.dart}
 /// A horizontally scrolling, spreadsheet-style grid for query results.
@@ -167,7 +165,7 @@ typedef DataGridRowTapCallback =
 /// {@endtemplate}
 class DataGrid extends StatefulWidget {
   /// {@macro data_grid.dart}
-  const DataGrid({
+  const new({
     required this.data,
     this.columnWidths,
     this.headerStyle,
@@ -331,10 +329,7 @@ class _DataGridState extends State<DataGrid> {
       _applySort();
     }
 
-    if (!identical(
-      oldWidget.verticalController,
-      widget.verticalController,
-    )) {
+    if (!identical(oldWidget.verticalController, widget.verticalController)) {
       (oldWidget.verticalController ?? _ownedVerticalController!)
           .removeListener(_syncRowButtons);
       if (oldWidget.verticalController == null) {
@@ -527,20 +522,18 @@ class _DataGridState extends State<DataGrid> {
   }
 
   void _showCellDialog(String column, Object? value) {
-    unawaited(
-      showDialog<void>(
-        context: context,
-        builder: (dialogContext) {
-          final theme = Theme.of(dialogContext);
-          final dataStyle = _effectiveDataStyle(theme);
-          return AlertDialog(
-            title: Text(column, style: _effectiveHeaderStyle(theme)),
-            content: value == null
-                ? Text('null', style: _nullStyle(theme, dataStyle))
-                : SelectableText(value.toString(), style: dataStyle),
-          );
-        },
-      ),
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        final theme = Theme.of(dialogContext);
+        final dataStyle = _effectiveDataStyle(theme);
+        return AlertDialog(
+          title: Text(column, style: _effectiveHeaderStyle(theme)),
+          content: value == null
+              ? Text('null', style: _nullStyle(theme, dataStyle))
+              : SelectableText(value.toString(), style: dataStyle),
+        );
+      },
     );
   }
 
@@ -709,12 +702,7 @@ class _DataGridState extends State<DataGrid> {
       lineColor: lineColor,
       alignment: Alignment.center,
       onTap: widget.haptic.wrap(_resetScroll),
-      child: Text(
-        _kCornerCaption,
-        style: style,
-        maxLines: 1,
-        softWrap: false,
-      ),
+      child: Text(_kCornerCaption, style: style, maxLines: 1, softWrap: false),
     );
   }
 
@@ -736,12 +724,7 @@ class _DataGridState extends State<DataGrid> {
       onTap: widget.haptic.wrap(
         () => widget.onRowTap?.call(rowNumber, rowData),
       ),
-      child: Text(
-        '$rowNumber',
-        style: style,
-        maxLines: 1,
-        softWrap: false,
-      ),
+      child: Text('$rowNumber', style: style, maxLines: 1, softWrap: false),
     );
   }
 

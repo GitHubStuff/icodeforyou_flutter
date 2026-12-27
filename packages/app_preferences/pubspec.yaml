@@ -6,16 +6,16 @@ resolution: workspace
 publish_to: "none"
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
     sdk: flutter
-  hive_ce: ^2.19.3
-  hive_ce_flutter: ^2.3.4
+  hive_ce: ^2.26.7
+  hive_ce_flutter: ^2.6.4
   path: ^1.9.1
-  path_provider: ^2.1.5
-  shared_preferences: ^2.5.5
+  path_provider: ^2.1.7
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:

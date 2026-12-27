@@ -1,7 +1,7 @@
 // packages/sincewhen_widgets/test/src/glossary_edits/widgets/glossary_card_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_models/sincewhen_models.dart';
 import 'package:sincewhen_widgets/src/glossary_edits/widgets/glossary_card.dart';
 

@@ -1,5 +1,5 @@
 // packages/datetime_popover_pickers/test/helpers/wheel_tester.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Drives the [CupertinoPicker] wheels of the picker under test.

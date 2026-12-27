@@ -2,7 +2,7 @@
 import 'package:boundary_timer/boundary_timer.dart' show BoundaryTimer;
 import 'package:datetime_delta/datetime_delta.dart' show DateTimeDelta;
 import 'package:ext_datetime/ext_datetime.dart' show DateTimeUnit;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
@@ -203,7 +203,7 @@ DateTime _utcKnob(
 
 /// The time since this widget was first shown.
 final class _LiveDelta extends StatefulWidget {
-  const _LiveDelta();
+  const new();
 
   @override
   State<_LiveDelta> createState() => _LiveDeltaState();
@@ -246,7 +246,7 @@ final class _LiveDeltaState extends State<_LiveDelta> {
 
 /// Backdrop with a [description] above its [children].
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.description, required this.children});
+  const new({required this.description, required this.children});
 
   final String description;
   final List<Widget> children;
@@ -276,7 +276,7 @@ final class _Stage extends StatelessWidget {
 
 /// A label and the text of a [DateTimeDelta] on one row.
 final class _DeltaTile extends StatelessWidget {
-  const _DeltaTile({required this.label, required this.delta});
+  const new({required this.label, required this.delta});
 
   final String label;
   final DateTimeDelta delta;
@@ -289,7 +289,7 @@ final class _DeltaTile extends StatelessWidget {
 
 /// A label and a value on one row, each wrapping within its half.
 final class _ResultTile extends StatelessWidget {
-  const _ResultTile({required this.label, required this.value});
+  const new({required this.label, required this.value});
 
   final String label;
   final String value;

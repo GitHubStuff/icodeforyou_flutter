@@ -1,8 +1,8 @@
 // packages/ext_color/test/src/color_pair_test.dart
 
 import 'package:ext_color/src/color_pair.dart' show ColorPair;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   const dark = Color(0xFF111111);

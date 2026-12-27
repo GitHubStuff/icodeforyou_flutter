@@ -1,8 +1,8 @@
 // packages/prism_bubble_widget/test/src/bubble_shader_painter_test.dart
 import 'dart:ui' show PictureRecorder;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prism_bubble_widget/src/bubble_shader_manager.dart';
 import 'package:prism_bubble_widget/src/bubble_shader_painter.dart';
 

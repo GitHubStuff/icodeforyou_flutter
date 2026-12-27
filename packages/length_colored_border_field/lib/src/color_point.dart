@@ -8,7 +8,7 @@ import 'package:flutter/painting.dart';
 /// [point] is the minimum text length at which [color] starts applying.
 class ColorPoint extends Equatable {
   /// Creates a [ColorPoint] for the given length threshold and color.
-  const ColorPoint({required this.point, required this.color});
+  const new({required this.point, required this.color});
 
   /// The minimum text length at which [color] applies.
   final int point;

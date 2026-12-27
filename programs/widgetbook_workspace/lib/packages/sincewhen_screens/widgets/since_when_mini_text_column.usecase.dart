@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/sincewhen_screens/widgets/since_when_mini_text_column.usecase.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_screens/sincewhen_screens.dart'
     show SinceWhenMiniTextColumn;
 import 'package:widgetbook/widgetbook.dart';
@@ -92,7 +92,7 @@ double _heightKnob(BuildContext context) {
 /// Widgetbook plumbing only — product state for this widget lives in
 /// `SinceWhenMiniCubit`, not here.
 class _TextColumnDemo extends StatefulWidget {
-  const _TextColumnDemo({
+  const new({
     required this.initialContent,
     required this.initialTldr,
     required this.initialMetaData,

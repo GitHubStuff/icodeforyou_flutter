@@ -18,7 +18,7 @@ part of 'library.dart';
 @immutable
 class InfiniteScrollPickerConfig<T, K> {
   /// Configuration for an [InfiniteScrollPicker].
-  const InfiniteScrollPickerConfig({
+  const new({
     required this.items,
     required this.pickerId,
     required this.startingIndex,

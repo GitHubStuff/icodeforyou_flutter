@@ -12,7 +12,7 @@ import 'ball_spec.dart' show BallSpec;
 /// balls live in, in logical pixels.
 class BallState extends Equatable {
   /// Creates the state of ball number [index] described by [spec].
-  const BallState({
+  const new({
     required this.index,
     required this.spec,
     required this.center,

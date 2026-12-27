@@ -443,7 +443,7 @@ void main() {
 }
 
 class _SilentSound implements ArenaSound {
-  const _SilentSound();
+  const new();
 
   @override
   void play() {}

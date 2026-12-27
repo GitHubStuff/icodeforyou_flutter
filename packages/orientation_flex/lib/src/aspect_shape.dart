@@ -37,7 +37,7 @@ enum AspectShape {
   /// The square band is evaluated first, so a near-square viewport resolves to
   /// [square] rather than [landscape] or [portrait]. A degenerate viewport with
   /// a zero or negative side resolves to [square].
-  factory AspectShape.fromSize(
+  factory fromSize(
     Size size, {
     double squareTolerance = defaultSquareTolerance,
   }) {

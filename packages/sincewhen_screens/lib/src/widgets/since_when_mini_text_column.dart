@@ -2,8 +2,8 @@
 
 import 'package:expanding_textfield/expanding_textfield.dart'
     show ExpandingTextField;
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart'
     show SinceWhenMiniDimensions;
 
@@ -26,7 +26,7 @@ import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart'
 /// {@endtemplate}
 class SinceWhenMiniTextColumn extends StatelessWidget {
   /// {@macro since_when_mini_text_column}
-  const SinceWhenMiniTextColumn({
+  const new({
     required this.contentController,
     required this.tldrController,
     required this.metaDataController,

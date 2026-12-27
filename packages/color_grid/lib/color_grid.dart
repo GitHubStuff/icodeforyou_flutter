@@ -1,6 +1,6 @@
 // packages/color_grid/lib/color_grid.dart
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 
 /// Signature for taps on a color cell, delivering the tapped [index]
 /// (0–14) and its ARGB [colorValue].
@@ -34,7 +34,7 @@ class ColorGrid extends StatelessWidget {
   /// {@macro color_grid.dart}
   ///
   /// [colors] must contain exactly fifteen ARGB values.
-  const ColorGrid({
+  const new({
     required this.colors,
     required this.onColorTapped,
     required this.onRefreshRequested,

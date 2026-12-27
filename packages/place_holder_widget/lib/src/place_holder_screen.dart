@@ -1,6 +1,6 @@
 // packages/place_holder_widget/lib/src/place_holder_screen.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:place_holder_widget/src/place_holder_widget.dart'
     show PlaceholderWidget;
 
@@ -14,10 +14,10 @@ import 'package:place_holder_widget/src/place_holder_widget.dart'
 ///  * [PlaceholderWidget], the presentation widget rendering the content.
 class PlaceholderScreen extends StatelessWidget {
   /// Creates a [PlaceholderScreen] with an optional [header] and [body].
-  const PlaceholderScreen({super.key, this.header, this.body});
+  const new({super.key, this.header, this.body});
 
   /// Creates a [PlaceholderScreen] displaying [string] as a stylized header.
-  factory PlaceholderScreen.withString(String string, {Widget? body}) {
+  factory withString(String string, {Widget? body}) {
     final textWidget = Text(
       string,
       textAlign: TextAlign.center,

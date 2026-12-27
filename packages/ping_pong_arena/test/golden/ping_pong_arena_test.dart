@@ -1,6 +1,6 @@
 // packages/ping_pong_arena/test/golden/ping_pong_arena_golden_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../lib/ping_pong_arena.dart'
     show PingPongArena, PingPongBall, PingPongController;

@@ -558,7 +558,7 @@ on every other platform the `Future` completes with a
 A minimal toggle button, to try it out:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_ios/status_bar_ios.dart';
 
 class StatusBarToggle extends StatefulWidget {

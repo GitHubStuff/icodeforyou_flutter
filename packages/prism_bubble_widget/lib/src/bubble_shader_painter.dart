@@ -1,14 +1,14 @@
 // packages/prism_bubble_widget/lib/src/bubble_shader_painter.dart
 
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prism_bubble_widget/src/bubble_shader_manager.dart'
     show BubbleShaderManager;
 
 /// Custom painter that binds uniform variables to the target fragment shader.
 class BubbleShaderPainter extends CustomPainter {
   /// Creates an instance of [BubbleShaderPainter].
-  BubbleShaderPainter({
+  new({
     required this.manager,
     this.isLight = false,
     this.tintColor = Colors.white,

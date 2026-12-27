@@ -3,8 +3,8 @@
 // analog_clock_widget_test.dart
 // Import the widget - adjust path as needed
 import 'package:analog_clock_widget/analog_clock_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('AnalogClock Widget Tests', () {

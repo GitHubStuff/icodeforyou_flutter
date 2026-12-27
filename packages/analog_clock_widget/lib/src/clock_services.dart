@@ -24,7 +24,7 @@ abstract class _TimeService {
 /// time updates that automatically handles timezone conversion and resource
 /// cleanup.
 class _UtcTimeService implements _TimeService {
-  _UtcTimeService({required this.offsetMinutes, required this.timeProvider});
+  new({required this.offsetMinutes, required this.timeProvider});
 
   /// Timezone offset from UTC in minutes.
   final int offsetMinutes;
@@ -68,7 +68,7 @@ class _UtcTimeService implements _TimeService {
 /// then renders the actual clock widget with proper decoration and painting.
 /// Separated from state management for clean architecture.
 class _ClockWidget extends StatelessWidget {
-  const _ClockWidget({required this.configuration, required this.timeService});
+  const new({required this.configuration, required this.timeService});
 
   /// Complete configuration for rendering the clock.
   final _ClockConfiguration configuration;

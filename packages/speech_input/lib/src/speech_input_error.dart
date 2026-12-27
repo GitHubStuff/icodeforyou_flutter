@@ -5,12 +5,12 @@ import 'package:flutter/foundation.dart' show immutable;
 @immutable
 final class SpeechInputError {
   /// Creates an error for a session that failed. Another may be started.
-  const SpeechInputError({required this.code}) : isUnavailable = false;
+  const new({required this.code}) : isUnavailable = false;
 
   // coverage:ignore-start
   /// Creates an error for a device that cannot dictate: permission was
   /// denied, or it has no speech recognizer.
-  const SpeechInputError.unavailable()
+  const new unavailable()
     : code = 'speech_unavailable',
       isUnavailable = true;
   // coverage:ignore-end

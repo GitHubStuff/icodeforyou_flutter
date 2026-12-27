@@ -2,7 +2,7 @@
 
 //
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:platform_tools/platform_tools.dart' show OSPlatform;
 import 'package:spinners/spinners.dart' show PlatformSpinner;
 import 'package:widgetbook/widgetbook.dart';
@@ -52,7 +52,7 @@ Widget buildPlatformSpinnerGallery(BuildContext context) {
 }
 
 class _GalleryTile extends StatelessWidget {
-  const _GalleryTile({required this.platform, this.color});
+  const new({required this.platform, this.color});
 
   final OSPlatform platform;
   final Color? color;

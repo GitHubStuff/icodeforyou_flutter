@@ -2,7 +2,7 @@
 
 import 'package:dual_selection/dual_selection.dart' show SingleSelection;
 import 'package:dual_selection/src/defaults.dart' show Defaults;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
@@ -91,7 +91,7 @@ Widget buildSingleSelectionScrollableBodyUseCase(BuildContext context) {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.label});
+  const new({required this.label});
 
   final String label;
 
@@ -110,7 +110,7 @@ class _Header extends StatelessWidget {
 }
 
 class _Body extends StatelessWidget {
-  const _Body({required this.label, required this.color});
+  const new({required this.label, required this.color});
 
   final String label;
   final Color color;

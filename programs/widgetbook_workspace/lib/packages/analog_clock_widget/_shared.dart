@@ -2,7 +2,7 @@
 // ignore_for_file: public_member_api_docs
 
 import 'package:analog_clock_widget/analog_clock_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:random_color_generator/random_color_generator.dart'
     show RandomColorGenerator;
 import 'package:widgetbook/widgetbook.dart';

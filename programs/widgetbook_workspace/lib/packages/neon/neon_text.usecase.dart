@@ -1,5 +1,5 @@
 // programs/widgetbook_workspace/lib/packages/neon/neon_text.usecase.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:neon/neon.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
@@ -154,7 +154,7 @@ Widget buildNeonTextOverflowGallery(BuildContext context) {
 
 /// Dark backdrop so the glow reads correctly, shared by every use case.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 

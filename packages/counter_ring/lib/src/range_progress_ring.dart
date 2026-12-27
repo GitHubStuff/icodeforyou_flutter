@@ -1,6 +1,6 @@
 // packages/counter_ring/lib/src/range_progress_ring.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A circular ring that shows how far [currentValue] has travelled from
 /// [startValue] toward [finishValue].
@@ -119,7 +119,7 @@ class RangeProgressRing extends StatelessWidget {
   ///
   /// [color], [backgroundColor], and [child] are optional; see the
   /// corresponding fields for their defaults.
-  const RangeProgressRing({
+  const new({
     required this.startValue,
     required this.finishValue,
     required this.currentValue,

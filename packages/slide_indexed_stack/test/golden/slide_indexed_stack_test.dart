@@ -114,7 +114,7 @@ Future<void> _expectGolden(String name) {
 /// [RepaintBoundary] makes the captured image exactly the
 /// [SlideIndexedStack] and nothing else.
 class _Subject extends StatelessWidget {
-  const _Subject({required this.index});
+  const new({required this.index});
 
   /// The child the stack should show.
   final int index;

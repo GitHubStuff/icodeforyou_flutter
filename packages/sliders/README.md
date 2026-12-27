@@ -41,7 +41,7 @@ needed. The package depends on `flutter` and `extensions` only.
 A volume control from 0 to 10 that nudges by one per tap:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sliders/sliders.dart';
 
 class VolumeControl extends StatelessWidget {

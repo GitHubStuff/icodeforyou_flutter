@@ -17,7 +17,7 @@ typedef OverlaidBodyBuilder = Widget Function(
 /// Must be given a bounded width and height.
 class BottomOverlayLayout extends StatelessWidget {
   /// Floats [overlay] over the bottom of the body made by [bodyBuilder].
-  const BottomOverlayLayout({
+  const new({
     required this.overlay,
     required this.bodyBuilder,
     super.key,
@@ -81,7 +81,7 @@ class _BottomOverlayDelegate extends MultiChildLayoutDelegate {
 /// Equality includes [overlayHeight], so the body rebuilds when only the
 /// overlay's height changes.
 class _BodyConstraints extends BoxConstraints {
-  _BodyConstraints({required Size size, required this.overlayHeight})
+  new({required Size size, required this.overlayHeight})
     : super.tight(size);
 
   final double overlayHeight;

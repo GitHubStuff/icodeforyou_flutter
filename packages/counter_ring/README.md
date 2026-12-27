@@ -83,7 +83,7 @@ The caller owns the cubit and is responsible for closing it.
 
 ```dart
 import 'package:counter_ring/counter_ring.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RestTimer extends StatefulWidget {
   const RestTimer({super.key});

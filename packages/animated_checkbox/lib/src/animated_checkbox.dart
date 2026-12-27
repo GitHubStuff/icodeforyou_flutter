@@ -4,7 +4,7 @@ import 'package:animated_checkbox/src/checkmark_painter.dart' show CheckmarkPain
 import 'package:animated_checkbox/src/checkmark_path_builder.dart' show CheckmarkPathBuilder;
 import 'package:animated_checkbox/src/dissolve_particle.dart' show DissolveParticle;
 import 'package:animated_checkbox/src/particle_generator.dart' show ParticleGenerator;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'animated_checkbox_state.dart';
 
@@ -15,7 +15,7 @@ class AnimatedCheckbox extends StatefulWidget {
   /// When [draw] is `true` the checkmark animates in; when `false` it
   /// dissolves packages/animated_checkbox/lib/src/particle_generator.dartpackages/animated_checkbox/lib/src/particle_generator.dartout with a particle effect. [onAnimationComplete] is called
   /// with the final [draw] state once the animation finishes.
-  const AnimatedCheckbox({
+  const new({
     required this.draw,
     required this.onAnimationComplete,
     super.key,

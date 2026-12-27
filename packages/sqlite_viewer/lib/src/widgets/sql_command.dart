@@ -1,6 +1,6 @@
 // packages/sqlite_viewer/lib/src/widgets/sql_command.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sqlite_viewer/src/utils/query_validator.dart';
 
 /// The text style of the button's label.
@@ -40,7 +40,7 @@ const int _editorMaxLines = 8;
 /// {@endtemplate}
 class SqlCommand extends StatelessWidget {
   /// {@macro sql_command}
-  const SqlCommand({
+  const new({
     required this.onExecute,
     this.initialQuery,
     super.key,
@@ -85,7 +85,7 @@ class SqlCommand extends StatelessWidget {
 /// Pops with the trimmed query when the user presses Run, and with `null`
 /// when the dialog is cancelled or dismissed.
 class _SqlEditorDialog extends StatefulWidget {
-  const _SqlEditorDialog({required this.initialQuery});
+  const new({required this.initialQuery});
 
   final String initialQuery;
 

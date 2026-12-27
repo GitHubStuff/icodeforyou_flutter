@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/border_caption/border_caption.usecase.dart
 
 import 'package:border_caption/border_caption.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -113,7 +113,7 @@ TextDirection _directionKnob(BuildContext context) =>
 
 /// Centres [child] on the scaffold background and applies [textDirection].
 class _Stage extends StatelessWidget {
-  const _Stage({required this.child, this.textDirection = TextDirection.ltr});
+  const new({required this.child, this.textDirection = TextDirection.ltr});
 
   final Widget child;
   final TextDirection textDirection;
@@ -129,7 +129,7 @@ class _Stage extends StatelessWidget {
 
 /// A bordered box that brings its own outline, for the general constructor.
 class _BorderedContent extends StatelessWidget {
-  const _BorderedContent({this.radius = 8});
+  const new({this.radius = 8});
 
   final double radius;
 
@@ -185,7 +185,7 @@ Widget interactiveChildBorderCaptionUseCase(BuildContext context) => _Stage(
 
 /// Proves the label never intercepts pointer events.
 class _TapCounter extends StatefulWidget {
-  const _TapCounter();
+  const new();
 
   @override
   State<_TapCounter> createState() => _TapCounterState();

@@ -21,7 +21,7 @@ import 'package:sincewhen_models/sincewhen_models.dart';
 /// paths, so no platform channel is involved.
 class _FakePathProviderPlatform extends PathProviderPlatform
     with MockPlatformInterfaceMixin {
-  _FakePathProviderPlatform({
+  new({
     required this.supportPath,
     required this.documentsPath,
   });

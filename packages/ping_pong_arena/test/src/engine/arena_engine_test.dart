@@ -778,7 +778,7 @@ void main() {
 
 /// Returns the values of a script one by one, then always a half.
 class _Script implements Random {
-  _Script(List<double> values) : _values = [...values];
+  new(List<double> values) : _values = [...values];
 
   final List<double> _values;
 

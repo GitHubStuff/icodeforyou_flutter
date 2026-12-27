@@ -2,8 +2,8 @@
 
 import 'package:border_caption/src/border_caption.dart';
 import 'package:border_caption/src/border_position.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _label = 'Label';
 const _childKey = Key('child');

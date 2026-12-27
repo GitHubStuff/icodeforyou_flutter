@@ -2,7 +2,7 @@
 
 import 'dart:math' show Random;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ping_pong/ping_pong.dart'
     show BallCaption, PingPong, PingPongBall, PingPongController;
 
@@ -28,7 +28,7 @@ int _randomBetween(Random random, {required int min, required int max}) =>
 /// * `_Status` — running state plus on-screen and queued counts.
 class PingPongExample extends StatefulWidget {
   /// Creates the ping-pong demo screen.
-  const PingPongExample({super.key});
+  const new({super.key});
 
   @override
   State<PingPongExample> createState() => _PingPongExampleState();
@@ -145,7 +145,7 @@ class _PingPongExampleState extends State<PingPongExample> {
 /// receives changes through [onBallCountChanged] and [onRecycleChanged].
 class _KnobsBar extends StatelessWidget {
   /// Creates the knobs bar.
-  const _KnobsBar({
+  const new({
     required this.ballCount,
     required this.recycle,
     required this.onBallCountChanged,
@@ -204,7 +204,7 @@ class _KnobsBar extends StatelessWidget {
 /// enabled.
 class _Controls extends StatelessWidget {
   /// Creates the control bar for [controller].
-  const _Controls({required this.controller});
+  const new({required this.controller});
 
   /// Controller whose [PingPongController.start], [PingPongController.pause]
   /// and [PingPongController.reset] the buttons invoke.
@@ -246,7 +246,7 @@ class _Controls extends StatelessWidget {
 /// notification.
 class _Status extends StatelessWidget {
   /// Creates the status line for [controller].
-  const _Status({required this.controller});
+  const new({required this.controller});
 
   /// Controller whose state and counts are displayed.
   final PingPongController controller;

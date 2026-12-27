@@ -1,8 +1,8 @@
 // packages/prism_bubble_widget/test/src/animated_prism_bubble_test.dart
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prism_bubble_widget/prism_bubble_widget.dart'
     show AnimatedPrismBubble, BubbleAnimationEnum, PrismBubbleWidget;
 

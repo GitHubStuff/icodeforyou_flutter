@@ -86,7 +86,7 @@ Future<void> _expectGolden(String name) {
 /// viewport. [RepaintBoundary] makes the captured image exactly the
 /// [UniformCluster] and nothing else.
 class _Subject extends StatelessWidget {
-  const _Subject({required this.axis, this.spacing});
+  const new({required this.axis, this.spacing});
 
   /// The axis the cluster lays its children out along.
   final Axis axis;

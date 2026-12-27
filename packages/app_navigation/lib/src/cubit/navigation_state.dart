@@ -19,7 +19,7 @@ import 'package:flutter/foundation.dart';
 @immutable
 final class NavigationState {
   /// {@macro navigation_state}
-  const NavigationState({
+  const new({
     required this.destinationName,
     this.railVisible = true,
   });

@@ -1,8 +1,8 @@
 // packages/animated_checkbox/test/src/animated_checkbox_coverage_test.dart
 
 import 'package:animated_checkbox/animated_checkbox.dart' show AnimatedCheckbox;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   Widget host(AnimatedCheckbox checkbox) => MaterialApp(

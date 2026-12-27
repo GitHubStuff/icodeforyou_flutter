@@ -2,8 +2,8 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:template_ios/template_ios.dart';
 
 /// The entry point for the plugin example application.
@@ -14,7 +14,7 @@ void main() {
 /// The root widget of the [TemplateIos] plugin example application.
 class MyApp extends StatefulWidget {
   /// Creates an instance of [MyApp].
-  const MyApp({super.key});
+  const new({super.key});
 
   @override
   State<MyApp> createState() => _MyAppState();

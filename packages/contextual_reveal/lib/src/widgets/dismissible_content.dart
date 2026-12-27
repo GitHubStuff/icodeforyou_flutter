@@ -12,7 +12,7 @@ part of '../contextual_reveal.dart';
 class _DismissibleContent extends StatelessWidget {
   /// Creates revealed content that can be dismissed by its close
   /// control.
-  const _DismissibleContent({required this.onDismiss, required this.child});
+  const new({required this.onDismiss, required this.child});
 
   /// Called when the close control is tapped.
   final VoidCallback onDismiss;

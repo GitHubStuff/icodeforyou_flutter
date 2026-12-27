@@ -2,8 +2,8 @@
 
 import 'dart:convert' show jsonEncode;
 
-import 'package:flutter/material.dart';
 import 'package:json_converts/json_converts.dart' show DurationJsonConverter;
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart' show DurationUnit, KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' show UseCase;
 import 'package:widgetbook_workspace/packages/json_converts/converter_stage.dart'
@@ -74,7 +74,7 @@ Widget toJsonUseCase(BuildContext context) {
 /// cases under this showcase instead.
 class DurationJsonConverterShowcase extends ConverterStage {
   /// Creates a showcase for [DurationJsonConverter].
-  const DurationJsonConverterShowcase({
+  const new({
     required super.title,
     required super.hint,
     required super.children,

@@ -1,7 +1,7 @@
 // packages/position_popover/lib/src/position_popover_route.dart
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:position_popover/src/popover_layout_delegate.dart'
     show PopoverLayoutDelegate;
 
@@ -39,7 +39,7 @@ class PositionPopoverRoute<T> extends PopupRoute<T> {
   ///
   /// [_barrierDismissible] and [_barrierColor] are stored privately and
   /// exposed through the [PopupRoute] getters of the same name.
-  PositionPopoverRoute({
+  new({
     required this.popover,
     required this.anchor,
     required this.alignment,

@@ -23,10 +23,10 @@ import 'package:shared_preferences/shared_preferences.dart'
 ///    injection.
 class PlatformPreferences implements AbstractPreferencesInterface {
   /// Wraps an injected [prefs]. The caller owns its lifecycle.
-  PlatformPreferences(this._prefs);
+  new(this._prefs);
 
   /// Internal constructor used by [create].
-  PlatformPreferences._(this._prefs);
+  new _(this._prefs);
 
   /// Underlying async preferences handle.
   final SharedPreferencesAsync _prefs;

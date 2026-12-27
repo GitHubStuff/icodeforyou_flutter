@@ -1,6 +1,6 @@
 // packages/datetime_popover_pickers/test/src/fat_picker/fat_picker_test.dart
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:datetime_popover_pickers/datetime_popover_pickers.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/wheel_tester.dart';

@@ -4,9 +4,9 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:color_grid/color_grid.dart' show ColorGrid;
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:sincewhen_models/sincewhen_models.dart' show GlossaryItem;
 import 'package:sincewhen_widgets/sincewhen_widgets.dart'
@@ -23,7 +23,7 @@ import 'package:sincewhen_widgets/sincewhen_widgets.dart'
         GlossaryItemCreateDialog;
 
 class _MockGlossaryEditCubit extends MockCubit<GlossaryEditState>
-    implements GlossaryEditCubit {}
+    implements GlossaryEditCubit;
 
 void main() {
   const colorArgb = 0xFF112233;

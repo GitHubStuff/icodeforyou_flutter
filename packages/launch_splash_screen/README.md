@@ -45,7 +45,7 @@ assertion error in debug builds.
 ## Usage
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:launch_splash_screen/launch_splash_screen.dart';
 
 class App extends StatelessWidget {

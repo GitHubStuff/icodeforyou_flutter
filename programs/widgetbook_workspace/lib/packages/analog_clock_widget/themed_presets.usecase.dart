@@ -3,8 +3,8 @@
 
 import 'package:analog_clock_widget/analog_clock_widget.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -117,7 +117,7 @@ Widget themedPresetsAnalogClockUseCase(BuildContext context) {
 }
 
 class _PresetTile extends StatelessWidget {
-  const _PresetTile({
+  const new({
     required this.preset,
     required this.radius,
     required this.effectiveStyle,
@@ -154,7 +154,7 @@ class _PresetTile extends StatelessWidget {
 }
 
 class _Preset extends Equatable {
-  const _Preset({
+  const new({
     required this.name,
     required this.background,
     required this.labelColor,

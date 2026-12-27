@@ -21,7 +21,7 @@ import 'package:equatable/equatable.dart';
 /// ```
 class DatabaseMetadata extends Equatable {
   /// Creates a [DatabaseMetadata] with the given properties.
-  const DatabaseMetadata({
+  const new({
     required this.fullPath,
     required this.sqliteVersion,
     required this.databaseSize,

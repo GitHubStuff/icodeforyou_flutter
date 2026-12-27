@@ -6,13 +6,13 @@ resolution: workspace
 version: 1.0.0
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.14.0
 
 dependencies:
   custom_errors: ^1.0.0
   flutter:
     sdk: flutter
-  gap: ^3.1.0
+  gap: ^3.1.1
   platform_tools: ^1.0.0
   status_bar_android: ^1.0.0
   status_bar_ios: ^1.0.0

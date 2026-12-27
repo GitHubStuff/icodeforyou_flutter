@@ -14,7 +14,7 @@ import 'package:status_bar_android/src/status_bar_android_method_channel.dart'
 /// channel.
 abstract class StatusBarAndroidPlatform extends PlatformInterface {
   /// Constructs a [StatusBarAndroidPlatform].
-  StatusBarAndroidPlatform() : super(token: _token);
+  new() : super(token: _token);
 
   static final Object _token = Object();
 

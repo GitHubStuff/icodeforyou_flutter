@@ -1,7 +1,7 @@
 // packages/contextual_reveal/lib/src/contextual_reveal_theme.dart
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template contextual_reveal_theme}
 /// The colours, spacing and timings a `ContextualReveal` uses for the
@@ -32,7 +32,7 @@ class ContextualRevealTheme extends ThemeExtension<ContextualRevealTheme> {
   /// Every value except [pageBackButton] is required. Start from
   /// [ContextualRevealTheme.light] or [ContextualRevealTheme.dark] and
   /// call [copyWith] to change only some of them.
-  const ContextualRevealTheme({
+  const new({
     required this.barrierColor,
     required this.surfaceColor,
     required this.popoverGap,
@@ -46,7 +46,7 @@ class ContextualRevealTheme extends ThemeExtension<ContextualRevealTheme> {
   ///
   /// Uses a translucent white barrier, a transparent surface and the
   /// platform's default back button.
-  const ContextualRevealTheme.light()
+  const new light()
     : this(
         barrierColor: _lightBarrierColor,
         surfaceColor: _defaultSurfaceColor,
@@ -60,7 +60,7 @@ class ContextualRevealTheme extends ThemeExtension<ContextualRevealTheme> {
   ///
   /// Uses a translucent black barrier, a transparent surface and the
   /// platform's default back button.
-  const ContextualRevealTheme.dark()
+  const new dark()
     : this(
         barrierColor: _darkBarrierColor,
         surfaceColor: _defaultSurfaceColor,

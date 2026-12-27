@@ -2,13 +2,13 @@
 
 import 'package:extended_stateful_widget/extended_stateful_widget.dart'
     show ExtendedStatefulWidget;
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A subclass that overrides nothing, so every default hook body executes.
 class _BareWidget extends StatefulWidget {
-  const _BareWidget();
+  const new();
 
   @override
   State<_BareWidget> createState() => _BareState();
@@ -21,7 +21,7 @@ class _BareState extends ExtendedStatefulWidget<_BareWidget> {
 
 /// A subclass that overrides every hook and records what it received.
 class _RecordingWidget extends StatefulWidget {
-  const _RecordingWidget();
+  const new();
 
   @override
   State<_RecordingWidget> createState() => _RecordingState();
@@ -67,7 +67,7 @@ class _RecordingState extends ExtendedStatefulWidget<_RecordingWidget> {
 /// Mounts or drops a [_RecordingWidget] on demand, so a test can dispose
 /// the recording state at a moment of its choosing.
 class _Host extends StatefulWidget {
-  const _Host();
+  const new();
 
   @override
   State<_Host> createState() => _HostState();

@@ -1,7 +1,8 @@
 // packages/theme_mode_widget/lib/src/theme_mode_widget.dart
 import 'dart:async' show unawaited;
 
-import 'package:flutter/material.dart'
+import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder, ReadContext;
+import 'package:material_ui/material_ui.dart'
     show
         Border,
         BorderRadius,
@@ -19,7 +20,6 @@ import 'package:flutter/material.dart'
         ThemeMode,
         VisualDensity,
         Widget;
-import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder, ReadContext;
 import 'package:theme_mode_widget/src/theme_mode_cubit.dart' show ThemeModeCubit;
 
 const BorderRadius _borderRadius = BorderRadius.all(Radius.circular(8));
@@ -38,7 +38,7 @@ const BorderRadius _borderRadius = BorderRadius.all(Radius.circular(8));
 /// it; it supplies neither itself.
 final class ThemeModeWidget extends StatelessWidget {
   /// Creates a widget labelled by [dark], [light] and [system].
-  const ThemeModeWidget({
+  const new({
     required this.dark,
     required this.light,
     required this.system,
@@ -86,7 +86,7 @@ final class ThemeModeWidget extends StatelessWidget {
 
 /// One minimum-height radio row pairing [value] with [label].
 final class _ThemeModeRow extends StatelessWidget {
-  const _ThemeModeRow({required this.value, required this.label});
+  const new({required this.value, required this.label});
 
   final ThemeMode value;
 

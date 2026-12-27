@@ -1,5 +1,5 @@
 // packages/ext_color/lib/src/color_ext.dart
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show Brightness, Color, Colors, HSLColor, ThemeData;
 
 /// Extensions on [Color] providing equality, contrast, and integer conversion.

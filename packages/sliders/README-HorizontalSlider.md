@@ -40,7 +40,7 @@ needed. This widget depends on `flutter` only.
 A volume slider from 0 to 10 in whole steps:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sliders/sliders.dart';
 
 class VolumeSlider extends StatefulWidget {

@@ -4,10 +4,10 @@ import 'dart:convert' show base64Decode;
 import 'dart:typed_data' show ByteData;
 
 import 'package:demo/demo.dart' show SpinWidgetDemo;
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'
     show CachingAssetBundle, StandardMessageCodec;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spinners/spinners.dart' show PlatformSpinner, SpinWidget;
 
 const _start = 'start()';

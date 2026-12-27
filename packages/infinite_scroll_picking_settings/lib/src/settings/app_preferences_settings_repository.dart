@@ -36,7 +36,7 @@ class AppPreferencesSettingsRepository implements SettingsRepository {
   /// Override it when more than one set of picker settings needs to coexist
   /// in the same store, or to namespace the key inside a larger app's
   /// preference scheme (e.g. `'mySpace.pickerVisuals'`).
-  const AppPreferencesSettingsRepository(
+  const new(
     this._prefs, {
     this.storageKey = defaultStorageKey,
   });

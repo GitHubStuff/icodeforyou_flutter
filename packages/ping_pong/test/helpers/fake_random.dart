@@ -9,10 +9,10 @@ import 'dart:math' show Random;
 /// members are deliberately unimplemented: a call to them is a bug.
 class FakeRandom implements Random {
   /// Returns the given [doubles] in order, then throws.
-  FakeRandom(Iterable<double> doubles) : _doubles = Queue.of(doubles);
+  new(Iterable<double> doubles) : _doubles = Queue.of(doubles);
 
   /// Returns [value] forever.
-  FakeRandom.constant(double value) : _doubles = Queue(), _constant = value;
+  new constant(double value) : _doubles = Queue(), _constant = value;
 
   final Queue<double> _doubles;
   double? _constant;

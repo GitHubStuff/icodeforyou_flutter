@@ -2,7 +2,7 @@
 
 import 'package:app_preferences/app_preferences.dart'
     show AbstractPreferencesInterface, MockPreferences;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 @widgetbook.UseCase(
@@ -37,7 +37,7 @@ Widget abstractPreferencesContractStructural(BuildContext context) {
 /// pass/fail list. Backed by Mock here for portability; the same harness
 /// could drive `HivePreferences` or `PlatformPreferences`.
 class AbstractPreferencesInterfaceShowcase extends StatefulWidget {
-  const AbstractPreferencesInterfaceShowcase({required this.mode, super.key});
+  const new({required this.mode, super.key});
 
   final Mode mode;
 
@@ -49,7 +49,7 @@ class AbstractPreferencesInterfaceShowcase extends StatefulWidget {
 enum Mode { typeFiltering, absentKeys, structural }
 
 class _Check {
-  _Check(this.label, this.pass, this.detail);
+  new(this.label, this.pass, this.detail);
   final String label;
   final bool pass;
   final String detail;
@@ -77,11 +77,11 @@ class _AbstractPreferencesInterfaceShowcaseState
     final AbstractPreferencesInterface p = MockPreferences();
     switch (widget.mode) {
       case Mode.typeFiltering:
-        return _runTypeFiltering(p);
+        return await _runTypeFiltering(p);
       case Mode.absentKeys:
-        return _runAbsentKeys(p);
+        return await _runAbsentKeys(p);
       case Mode.structural:
-        return _runStructural(p);
+        return await _runStructural(p);
     }
   }
 
@@ -236,7 +236,7 @@ class _AbstractPreferencesInterfaceShowcaseState
 }
 
 class _CheckTile extends StatelessWidget {
-  const _CheckTile({required this.check});
+  const new({required this.check});
 
   final _Check check;
 

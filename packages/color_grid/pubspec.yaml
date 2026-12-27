@@ -6,12 +6,13 @@ resolution: workspace
 publish_to: "none"
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.14.0
   
 dependencies:
   flutter:
     sdk: flutter
   haptic_intensity: ^1.0.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

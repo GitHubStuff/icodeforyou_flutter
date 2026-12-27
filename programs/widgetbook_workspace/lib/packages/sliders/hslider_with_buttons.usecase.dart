@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/sliders/hslider_with_buttons.usecase.dart
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 import 'package:sliders/sliders.dart' show HSliderWithButtons;
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
@@ -146,7 +146,7 @@ Widget buildHSliderWithButtonsGallery(BuildContext context) {
 
 /// Hosts an uncontrolled slider and prints the last value it reported.
 class _Readout extends StatefulWidget {
-  const _Readout({required this.builder});
+  const new({required this.builder});
 
   final Widget Function(ValueChanged<double> onChanged) builder;
 
@@ -182,7 +182,7 @@ class _ReadoutState extends State<_Readout> {
 
 /// A labelled column of widgets, one per row.
 class _Gallery extends StatelessWidget {
-  const _Gallery({required this.rows});
+  const new({required this.rows});
 
   final List<(String, Widget)> rows;
 

@@ -1,8 +1,8 @@
 // programs/widgetbook_workspace/lib/packages/length_colored_border_field/length_colored_border_field.usecase.dart
 
-import 'package:flutter/material.dart';
 import 'package:length_colored_border_field/length_colored_border_field.dart'
     show ColorPoint, ColorPointRamp, LengthColoredBorderField;
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -88,7 +88,7 @@ Widget buildLengthColoredBorderFieldCallerController(BuildContext context) {
 
 /// Backdrop that supplies the `Material` ancestor and a bounded width.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.hint, required this.children});
+  const new({required this.hint, required this.children});
 
   final String hint;
 
@@ -117,7 +117,7 @@ class _Stage extends StatelessWidget {
 
 /// A field that starts with [text].
 class _PrefilledField extends StatefulWidget {
-  const _PrefilledField({required this.text, required this.maxLength});
+  const new({required this.text, required this.maxLength});
 
   final String text;
 
@@ -150,7 +150,7 @@ class _PrefilledFieldState extends State<_PrefilledField> {
 
 /// A field with buttons that add to its text and clear it.
 class _ControlledField extends StatefulWidget {
-  const _ControlledField();
+  const new();
 
   @override
   State<_ControlledField> createState() => _ControlledFieldState();

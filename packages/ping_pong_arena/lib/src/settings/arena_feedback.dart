@@ -7,7 +7,7 @@ import 'package:ping_pong_arena/src/sounds/arena_sound.dart' show ArenaSound;
 /// does not depend on any of them.
 class ArenaFeedback {
   /// Creates the settings; anything left out uses its default.
-  const ArenaFeedback({
+  const new({
     this.hapticsOn = true,
     this.collideSound,
     this.collideSoundOn = true,

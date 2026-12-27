@@ -39,7 +39,7 @@ class LaunchSplashCubit extends Cubit<LaunchSplashState> {
   ///
   /// [timeoutDuration] must be at least [splashDuration] plus
   /// [minimumTimeoutMargin].
-  LaunchSplashCubit({
+  new({
     required this.splashDuration,
     required this.timeoutDuration,
     required this.tasks,

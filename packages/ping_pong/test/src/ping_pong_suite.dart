@@ -16,7 +16,7 @@ import '../helpers/fake_random.dart';
 
 /// Records every call the widget makes into the controller's seam.
 class SpyController extends PingPongController {
-  SpyController({super.random});
+  new({super.random});
 
   final configs = <ArenaConfig>[];
   final deltas = <Duration>[];

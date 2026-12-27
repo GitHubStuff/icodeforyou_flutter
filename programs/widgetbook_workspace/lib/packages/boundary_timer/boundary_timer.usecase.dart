@@ -4,7 +4,7 @@ import 'dart:math' as math;
 
 import 'package:boundary_timer/boundary_timer.dart' show BoundaryTimer;
 import 'package:ext_datetime/ext_datetime.dart' show DateTimeUnit;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
@@ -91,7 +91,7 @@ bool _throwOnFinalTick(int tick) {
 
 /// Owns a [BoundaryTimer] and displays what each of its ticks did.
 class _BoundaryTimerShowcase extends StatefulWidget {
-  const _BoundaryTimerShowcase({
+  const new({
     required this.description,
     required this.unit,
     required this.work,
@@ -236,7 +236,7 @@ class _BoundaryTimerShowcaseState extends State<_BoundaryTimerShowcase> {
 
 /// A label and its current value on one row.
 class _ResultTile extends StatelessWidget {
-  const _ResultTile({required this.label, required this.value});
+  const new({required this.label, required this.value});
 
   final String label;
   final String value;

@@ -16,7 +16,7 @@ import 'package:ping_pong_arena/src/exit/leaving_ball.dart' show LeavingBall;
 /// comes, leaves or is updated.
 class BallLayer extends StatefulWidget {
   /// Creates the layer for the balls of [controller].
-  const BallLayer({
+  const new({
     required this.controller,
     required this.exitAnimation,
     super.key,
@@ -137,7 +137,7 @@ class _BallLayerState extends State<BallLayer> {
 
 /// Places the balls again after every step, without rebuilding them.
 class _BallPlacement extends MultiChildLayoutDelegate {
-  _BallPlacement(this._engine) : super(relayout: _engine);
+  new(this._engine) : super(relayout: _engine);
 
   final ArenaEngine _engine;
 

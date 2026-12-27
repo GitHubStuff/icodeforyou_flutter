@@ -2,8 +2,8 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 
 /// A transient popover presented over a translucent barrier.
 ///
@@ -23,7 +23,7 @@ import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 /// the [child]), it is removed from underneath and the covering route is
 /// left in place.
 class PopoverToast<T> extends StatefulWidget {
-  const PopoverToast._({
+  const new _({
     required this.child,
     required this.duration,
     required this.barrierDismissible,

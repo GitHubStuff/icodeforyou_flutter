@@ -3,7 +3,7 @@ import 'dart:math' as math;
 
 import 'package:expanding_textfield/expanding_textfield.dart'
     show ExpandingTextField;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -239,7 +239,7 @@ enum _Keyboard {
   emailAddress(TextInputType.emailAddress),
   number(TextInputType.number);
 
-  const _Keyboard(this.type);
+  new(this.type);
 
   final TextInputType type;
 }
@@ -247,7 +247,7 @@ enum _Keyboard {
 /// Backdrop that supplies the `Material` ancestor, a bounded width, and
 /// scrolling for fields that outgrow the viewport.
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -273,7 +273,7 @@ final class _Stage extends StatelessWidget {
 
 /// Places [caption] above [child], clear of the field's floating label.
 final class _Captioned extends StatelessWidget {
-  const _Captioned({required this.caption, required this.child});
+  const new({required this.caption, required this.child});
 
   final String caption;
 
@@ -296,7 +296,7 @@ final class _Captioned extends StatelessWidget {
 /// Owns the [TextEditingController] handed to [builder], so typed text
 /// survives knob changes and the controller is disposed.
 final class _ControllerHost extends StatefulWidget {
-  const _ControllerHost({required this.builder, this.text = ''});
+  const new({required this.builder, this.text = ''});
 
   final Widget Function(TextEditingController controller) builder;
 
@@ -328,7 +328,7 @@ final class _ControllerHostState extends State<_ControllerHost> {
 
 /// Autofocused field with buttons that move focus through its [FocusNode].
 final class _FocusDemo extends StatefulWidget {
-  const _FocusDemo();
+  const new();
 
   @override
   State<_FocusDemo> createState() => _FocusDemoState();
@@ -385,7 +385,7 @@ final class _FocusDemoState extends State<_FocusDemo> {
 
 /// Field that displays each value its `onChanged` callback delivers.
 final class _OnChangedDemo extends StatefulWidget {
-  const _OnChangedDemo();
+  const new();
 
   @override
   State<_OnChangedDemo> createState() => _OnChangedDemoState();

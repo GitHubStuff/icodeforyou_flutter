@@ -1,7 +1,7 @@
 // packages/ext_color/test/golden/color_ext_test.dart
 import 'package:ext_color/ext_color.dart' show ColorExt;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One row per source color. Grey is included because it has no hue, so
 /// `toNeonAccent()` must return it unchanged.
@@ -59,7 +59,7 @@ void main() {
 /// backdrop is what the translucent `withAlphaValue()` swatch blends
 /// over. [RepaintBoundary] makes the captured image exactly the grid.
 class _Swatches extends StatelessWidget {
-  const _Swatches();
+  const new();
 
   @override
   Widget build(BuildContext context) {

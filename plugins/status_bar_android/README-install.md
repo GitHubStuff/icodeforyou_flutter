@@ -675,7 +675,7 @@ line is needed first.
 **Before** (`lib/main.dart` as `flutter create` writes it, first lines):
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -685,7 +685,7 @@ void main() {
 **After**:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_android/status_bar_android.dart';
 
 Future<void> main() async {
@@ -704,7 +704,7 @@ If you only ever toggle the bar from a button, you need neither line:
 ### A toggle button, to try it
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_android/status_bar_android.dart';
 
 class StatusBarToggle extends StatefulWidget {

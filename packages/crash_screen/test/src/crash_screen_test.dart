@@ -1,8 +1,8 @@
 // packages/crash_screen/test/src/crash_screen_test.dart
 
 import 'package:crash_screen/crash_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _kLauncherLabel = 'Launch crash';
 const _kReportLabel = 'Report';

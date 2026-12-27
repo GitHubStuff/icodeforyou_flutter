@@ -1,8 +1,8 @@
 // programs/widgetbook_workspace/lib/packages/launch_splash_screen/launch_splash_screen.usecase.dart
 
-import 'package:flutter/material.dart';
 import 'package:launch_splash_screen/launch_splash_screen.dart'
     show LaunchSplashScreen, minimumTimeoutMargin;
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -124,7 +124,7 @@ typedef _Scenario = ({
 
 /// Runs [scenario], then reports which callback was called.
 class _LaunchDemo extends StatefulWidget {
-  const _LaunchDemo({required this.scenario});
+  const new({required this.scenario});
 
   final _Scenario scenario;
 
@@ -184,7 +184,7 @@ class _LaunchDemoState extends State<_LaunchDemo> {
 
 /// A logo near the top of a black backdrop, clear of the centered spinner.
 class _SplashContent extends StatelessWidget {
-  const _SplashContent();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -200,7 +200,7 @@ class _SplashContent extends StatelessWidget {
 
 /// Stands in for the screen that an app would navigate to.
 class _OutcomePanel extends StatelessWidget {
-  const _OutcomePanel({required this.outcome, required this.onRestart});
+  const new({required this.outcome, required this.onRestart});
 
   final String outcome;
 

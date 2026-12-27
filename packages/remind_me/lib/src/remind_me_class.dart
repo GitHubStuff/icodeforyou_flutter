@@ -21,7 +21,7 @@ import 'package:timezone/timezone.dart' as tz;
 /// (`reminders`).
 /// {@endtemplate}
 class RemindMe {
-  RemindMe._();
+  new _();
 
   /// {@template remind_me.RemindMe.instance}
   /// The single shared instance.

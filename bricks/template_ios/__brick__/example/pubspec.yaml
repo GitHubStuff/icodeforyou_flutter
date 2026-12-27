@@ -5,12 +5,13 @@ publish_to: 'none'
 resolution: workspace
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
     sdk: flutter
   {{name.snakeCase()}}: ^1.0.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   integration_test:

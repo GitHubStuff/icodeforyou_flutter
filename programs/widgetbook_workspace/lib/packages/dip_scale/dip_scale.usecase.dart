@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/dip_scale/dip_scale.usecase.dart
 import 'package:dip_scale/dip_scale.dart' show DipScale, Spacing;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
@@ -135,7 +135,7 @@ Spacing _stepKnob(
 
 /// Backdrop that centers its child and scrolls when space runs out.
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 
@@ -157,7 +157,7 @@ final class _Stage extends StatelessWidget {
 
 /// What [builder] makes of every step, each above the step's name.
 final class _CaptionedWrap extends StatelessWidget {
-  const _CaptionedWrap({required this.builder});
+  const new({required this.builder});
 
   final Widget Function(Spacing value) builder;
 
@@ -182,7 +182,7 @@ final class _CaptionedWrap extends StatelessWidget {
 
 /// [child] inside [padding], with the padding tinted so that it shows.
 final class _Padded extends StatelessWidget {
-  const _Padded({required this.padding, required this.child});
+  const new({required this.padding, required this.child});
 
   final Spacing padding;
   final Widget child;
@@ -198,7 +198,7 @@ final class _Padded extends StatelessWidget {
 
 /// A bar as long as the spacing it stands for.
 final class _Bar extends StatelessWidget {
-  const _Bar({required this.length});
+  const new({required this.length});
 
   final Spacing length;
 
@@ -214,7 +214,7 @@ final class _Bar extends StatelessWidget {
 
 /// A fixed-size block for the spacing to go around or between.
 final class _Block extends StatelessWidget {
-  const _Block();
+  const new();
 
   @override
   Widget build(BuildContext context) {

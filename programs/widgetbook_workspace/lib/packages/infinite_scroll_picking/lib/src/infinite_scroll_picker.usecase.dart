@@ -1,9 +1,9 @@
 // programs/widgetbook_workspace/lib/packages/infinite_scroll_picking/lib/src/infinite_scroll_picker.usecase.dart
 // ignore_for_file: public_member_api_docs
 
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:infinite_scroll_picking/infinite_scroll_picking.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -70,14 +70,14 @@ enum _Dataset {
   ]),
   weekdays('Weekdays', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
 
-  const _Dataset(this.label, this.items);
+  new(this.label, this.items);
 
   final String label;
   final List<String> items;
 }
 
 class _PickerShowcase extends StatefulWidget {
-  const _PickerShowcase({
+  const new({
     required this.items,
     required this.pickerId,
     required this.magnification,

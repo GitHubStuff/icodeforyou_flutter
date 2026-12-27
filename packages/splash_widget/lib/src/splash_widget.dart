@@ -34,7 +34,7 @@ class SplashWidget extends StatefulWidget {
   /// the tree.
   ///
   /// The [duration] must be greater than [Duration.zero].
-  const SplashWidget({
+  const new({
     required this.splashContent,
     required this.duration,
     required this.statusBarVisibility,

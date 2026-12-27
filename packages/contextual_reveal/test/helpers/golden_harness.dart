@@ -1,6 +1,6 @@
 // packages/contextual_reveal/test/helpers/golden_harness.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tag that keeps golden tests out of the coverage run.
 const golden = ['golden'];

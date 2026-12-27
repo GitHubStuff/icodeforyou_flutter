@@ -30,7 +30,7 @@ class InfiniteScrollWheel<T> extends StatelessWidget {
   /// [items] must not be empty. The modulo mapping from virtual index to
   /// real index divides by `items.length`, so an empty list throws on the
   /// first build.
-  const InfiniteScrollWheel({
+  const new({
     required this.scrollController,
     required this.items,
     required this.wheelConfig,
@@ -146,7 +146,7 @@ class InfiniteScrollWheel<T> extends StatelessWidget {
 /// rendered as selected.
 class _WheelItem<T> extends StatelessWidget {
   /// Creates a wheel item slot for [item] at [realIndex].
-  const _WheelItem({
+  const new({
     required this.item,
     required this.realIndex,
     required this.itemBuilder,
@@ -190,7 +190,7 @@ class _WheelItem<T> extends StatelessWidget {
 /// overlaps the selected item's [itemExtent].
 class _SelectionDividers extends StatelessWidget {
   /// Creates the selection band dividers.
-  const _SelectionDividers({
+  const new({
     required this.colorScheme,
     required this.wheelHeight,
     required this.itemExtent,
@@ -248,7 +248,7 @@ class _SelectionDividers extends StatelessWidget {
 /// [IgnorePointer] so it never intercepts scroll gestures.
 class _FadeGradient extends StatelessWidget {
   /// Creates an edge fade in [fadeColor].
-  const _FadeGradient({required this.fadeColor});
+  const new({required this.fadeColor});
 
   /// Color faded to at the top and bottom edges. Should match the wheel
   /// container's background for a seamless blend.

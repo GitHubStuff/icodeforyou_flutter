@@ -16,7 +16,7 @@ import 'package:status_bar_android/status_bar_android.dart' show StatusBar;
 /// Extends (not merely implements) [StatusBarAndroidPlatform] so the
 /// token check in the `instance` setter accepts it.
 class _RecordingPlatform extends StatusBarAndroidPlatform {
-  _RecordingPlatform({this.error});
+  new({this.error});
 
   /// When non-null, [setVisibility] completes with this error.
   final Object? error;

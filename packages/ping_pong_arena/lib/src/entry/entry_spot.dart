@@ -9,7 +9,7 @@ class EntrySpot {
   /// Creates a finder that tries up to [tries] random places.
   ///
   /// Pass a [random] to make the places predictable in tests.
-  EntrySpot({this.tries = defaultTries, Random? random})
+  new({this.tries = defaultTries, Random? random})
     : assert(tries >= 1, 'tries must be at least 1'),
       _random = random ?? Random();
 

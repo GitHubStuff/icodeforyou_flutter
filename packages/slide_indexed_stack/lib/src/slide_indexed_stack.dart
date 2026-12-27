@@ -1,6 +1,6 @@
 // packages/slide_indexed_stack/lib/src/slide_indexed_stack.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The default duration of the slide between children.
 const Duration _kDefaultDuration = Duration(milliseconds: 750);
@@ -45,7 +45,7 @@ const Curve _kDefaultCurve = Curves.easeInOutCubic;
 /// {@endtemplate}
 class SlideIndexedStack extends StatefulWidget {
   /// {@macro slide_indexed_stack}
-  const SlideIndexedStack({
+  const new({
     required this.index,
     required this.children,
     this.duration = _kDefaultDuration,

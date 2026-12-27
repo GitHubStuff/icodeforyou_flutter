@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/ext_iterable/iterable_ext.usecase.dart
 import 'package:ext_iterable/ext_iterable.dart' show IterableExt;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' show UseCase;
 
@@ -169,7 +169,7 @@ Widget checkForCyclesDuplicatesUseCase(BuildContext context) {
 /// [Type], so it cannot be the `type` of a use case itself.
 class IterableExtShowcase extends StatelessWidget {
   /// Creates a showcase that stacks [children] vertically.
-  const IterableExtShowcase({required this.children, super.key});
+  const new({required this.children, super.key});
 
   /// The graphs to display.
   final List<Widget> children;
@@ -213,7 +213,7 @@ String? _errorIn(List<_Node> nodes) {
 
 /// Lists the [nodes] of a graph above the outcome of checking it.
 final class _GraphCard extends StatelessWidget {
-  const _GraphCard({required this.title, required this.nodes});
+  const new({required this.title, required this.nodes});
 
   final String title;
 
@@ -246,7 +246,7 @@ final class _GraphCard extends StatelessWidget {
 
 /// Shows [error] as a failure, or a pass when it is null.
 final class _Outcome extends StatelessWidget {
-  const _Outcome({required this.error});
+  const new({required this.error});
 
   final String? error;
 

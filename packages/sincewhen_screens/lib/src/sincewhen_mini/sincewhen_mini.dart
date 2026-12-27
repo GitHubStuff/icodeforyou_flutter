@@ -1,8 +1,8 @@
 // packages/sincewhen_screens/lib/src/sincewhen_mini/sincewhen_mini.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart' show Gap;
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_models/sincewhen_models.dart' show SinceWhenItem;
 import 'package:sincewhen_screens/sincewhen_screens.dart'
     show SinceWhenMiniState;
@@ -39,7 +39,7 @@ import 'package:sincewhen_screens/src/widgets/sincewhen_mini_timestamp_column.da
 /// {@endtemplate}
 class SinceWhenMini extends StatelessWidget {
   /// {@macro since_when_mini}
-  const SinceWhenMini({
+  const new({
     this.item,
     this.now = DateTime.now,
     super.key,
@@ -70,7 +70,7 @@ class SinceWhenMini extends StatelessWidget {
 
 /// Stateful glue: controller and focus lifecycle, cubit wiring, pops.
 class _SinceWhenMiniView extends StatefulWidget {
-  const _SinceWhenMiniView({required this.item});
+  const new({required this.item});
 
   final SinceWhenItem? item;
 
@@ -169,7 +169,7 @@ class _SinceWhenMiniViewState extends State<_SinceWhenMiniView> {
 /// Arrangement is this widget's sole responsibility; a small-screen
 /// variant replaces exactly this widget and reuses every child.
 class _ReadyBody extends StatelessWidget {
-  const _ReadyBody({
+  const new({
     required this.state,
     required this.contentController,
     required this.tldrController,

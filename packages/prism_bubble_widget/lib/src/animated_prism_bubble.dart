@@ -1,6 +1,6 @@
 // packages/prism_bubble_widget/lib/src/animated_prism_bubble.dart
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prism_bubble_widget/src/bubble_animation_enum.dart'
     show BubbleAnimationEnum;
 import 'package:prism_bubble_widget/src/prism_bubble_widget.dart'
@@ -16,7 +16,7 @@ class AnimatedPrismBubble extends StatefulWidget {
   /// Creates an animated prism bubble wrapper.
   ///
   /// The [width] and [height] arguments must be provided.
-  const AnimatedPrismBubble({
+  const new({
     required this.width,
     required this.height,
     super.key,

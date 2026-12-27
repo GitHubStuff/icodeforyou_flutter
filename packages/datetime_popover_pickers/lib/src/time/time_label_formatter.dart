@@ -10,7 +10,7 @@ class TimeLabelFormatter {
   ///
   /// Set [showSeconds] to `true` to include seconds in the output
   /// (`h:mm:ss a`), or `false` to omit them (`h:mm a`).
-  const TimeLabelFormatter({required this.showSeconds});
+  const new({required this.showSeconds});
 
   /// Whether seconds are included in the formatted output.
   final bool showSeconds;

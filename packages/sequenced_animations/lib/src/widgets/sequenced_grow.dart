@@ -51,7 +51,7 @@ class SequencedGrow extends RangeSequenceWidget {
   /// Creates a widget that scales [child] through a sequence of [ranges].
   ///
   /// The [alignment] defaults to [Alignment.center] if unspecified.
-  const SequencedGrow({
+  const new({
     required super.child,
     required super.ranges,
     super.onFinally,

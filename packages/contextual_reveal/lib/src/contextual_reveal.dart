@@ -1,7 +1,7 @@
 // packages/contextual_reveal/lib/src/contextual_reveal.dart
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'contextual_reveal_presentation.dart' show ContextualRevealPresentation;
 import 'contextual_reveal_theme.dart' show ContextualRevealTheme;
@@ -38,7 +38,7 @@ part 'widgets/reveal_page.dart';
 /// {@endtemplate}
 class ContextualReveal extends StatefulWidget {
   /// {@macro contextual_reveal}
-  const ContextualReveal({
+  const new({
     required this.tapContent,
     required this.longPressContent,
     required this.doubleTapContent,
@@ -56,7 +56,7 @@ class ContextualReveal extends StatefulWidget {
   ///   child: const CircleAvatar(child: Text('AL')),
   /// );
   /// ```
-  const ContextualReveal.shared({
+  const new shared({
     required Widget content,
     required Widget child,
     ContextualRevealPresentation doubleTapPresentation = .dialog,
@@ -222,18 +222,16 @@ class _ContextualRevealState extends State<ContextualReveal>
   /// Presents the double-tap content in a dialog centred over the
   /// theme's barrier.
   void _presentAsDialog() {
-    unawaited(
-      showDialog<void>(
-        context: context,
-        barrierColor: ContextualRevealTheme.of(context).barrierColor,
-        builder: (dialogContext) => Center(
-          child: IntrinsicWidth(
-            child: Material(
-              color: Colors.transparent,
-              child: _DismissibleContent(
-                onDismiss: () => Navigator.of(dialogContext).pop(),
-                child: widget.doubleTapContent,
-              ),
+    showDialog<void>(
+      context: context,
+      barrierColor: ContextualRevealTheme.of(context).barrierColor,
+      builder: (dialogContext) => Center(
+        child: IntrinsicWidth(
+          child: Material(
+            color: Colors.transparent,
+            child: _DismissibleContent(
+              onDismiss: () => Navigator.of(dialogContext).pop(),
+              child: widget.doubleTapContent,
             ),
           ),
         ),
@@ -244,17 +242,15 @@ class _ContextualRevealState extends State<ContextualReveal>
   /// Presents the double-tap content in a modal bottom sheet on the
   /// theme's surface colour.
   void _presentAsBottomSheet() {
-    unawaited(
-      showModalBottomSheet<void>(
-        context: context,
-        backgroundColor: ContextualRevealTheme.of(context).surfaceColor,
-        builder: (sheetContext) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: _bottomSheetBottomPadding),
-            child: _DismissibleContent(
-              onDismiss: () => Navigator.of(sheetContext).pop(),
-              child: widget.doubleTapContent,
-            ),
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: ContextualRevealTheme.of(context).surfaceColor,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: _bottomSheetBottomPadding),
+          child: _DismissibleContent(
+            onDismiss: () => Navigator.of(sheetContext).pop(),
+            child: widget.doubleTapContent,
           ),
         ),
       ),

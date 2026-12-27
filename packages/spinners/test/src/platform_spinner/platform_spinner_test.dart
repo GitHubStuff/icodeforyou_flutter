@@ -1,8 +1,8 @@
 // packages/spinners/test/src/platform_spinner/platform_spinner_test.dart
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:platform_tools/platform_tools.dart' show OSPlatform;
 import 'package:spinners/spinners.dart' show PlatformSpinner, SpinWidget;
 

@@ -1,6 +1,6 @@
 // packages/place_holder_widget/test/golden/place_holder_widget_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:place_holder_widget/place_holder_widget.dart'
     show PlaceholderWidget;
 

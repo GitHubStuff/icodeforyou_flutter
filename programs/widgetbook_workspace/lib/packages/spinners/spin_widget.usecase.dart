@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/spinners/spin_widget.usecase.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spinners/spinners.dart' show SpinController, SpinWidget;
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
@@ -98,7 +98,7 @@ Widget buildSpinWidgetControlled(BuildContext context) {
 
 /// Owns a [SpinController] and exposes its full API through buttons.
 class _ControlledSpinDemo extends StatefulWidget {
-  const _ControlledSpinDemo({required this.rpm, required this.startAngle});
+  const new({required this.rpm, required this.startAngle});
 
   final double rpm;
   final double startAngle;

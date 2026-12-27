@@ -51,7 +51,7 @@ class ButtonListManager<T extends NavButtonProperties> {
   ///
   /// Throws [ArgumentError] when [more] does not have [NavSlot.more] or
   /// when [buttonExtent] is not positive.
-  ButtonListManager({required this.more, required this.buttonExtent}) {
+  new({required this.more, required this.buttonExtent}) {
     if (more.slot != NavSlot.more) {
       throw ArgumentError.value(
         more,

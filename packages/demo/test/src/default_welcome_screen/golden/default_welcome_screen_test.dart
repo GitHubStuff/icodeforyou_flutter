@@ -1,8 +1,8 @@
 // packages/demo/test/src/default_welcome_screen/golden/default_welcome_screen_test.dart
 import 'package:demo/default_home_screen/default_welcome_screen.dart'
     show DefaultWelcomeScreen;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   /// Tag that keeps these tests out of the coverage run.

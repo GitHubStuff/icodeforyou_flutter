@@ -11,7 +11,7 @@ import 'package:speech_to_text/speech_to_text.dart'
 /// A [SpeechInputAbstract] backed by the `speech_to_text` plugin.
 final class SpeechInput implements SpeechInputAbstract {
   /// Creates a speech input. [speechToText] is replaceable for testing.
-  SpeechInput({SpeechToText? speechToText})
+  new({SpeechToText? speechToText})
     : _speechToText = speechToText ?? SpeechToText();
 
   final SpeechToText _speechToText;
@@ -123,7 +123,7 @@ final class SpeechInput implements SpeechInputAbstract {
 
 /// The callbacks and microphone state of one session.
 final class _Session {
-  _Session({
+  new({
     required this.onListening,
     required this.onWords,
     required this.onError,

@@ -1,9 +1,9 @@
 // packages/demo/test/src/popover_toast_demo/static_child_demo_test.dart
 
 import 'package:demo/demo.dart' show StaticChildDemo, ToastButton;
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show MethodCall, SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:popover_toast/popover_toast.dart' show PopoverToast;
 
 const _showToast = 'Show toast';

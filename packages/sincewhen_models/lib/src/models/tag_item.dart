@@ -19,7 +19,7 @@ import 'package:equatable/equatable.dart';
 /// {@endtemplate}
 final class TagItem extends Equatable {
   /// {@macro tag_item}
-  const TagItem({
+  const new({
     required this.id,
     required this.recordTimestamp,
     required this.glossaryTimestamp,

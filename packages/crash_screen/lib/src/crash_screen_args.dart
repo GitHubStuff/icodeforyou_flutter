@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 @immutable
 final class CrashScreenArgs {
   /// Creates crash screen arguments.
-  const CrashScreenArgs({
+  const new({
     required this.error,
     this.stackTrace,
     this.onResume,

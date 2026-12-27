@@ -12,7 +12,7 @@ import 'package:sequenced_animations/src/core/range_sequence_widget.dart'
 /// [alignment].
 class SequencedRotation extends RangeSequenceWidget {
   /// Constructor
-  const SequencedRotation({
+  const new({
     required super.ranges,
     required super.child,
     super.onFinally,

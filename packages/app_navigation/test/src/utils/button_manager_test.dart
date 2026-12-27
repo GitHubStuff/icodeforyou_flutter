@@ -20,7 +20,7 @@ enum _Item implements NavButtonProperties {
   spinDemo(NavSlot.overflow),
   database(NavSlot.overflow);
 
-  const _Item(this.slot);
+  new(this.slot);
 
   @override
   final NavSlot slot;

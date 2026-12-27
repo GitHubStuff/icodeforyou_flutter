@@ -7,7 +7,7 @@ import 'package:ping_pong_arena/src/entry/entry_wait.dart' show EntryWait;
 /// owns no clock: the time that passes is given to [advance].
 class EntryTimer {
   /// Creates a timer that takes each wait from an [EntryWait].
-  EntryTimer(this._wait);
+  new(this._wait);
 
   final EntryWait _wait;
 

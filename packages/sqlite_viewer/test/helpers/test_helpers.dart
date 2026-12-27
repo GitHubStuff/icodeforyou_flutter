@@ -1,7 +1,7 @@
 // packages/sqlite_viewer/test/helpers/test_helpers.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sqlite_viewer/sqlite_viewer.dart';
 
 import 'mock_sqlite_viewer_source.dart';

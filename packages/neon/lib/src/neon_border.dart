@@ -1,6 +1,6 @@
 // packages/neon/lib/src/neon_border.dart
 import 'package:ext_color/ext_color.dart' show ColorExt;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Wraps [child] in a glowing neon tube border.
 ///
@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 /// `NeonText` of the same colour.
 class NeonBorder extends StatelessWidget {
   /// Creates a neon-bordered container around [child].
-  const NeonBorder({
+  const new({
     required this.child,
     required this.color,
     this.width = 3,

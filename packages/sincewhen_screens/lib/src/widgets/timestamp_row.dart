@@ -1,7 +1,7 @@
 // packages/sincewhen_screens/lib/src/widgets/timestamp_row.dart
 
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart'
     show SinceWhenMiniDimensions;
 
@@ -15,7 +15,7 @@ import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart'
 /// {@endtemplate}
 class TimestampRow extends StatelessWidget {
   /// {@macro timestamp_row}
-  const TimestampRow({
+  const new({
     required this.label,
     required this.value,
     super.key,

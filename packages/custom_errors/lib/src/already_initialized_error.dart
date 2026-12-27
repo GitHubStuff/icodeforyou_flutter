@@ -10,7 +10,7 @@ class AlreadyInitializedError extends Error {
   ///
   /// The [message] typically identifies the variable, property, or
   /// component that was already initialized.
-  AlreadyInitializedError(this.message);
+  new(this.message);
 
   /// A description or name of the already-initialized entity.
   final String message;

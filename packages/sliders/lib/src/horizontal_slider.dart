@@ -1,5 +1,5 @@
 // packages/sliders/lib/src/horizontal_slider.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A horizontal slider that reports value changes to its parent.
 ///
@@ -56,7 +56,7 @@ class HorizontalSlider extends StatelessWidget {
   ///
   /// [min] must be less than [max]; this is enforced by an assertion in
   /// debug builds.
-  const HorizontalSlider({
+  const new({
     required this.value,
     this.onChanged,
     this.min = 0,

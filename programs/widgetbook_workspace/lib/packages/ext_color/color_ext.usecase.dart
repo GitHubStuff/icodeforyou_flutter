@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/ext_color/color_ext.usecase.dart
 import 'package:ext_color/ext_color.dart' show ColorExt;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' show UseCase;
 
@@ -201,7 +201,7 @@ Widget toNeonCoreUseCase(BuildContext context) {
 /// [Type], so it cannot be the `type` of a use case itself.
 class ColorExtShowcase extends StatelessWidget {
   /// Creates a showcase that stacks [children] vertically.
-  const ColorExtShowcase({required this.children, super.key});
+  const new({required this.children, super.key});
 
   /// The samples and results to display.
   final List<Widget> children;
@@ -235,7 +235,7 @@ String _hex(Color color) {
 
 /// Shows a [label] beside the [value] it produced.
 final class _ResultTile extends StatelessWidget {
-  const _ResultTile({required this.label, required this.value});
+  const new({required this.label, required this.value});
 
   final String label;
 
@@ -256,7 +256,7 @@ final class _ResultTile extends StatelessWidget {
 
 /// A [_ResultTile] for a [color], led by its swatch.
 final class _ColorTile extends StatelessWidget {
-  const _ColorTile({required this.label, required this.color});
+  const new({required this.label, required this.color});
 
   final String label;
 
@@ -279,7 +279,7 @@ final class _ColorTile extends StatelessWidget {
 /// Paints [color] over black and white halves, which show through when it
 /// is translucent.
 final class _Swatch extends StatelessWidget {
-  const _Swatch({required this.color});
+  const new({required this.color});
 
   static const double _edge = 48;
 
@@ -304,7 +304,7 @@ final class _Swatch extends StatelessWidget {
 
 /// Shows [text] in [foreground] on [background].
 final class _SampleText extends StatelessWidget {
-  const _SampleText({
+  const new({
     required this.text,
     required this.background,
     required this.foreground,
@@ -336,7 +336,7 @@ final class _SampleText extends StatelessWidget {
 
 /// Lit text on black: [core] fills the glyphs and [glow] surrounds them.
 final class _NeonSample extends StatelessWidget {
-  const _NeonSample({required this.core, required this.glow});
+  const new({required this.core, required this.glow});
 
   final Color core;
 

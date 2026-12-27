@@ -1,6 +1,6 @@
 // packages/position_popover/lib/src/popover_layout_delegate.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Positions a popover against an anchor rectangle.
 ///
@@ -54,7 +54,7 @@ class PopoverLayoutDelegate extends SingleChildLayoutDelegate {
   ///
   /// Both arguments are compared by value in [shouldRelayout], so two
   /// delegates built from equal inputs are interchangeable.
-  const PopoverLayoutDelegate({
+  const new({
     required this.anchor,
     required this.alignment,
   });

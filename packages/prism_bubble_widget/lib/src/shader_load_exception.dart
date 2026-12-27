@@ -7,7 +7,7 @@
 /// `ui.FragmentProgram.fromAsset` call.
 class ShaderLoadException implements Exception {
   /// Creates a [ShaderLoadException] with the provided error message.
-  ShaderLoadException(this.message);
+  new(this.message);
 
   /// A human-readable description of the error that occurred during the
   /// shader loading process.

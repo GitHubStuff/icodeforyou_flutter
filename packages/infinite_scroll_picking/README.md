@@ -58,7 +58,7 @@ Then import the public library:
 import 'package:infinite_scroll_picking/infinite_scroll_picking.dart';
 ```
 
-The package depends only on `flutter/material.dart` and `flutter/foundation.dart`.
+The package depends only on `material_ui` and `flutter/foundation.dart`.
 
 ## Usage
 

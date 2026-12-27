@@ -6,7 +6,7 @@ import 'dart:math';
 import 'package:analog_clock_widget/src/clock_style.dart' show ClockStyle;
 import 'package:ext_widget/ext_widget.dart' show ExtWidget;
 import 'package:extended_stateful_widget/extended_stateful_widget.dart' show ExtendedStatefulWidget;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'clock_constants.dart';
 part 'clock_models.dart';
@@ -57,7 +57,7 @@ typedef ThemeProvider = ColorScheme Function(BuildContext context);
 @immutable
 class SystemTimeProvider implements TimeProvider {
   /// Creates a [SystemTimeProvider].
-  const SystemTimeProvider();
+  const new();
 
   @override
   DateTime get now => DateTime.now();
@@ -121,7 +121,7 @@ class AnalogClock extends StatefulWidget {
   ///
   /// Throws [ArgumentError] if [radius] is less than the minimum
   /// required size.
-  AnalogClock({
+  new({
     super.key,
     this.radius = defaultRadius,
     this.utcMinuteOffset,

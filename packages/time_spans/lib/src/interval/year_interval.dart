@@ -62,7 +62,7 @@ class YearInterval {
   /// [YearInterval.order] records whether [start] precedes, equals, or follows
   /// [finish]. The argument order therefore affects only [YearInterval.order],
   /// never the magnitudes.
-  factory YearInterval.of({
+  factory of({
     required DateTime start,
     required DateTime finish,
   }) {
@@ -89,7 +89,7 @@ class YearInterval {
   /// Private so that [YearInterval.of] is the single source of truth and no
   /// caller can construct an instance whose [years], [milliseconds], and
   /// [order] disagree with one another.
-  const YearInterval._({
+  const new _({
     required this.years,
     required this.milliseconds,
     required this.order,

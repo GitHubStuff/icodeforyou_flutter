@@ -12,7 +12,7 @@ import 'package:stacking_widgets/stacking_widgets.dart' show PiledWidget;
 /// {@endtemplate}
 class StackingWidgets extends StatelessWidget {
   /// {@macro stacking_widget.dart}
-  const StackingWidgets({
+  const new({
     required this.base,
     required this.size,
     required this.piledWidgets,

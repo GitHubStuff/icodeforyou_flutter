@@ -20,7 +20,7 @@ import 'defaults.dart';
 /// size is larger by `2 * borderWidth` in each dimension.
 class SingleSelection extends StatelessWidget {
   /// Creates a [SingleSelection].
-  const SingleSelection({
+  const new({
     required this.first,
     required this.firstChild,
     required this.borderColor,

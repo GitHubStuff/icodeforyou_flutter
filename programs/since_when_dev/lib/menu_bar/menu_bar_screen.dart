@@ -10,7 +10,7 @@ import 'package:place_holder_widget/place_holder_widget.dart'
 /// are implemented.
 class MenuBarScreen extends StatelessWidget {
   /// Constructor
-  const MenuBarScreen({super.key});
+  const new({super.key});
 
   /// The route path used by `GoRoute` for navigating to this screen.
   static const route = '/menu_bar_screen';

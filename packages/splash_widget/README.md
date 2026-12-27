@@ -38,7 +38,7 @@ All four parameters are required.
 `duration` must be greater than `Duration.zero`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:splash_widget/splash_widget.dart';
 import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.dart';
 

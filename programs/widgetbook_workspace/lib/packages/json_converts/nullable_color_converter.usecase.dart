@@ -2,8 +2,8 @@
 
 import 'dart:convert' show jsonEncode;
 
-import 'package:flutter/material.dart';
 import 'package:json_converts/json_converts.dart' show NullableColorConverter;
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' show UseCase;
 import 'package:widgetbook_workspace/packages/json_converts/converter_stage.dart'
@@ -125,7 +125,7 @@ String _hex(int? argb) => argb == null
 /// cases under this showcase instead.
 class NullableColorConverterShowcase extends ConverterStage {
   /// Creates a showcase for [NullableColorConverter].
-  const NullableColorConverterShowcase({
+  const new({
     required super.title,
     required super.hint,
     required super.children,
@@ -135,7 +135,7 @@ class NullableColorConverterShowcase extends ConverterStage {
 
 /// A square filled with [color], or crossed out when [color] is `null`.
 class _Swatch extends StatelessWidget {
-  const _Swatch({required this.color});
+  const new({required this.color});
 
   static const double _size = 32;
 

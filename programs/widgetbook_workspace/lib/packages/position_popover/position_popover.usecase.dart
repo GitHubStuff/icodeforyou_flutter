@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/position_popover/position_popover.usecase.dart
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 import 'package:position_popover/position_popover.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
@@ -191,7 +191,7 @@ typedef _HostBuilder<T> =
 
 /// Hosts a demo and shows the last value the popover returned.
 class _ResultHost<T> extends StatefulWidget {
-  const _ResultHost({required this.builder});
+  const new({required this.builder});
 
   final _HostBuilder<T> builder;
 
@@ -226,7 +226,7 @@ class _ResultHostState<T> extends State<_ResultHost<T>> {
 }
 
 class _ResultBanner extends StatelessWidget {
-  const _ResultBanner({required this.count, required this.value});
+  const new({required this.count, required this.value});
 
   final int count;
   final Object? value;
@@ -249,7 +249,7 @@ class _ResultBanner extends StatelessWidget {
 /// A tappable tile that sizes to its label, so it never overflows the
 /// trigger's [Row] on a narrow canvas.
 class _DemoParent extends StatelessWidget {
-  const _DemoParent({required this.label});
+  const new({required this.label});
 
   final String label;
 
@@ -275,7 +275,7 @@ class _DemoParent extends StatelessWidget {
 
 /// A static glyph with no gesture handling, placed before the trigger.
 class _LeadingGlyph extends StatelessWidget {
-  const _LeadingGlyph();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -288,7 +288,7 @@ class _LeadingGlyph extends StatelessWidget {
 
 /// A button with its own callback, placed after the trigger.
 class _TrailingButton extends StatelessWidget {
-  const _TrailingButton({required this.onPressed});
+  const new({required this.onPressed});
 
   final VoidCallback onPressed;
 
@@ -304,7 +304,7 @@ class _TrailingButton extends StatelessWidget {
 
 /// Pops with the tapped choice, or `null` via the cancel tile.
 class _ChoiceMenu extends StatelessWidget {
-  const _ChoiceMenu();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -338,7 +338,7 @@ class _ChoiceMenu extends StatelessWidget {
 /// box: the leading icon is inert, the trailing button resets the value
 /// without opening the popover.
 class _DateField extends StatefulWidget {
-  const _DateField();
+  const new();
 
   @override
   State<_DateField> createState() => _DateFieldState();
@@ -383,7 +383,7 @@ class _DateFieldState extends State<_DateField> {
 
 /// The tappable date text; the box around it belongs to the popover.
 class _DateLabel extends StatelessWidget {
-  const _DateLabel({required this.date});
+  const new({required this.date});
 
   final DateTime? date;
 
@@ -407,7 +407,7 @@ class _DateLabel extends StatelessWidget {
 }
 
 class _DatePickerPopover extends StatelessWidget {
-  const _DatePickerPopover({required this.initialDate});
+  const new({required this.initialDate});
 
   final DateTime? initialDate;
 

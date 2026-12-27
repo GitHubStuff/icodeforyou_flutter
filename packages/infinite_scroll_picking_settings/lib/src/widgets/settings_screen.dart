@@ -1,13 +1,12 @@
 // packages/infinite_scroll_picking_settings/lib/src/widgets/settings_screen.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_picking/infinite_scroll_picking.dart';
-
 import 'package:infinite_scroll_picking_settings/src/picker_visual_settings/picker_visual_settings.dart';
 import 'package:infinite_scroll_picking_settings/src/settings/settings_cubit.dart';
 import 'package:infinite_scroll_picking_settings/src/settings/settings_mapper.dart';
 import 'package:infinite_scroll_picking_settings/src/settings/settings_state/settings_state.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'settings_screen_sections.dart';
 part 'settings_screen_widgets.dart';
@@ -39,7 +38,7 @@ const _kPreviewItemCount = 100;
 /// arms below are defensive only.
 class SettingsScreen extends StatelessWidget {
   /// Full screen settings editor for [PickerVisualSettings]
-  const SettingsScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +63,7 @@ class SettingsScreen extends StatelessWidget {
 // ── Loaded view: pinned preview + scrollable controls ────────────────────────
 
 class _LoadedView extends StatelessWidget {
-  const _LoadedView({required this.state});
+  const new({required this.state});
 
   final SettingsLoaded state;
 

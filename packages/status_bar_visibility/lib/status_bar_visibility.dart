@@ -19,7 +19,7 @@ import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.da
 /// the same values.
 class StatusBarVisibility implements StatusBarVisibilityAbstract {
   /// Creates a new [StatusBarVisibility] instance.
-  StatusBarVisibility();
+  new();
 
   /// The name reported by every error this class throws.
   static const String _name = 'StatusBarVisibility';

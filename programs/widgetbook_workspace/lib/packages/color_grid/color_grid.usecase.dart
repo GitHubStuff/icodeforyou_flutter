@@ -1,8 +1,8 @@
 // programs/widgetbook_workspace/lib/packages/color_grid/color_grid.usecase.dart
 import 'package:color_grid/color_grid.dart' show ColorGrid;
-import 'package:flutter/material.dart'
-    show BuildContext, Center, Widget;
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart'
+    show BuildContext, Center, Widget;
 import 'package:oktoast/oktoast.dart' show showToast;
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart'
@@ -72,7 +72,7 @@ enum _Palette {
   ]);
 
   /// Creates a palette with a human-readable [label] and its [colors].
-  const _Palette(this.label, this.colors);
+  new(this.label, this.colors);
 
   /// The label shown in the palette dropdown knob.
   final String label;

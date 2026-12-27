@@ -6,8 +6,8 @@ import 'package:animated_checkbox/src/checkmark_painter.dart'
     show CheckmarkPainter;
 import 'package:animated_checkbox/src/dissolve_particle.dart'
     show DissolveParticle;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double _width = 48;
 const double _minWidth = 5;

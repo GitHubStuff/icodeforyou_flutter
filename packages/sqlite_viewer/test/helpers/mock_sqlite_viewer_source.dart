@@ -5,7 +5,7 @@ import 'package:sqlite_viewer/sqlite_viewer.dart';
 
 /// Mock implementation of [SqliteViewerAbstract] for testing.
 class MockSqliteViewerSource implements SqliteViewerAbstract {
-  MockSqliteViewerSource({
+  new({
     this.fullPath = '/path/test.db',
     this.sqliteVersion = '3.39.0',
     this.databaseSize = 1024,

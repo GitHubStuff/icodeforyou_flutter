@@ -1,7 +1,7 @@
 // packages/app_navigation/lib/src/widgets/nav_button.dart
 
 import 'package:app_navigation/app_navigation.dart' show NavButtonProperties;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template nav_button}
 /// A tappable rendering of a single [NavButtonProperties] destination:
@@ -24,7 +24,7 @@ import 'package:flutter/material.dart';
 /// {@endtemplate}
 class NavButton<T extends NavButtonProperties> extends StatelessWidget {
   /// {@macro nav_button}
-  const NavButton({
+  const new({
     required this.item,
     required this.size,
     required this.onTap,

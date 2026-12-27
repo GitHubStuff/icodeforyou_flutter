@@ -6,7 +6,7 @@ import 'package:flutter/scheduler.dart' show Ticker, TickerProvider;
 /// It pauses by itself while the app or the arena cannot be seen.
 class ArenaClock {
   /// Creates a clock that stands still until [start].
-  ArenaClock(TickerProvider vsync, this._onStep) {
+  new(TickerProvider vsync, this._onStep) {
     _ticker = vsync.createTicker(_tick);
   }
 

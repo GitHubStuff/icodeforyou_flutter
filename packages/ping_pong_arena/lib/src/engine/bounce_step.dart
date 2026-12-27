@@ -9,7 +9,7 @@ import 'package:ping_pong_arena/src/physics/ping_physics.dart' show PingPhysics;
 /// Moves all balls by one step and has their collisions counted.
 class BounceStep {
   /// Creates a step that reports every hit to the given counter.
-  const BounceStep(this._counter);
+  const new(this._counter);
 
   static const PingPhysics _physics = PingPhysics();
 

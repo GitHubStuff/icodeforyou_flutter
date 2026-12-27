@@ -1,7 +1,7 @@
 // packages/theme_mode_widget/lib/src/theme_mode_cubit.dart
 import 'package:async_storage/async_storage.dart' show AsyncStorageAbstract;
-import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 // Storage key under which the selected theme mode's name is persisted.
 const String _key = 'ThemeMode.cubit.storage.key';
@@ -19,7 +19,7 @@ final class ThemeModeCubit extends Cubit<ThemeMode> {
   ///
   /// The `storage` argument is where the selected mode is read from
   /// and written to.
-  ThemeModeCubit({required this._storage}) : super(.dark);
+  new({required this._storage}) : super(.dark);
 
   final AsyncStorageAbstract _storage;
 

@@ -13,7 +13,7 @@ part 'sincewhen_items_dao.g.dart';
 class SinceWhenItemsDao extends DatabaseAccessor<SinceWhenDatabase>
     with _$SinceWhenItemsDaoMixin {
   /// Creates the accessor over the attached database.
-  SinceWhenItemsDao(super.attachedDatabase);
+  new(super.attachedDatabase);
 
   /// Returns all items ordered by creation timestamp.
   Future<List<SinceWhenItem>> allItems() => _orderedByCreatedTimestamp().get();

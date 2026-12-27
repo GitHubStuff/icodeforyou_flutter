@@ -1,6 +1,6 @@
 // packages/popover_toast/test/golden/popover_toast_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:popover_toast/popover_toast.dart' show PopoverToast;
 
 void main() {
@@ -46,7 +46,7 @@ void main() {
 /// The trigger sits at the bottom so the centred popover is isolated in
 /// the golden rather than overlapping the button that opened it.
 class _Host extends StatelessWidget {
-  const _Host({required this.duration});
+  const new({required this.duration});
 
   final Duration duration;
 
@@ -79,7 +79,7 @@ class _Host extends StatelessWidget {
 
 /// The content rendered on top of the barrier.
 class _ToastContent extends StatelessWidget {
-  const _ToastContent();
+  const new();
 
   @override
   Widget build(BuildContext context) {

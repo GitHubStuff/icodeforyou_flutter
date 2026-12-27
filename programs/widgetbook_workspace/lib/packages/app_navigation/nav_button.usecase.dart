@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/app_navigation/nav_button.usecase.dart
 import 'package:app_navigation/app_navigation.dart' show NavButton;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 import 'package:widgetbook_workspace/packages/app_navigation/demo_nav_items.dart'
@@ -114,7 +114,7 @@ void _ignoreTap(DemoNavItems item) {}
 
 /// A gallery entry: [child] above a [label] naming what it shows.
 class _Labelled extends StatelessWidget {
-  const _Labelled({required this.label, required this.child});
+  const new({required this.label, required this.child});
 
   final String label;
   final Widget child;
@@ -134,7 +134,7 @@ class _Labelled extends StatelessWidget {
 
 /// Centred, padded backdrop shared by every use case.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 

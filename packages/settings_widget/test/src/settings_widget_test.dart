@@ -1,7 +1,7 @@
 // packages/settings_widget/test/src/settings_widget_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:settings_widget/settings_widget.dart';
 import 'package:settings_widget/src/settings_layout.dart';
 import 'package:settings_widget/src/settings_sheet.dart';

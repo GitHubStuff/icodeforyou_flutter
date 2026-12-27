@@ -1,5 +1,5 @@
 // packages/search_widget/lib/src/fields/material_search_field.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:search_widget/src/dictation/dictation_status.dart' show DictationStatus;
 import 'package:search_widget/src/fields/search_field.dart' show SearchField;
 
@@ -7,7 +7,7 @@ import 'package:search_widget/src/fields/search_field.dart' show SearchField;
 final class MaterialSearchField extends SearchField {
   // coverage:ignore-start
   /// Creates a Material search field.
-  const MaterialSearchField({
+  const new({
     required super.controller,
     required super.focusNode,
     required super.labels,

@@ -2,7 +2,7 @@
 
 import 'package:app_navigation/app_navigation.dart' show NavButtonProperties;
 import 'package:app_navigation/src/widgets/nav_button.dart' show NavButton;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template more_nav_button}
 /// The `more` button of a dock: a [NavButton] for [item] that, when
@@ -32,7 +32,7 @@ import 'package:flutter/material.dart';
 /// {@endtemplate}
 class MoreNavButton<T extends NavButtonProperties> extends StatelessWidget {
   /// {@macro more_nav_button}
-  const MoreNavButton({
+  const new({
     required this.item,
     required this.size,
     required this.overflow,
@@ -108,7 +108,7 @@ class MoreNavButton<T extends NavButtonProperties> extends StatelessWidget {
 /// followed by its caption, if any. Filled with the primary colour when
 /// [selected]. Never smaller than [minimumSize].
 class _OverflowRow<T extends NavButtonProperties> extends StatelessWidget {
-  const _OverflowRow({
+  const new({
     required this.destination,
     required this.minimumSize,
     required this.selected,

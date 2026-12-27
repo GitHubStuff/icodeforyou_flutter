@@ -38,7 +38,7 @@ import 'dual_selection_enum.dart';
 /// size is larger by `2 * borderWidth` in each dimension.
 class DualSelection extends StatefulWidget {
   /// Creates a [DualSelection].
-  const DualSelection({
+  const new({
     required this.first,
     required this.second,
     required this.firstChild,

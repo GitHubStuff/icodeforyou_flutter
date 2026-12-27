@@ -13,7 +13,7 @@ const _packageDark = '$_packagePrefix$_darkFile';
 const _packageLight = '$_packagePrefix$_lightFile';
 
 final class _FakeAssetManifest implements AssetManifest {
-  const _FakeAssetManifest(this._keys);
+  const new(this._keys);
 
   final List<String> _keys;
 

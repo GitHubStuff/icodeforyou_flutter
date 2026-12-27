@@ -2,7 +2,7 @@
 
 import 'package:app_navigation/app_navigation.dart'
     show MoreNavButton, NavButton, NavButtonProperties, NavSlot;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template rail_column}
 /// A vertical column of buttons for the left edge of the screen.
@@ -26,7 +26,7 @@ import 'package:flutter/material.dart';
 /// {@endtemplate}
 class RailColumn<T extends NavButtonProperties> extends StatelessWidget {
   /// {@macro rail_column}
-  const RailColumn({
+  const new({
     required this.buttons,
     required this.overflow,
     required this.size,

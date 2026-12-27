@@ -21,7 +21,7 @@ import 'package:flutter/widgets.dart';
 class Anchored extends StatelessWidget {
   /// Creates a widget that positions a [child] relative to a [toAnchor]
   /// widget.
-  const Anchored({
+  const new({
     required this.child,
     required this.alignment,
     required this.toAnchor,

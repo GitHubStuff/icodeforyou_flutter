@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/search_widget/search_widget.usecase.dart
 import 'dart:async' show Timer;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:search_widget/search_widget.dart'
     show SearchLabels, SearchWidget;
 import 'package:speech_input/speech_input.dart'
@@ -96,14 +96,14 @@ enum _DictationOutcome {
   failure('Fails, can be retried'),
   unavailable('Unavailable');
 
-  const _DictationOutcome(this.label);
+  new(this.label);
 
   final String label;
 }
 
 /// Backdrop that supplies the `Material` ancestor and a bounded width.
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -129,7 +129,7 @@ final class _Stage extends StatelessWidget {
 
 /// A [SearchWidget] on simulated speech, above its last reported event.
 final class _SearchDemo extends StatefulWidget {
-  const _SearchDemo({
+  const new({
     required this.outcome,
     required this.labels,
     this.words = _defaultWords,
@@ -176,7 +176,7 @@ final class _SearchDemoState extends State<_SearchDemo> {
 /// Plays out [outcome] on a timer, so use cases never open the device's
 /// microphone or ask for permission.
 final class _SimulatedSpeechInput implements SpeechInputAbstract {
-  _SimulatedSpeechInput({required this.outcome, required this.words});
+  new({required this.outcome, required this.words});
 
   static const _startDelay = Duration(milliseconds: 500);
   static const _wordInterval = Duration(milliseconds: 400);

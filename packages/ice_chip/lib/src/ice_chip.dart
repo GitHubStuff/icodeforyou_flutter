@@ -1,6 +1,6 @@
 // packages/ice_chip/lib/src/ice_chip.dart
 import 'package:ext_color/ext_color.dart' show ColorExt;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A stadium-shaped, tappable chip built on [FilterChip].
 ///
@@ -49,7 +49,7 @@ class IceChip extends StatelessWidget {
   ///
   /// The private label field is initialized to `null`, establishing the
   /// class invariant that exactly one of [child] / `_label` is non-null.
-  const IceChip(
+  const new(
     Widget this.child, {
     required this.backgroundColor,
     required this.showBorder,
@@ -70,7 +70,7 @@ class IceChip extends StatelessWidget {
   ///
   /// [child] is initialized to `null`, upholding the invariant that exactly
   /// one of [child] / `_label` is non-null.
-  IceChip.text(
+  new text(
     String label, {
     required this.backgroundColor,
     required this.showBorder,

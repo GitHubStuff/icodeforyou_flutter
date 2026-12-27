@@ -5,7 +5,7 @@ import 'dart:ui';
 class DissolveParticle {
   /// Creates a [DissolveParticle] with the given [position], [_velocity],
   /// and [_startTime] within the normalised animation timeline (0.0–1.0).
-  const DissolveParticle({
+  const new({
     required Offset position,
     required this._velocity,
     required this._startTime,

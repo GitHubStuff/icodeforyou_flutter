@@ -32,7 +32,7 @@ enum LogProperties {
 
   /// Creates a log category with a dedicated [emoji] indicator and
   /// terminal [color].
-  const LogProperties(this.emoji, this.color);
+  new(this.emoji, this.color);
 
   /// Visual indicator prefix representing the log level.
   final String emoji;

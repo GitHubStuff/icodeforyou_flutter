@@ -1,6 +1,6 @@
 // packages/sqlite_viewer/lib/src/widgets/sqlite_viewer_metadata_panel/sqlite_viewer_metadata_panel.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:sqlite_viewer/src/models/database_metadata.dart';
 
@@ -28,7 +28,7 @@ part 'sqlite_viewer_metadata_panel_table_list.dart';
 /// ```
 class SqliteViewerMetadataPanel extends StatelessWidget {
   /// Create a [SqliteViewerMetadataPanel]
-  const SqliteViewerMetadataPanel({
+  const new({
     required this.metadata,
     super.key,
     this.selectedTable,

@@ -9,7 +9,7 @@ final class DictationCubit extends Cubit<DictationStatus> {
   /// Creates an idle cubit.
   ///
   /// [onText] receives the existing text with the dictated words appended.
-  DictationCubit({
+  new({
     required this._speechInput,
     required this._onText,
     required this._onError,
@@ -44,7 +44,7 @@ final class DictationCubit extends Cubit<DictationStatus> {
   @override
   Future<void> close() async {
     await cancel();
-    return super.close();
+    await super.close();
   }
 
   Future<void> _start(String existingText) {

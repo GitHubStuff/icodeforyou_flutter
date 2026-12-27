@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/remind_me/remind_me.usecase.dart
 // ignore_for_file: public_member_api_docs
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:remind_me/remind_me.dart' show RemindMe;
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
@@ -28,7 +28,7 @@ Widget remindMeApiReference(BuildContext context) {
 /// For interactive verification, see the existing
 /// `test/remind_me_test.dart`.
 class RemindMeShowcase extends StatelessWidget {
-  const RemindMeShowcase({this.highlight, super.key});
+  const new({this.highlight, super.key});
 
   final _ApiMethod? highlight;
 
@@ -82,7 +82,7 @@ enum _ApiMethod {
 }
 
 class _Method {
-  const _Method({
+  const new({
     required this.id,
     required this.signature,
     required this.summary,
@@ -98,7 +98,7 @@ class _Method {
 }
 
 class _Group {
-  const _Group({required this.title, required this.methods});
+  const new({required this.title, required this.methods});
   final String title;
   final List<_Method> methods;
 }
@@ -211,7 +211,7 @@ const _groups = <_Group>[
 // ─── UI bits ────────────────────────────────────────────────────────────────
 
 class _Banner extends StatelessWidget {
-  const _Banner();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -260,7 +260,7 @@ class _Banner extends StatelessWidget {
 }
 
 class _SingletonCard extends StatelessWidget {
-  const _SingletonCard();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -299,7 +299,7 @@ class _SingletonCard extends StatelessWidget {
 }
 
 class _MethodCard extends StatelessWidget {
-  const _MethodCard({
+  const new({
     required this.method,
     required this.highlighted,
     required this.dim,

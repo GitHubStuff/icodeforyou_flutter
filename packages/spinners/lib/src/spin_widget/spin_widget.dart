@@ -25,7 +25,7 @@ const double _aliasingDegreesPerFrame = 180;
 /// initial values only.
 class SpinWidget extends StatefulWidget {
   /// Creates a spinning wrapper around [child].
-  const SpinWidget({
+  const new({
     required this.child,
     super.key,
     this.controller,

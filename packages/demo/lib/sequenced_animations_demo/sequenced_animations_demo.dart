@@ -1,6 +1,6 @@
 // packages/demo/lib/sequenced_animations_demo/sequenced_animations_demo.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sequenced_animations/sequenced_animations.dart'
     show
         AnimationRange,
@@ -15,7 +15,7 @@ import 'package:sequenced_animations/sequenced_animations.dart'
 /// with playback transport controls.
 class SequencedAnimationsDemo extends StatefulWidget {
   /// Creates a demo showing coordinated sequenced animations.
-  const SequencedAnimationsDemo({super.key});
+  const new({super.key});
 
   @override
   State<SequencedAnimationsDemo> createState() =>
@@ -103,7 +103,7 @@ class _SequencedAnimationsDemoState extends State<SequencedAnimationsDemo>
 /// sequenced transitions.
 class _SequencedLogoStage extends StatelessWidget {
   /// Creates an animation stage with sequenced visual transforms.
-  const _SequencedLogoStage({
+  const new({
     required this.controller,
     required this.fadeRanges,
     required this.rotateRanges,
@@ -141,7 +141,7 @@ class _SequencedLogoStage extends StatelessWidget {
 /// A transport control bar providing playback controls.
 class _TransportBar extends StatelessWidget {
   /// Creates a transport bar with playback control callbacks.
-  const _TransportBar({
+  const new({
     required this.onPlay,
     required this.onRewind,
     required this.onPause,
@@ -186,7 +186,7 @@ class _TransportBar extends StatelessWidget {
 /// A transport control button that expands to fill its horizontal slot.
 class _TransportButton extends StatelessWidget {
   /// Creates a transport control button.
-  const _TransportButton({required this.label, required this.onPressed});
+  const new({required this.label, required this.onPressed});
 
   /// The text label displayed inside the button.
   final String label;

@@ -40,7 +40,7 @@ abstract class RangeSequenceWidget extends StatefulWidget {
   ///
   /// The [ranges] list must contain at least one [AnimationRange], and every
   /// [AnimationRange.duration] must be greater than [Duration.zero].
-  const RangeSequenceWidget({
+  const new({
     required this.child,
     required this.ranges,
     this.onFinally,

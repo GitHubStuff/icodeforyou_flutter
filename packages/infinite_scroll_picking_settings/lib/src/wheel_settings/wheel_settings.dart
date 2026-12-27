@@ -31,7 +31,7 @@ abstract class WheelSettings with _$WheelSettings {
   @Assert('dividerThickness >= 0', 'dividerThickness must be >= 0')
   @Assert('dividerInset >= 0', 'dividerInset must be >= 0')
   /// Factory constructor
-  const factory WheelSettings({
+  const factory({
     /// Height of a single item slot inside the wheel.
     @Default(24.0) double itemExtent,
 
@@ -72,6 +72,6 @@ abstract class WheelSettings with _$WheelSettings {
   }) = _WheelSettings;
 
   /// Creates a [WheelSettings] from a JSON map.
-  factory WheelSettings.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       _$WheelSettingsFromJson(json);
 }

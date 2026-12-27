@@ -115,7 +115,7 @@ void _ignoreCompletion(bool _) {}
 /// [RepaintBoundary] makes the captured image exactly the
 /// [AnimatedCheckbox] and nothing else.
 class _Subject extends StatelessWidget {
-  const _Subject({required this.draw});
+  const new({required this.draw});
 
   /// Whether the checkmark draws in (`true`) or dissolves out (`false`).
   final bool draw;

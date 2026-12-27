@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/contextual_reveal/contextual_reveal_theme.usecase.dart
 import 'package:contextual_reveal/contextual_reveal.dart'
     show ContextualReveal, ContextualRevealPresentation, ContextualRevealTheme;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -100,7 +100,7 @@ Duration _durationKnob(
 /// Popovers and pages are built by the nearest [Navigator]. Hosting one here
 /// keeps them below Widgetbook's addons, so they follow the selected theme.
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -129,7 +129,7 @@ final class _Stage extends StatelessWidget {
 
 /// A [ContextualReveal] below a [Theme] that registers [theme].
 final class _ThemedReveal extends StatelessWidget {
-  const _ThemedReveal({
+  const new({
     required this.label,
     required this.theme,
     this.presentation = ContextualRevealPresentation.dialog,
@@ -162,7 +162,7 @@ final class _ThemedReveal extends StatelessWidget {
 
 /// The labelled box the gestures are detected on.
 final class _Anchor extends StatelessWidget {
-  const _Anchor(this.label);
+  const new(this.label);
 
   final String label;
 

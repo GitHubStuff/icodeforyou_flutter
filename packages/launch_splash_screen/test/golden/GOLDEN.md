@@ -55,7 +55,7 @@ Three details that are easy to get wrong, all verified against Flutter
 
 ```dart
 // packages/launch_splash_screen/test/golden/launch_splash_screen_golden_test.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:launch_splash_screen/launch_splash_screen.dart';
 

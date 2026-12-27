@@ -21,7 +21,7 @@ import 'package:ping_pong_arena/src/toasts/arena_toast.dart' show ArenaToast;
 /// own. A controller can serve only one arena at a time.
 class PingPongArena extends StatefulWidget {
   /// Creates an arena for the balls of [controller].
-  const PingPongArena({
+  const new({
     required this.controller,
     this.feedback = const ArenaFeedback(),
     this.exitAnimation = const ShrinkExit(),

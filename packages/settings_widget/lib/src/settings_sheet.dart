@@ -1,6 +1,6 @@
 // packages/settings_widget/lib/src/settings_sheet.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:settings_widget/src/app_settings_entry.dart';
 import 'package:settings_widget/src/settings_content.dart';
 

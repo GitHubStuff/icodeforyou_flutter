@@ -52,7 +52,7 @@ enum TerminalColor {
   brightWhite('\x1B[97m');
 
   /// Creates a [TerminalColor] with the associated ANSI escape [code].
-  const TerminalColor(this.code);
+  new(this.code);
 
   /// The raw ANSI escape sequence that switches the terminal foreground to
   /// this color.

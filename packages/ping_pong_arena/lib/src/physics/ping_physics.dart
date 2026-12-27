@@ -17,7 +17,7 @@ typedef _AxisReflection = ({double position, double velocity, bool hit});
 /// one contact can be reported on several steps in a row.
 class PingPhysics {
   /// Creates the default physics rules.
-  const PingPhysics();
+  const new();
 
   /// Advances [ball] along its velocity for [delta].
   BallState move(BallState ball, Duration delta) {

@@ -35,7 +35,7 @@ part of 'library.dart';
 /// ```
 class InfiniteScrollPicker<T, K> extends StatefulWidget {
   /// An Apple-style infinite scrolling picker.
-  const InfiniteScrollPicker({
+  const new({
     required this.config,
     required this.label,
     required this.itemBuilder,

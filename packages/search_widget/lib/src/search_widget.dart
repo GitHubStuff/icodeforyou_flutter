@@ -32,7 +32,7 @@ import 'package:speech_input/speech_input.dart'
 ///   keeps the text.
 class SearchWidget extends StatefulWidget {
   /// Creates a search field that dictates through [speechInput].
-  const SearchWidget({
+  const new({
     required this.speechInput,
     this.onChanged,
     this.onSubmitted,

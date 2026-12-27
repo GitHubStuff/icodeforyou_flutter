@@ -7,11 +7,11 @@ resolution: workspace
 homepage:
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.14.0
 
 dependencies:
   equatable: ^2.1.0
-  meta: ^1.18.0
+  meta: ^1.19.0
 
 dev_dependencies:
   flutter_test:

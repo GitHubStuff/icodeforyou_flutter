@@ -24,7 +24,7 @@ class BallCaption extends StatelessWidget {
   /// and [footer] slots.
   ///
   /// The [diameter] must be strictly greater than zero.
-  const BallCaption({
+  const new({
     required this.diameter,
     super.key,
     this.header,
@@ -96,7 +96,7 @@ class BallCaption extends StatelessWidget {
 /// If [child] is `null`, renders a [SizedBox.shrink].
 class _InscribedBandSlot extends StatelessWidget {
   /// Creates an inscribed slot with fixed dimensions.
-  const _InscribedBandSlot({
+  const new({
     required this.width,
     required this.height,
     required this.child,
@@ -136,7 +136,7 @@ class _InscribedBandSlot extends StatelessWidget {
 @immutable
 class _CircleBandMetrics {
   /// Creates an immutable set of spatial metrics for band slots.
-  const _CircleBandMetrics({
+  const new({
     required this.slotHeight,
     required this.centerWidth,
     required this.polarWidth,
@@ -150,7 +150,7 @@ class _CircleBandMetrics {
   /// to ensure rectangular child bounds do not clip along circular arcs.
   ///
   /// Throws an [AssertionError] if [diameter] is not strictly positive.
-  factory _CircleBandMetrics.fromDiameter(double diameter) {
+  factory fromDiameter(double diameter) {
     assert(diameter > 0, 'Diameter must be positive.');
     final radius = diameter / 2.0;
 

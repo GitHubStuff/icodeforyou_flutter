@@ -9,7 +9,7 @@ part of 'sqlite_viewer_page.dart';
 /// A compact layout tailored for phone screens using a bottom navigation bar.
 class PhoneLayout extends StatefulWidget {
   /// Creates a [PhoneLayout].
-  const PhoneLayout({
+  const new({
     required this.title,
     required this.showQueryInput,
     required this.showRowNumbers,

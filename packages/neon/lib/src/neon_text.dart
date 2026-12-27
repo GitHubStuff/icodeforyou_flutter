@@ -2,7 +2,7 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:ext_color/ext_color.dart' show ColorExt;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Renders [text] as a glowing neon sign.
 ///
@@ -18,7 +18,7 @@ import 'package:flutter/material.dart';
 /// that package's name via [package] so the font asset resolves.
 class NeonText extends StatelessWidget {
   /// Creates a neon-styled text widget.
-  const NeonText(
+  const new(
     this.text, {
     required this.color,
     this.maxLines,

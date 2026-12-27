@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sequenced_animations/sequenced_animations.dart';
 
 class _TestRangeSequenceWidget extends RangeSequenceWidget {
-  const _TestRangeSequenceWidget({
+  const new({
     required super.child,
     required super.ranges,
     super.onFinally,
@@ -34,7 +34,7 @@ class _TestRangeSequenceWidgetState
 }
 
 class _ExternalControllerHarness extends StatefulWidget {
-  const _ExternalControllerHarness({
+  const new({
     required this.ranges,
     required this.onControllerCreated,
     this.onFinally,

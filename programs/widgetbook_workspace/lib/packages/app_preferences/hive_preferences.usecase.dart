@@ -3,7 +3,7 @@
 
 import 'package:app_preferences/app_preferences.dart'
     show AbstractPreferencesInterface, HiveInitMode, HivePreferences;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 @widgetbook.UseCase(name: 'Playground', type: HivePreferencesShowcase)
@@ -20,7 +20,7 @@ Widget hivePreferencesPlayground(BuildContext context) {
 /// once per `initState`; if the use case rebuilds because of a knob
 /// change, the same instance is reused for that mount, then disposed.
 class HivePreferencesShowcase extends StatefulWidget {
-  const HivePreferencesShowcase({super.key});
+  const new({super.key});
 
   @override
   State<HivePreferencesShowcase> createState() =>
@@ -93,7 +93,7 @@ class _HivePreferencesShowcaseState extends State<HivePreferencesShowcase> {
     if (d != null) return d;
     final b = await p.getBool(key);
     if (b != null) return b;
-    return p.getStringList(key);
+    return await p.getStringList(key);
   }
 
   Future<void> _run(
@@ -149,7 +149,7 @@ const _knownKeys = {'theme', 'fontSize', 'opacity', 'analytics', 'recents'};
 // ─── UI bits ────────────────────────────────────────────────────────────────
 
 class _OperationsCard extends StatelessWidget {
-  const _OperationsCard({required this.onRun});
+  const new({required this.onRun});
 
   final Future<void> Function(
     String,
@@ -244,7 +244,7 @@ class _OperationsCard extends StatelessWidget {
 }
 
 class _Group extends StatelessWidget {
-  const _Group({
+  const new({
     required this.title,
     required this.items,
     required this.onRun,
@@ -283,7 +283,7 @@ class _Group extends StatelessWidget {
 }
 
 class _LastOpCard extends StatelessWidget {
-  const _LastOpCard({required this.line});
+  const new({required this.line});
 
   final String line;
 
@@ -316,7 +316,7 @@ class _LastOpCard extends StatelessWidget {
 }
 
 class _StorePanel extends StatelessWidget {
-  const _StorePanel({required this.snapshot});
+  const new({required this.snapshot});
 
   final Map<String, Object?> snapshot;
 
@@ -365,7 +365,7 @@ class _StorePanel extends StatelessWidget {
 }
 
 class _ErrorPanel extends StatelessWidget {
-  const _ErrorPanel({required this.error});
+  const new({required this.error});
 
   final Object error;
 

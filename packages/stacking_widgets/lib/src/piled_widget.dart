@@ -1,5 +1,5 @@
 // packages/stacking_widgets/lib/src/piled_widget.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template piled_widget.dart}
 /// A widget that positions its [child] within an unclipped [Stack] and
@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 /// {@endtemplate}
 class PiledWidget extends StatelessWidget {
   /// {@macro piled_widget.dart}
-  const PiledWidget({
+  const new({
     required this.child,
     this.offset = Offset.zero,
     super.key,

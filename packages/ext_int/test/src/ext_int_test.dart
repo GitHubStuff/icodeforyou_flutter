@@ -1,7 +1,8 @@
 // packages/ext_int/test/src/ext_int_test.dart
 
+import 'dart:ui' show Color;
+
 import 'package:ext_int/ext_int.dart' show ExtInt;
-import 'package:flutter/material.dart' show Color;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

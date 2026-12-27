@@ -1,8 +1,8 @@
 // packages/color_grid/test/color_grid_test.dart
 
 import 'package:color_grid/color_grid.dart' show ColorGrid;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The fifteen ARGB values fed to every grid under test, in grid order.
 const List<int> _kColors = [

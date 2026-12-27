@@ -50,7 +50,7 @@ enum Month {
   ;
 
   /// Creates a month with its [commonYearDays] length.
-  const Month(this.commonYearDays);
+  new(this.commonYearDays);
 
   /// The number of days this month has in a common (non-leap) year.
   ///

@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/orientation_flex/aspect_shape.usecase.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:orientation_flex/orientation_flex.dart' show AspectShape;
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' show UseCase;
@@ -89,7 +89,7 @@ Widget squareToleranceUseCase(BuildContext context) {
 /// cases under this showcase instead.
 class AspectShapeShowcase extends StatelessWidget {
   /// Creates a showcase that presents [children] below [title] and [hint].
-  const AspectShapeShowcase({
+  const new({
     required this.title,
     required this.hint,
     required this.children,
@@ -134,7 +134,7 @@ class AspectShapeShowcase extends StatelessWidget {
 
 /// A size and tolerance, and the shape that they resolve to.
 class _ShapeTile extends StatelessWidget {
-  const _ShapeTile({
+  const new({
     required this.size,
     this.squareTolerance = AspectShape.defaultSquareTolerance,
   });

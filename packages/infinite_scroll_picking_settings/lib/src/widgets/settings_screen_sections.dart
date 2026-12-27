@@ -52,7 +52,7 @@ double _clampWheelHeight(double wheelHeight, double itemExtent) {
 // ── Pinned preview header ────────────────────────────────────────────────────
 
 class _PreviewHeader extends StatelessWidget {
-  const _PreviewHeader({required this.settings});
+  const new({required this.settings});
 
   final PickerVisualSettings settings;
 
@@ -97,7 +97,7 @@ class _PreviewHeader extends StatelessWidget {
 // ── Section widgets ──────────────────────────────────────────────────────────
 
 class _FrameSection extends StatelessWidget {
-  const _FrameSection({required this.settings, required this.onChanged});
+  const new({required this.settings, required this.onChanged});
 
   final PickerVisualSettings settings;
   final _OnSettingsChanged onChanged;
@@ -138,7 +138,7 @@ class _FrameSection extends StatelessWidget {
 }
 
 class _WheelDimensionsSection extends StatelessWidget {
-  const _WheelDimensionsSection({
+  const new({
     required this.settings,
     required this.onChanged,
   });
@@ -205,7 +205,7 @@ class _WheelDimensionsSection extends StatelessWidget {
 }
 
 class _SelectionBandSection extends StatelessWidget {
-  const _SelectionBandSection({
+  const new({
     required this.settings,
     required this.onChanged,
   });
@@ -243,7 +243,7 @@ class _SelectionBandSection extends StatelessWidget {
 }
 
 class _PerspectiveSection extends StatelessWidget {
-  const _PerspectiveSection({
+  const new({
     required this.settings,
     required this.onChanged,
   });
@@ -304,7 +304,7 @@ class _PerspectiveSection extends StatelessWidget {
 }
 
 class _PickerSection extends StatelessWidget {
-  const _PickerSection({required this.settings, required this.onChanged});
+  const new({required this.settings, required this.onChanged});
 
   final PickerVisualSettings settings;
   final _OnSettingsChanged onChanged;

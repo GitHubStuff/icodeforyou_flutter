@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/ice_chip/ice_chip.usecase.dart
 
-import 'package:flutter/material.dart';
 import 'package:ice_chip/ice_chip.dart' show IceChip;
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -153,7 +153,7 @@ void _ignorePress() {}
 
 /// Backdrop that supplies the `Material` ancestor and a bounded width.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 
@@ -175,7 +175,7 @@ class _Stage extends StatelessWidget {
 
 /// Lays chips out in centered rows.
 class _ChipWrap extends StatelessWidget {
-  const _ChipWrap({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -192,7 +192,7 @@ class _ChipWrap extends StatelessWidget {
 
 /// Shows [child] on a surface with its own theme [brightness].
 class _ThemedPanel extends StatelessWidget {
-  const _ThemedPanel({required this.brightness, required this.child});
+  const new({required this.brightness, required this.child});
 
   final Brightness brightness;
 
@@ -214,7 +214,7 @@ class _ThemedPanel extends StatelessWidget {
 
 /// Counts the presses of the chip that [builder] returns.
 class _PressCounter extends StatefulWidget {
-  const _PressCounter({required this.builder});
+  const new({required this.builder});
 
   final Widget Function(VoidCallback onPress) builder;
 

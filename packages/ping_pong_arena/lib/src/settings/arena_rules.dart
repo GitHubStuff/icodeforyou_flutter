@@ -10,7 +10,7 @@ class ArenaRules {
   /// Creates the rules; anything left out uses its default.
   ///
   /// [EntryWait] and [ExitTimer] check the durations they are given.
-  const ArenaRules({
+  const new({
     this.maxBalls,
     this.speed = defaultSpeed,
     this.shortestWait = EntryWait.defaultShortest,

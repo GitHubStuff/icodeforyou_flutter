@@ -2,7 +2,7 @@
 
 import 'package:border_caption/src/border_position.dart' show BorderPosition;
 import 'package:ext_string/ext_string.dart' show ExtString;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Overlays a short text label "in" the top or bottom border of [child].
 ///
@@ -96,7 +96,7 @@ class BorderCaption extends StatelessWidget {
   /// Creates a widget that shows [label] in a border of [child].
   ///
   /// [child] must draw its own border; see the class documentation.
-  const BorderCaption({
+  const new({
     required this.label,
     required this.child,
     this.borderPosition = BorderPosition.bottom,
@@ -130,7 +130,7 @@ class BorderCaption extends StatelessWidget {
   ///   `8` logical pixels on every corner.
   /// * [padding] — space between the outline and [child]. Defaults to
   ///   `16` logical pixels on every side.
-  BorderCaption.outlined({
+  new outlined({
     required this.label,
     required Widget child,
     this.borderPosition = BorderPosition.bottom,

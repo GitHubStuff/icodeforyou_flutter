@@ -1,10 +1,10 @@
 // packages/length_colored_border_field/lib/src/length_colored_border_field.dart
 
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:length_colored_border_field/src/color_point_ramp.dart'
     show ColorPointRamp;
+import 'package:material_ui/material_ui.dart';
 
 /// A [TextField] whose border color is driven by current text length,
 /// resolved through a [ColorPointRamp].
@@ -25,7 +25,7 @@ class LengthColoredBorderField extends StatefulWidget {
   /// Creates a [LengthColoredBorderField] driven by [ramp].
   ///
   /// [maxLength], when supplied, must be greater than zero.
-  const LengthColoredBorderField({
+  const new({
     required this.ramp,
     this.controller,
     this.style,
@@ -60,7 +60,7 @@ class LengthColoredBorderField extends StatefulWidget {
 /// Value equality lets the state skip rebuilds when a controller
 /// notification changes neither the length nor the resolved color.
 class _LengthSnapshot extends Equatable {
-  const _LengthSnapshot({
+  const new({
     required this.length,
     required this.borderColor,
   });
@@ -187,7 +187,7 @@ class _LengthColoredBorderFieldState extends State<LengthColoredBorderField> {
 }
 
 class _CounterPill extends StatelessWidget {
-  const _CounterPill({
+  const new({
     required this.length,
     required this.maxLength,
     required this.color,

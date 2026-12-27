@@ -4,12 +4,12 @@ import 'dart:async';
 import 'package:app_navigation/app_navigation.dart' show NavigationCubit;
 import 'package:crash_screen/crash_screen.dart'
     show CrashScreen, CrashScreenArgs;
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:launch_splash_screen/launch_splash_screen.dart'
     show LaunchSplashScreen;
+import 'package:material_ui/material_ui.dart';
 import 'package:since_when_dev/home/home_screen.dart' show HomeScreen;
 import 'package:since_when_dev/main_app/configure_dependencies.dart' show getIt;
 import 'package:since_when_dev/menu_bar/menu_bar_screen.dart'
@@ -35,7 +35,7 @@ const _splashDuration = Duration(milliseconds: 2500);
 /// [ThemeModeCubit] and whose navigation is owned by [_router].
 class MaterialAppRouter extends StatelessWidget {
   /// Creates the root widget.
-  const MaterialAppRouter({
+  const new({
     this.theme,
     this.darkTheme,
     this.highContrastDarkTheme,
@@ -184,7 +184,7 @@ Future<void> _restoreThemeAfterCrossFade() async {
 /// transition has finished. //CHange
 class _AfterRouteTransition extends StatefulWidget {
   //CHange
-  const _AfterRouteTransition({
+  const new({
     //CHange
     required this.onCompleted, //CHange
     required this.child, //CHange

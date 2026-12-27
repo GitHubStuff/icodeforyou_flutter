@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/datetime_popover_pickers/date_picker.usecase.dart
 import 'package:datetime_popover_pickers/datetime_popover_pickers.dart'
     show DatePicker, PickerSize;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -142,7 +142,7 @@ void _ignoreDate(DateTime date) {}
 
 /// Builds a picker and shows the last value it emitted beneath it.
 class _Readout extends StatefulWidget {
-  const _Readout({required this.builder, super.key});
+  const new({required this.builder, super.key});
 
   /// Builds the picker, wiring [ValueChanged] to its change callback.
   final Widget Function(ValueChanged<DateTime> onChanged) builder;
@@ -174,7 +174,7 @@ class _ReadoutState extends State<_Readout> {
 
 /// A gallery entry: [child] above a [label] naming what it shows.
 class _Labelled extends StatelessWidget {
-  const _Labelled({required this.label, required this.child});
+  const new({required this.label, required this.child});
 
   final String label;
   final Widget child;
@@ -194,7 +194,7 @@ class _Labelled extends StatelessWidget {
 
 /// Centred, padded, scrollable backdrop shared by every use case.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 

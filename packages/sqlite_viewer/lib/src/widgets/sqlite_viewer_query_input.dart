@@ -1,6 +1,6 @@
 // packages/sqlite_viewer/lib/src/widgets/sqlite_viewer_query_input.dart
 /*
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:sqlite_viewer/src/utils/query_validator.dart';
 

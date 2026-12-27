@@ -1,5 +1,5 @@
 // packages/prism_bubble_widget/lib/src/prism_bubble_widget.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prism_bubble_widget/src/bubble_shader_manager.dart'
     show BubbleShaderManager;
 import 'package:prism_bubble_widget/src/bubble_shader_painter.dart'
@@ -9,7 +9,7 @@ import 'package:prism_bubble_widget/src/bubble_shader_painter.dart'
 /// using dedicated fragment shaders for dark and light surfaces.
 class PrismBubbleWidget extends StatefulWidget {
   /// Creates a prism bubble widget.
-  const PrismBubbleWidget({
+  const new({
     required this.width,
     required this.height,
     super.key,
@@ -22,7 +22,7 @@ class PrismBubbleWidget extends StatefulWidget {
   });
 
   /// Creates a [PrismBubbleWidget] explicitly tailored for dark backgrounds.
-  factory PrismBubbleWidget.dark({
+  factory dark({
     required double width,
     required double height,
     Key? key,
@@ -46,7 +46,7 @@ class PrismBubbleWidget extends StatefulWidget {
   }
 
   /// Creates a [PrismBubbleWidget] explicitly tailored for light backgrounds.
-  factory PrismBubbleWidget.light({
+  factory light({
     required double width,
     required double height,
     Key? key,

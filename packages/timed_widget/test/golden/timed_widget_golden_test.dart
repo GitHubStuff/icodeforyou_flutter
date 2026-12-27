@@ -58,7 +58,7 @@ void _onFinish() {}
 /// [RepaintBoundary] makes the captured image exactly the
 /// [TimedWidget] and nothing else.
 class _Subject extends StatelessWidget {
-  const _Subject();
+  const new();
 
   @override
   Widget build(BuildContext context) {

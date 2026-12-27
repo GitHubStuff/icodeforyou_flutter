@@ -30,7 +30,7 @@ class ArenaEngine extends ChangeNotifier {
   /// Creates an engine without balls that waits for [start].
   ///
   /// Pass a [random] to make the entries predictable in tests.
-  ArenaEngine({ArenaRules rules = const ArenaRules(), Random? random})
+  new({ArenaRules rules = const ArenaRules(), Random? random})
     : _maxBalls = rules.maxBalls,
       _entryTimer = EntryTimer(
         EntryWait(

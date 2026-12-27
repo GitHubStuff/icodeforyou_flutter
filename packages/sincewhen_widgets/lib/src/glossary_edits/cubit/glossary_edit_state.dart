@@ -9,13 +9,13 @@ import 'package:sincewhen_models/sincewhen_models.dart' show GlossaryItem;
 /// by the glossary edit logic.
 sealed class GlossaryEditState extends Equatable {
   /// Initializes the base glossary edit state.
-  const GlossaryEditState();
+  const new();
 }
 
 /// The initial state before any user interaction occurs.
 final class GlossaryEditInitial extends GlossaryEditState {
   /// Creates a [GlossaryEditInitial] state.
-  const GlossaryEditInitial();
+  const new();
 
   @override
   List<Object?> get props => [];
@@ -24,7 +24,7 @@ final class GlossaryEditInitial extends GlossaryEditState {
 /// Indicates that the user has requested to select or change a color.
 final class GlossaryEditColorRequest extends GlossaryEditState {
   /// Creates a [GlossaryEditColorRequest] state.
-  const GlossaryEditColorRequest();
+  const new();
 
   @override
   List<Object?> get props => [];
@@ -36,7 +36,7 @@ final class GlossaryEditColorRequest extends GlossaryEditState {
 /// request, providing the UI with the options to display.
 final class GlossaryEditColorList extends GlossaryEditState {
   /// Creates a [GlossaryEditColorList] state with the given [colorList].
-  const GlossaryEditColorList(this.colorList);
+  const new(this.colorList);
 
   /// The list of available colors for the user to choose from.
   final List<Color> colorList;
@@ -49,7 +49,7 @@ final class GlossaryEditColorList extends GlossaryEditState {
 /// a description and tag name for an glossary item/.
 final class GlossaryEditPopover extends GlossaryEditState {
   /// Creates a [GlossaryEditPopover] state to create an glossary item
-  const GlossaryEditPopover(this.colorArgb, this.timestamp);
+  const new(this.colorArgb, this.timestamp);
 
   /// provide the editor the color the user selected from a picker
   final int colorArgb;
@@ -66,7 +66,7 @@ final class GlossaryEditPopover extends GlossaryEditState {
 /// Emitted for every save attempt, before the outcome is known.
 final class GlossaryEditSaving extends GlossaryEditState {
   /// Creates a [GlossaryEditSaving] state.
-  const GlossaryEditSaving();
+  const new();
 
   @override
   List<Object?> get props => [];
@@ -80,7 +80,7 @@ final class GlossaryEditSaving extends GlossaryEditState {
 final class GlossaryEditSaveFailure extends GlossaryEditState {
   /// Creates a [GlossaryEditSaveFailure] state for the rejected
   /// [glossaryItem].
-  const GlossaryEditSaveFailure(this.glossaryItem);
+  const new(this.glossaryItem);
 
   /// The item that could not be stored.
   final GlossaryItem glossaryItem;

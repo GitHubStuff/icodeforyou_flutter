@@ -7,7 +7,7 @@ part of 'sqlite_viewer_page.dart';
 // =============================================================================
 
 class _TabletLayout extends StatelessWidget {
-  const _TabletLayout({
+  const new({
     required this.title,
     required this.showQueryInput,
     required this.sidebarWidth,
@@ -182,7 +182,7 @@ class _TabletLayout extends StatelessWidget {
 // =============================================================================
 
 class _DesktopLayout extends StatelessWidget {
-  const _DesktopLayout({
+  const new({
     required this.title,
     required this.showQueryInput,
     required this.sidebarWidth,

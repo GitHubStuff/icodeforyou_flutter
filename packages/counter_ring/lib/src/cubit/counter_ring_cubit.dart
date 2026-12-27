@@ -39,7 +39,7 @@ class CounterRingCubit extends Cubit<CounterRingState> {
   /// the sign is derived from whether [finish] is above or below [start].
   ///
   /// [interval] is the period between ticks once [start] has been called.
-  CounterRingCubit({
+  new({
     double start = 0,
     double finish = 100,
     double step = 10,

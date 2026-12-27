@@ -12,7 +12,7 @@ part 'tag_items_dao.g.dart';
 class TagItemsDao extends DatabaseAccessor<SinceWhenDatabase>
     with _$TagItemsDaoMixin {
   /// Creates the accessor over the attached database.
-  TagItemsDao(super.attachedDatabase);
+  new(super.attachedDatabase);
 
   /// Returns all tag links.
   Future<List<TagItem>> allItems() => select(tagItems).get();

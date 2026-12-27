@@ -267,7 +267,7 @@ void main() {
 
 /// Stands for a widget with a state worth keeping, such as a video clip.
 class _Clip extends StatefulWidget {
-  const _Clip({required this.onCreated});
+  const new({required this.onCreated});
 
   final void Function(Object state) onCreated;
 

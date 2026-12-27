@@ -13,7 +13,7 @@ import 'package:sincewhen_models/sincewhen_models.dart';
 /// {@endtemplate}
 final class DriftSinceWhenRepository implements SinceWhenRepository {
   /// {@macro drift_since_when_repository}
-  const DriftSinceWhenRepository(this._dao);
+  const new(this._dao);
 
   final SinceWhenItemsDao _dao;
 

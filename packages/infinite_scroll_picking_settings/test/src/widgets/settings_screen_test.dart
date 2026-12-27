@@ -1,7 +1,6 @@
 // packages/infinite_scroll_picking_settings/test/src/widgets/settings_screen_test.dart
 // ignore_for_file: prefer_const_constructors
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:infinite_scroll_picking_settings/src/picker_visual_settings/picker_visual_settings.dart';
@@ -10,14 +9,15 @@ import 'package:infinite_scroll_picking_settings/src/settings/settings_holder.da
 import 'package:infinite_scroll_picking_settings/src/settings/settings_repository.dart';
 import 'package:infinite_scroll_picking_settings/src/settings/settings_state/settings_state.dart';
 import 'package:infinite_scroll_picking_settings/src/widgets/settings_screen.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockSettingsHolder extends Mock implements SettingsHolder {}
+class _MockSettingsHolder extends Mock implements SettingsHolder;
 
-class _MockSettingsRepository extends Mock implements SettingsRepository {}
+class _MockSettingsRepository extends Mock implements SettingsRepository;
 
 class _TestSettingsCubit extends SettingsCubit {
-  _TestSettingsCubit({required super.holder, required super.repository});
+  new({required super.holder, required super.repository});
 
   int updateCount = 0;
 

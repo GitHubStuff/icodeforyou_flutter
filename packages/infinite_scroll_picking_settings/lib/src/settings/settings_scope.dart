@@ -26,7 +26,7 @@ import 'package:infinite_scroll_picking_settings/src/settings/settings_holder.da
 ///   react to setting changes.
 class SettingsScope extends InheritedNotifier<SettingsHolder> {
   /// Creates a scope providing [holder] to [child] and its descendants.
-  const SettingsScope({
+  const new({
     required SettingsHolder holder,
     required super.child,
     super.key,

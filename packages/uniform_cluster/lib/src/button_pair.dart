@@ -1,6 +1,6 @@
 // packages/uniform_cluster/lib/src/button_pair.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:uniform_cluster/uniform_cluster.dart' show UniformCluster;
 
 /// {@template save_cancel_bar.dart}
@@ -18,7 +18,7 @@ import 'package:uniform_cluster/uniform_cluster.dart' show UniformCluster;
 /// {@endtemplate}
 class ButtonPair extends StatelessWidget {
   /// {@macro save_cancel_bar.dart}
-  const ButtonPair({
+  const new({
     required this.onPrimary,
     required this.onSecondary,
     this.primaryText = 'Save',

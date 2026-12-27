@@ -2,7 +2,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:p_log/p_log.dart' show PLog;
 import 'package:status_bar_visibility/status_bar_visibility.dart';
 
@@ -24,7 +24,7 @@ Future<void> main() async {
 /// Shows the status bar once, a short delay after launch.
 class MainApp extends StatefulWidget {
   /// Creates the root widget.
-  const MainApp({super.key});
+  const new({super.key});
 
   @override
   State<MainApp> createState() => _MainAppState();

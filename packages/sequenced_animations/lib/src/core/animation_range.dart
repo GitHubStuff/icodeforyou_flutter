@@ -28,7 +28,7 @@ class AnimationRange {
   ///
   /// The [duration] must be strictly greater than [Duration.zero], validated
   /// by the consuming sequence or widget.
-  const AnimationRange({
+  const new({
     required this.begin,
     required this.end,
     required this.duration,

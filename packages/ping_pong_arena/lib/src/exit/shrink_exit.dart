@@ -6,7 +6,7 @@ import 'package:ping_pong_arena/src/exit/exit_animation.dart'
 /// Shrinks the ball about its center until nothing is left.
 class ShrinkExit implements ExitAnimation {
   /// Creates a shrink that takes [duration] and follows [curve].
-  const ShrinkExit({
+  const new({
     this.duration = defaultDuration,
     this.curve = Curves.easeIn,
   });

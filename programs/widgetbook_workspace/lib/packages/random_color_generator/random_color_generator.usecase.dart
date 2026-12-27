@@ -1,8 +1,8 @@
 // programs/widgetbook_workspace/lib/packages/random_color_generator/random_color_generator.usecase.dart
 // ignore_for_file: public_member_api_docs
 
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:random_color_generator/random_color_generator.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart'
@@ -24,7 +24,7 @@ Widget randomColorGeneratorUseCase(BuildContext context) {
 /// Generates a palette of swatches on each rebuild and inspects them with
 /// the same isGenerated / toHex helpers the library exposes.
 class RandomColorGeneratorShowcase extends StatefulWidget {
-  const RandomColorGeneratorShowcase({required this.swatchCount, super.key});
+  const new({required this.swatchCount, super.key});
 
   final int swatchCount;
 
@@ -96,7 +96,7 @@ class _RandomColorGeneratorShowcaseState
 }
 
 class _Swatch extends StatelessWidget {
-  const _Swatch({required this.color});
+  const new({required this.color});
 
   final Color color;
 

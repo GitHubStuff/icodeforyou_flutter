@@ -5,10 +5,10 @@ import 'package:app_navigation/app_navigation.dart'
 import 'package:app_navigation/src/widgets/dock_row.dart' show DockRow;
 import 'package:app_navigation/src/widgets/more_nav_button.dart'
     show MoreNavButton;
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 
 /// Names of the destinations whose `viewBuilder` has run, in call order.
 final List<String> _built = <String>[];
@@ -38,7 +38,7 @@ enum _Items implements NavButtonProperties {
   library(NavSlot.overflow, Icons.video_library, 'Library', _libraryView),
   profile(NavSlot.overflow, Icons.person, 'Profile', _profileView);
 
-  const _Items(this.slot, this.iconData, this.caption, this.viewBuilder);
+  new(this.slot, this.iconData, this.caption, this.viewBuilder);
 
   @override
   final NavSlot slot;

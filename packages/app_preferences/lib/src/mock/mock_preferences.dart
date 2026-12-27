@@ -16,7 +16,7 @@ import 'package:meta/meta.dart';
 /// [peek] for direct lookup without type filtering.
 class MockPreferences implements AbstractPreferencesInterface {
   /// Creates a mock store, optionally seeded with [initialValues].
-  MockPreferences({Map<String, Object?>? initialValues})
+  new({Map<String, Object?>? initialValues})
     : _store = {...?initialValues};
 
   /// Backing store. Keys are preference names; values are the

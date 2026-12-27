@@ -1,7 +1,7 @@
 // packages/crash_screen/lib/src/crash_screen.dart
 
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart' show Gap;
+import 'package:material_ui/material_ui.dart';
 
 /// Padding around the crash report content.
 const _kContentPadding = EdgeInsets.all(24);
@@ -22,7 +22,7 @@ const double _kSectionGap = 12;
 /// {@endtemplate}
 final class CrashScreen extends StatelessWidget {
   /// {@macro crash_screen.dart}
-  const CrashScreen({
+  const new({
     required this.error,
     this.stackTrace,
     this.onResume,

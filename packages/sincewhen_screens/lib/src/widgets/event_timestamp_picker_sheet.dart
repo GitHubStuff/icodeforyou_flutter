@@ -2,7 +2,7 @@
 
 import 'package:datetime_popover_pickers/datetime_popover_pickers.dart'
     show FatPicker, PickerSize;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template event_timestamp_picker_sheet}
 /// Modal surface hosting a [FatPicker] with Cancel / Done affordances.
@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 /// {@endtemplate}
 class EventTimestampPickerSheet extends StatefulWidget {
   /// {@macro event_timestamp_picker_sheet}
-  const EventTimestampPickerSheet({
+  const new({
     required this.initialDateTime,
     super.key,
   });

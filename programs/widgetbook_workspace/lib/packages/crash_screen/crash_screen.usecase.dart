@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/crash_screen/crash_screen.usecase.dart
 import 'package:crash_screen/crash_screen.dart' show CrashScreen;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 

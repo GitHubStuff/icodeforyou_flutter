@@ -11,14 +11,14 @@ import 'package:status_bar_android/src/status_bar_android_platform_interface.dar
 /// `StatusBarAndroidPlugin.kt`.
 class MethodChannelStatusBarAndroid extends StatusBarAndroidPlatform {
   /// Creates the implementation over the default channel.
-  MethodChannelStatusBarAndroid()
+  new()
     : this.withChannel(const MethodChannel(channelName));
 
   /// Creates the implementation over a caller-supplied [channel].
   ///
   /// Exists so tests can observe the exact method and arguments sent.
   @visibleForTesting
-  MethodChannelStatusBarAndroid.withChannel(this.channel);
+  new withChannel(this.channel);
 
   /// The channel name; must match the Kotlin side.
   static const String channelName = 'status_bar_android';

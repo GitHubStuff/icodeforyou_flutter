@@ -13,7 +13,7 @@ import 'package:status_bar_ios/status_bar_ios.dart'
 /// Extends (not merely implements) [StatusBarIosPlatform] so the token
 /// check in the `instance` setter accepts it.
 class _RecordingPlatform extends StatusBarIosPlatform {
-  _RecordingPlatform({this.error});
+  new({this.error});
 
   /// When non-null, [setVisibility] completes with this error.
   final Object? error;

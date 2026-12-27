@@ -7,7 +7,7 @@ import 'package:time_spans/src/interval/interval.dart';
 /// abstract class an inhabitant here is exactly how its members are
 /// exercised until the real interval types adopt it.
 final class _TestInterval extends Interval {
-  const _TestInterval(super.start, super.end);
+  const new(super.start, super.end);
 }
 
 void main() {

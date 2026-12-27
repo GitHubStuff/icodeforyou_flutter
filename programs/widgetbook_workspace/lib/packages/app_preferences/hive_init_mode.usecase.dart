@@ -2,7 +2,7 @@
 // ignore_for_file: public_member_api_docs
 
 import 'package:app_preferences/app_preferences.dart' show HiveInitMode;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -20,7 +20,7 @@ Widget hiveInitModeOverview(BuildContext context) {
 /// Showcase for the [HiveInitMode] enum. Lists every variant with its
 /// storage location and intended use, and highlights the selected one.
 class HiveInitModeShowcase extends StatelessWidget {
-  const HiveInitModeShowcase({required this.selected, super.key});
+  const new({required this.selected, super.key});
 
   final HiveInitMode selected;
 

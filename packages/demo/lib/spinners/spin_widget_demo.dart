@@ -1,6 +1,6 @@
 // packages/demo/lib/spinners/spin_widget_demo.dart
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart' show Gap;
+import 'package:material_ui/material_ui.dart';
 import 'package:spinners/spinners.dart'
     show PlatformSpinner, SpinController, SpinWidget;
 
@@ -24,7 +24,7 @@ import 'package:spinners/spinners.dart'
 ///  * [PlatformSpinner], for rendering native-styled activity indicators.
 class SpinWidgetDemo extends StatefulWidget {
   /// Creates an instance of [SpinWidgetDemo].
-  const SpinWidgetDemo({super.key});
+  const new({super.key});
 
   @override
   State<SpinWidgetDemo> createState() => _SpinWidgetDemo();

@@ -1,8 +1,8 @@
 // packages/counter_ring/test/src/range_progress_ring_test.dart
 
 import 'package:counter_ring/counter_ring.dart' show RangeProgressRing;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('RangeProgressRing', () {

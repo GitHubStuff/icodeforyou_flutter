@@ -9,7 +9,7 @@ class EntryWait {
   ///
   /// Equal limits give the same wait every time. Pass a [random] to make
   /// the waits predictable in tests.
-  EntryWait({
+  new({
     this.shortest = defaultShortest,
     this.longest = defaultLongest,
     Random? random,

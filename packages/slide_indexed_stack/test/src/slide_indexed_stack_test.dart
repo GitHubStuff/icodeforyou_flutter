@@ -1,7 +1,7 @@
 // packages/slide_indexed_stack/test/src/slide_indexed_stack_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:slide_indexed_stack/slide_indexed_stack.dart'
     show SlideIndexedStack;
 
@@ -296,7 +296,7 @@ void main() {
 /// contract survives slides.
 class _Counter extends StatefulWidget {
   /// Creates a test counter widget.
-  const _Counter({super.key});
+  const new({super.key});
 
   @override
   State<_Counter> createState() => _CounterState();

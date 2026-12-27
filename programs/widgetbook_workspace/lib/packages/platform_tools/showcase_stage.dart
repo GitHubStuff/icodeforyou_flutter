@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/platform_tools/showcase_stage.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double _maxWidth = 480;
 const double _padding = 24;
@@ -9,7 +9,7 @@ const double _padding = 24;
 /// column of [children].
 class ShowcaseStage extends StatelessWidget {
   /// Creates a [ShowcaseStage] around [children].
-  const ShowcaseStage({required this.children, super.key});
+  const new({required this.children, super.key});
 
   /// The content, laid out top to bottom.
   final List<Widget> children;
@@ -32,7 +32,7 @@ class ShowcaseStage extends StatelessWidget {
 /// evaluated to.
 class ResultTile extends StatelessWidget {
   /// Creates a [ResultTile] pairing [label] with [value].
-  const ResultTile({required this.label, required this.value, super.key});
+  const new({required this.label, required this.value, super.key});
 
   /// The expression that was evaluated.
   final String label;

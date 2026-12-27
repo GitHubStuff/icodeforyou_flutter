@@ -1,6 +1,6 @@
 // packages/prism_bubble_widget/test/src/dynamic_prism_bubble_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prism_bubble_widget/src/bubble_fluid_dynamic_enum.dart';
 import 'package:prism_bubble_widget/src/dynamic_prism_bubble.dart';
 import 'package:prism_bubble_widget/src/prism_bubble_widget.dart';

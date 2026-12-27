@@ -4,7 +4,7 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_android/status_bar_android.dart'
     as status_bar_android;
 import 'package:status_bar_ios/status_bar_ios.dart' as status_bar_ios;

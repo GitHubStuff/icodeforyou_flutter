@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/counter_ring/range_progress_ring.usecase.dart
 import 'package:counter_ring/counter_ring.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -224,7 +224,7 @@ Widget buildRangeProgressRingPresetGalleryUseCase(BuildContext context) {
 }
 
 class _LabelledRing extends StatelessWidget {
-  const _LabelledRing({required this.label, required this.ring});
+  const new({required this.label, required this.ring});
 
   final String label;
   final RangeProgressRing ring;

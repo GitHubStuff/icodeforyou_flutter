@@ -5,7 +5,7 @@ import 'package:intl/intl.dart' show DateFormat;
 /// when they are hidden.
 class FatLabelFormatter {
   /// Creates a [FatLabelFormatter].
-  const FatLabelFormatter({required this.showSeconds});
+  const new({required this.showSeconds});
 
   /// Whether seconds are included in the formatted output.
   final bool showSeconds;

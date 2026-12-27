@@ -23,7 +23,7 @@ import 'package:since_when_dev/navigation/rail_button_sizes.dart'
 /// `NavigationCubit` provided above this widget.
 class NavigationChooser extends StatelessWidget {
   /// Creates the chooser.
-  const NavigationChooser({super.key});
+  const new({super.key});
 
   /// Used by GoRoute for navigation
   static const route = '/navigation_chooser';

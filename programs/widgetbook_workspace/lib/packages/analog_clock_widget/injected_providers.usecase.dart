@@ -3,8 +3,8 @@
 
 import 'package:analog_clock_widget/analog_clock_widget.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -65,7 +65,7 @@ Widget injectedProvidersAnalogClockUseCase(BuildContext context) {
 }
 
 class _FrozenTime extends Equatable {
-  const _FrozenTime({
+  const new({
     required this.hour,
     required this.minute,
     required this.second,
@@ -85,7 +85,7 @@ class _FrozenTime extends Equatable {
 }
 
 class _FrozenTimeProvider implements TimeProvider {
-  _FrozenTimeProvider(this.frozen);
+  new(this.frozen);
 
   final _FrozenTime frozen;
 

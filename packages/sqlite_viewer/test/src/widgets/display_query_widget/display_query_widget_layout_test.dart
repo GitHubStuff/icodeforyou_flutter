@@ -1,7 +1,7 @@
 // packages/sqlite_viewer/test/src/widgets/display_query_widget/display_query_widget_layout_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sqlite_viewer/sqlite_viewer.dart';
 
 import '../../../helpers/test_helpers.dart';

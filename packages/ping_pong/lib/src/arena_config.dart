@@ -13,7 +13,7 @@ import 'package:ping_pong/src/ball_spec.dart';
 /// ball list, or a change to the reduced-motion setting).
 class ArenaConfig extends Equatable {
   /// Creates an arena of size [bounds] holding the balls in [specs].
-  const ArenaConfig({
+  const new({
     required this.bounds,
     required this.specs,
     required this.spawnInterval,

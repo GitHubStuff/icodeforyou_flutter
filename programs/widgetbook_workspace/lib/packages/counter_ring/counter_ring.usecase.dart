@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:counter_ring/counter_ring.dart'
     show CounterRing, CounterRingCubit;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
@@ -180,7 +180,7 @@ Widget buildCounterRingPresetGalleryUseCase(BuildContext context) {
 /// Hosts a [CounterRing] with a controller it owns, plus Start/Stop/Cancel
 /// buttons and a readout of the last callback values.
 class _ControlledCounterRing extends StatefulWidget {
-  const _ControlledCounterRing({
+  const new({
     required this.start,
     required this.finish,
     required this.step,
