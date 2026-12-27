@@ -91,7 +91,7 @@ Widget buildSingleSelectionScrollableBodyUseCase(BuildContext context) {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.label});
+  const new({required this.label});
 
   final String label;
 
@@ -110,7 +110,7 @@ class _Header extends StatelessWidget {
 }
 
 class _Body extends StatelessWidget {
-  const _Body({required this.label, required this.color});
+  const new({required this.label, required this.color});
 
   final String label;
   final Color color;

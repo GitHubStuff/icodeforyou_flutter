@@ -26,7 +26,7 @@ import 'package:sincewhen_screens/src/util/timestamp_display.dart'
 /// {@endtemplate}
 class EventTimestampRow extends StatelessWidget {
   /// {@macro event_timestamp_row}
-  const EventTimestampRow({
+  const new({
     required this.eventTimestamp,
     required this.onEventSelected,
     required this.onEventCleared,

@@ -10,7 +10,7 @@ import 'package:ping_pong_arena/src/exit/exit_animation.dart'
 /// The ball can no longer be tapped and is hidden from screen readers.
 class LeavingBall extends StatefulWidget {
   /// Creates a ball that starts to leave as soon as it is shown.
-  const LeavingBall({
+  const new({
     required this.exit,
     required this.onGone,
     required this.child,

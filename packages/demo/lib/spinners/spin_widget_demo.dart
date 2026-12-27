@@ -24,7 +24,7 @@ import 'package:spinners/spinners.dart'
 ///  * [PlatformSpinner], for rendering native-styled activity indicators.
 class SpinWidgetDemo extends StatefulWidget {
   /// Creates an instance of [SpinWidgetDemo].
-  const SpinWidgetDemo({super.key});
+  const new({super.key});
 
   @override
   State<SpinWidgetDemo> createState() => _SpinWidgetDemo();

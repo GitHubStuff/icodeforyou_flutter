@@ -39,7 +39,7 @@ class PositionPopoverRoute<T> extends PopupRoute<T> {
   ///
   /// [_barrierDismissible] and [_barrierColor] are stored privately and
   /// exposed through the [PopupRoute] getters of the same name.
-  PositionPopoverRoute({
+  new({
     required this.popover,
     required this.anchor,
     required this.alignment,

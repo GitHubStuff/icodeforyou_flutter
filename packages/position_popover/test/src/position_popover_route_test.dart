@@ -270,7 +270,7 @@ void main() {
 
 /// A popover with one tile that pops with `'picked'`.
 class _Popover extends StatelessWidget {
-  const _Popover({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

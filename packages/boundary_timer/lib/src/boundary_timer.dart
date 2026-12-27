@@ -31,7 +31,7 @@ class BoundaryTimer {
   /// injectable so the timer can be driven by a fake clock in tests. [_onError]
   /// receives any error thrown by [_onTick]; the timer stops when a
   /// tick throws.
-  BoundaryTimer({
+  new({
     required this.unit,
     required this._onTick,
     DateTime Function()? now,

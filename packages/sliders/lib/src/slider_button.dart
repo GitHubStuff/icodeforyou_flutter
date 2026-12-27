@@ -40,7 +40,7 @@ import 'package:sliders/src/constants.dart' show Constants;
 /// * [HapticIntensity], the feedback options available for [haptic].
 class SliderButton extends StatelessWidget {
   /// Creates a slider button.
-  const SliderButton({
+  const new({
     required this.icon,
     required this.hint,
     this.onTap,

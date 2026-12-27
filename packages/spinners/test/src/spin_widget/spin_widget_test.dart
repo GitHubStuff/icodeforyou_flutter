@@ -9,7 +9,7 @@ import 'package:spinners/spinners.dart' show SpinController, SpinWidget;
 /// Exposes [notifyListeners] so a test can fire a notification that does not
 /// change the epoch.
 class _PingController extends SpinController {
-  _PingController({super.rpm});
+  new({super.rpm});
 
   void ping() => notifyListeners();
 }

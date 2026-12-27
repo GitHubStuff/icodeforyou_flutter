@@ -16,13 +16,13 @@ import 'package:sincewhen_drift_framework/src/startup_methods.dart'
 
 /// Where the since_when database lives.
 sealed class SinceWhenConfiguration {
-  const SinceWhenConfiguration();
+  const new();
 }
 
 /// Persisted in the application documents folder as [fileName].
 final class SinceWhenDocumentsConfiguration extends SinceWhenConfiguration {
   /// Creates a documents-folder configuration.
-  const SinceWhenDocumentsConfiguration({required this.fileName});
+  const new({required this.fileName});
 
   /// Database file name within the documents folder.
   final String fileName;
@@ -31,7 +31,7 @@ final class SinceWhenDocumentsConfiguration extends SinceWhenConfiguration {
 /// Persisted in the application support folder as [fileName].
 final class SinceWhenAppFolderConfiguration extends SinceWhenConfiguration {
   /// Creates an application-support-folder configuration.
-  const SinceWhenAppFolderConfiguration({required this.fileName});
+  const new({required this.fileName});
 
   /// Database file name within the application support folder.
   final String fileName;
@@ -40,7 +40,7 @@ final class SinceWhenAppFolderConfiguration extends SinceWhenConfiguration {
 /// Ephemeral in-memory database; nothing is persisted.
 final class SinceWhenInMemoryConfiguration extends SinceWhenConfiguration {
   /// Creates an in-memory configuration.
-  const SinceWhenInMemoryConfiguration();
+  const new();
 }
 
 /// Composition-root facade for the since_when subsystem.

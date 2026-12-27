@@ -34,7 +34,7 @@ enum DemoNavItems implements NavButtonProperties {
   /// Pinned destination with a caption and no icon.
   captionOnly(NavSlot.pinned, null, 'Caption', _captionOnlyView);
 
-  const DemoNavItems(this.slot, this.iconData, this.caption, this.viewBuilder);
+  new(this.slot, this.iconData, this.caption, this.viewBuilder);
 
   /// Every destination a screen receives, in display order.
   static const List<DemoNavItems> order = [
@@ -89,7 +89,7 @@ Widget _captionOnlyView() => const _DemoView(DemoNavItems.captionOnly);
 
 /// Placeholder body for a destination: its icon above its caption.
 class _DemoView extends StatelessWidget {
-  const _DemoView(this.item);
+  const new(this.item);
 
   final DemoNavItems item;
 

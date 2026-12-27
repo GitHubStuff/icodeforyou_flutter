@@ -11,7 +11,7 @@ import 'package:template_ios/template_ios_platform_interface.dart'
 class _FakeTemplateIosPlatform
     with MockPlatformInterfaceMixin
     implements TemplateIosPlatform {
-  _FakeTemplateIosPlatform(this._onGetPlatformVersion);
+  new(this._onGetPlatformVersion);
 
   final Future<String?> Function() _onGetPlatformVersion;
 

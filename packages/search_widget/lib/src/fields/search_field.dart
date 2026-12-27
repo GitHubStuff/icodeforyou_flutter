@@ -8,7 +8,7 @@ import 'package:search_widget/src/search_labels.dart' show SearchLabels;
 abstract class SearchField extends StatelessWidget {
   // coverage:ignore-start
   /// Creates a search field.
-  const SearchField({
+  const new({
     required this.controller,
     required this.focusNode,
     required this.labels,

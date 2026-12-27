@@ -14,7 +14,7 @@ const EdgeInsets _kSurfacePadding = EdgeInsets.all(16);
 
 /// One golden: a name plus the configuration that produces it.
 final class _Case {
-  const _Case({
+  const new({
     required this.name,
     required this.description,
     this.axis = Axis.horizontal,
@@ -92,7 +92,7 @@ void _noop() {}
 /// wider label. [RepaintBoundary] bounds the captured image to the padded
 /// [Material] surface around the [ButtonPair].
 class _Subject extends StatelessWidget {
-  const _Subject({required this.testCase});
+  const new({required this.testCase});
 
   /// The configuration to render.
   final _Case testCase;

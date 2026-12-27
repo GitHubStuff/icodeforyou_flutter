@@ -6,7 +6,7 @@ import 'package:status_bar_ios/src/status_bar_ios_method_channel.dart';
 /// implement.
 abstract class StatusBarIosPlatform extends PlatformInterface {
   /// Constructs an [StatusBarIosPlatform].
-  StatusBarIosPlatform() : super(token: _token);
+  new() : super(token: _token);
 
   static final Object _token = Object();
 

@@ -45,7 +45,7 @@ import 'package:ext_datetime/ext_datetime.dart' show DateTimeUnit;
 /// This class is a static namespace and cannot be instantiated.
 class DateTimeDifference {
   /// Private constructor: this class exposes only static members.
-  DateTimeDifference._(); // coverage:ignore-line
+  new _(); // coverage:ignore-line
 
   /// How many of each unit make up one of the next coarser unit.
   ///

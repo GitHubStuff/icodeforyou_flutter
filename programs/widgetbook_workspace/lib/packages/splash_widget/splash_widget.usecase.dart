@@ -22,7 +22,7 @@ Widget buildSplashWidgetInteractive(BuildContext context) {
 
 /// Plays the splash, and plays it again on every tap.
 class _TapToReplay extends StatefulWidget {
-  const _TapToReplay({required this.duration});
+  const new({required this.duration});
 
   final Duration duration;
 

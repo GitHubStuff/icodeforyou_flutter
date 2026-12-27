@@ -25,7 +25,7 @@ const Color _kTextColor = Colors.white;
 class DefaultWelcomeScreen extends StatelessWidget {
   /// {@macro default_welcome_screen.dart}
   /// Creates a [DefaultWelcomeScreen].
-  const DefaultWelcomeScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

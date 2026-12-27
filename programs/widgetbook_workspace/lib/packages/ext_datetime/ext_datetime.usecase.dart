@@ -25,7 +25,7 @@ const Map<String, String?> _patterns = {
 /// whatever [child] it is given inside a consistent, padded frame.
 class ExtDateTimeShowcase extends StatelessWidget {
   /// Creates a showcase frame around [child].
-  const ExtDateTimeShowcase({required this.child, super.key});
+  const new({required this.child, super.key});
 
   /// The use-case content to display.
   final Widget child;
@@ -263,7 +263,7 @@ Widget uniqueUseCase(BuildContext context) {
 
 /// Calls [ExtDateTime.unique] in batches and shows the latest batch.
 class _UniqueDemo extends StatefulWidget {
-  const _UniqueDemo();
+  const new();
 
   @override
   State<_UniqueDemo> createState() => _UniqueDemoState();
@@ -310,7 +310,7 @@ class _UniqueDemoState extends State<_UniqueDemo> {
 
 /// A labelled expression/result pair used by the use cases above.
 class _ResultTile extends StatelessWidget {
-  const _ResultTile({
+  const new({
     required this.label,
     required this.value,
     required this.textTheme,

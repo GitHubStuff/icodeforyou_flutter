@@ -35,7 +35,7 @@ Widget notificationPermissionStatusOverview(BuildContext context) {
 /// When [selected] is non-null, only that variant is highlighted; when
 /// null, every variant is shown side-by-side.
 class NotificationPermissionStatusShowcase extends StatelessWidget {
-  const NotificationPermissionStatusShowcase({
+  const new({
     required this.selected,
     super.key,
   });
@@ -115,7 +115,7 @@ class NotificationPermissionStatusShowcase extends StatelessWidget {
 }
 
 class _StatusCard extends StatelessWidget {
-  const _StatusCard({
+  const new({
     required this.status,
     required this.title,
     required this.blurb,
@@ -185,7 +185,7 @@ class _StatusCard extends StatelessWidget {
 }
 
 class _SwitchArmsCard extends StatelessWidget {
-  const _SwitchArmsCard();
+  const new();
 
   static const _code = '''
 switch (await RemindMe.instance.currentStatus()) {

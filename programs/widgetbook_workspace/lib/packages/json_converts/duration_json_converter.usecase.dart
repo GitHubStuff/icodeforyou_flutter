@@ -74,7 +74,7 @@ Widget toJsonUseCase(BuildContext context) {
 /// cases under this showcase instead.
 class DurationJsonConverterShowcase extends ConverterStage {
   /// Creates a showcase for [DurationJsonConverter].
-  const DurationJsonConverterShowcase({
+  const new({
     required super.title,
     required super.hint,
     required super.children,

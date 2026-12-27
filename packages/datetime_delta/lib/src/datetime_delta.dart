@@ -14,7 +14,7 @@ final class DateTimeDelta {
   /// Creates a [DateTimeDelta] with the given time components.
   ///
   /// [isFuture] is `true` unless endTime is before startTime.
-  const DateTimeDelta({
+  const new({
     required this.isFuture,
     this.years,
     this.months,

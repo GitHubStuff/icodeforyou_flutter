@@ -14,7 +14,7 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 /// {@endtemplate}
 class GlossaryItemCreateDialogUseCaseHost extends StatefulWidget {
   /// {@macro glossary_item_create_dialog_use_case_host}
-  const GlossaryItemCreateDialogUseCaseHost({
+  const new({
     required this.createdTimestamp,
     required this.colorArgb,
     super.key,

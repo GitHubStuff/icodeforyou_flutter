@@ -14,7 +14,7 @@ import 'package:ping_pong/src/ping_pong_controller.dart';
 /// succeed, walls are hit and balls collide, and records every call so
 /// the controller's orchestration can be asserted in isolation.
 class _FakePhysics extends PingPhysics {
-  _FakePhysics();
+  new();
 
   static const Offset movedBy = Offset(1, 0);
   static const Offset spawnVelocity = Offset(1, 0);

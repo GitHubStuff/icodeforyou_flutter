@@ -51,7 +51,7 @@ enum NavigationButtons implements NavButtonProperties {
   ),
   ;
 
-  const NavigationButtons({
+  new({
     required this.slot,
     required this.iconData,
     required this.caption,

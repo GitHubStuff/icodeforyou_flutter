@@ -224,7 +224,7 @@ Widget buildRangeProgressRingPresetGalleryUseCase(BuildContext context) {
 }
 
 class _LabelledRing extends StatelessWidget {
-  const _LabelledRing({required this.label, required this.ring});
+  const new({required this.label, required this.ring});
 
   final String label;
   final RangeProgressRing ring;

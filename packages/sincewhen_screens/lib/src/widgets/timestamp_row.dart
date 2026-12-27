@@ -15,7 +15,7 @@ import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart'
 /// {@endtemplate}
 class TimestampRow extends StatelessWidget {
   /// {@macro timestamp_row}
-  const TimestampRow({
+  const new({
     required this.label,
     required this.value,
     super.key,

@@ -29,7 +29,7 @@ enum SinceWhenMiniAction {
   /// Edit mode without changes: stamp reviewed only, then pop.
   reviewed('Reviewed');
 
-  const SinceWhenMiniAction(this.label);
+  new(this.label);
 
   /// The label displayed on the primary button.
   final String label;
@@ -44,7 +44,7 @@ enum SinceWhenMiniAction {
 /// {@endtemplate}
 sealed class SinceWhenMiniState extends Equatable {
   /// {@macro since_when_mini_state}
-  const SinceWhenMiniState();
+  const new();
 }
 
 /// {@template since_when_mini_loading}
@@ -55,7 +55,7 @@ sealed class SinceWhenMiniState extends Equatable {
 /// {@endtemplate}
 final class SinceWhenMiniLoading extends SinceWhenMiniState {
   /// {@macro since_when_mini_loading}
-  const SinceWhenMiniLoading();
+  const new();
 
   @override
   List<Object?> get props => const [];
@@ -74,7 +74,7 @@ final class SinceWhenMiniLoading extends SinceWhenMiniState {
 /// {@endtemplate}
 final class SinceWhenMiniReady extends SinceWhenMiniState {
   /// {@macro since_when_mini_ready}
-  const SinceWhenMiniReady({
+  const new({
     required this.createdTimestamp,
     required this.reviewedTimestamp,
     required this.editedTimestamp,

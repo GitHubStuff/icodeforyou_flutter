@@ -35,7 +35,7 @@ class DockScreen<T extends NavButtonProperties> extends StatefulWidget {
   ///
   /// [more] must have [NavSlot.more]; [initial] must not. Both are
   /// checked when the state is created and throw [ArgumentError].
-  const DockScreen({
+  const new({
     required this.buttons,
     required this.more,
     required this.initial,

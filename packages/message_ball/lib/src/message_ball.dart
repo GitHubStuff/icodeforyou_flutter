@@ -39,7 +39,7 @@ import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 /// ball in a [Center] or an [Align] there.
 class MessageBall extends StatelessWidget {
   /// Creates a ball of the given [radius], which must be greater than zero.
-  const MessageBall({
+  const new({
     required this.topLine,
     required this.middleLine,
     required this.bottomLine,
@@ -111,7 +111,7 @@ class MessageBall extends StatelessWidget {
 
 /// Centers [child] in its [band], scaling it down only when it does not fit.
 class _BandedLine extends StatelessWidget {
-  const _BandedLine({
+  const new({
     required this.band,
     required this.diameter,
     required this.child,
@@ -144,7 +144,7 @@ enum _Band {
   middle(start: 0.32, end: 0.68),
   bottom(start: 0.68, end: 0.86);
 
-  const _Band({required this.start, required this.end});
+  new({required this.start, required this.end});
 
   static const double _center = 0.5;
 

@@ -24,15 +24,15 @@ part 'settings_state.freezed.dart';
 /// with `build_runner`.
 @freezed
 sealed class SettingsState with _$SettingsState {
-  const factory SettingsState.initial() = SettingsInitial;
+  const factory initial() = SettingsInitial;
 
-  const factory SettingsState.loading() = SettingsLoading;
+  const factory loading() = SettingsLoading;
 
-  const factory SettingsState.loaded({
+  const factory loaded({
     required PickerVisualSettings settings,
     @Default(false) bool isDirty,
     String? errorMessage,
   }) = SettingsLoaded;
 
-  const factory SettingsState.error({required String message}) = SettingsError;
+  const factory error({required String message}) = SettingsError;
 }

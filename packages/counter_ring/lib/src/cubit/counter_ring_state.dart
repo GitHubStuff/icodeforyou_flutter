@@ -13,7 +13,7 @@ class CounterRingState extends Equatable {
   /// Prefer [CounterRingState.initial] for a fresh counter; use this
   /// constructor (or [copyWith]) when deriving a new state from an
   /// existing one.
-  const CounterRingState({
+  const new({
     required this.start,
     required this.finish,
     required this.step,
@@ -23,7 +23,7 @@ class CounterRingState extends Equatable {
 
   /// Creates the starting state for a counter: [currentValue] is [start]
   /// and [status] is [CounterRingStatus.idle].
-  const CounterRingState.initial({
+  const new initial({
     required double start,
     required double finish,
     required double step,

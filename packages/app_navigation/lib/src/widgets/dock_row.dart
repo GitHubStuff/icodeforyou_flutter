@@ -28,7 +28,7 @@ import 'package:material_ui/material_ui.dart';
 /// {@endtemplate}
 class DockRow<T extends NavButtonProperties> extends StatelessWidget {
   /// {@macro dock_row}
-  const DockRow({
+  const new({
     required this.buttons,
     required this.overflow,
     required this.size,

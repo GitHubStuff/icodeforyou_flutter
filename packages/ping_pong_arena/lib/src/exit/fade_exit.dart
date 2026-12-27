@@ -6,7 +6,7 @@ import 'package:ping_pong_arena/src/exit/exit_animation.dart'
 /// Quickly fades the ball out where it is, without any movement.
 class FadeExit implements ExitAnimation {
   /// Creates a quick fade.
-  const FadeExit();
+  const new();
 
   @override
   Duration get duration => const Duration(milliseconds: 150);

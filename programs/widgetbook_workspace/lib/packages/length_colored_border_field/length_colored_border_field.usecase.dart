@@ -88,7 +88,7 @@ Widget buildLengthColoredBorderFieldCallerController(BuildContext context) {
 
 /// Backdrop that supplies the `Material` ancestor and a bounded width.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.hint, required this.children});
+  const new({required this.hint, required this.children});
 
   final String hint;
 
@@ -117,7 +117,7 @@ class _Stage extends StatelessWidget {
 
 /// A field that starts with [text].
 class _PrefilledField extends StatefulWidget {
-  const _PrefilledField({required this.text, required this.maxLength});
+  const new({required this.text, required this.maxLength});
 
   final String text;
 
@@ -150,7 +150,7 @@ class _PrefilledFieldState extends State<_PrefilledField> {
 
 /// A field with buttons that add to its text and clear it.
 class _ControlledField extends StatefulWidget {
-  const _ControlledField();
+  const new();
 
   @override
   State<_ControlledField> createState() => _ControlledFieldState();

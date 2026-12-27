@@ -16,7 +16,7 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 /// visually with the framework's own layout.
 class PixelSizeShowcase extends StatelessWidget {
   /// Creates a showcase that measures and renders [text] with [style].
-  const PixelSizeShowcase({
+  const new({
     required this.text,
     required this.style,
     this.textDirection = TextDirection.ltr,
@@ -268,7 +268,7 @@ Widget buildPixelSizePresetGalleryUseCase(BuildContext context) {
 /// fails, alongside the round-tripped UTC [DateTime] for sanity checking.
 class MicrosecondsShowcase extends StatelessWidget {
   /// Creates a showcase that parses [input].
-  const MicrosecondsShowcase({required this.input, super.key});
+  const new({required this.input, super.key});
 
   /// The string handed to [ExtString.toMicrosecondsOrNull].
   final String input;
@@ -358,7 +358,7 @@ Widget buildMicrosecondsPresetGalleryUseCase(BuildContext context) {
 
 /// A titled gallery row used by the preset galleries above.
 class _GalleryEntry extends StatelessWidget {
-  const _GalleryEntry({required this.title, required this.child});
+  const new({required this.title, required this.child});
 
   final String title;
   final Widget child;

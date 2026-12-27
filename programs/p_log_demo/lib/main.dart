@@ -24,7 +24,7 @@ Future<void> main() async {
 /// Shows the status bar once, a short delay after launch.
 class MainApp extends StatefulWidget {
   /// Creates the root widget.
-  const MainApp({super.key});
+  const new({super.key});
 
   @override
   State<MainApp> createState() => _MainAppState();

@@ -17,7 +17,7 @@ class PingPongBall extends StatelessWidget {
   /// ball only. [onTap] makes the ball tappable; leave it `null` for a
   /// passive ball. [exitDuration] must be between zero and
   /// [maxExitDuration]; zero removes the ball instantly.
-  const PingPongBall({
+  const new({
     required this.radius,
     required this.child,
     required this.border,

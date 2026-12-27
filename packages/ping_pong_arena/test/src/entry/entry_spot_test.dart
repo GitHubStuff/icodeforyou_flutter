@@ -10,7 +10,7 @@ import 'package:ping_pong_arena/src/entry/entry_spot.dart' show EntrySpot;
 /// Returns the given values from [nextDouble], over and over, and counts
 /// the calls.
 class _ScriptedRandom extends Fake implements Random {
-  _ScriptedRandom(this._values);
+  new(this._values);
 
   final List<double> _values;
   int calls = 0;

@@ -22,7 +22,7 @@ import 'package:platform_tools/src/os_platform.dart' show OSPlatform;
 @immutable
 class UnsupportedPlatformException implements Exception {
   /// Creates an [UnsupportedPlatformException] for [platform].
-  const UnsupportedPlatformException(this.platform);
+  const new(this.platform);
 
   /// The platform that was requested but is not supported.
   final OSPlatform platform;

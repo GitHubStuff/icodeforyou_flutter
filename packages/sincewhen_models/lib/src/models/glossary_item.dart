@@ -19,7 +19,7 @@ import 'package:equatable/equatable.dart';
 /// {@endtemplate}
 final class GlossaryItem extends Equatable {
   /// {@macro glossary_item}
-  const GlossaryItem({
+  const new({
     required this.id,
     required this.createdTimestamp,
     required this.tag,

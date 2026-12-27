@@ -13,7 +13,7 @@ import 'package:ping_pong_arena/src/settings/arena_rules.dart' show ArenaRules;
 /// balls or [isRunning] change, not when the balls move.
 class PingPongController extends ChangeNotifier {
   /// Creates a controller without balls, for an arena with these [rules].
-  PingPongController({ArenaRules rules = const ArenaRules()})
+  new({ArenaRules rules = const ArenaRules()})
     : _arenaSpeed = rules.speed,
       engine = ArenaEngine(rules: rules);
 

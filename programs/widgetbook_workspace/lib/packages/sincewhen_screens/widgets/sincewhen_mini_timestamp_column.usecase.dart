@@ -145,7 +145,7 @@ double _widthKnob(BuildContext context) {
 /// Widgetbook plumbing only — product state for this widget lives in
 /// `SinceWhenMiniCubit`, not here.
 class _TimestampColumnDemo extends StatefulWidget {
-  const _TimestampColumnDemo({
+  const new({
     required this.initialState,
     required this.width,
     super.key,

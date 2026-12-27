@@ -18,7 +18,7 @@ import 'package:equatable/equatable.dart';
 /// {@endtemplate}
 final class SinceWhenItem extends Equatable {
   /// {@macro since_when_item}
-  const SinceWhenItem({
+  const new({
     required this.id,
     required this.createdTimestamp,
     required this.reviewedTimestamp,

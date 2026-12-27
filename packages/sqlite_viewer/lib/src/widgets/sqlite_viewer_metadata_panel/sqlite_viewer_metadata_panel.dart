@@ -28,7 +28,7 @@ part 'sqlite_viewer_metadata_panel_table_list.dart';
 /// ```
 class SqliteViewerMetadataPanel extends StatelessWidget {
   /// Create a [SqliteViewerMetadataPanel]
-  const SqliteViewerMetadataPanel({
+  const new({
     required this.metadata,
     super.key,
     this.selectedTable,

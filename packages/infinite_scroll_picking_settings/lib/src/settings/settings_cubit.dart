@@ -40,7 +40,7 @@ import 'package:infinite_scroll_picking_settings/src/settings/settings_state/set
 class SettingsCubit extends Cubit<SettingsState> {
   /// Creates a [SettingsCubit] seeded from [holder] and backed by
   /// [_repository].
-  SettingsCubit({
+  new({
     required SettingsHolder holder,
     required this._repository,
   }) : _holder = holder,

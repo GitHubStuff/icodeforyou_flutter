@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 /// {@endtemplate}
 class EventTimestampPickerSheet extends StatefulWidget {
   /// {@macro event_timestamp_picker_sheet}
-  const EventTimestampPickerSheet({
+  const new({
     required this.initialDateTime,
     super.key,
   });

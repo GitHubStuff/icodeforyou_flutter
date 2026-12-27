@@ -39,7 +39,7 @@ class UninheritedText extends StatelessWidget {
   ///
   /// [backgroundColor] defaults to [Colors.black]. [style] defaults to
   /// bold, 32-point [Colors.redAccent] text with no decoration.
-  const UninheritedText(
+  const new(
     this.text, {
     super.key,
     this.backgroundColor = Colors.black,

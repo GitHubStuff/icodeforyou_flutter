@@ -67,7 +67,7 @@ void main() {
 }
 
 class _Sound implements ArenaSound {
-  const _Sound(this._onPlay);
+  const new(this._onPlay);
 
   final VoidCallback _onPlay;
 

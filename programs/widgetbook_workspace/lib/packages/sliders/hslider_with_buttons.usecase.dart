@@ -146,7 +146,7 @@ Widget buildHSliderWithButtonsGallery(BuildContext context) {
 
 /// Hosts an uncontrolled slider and prints the last value it reported.
 class _Readout extends StatefulWidget {
-  const _Readout({required this.builder});
+  const new({required this.builder});
 
   final Widget Function(ValueChanged<double> onChanged) builder;
 
@@ -182,7 +182,7 @@ class _ReadoutState extends State<_Readout> {
 
 /// A labelled column of widgets, one per row.
 class _Gallery extends StatelessWidget {
-  const _Gallery({required this.rows});
+  const new({required this.rows});
 
   final List<(String, Widget)> rows;
 

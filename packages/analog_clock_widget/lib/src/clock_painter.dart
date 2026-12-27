@@ -13,7 +13,7 @@ part of 'analog_clock.dart';
 /// The painter is stateless and relies on the provided configuration
 /// and current time to determine what to draw.
 class _ClockPainter extends CustomPainter {
-  _ClockPainter({required this.dateTime, required this.configuration});
+  new({required this.dateTime, required this.configuration});
 
   /// The current time to display on the clock.
   final DateTime dateTime;

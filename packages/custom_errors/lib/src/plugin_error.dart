@@ -6,7 +6,7 @@ class PluginError extends Error {
   ///
   /// The [message] typically names the plugin or the call that failed, and
   /// may carry the underlying exception.
-  PluginError(this.message);
+  new(this.message);
 
   /// A description or name of the plugin call that failed.
   final String message;

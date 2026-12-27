@@ -24,7 +24,7 @@ import 'package:flutter/widgets.dart';
 /// here — equal share is the idiomatic button-bar behavior.
 class UniformCluster extends StatelessWidget {
   /// Constructor
-  const UniformCluster({
+  const new({
     required this.children,
     this.axis = Axis.horizontal,
     this.spacing = DipScale.sm,

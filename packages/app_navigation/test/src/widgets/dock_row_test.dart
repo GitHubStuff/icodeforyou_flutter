@@ -20,7 +20,7 @@ enum _Items implements NavButtonProperties {
   library(NavSlot.overflow, Icons.video_library, 'Library'),
   profile(NavSlot.overflow, Icons.person, 'Profile');
 
-  const _Items(this.slot, this.iconData, this.caption);
+  new(this.slot, this.iconData, this.caption);
 
   @override
   final NavSlot slot;

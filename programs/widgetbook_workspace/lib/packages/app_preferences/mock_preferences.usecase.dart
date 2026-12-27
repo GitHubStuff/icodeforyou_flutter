@@ -26,7 +26,7 @@ Widget mockPreferencesTestHelpers(BuildContext context) {
 /// The "Test helpers" use case additionally exposes `reset`, `snapshot`,
 /// and `peek` — the `@visibleForTesting` API.
 class MockPreferencesShowcase extends StatefulWidget {
-  const MockPreferencesShowcase({
+  const new({
     required this.seeded,
     this.showTestHelpers = false,
     super.key,
@@ -123,7 +123,7 @@ class _MockPreferencesShowcaseState extends State<MockPreferencesShowcase> {
 // ─── UI bits ────────────────────────────────────────────────────────────────
 
 class _OperationsCard extends StatelessWidget {
-  const _OperationsCard({
+  const new({
     required this.onRun,
     required this.showTestHelpers,
     required this.prefs,
@@ -256,7 +256,7 @@ class _OperationsCard extends StatelessWidget {
 }
 
 class _Group extends StatelessWidget {
-  const _Group({
+  const new({
     required this.title,
     required this.items,
     required this.onRun,
@@ -295,7 +295,7 @@ class _Group extends StatelessWidget {
 }
 
 class _LastOpCard extends StatelessWidget {
-  const _LastOpCard({required this.line});
+  const new({required this.line});
 
   final String line;
 
@@ -328,7 +328,7 @@ class _LastOpCard extends StatelessWidget {
 }
 
 class _StorePanel extends StatelessWidget {
-  const _StorePanel({required this.prefs});
+  const new({required this.prefs});
 
   final MockPreferences prefs;
 

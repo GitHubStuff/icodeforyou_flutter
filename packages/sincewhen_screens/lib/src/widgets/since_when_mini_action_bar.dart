@@ -22,7 +22,7 @@ import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart'
 /// {@endtemplate}
 class SinceWhenMiniActionBar extends StatelessWidget {
   /// {@macro since_when_mini_action_bar}
-  const SinceWhenMiniActionBar({
+  const new({
     required this.primaryAction,
     required this.isPrimaryEnabled,
     required this.onPrimaryPressed,

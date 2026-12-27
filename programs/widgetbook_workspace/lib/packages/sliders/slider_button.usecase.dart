@@ -101,7 +101,7 @@ enum _ButtonIcon {
   volumeDown(Icons.volume_down),
   volumeUp(Icons.volume_up);
 
-  const _ButtonIcon(this.data);
+  new(this.data);
 
   /// The Material icon this option renders.
   final IconData data;
@@ -109,7 +109,7 @@ enum _ButtonIcon {
 
 /// Hosts a button and shows how many times it has been tapped.
 class _TapCounter extends StatefulWidget {
-  const _TapCounter({required this.builder});
+  const new({required this.builder});
 
   final Widget Function(VoidCallback onTap) builder;
 
@@ -139,7 +139,7 @@ class _TapCounterState extends State<_TapCounter> {
 
 /// A labelled column of widgets, one per row.
 class _Gallery extends StatelessWidget {
-  const _Gallery({required this.rows});
+  const new({required this.rows});
 
   final List<(String, Widget)> rows;
 

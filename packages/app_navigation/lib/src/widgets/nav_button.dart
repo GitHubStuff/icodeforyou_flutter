@@ -24,7 +24,7 @@ import 'package:material_ui/material_ui.dart';
 /// {@endtemplate}
 class NavButton<T extends NavButtonProperties> extends StatelessWidget {
   /// {@macro nav_button}
-  const NavButton({
+  const new({
     required this.item,
     required this.size,
     required this.onTap,

@@ -19,7 +19,7 @@ part 'display_query_widget_cells.dart';
 ///   so the table never hugs the left with empty space to the right
 class DisplayQueryWidget extends StatefulWidget {
   /// Creates a [DisplayQueryWidget] with the given columns and rows.
-  const DisplayQueryWidget({
+  const new({
     required this.columns,
     required this.rows,
     required this.evenRowStyle,

@@ -32,7 +32,7 @@ class ContextualRevealTheme extends ThemeExtension<ContextualRevealTheme> {
   /// Every value except [pageBackButton] is required. Start from
   /// [ContextualRevealTheme.light] or [ContextualRevealTheme.dark] and
   /// call [copyWith] to change only some of them.
-  const ContextualRevealTheme({
+  const new({
     required this.barrierColor,
     required this.surfaceColor,
     required this.popoverGap,
@@ -46,7 +46,7 @@ class ContextualRevealTheme extends ThemeExtension<ContextualRevealTheme> {
   ///
   /// Uses a translucent white barrier, a transparent surface and the
   /// platform's default back button.
-  const ContextualRevealTheme.light()
+  const new light()
     : this(
         barrierColor: _lightBarrierColor,
         surfaceColor: _defaultSurfaceColor,
@@ -60,7 +60,7 @@ class ContextualRevealTheme extends ThemeExtension<ContextualRevealTheme> {
   ///
   /// Uses a translucent black barrier, a transparent surface and the
   /// platform's default back button.
-  const ContextualRevealTheme.dark()
+  const new dark()
     : this(
         barrierColor: _darkBarrierColor,
         surfaceColor: _defaultSurfaceColor,

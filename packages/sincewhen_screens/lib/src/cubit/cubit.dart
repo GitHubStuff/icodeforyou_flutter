@@ -36,7 +36,7 @@ import 'package:sincewhen_screens/sincewhen_screens.dart'
 /// {@endtemplate}
 class SinceWhenMiniCubit extends Cubit<SinceWhenMiniState> {
   /// {@macro since_when_mini_cubit}
-  SinceWhenMiniCubit({
+  new({
     SinceWhenItem? item,
     this._now = DateTime.now,
   }) : super(_initialState(item)) {

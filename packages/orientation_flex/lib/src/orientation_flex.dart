@@ -33,7 +33,7 @@ class OrientationFlex extends StatelessWidget {
   /// Creates a [Flex] whose direction follows the viewport's [AspectShape].
   ///
   /// [squareTolerance] must be greater than or equal to `0.0`.
-  const OrientationFlex({
+  const new({
     required this.children,
     this.forPortrait = Axis.vertical,
     this.forLandscape = Axis.horizontal,

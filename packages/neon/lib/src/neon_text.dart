@@ -18,7 +18,7 @@ import 'package:material_ui/material_ui.dart';
 /// that package's name via [package] so the font asset resolves.
 class NeonText extends StatelessWidget {
   /// Creates a neon-styled text widget.
-  const NeonText(
+  const new(
     this.text, {
     required this.color,
     this.maxLines,

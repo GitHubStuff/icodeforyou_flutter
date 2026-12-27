@@ -9,7 +9,7 @@ import 'package:sincewhen_drift_framework/src/tables/glossary_items/glossary_ite
 /// Collects random colors that are not already used by any glossary item.
 class ColorCollector {
   /// Creates the collector reading existing colors from [dao].
-  const ColorCollector({required this.dao});
+  const new({required this.dao});
 
   /// Data access used to look up the colors already in use.
   final GlossaryItemsDao dao;

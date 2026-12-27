@@ -40,7 +40,7 @@ final class SolidScreenColor extends StatelessWidget {
   /// {@macro full_screen_color.dart}
   ///
   /// [color] defaults to black.
-  const SolidScreenColor({this.color = _kBlack, super.key});
+  const new({this.color = _kBlack, super.key});
 
   /// The color painted across the full screen and system bars.
   final Color color;

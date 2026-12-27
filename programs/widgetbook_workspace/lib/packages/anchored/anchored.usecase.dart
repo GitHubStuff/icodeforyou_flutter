@@ -164,7 +164,7 @@ double _sliderKnob(
 
 /// Backdrop that centers its children, with room for them to overhang.
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -191,7 +191,7 @@ final class _Stage extends StatelessWidget {
 
 /// [child] above a [caption], in a column of fixed width.
 final class _Captioned extends StatelessWidget {
-  const _Captioned({required this.caption, required this.child});
+  const new({required this.caption, required this.child});
 
   final String caption;
   final Widget child;
@@ -218,7 +218,7 @@ final class _Captioned extends StatelessWidget {
 
 /// The box a child is anchored to.
 final class _Anchor extends StatelessWidget {
-  const _Anchor({this.size = _anchorSize});
+  const new({this.size = _anchorSize});
 
   final Size size;
 
@@ -236,7 +236,7 @@ final class _Anchor extends StatelessWidget {
 /// The square being positioned; translucent, so the anchor's edge shows
 /// through it.
 final class _Marker extends StatelessWidget {
-  const _Marker({this.extent = _markerExtent});
+  const new({this.extent = _markerExtent});
 
   final double extent;
 
@@ -252,7 +252,7 @@ final class _Marker extends StatelessWidget {
 }
 
 final class _CountBadge extends StatelessWidget {
-  const _CountBadge({required this.count});
+  const new({required this.count});
 
   final int count;
 

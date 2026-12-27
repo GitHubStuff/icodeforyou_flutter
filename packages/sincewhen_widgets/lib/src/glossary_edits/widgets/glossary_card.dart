@@ -18,7 +18,7 @@ final _border = BorderRadius.circular(12);
 /// {@endtemplate}
 class GlossaryCard extends StatelessWidget {
   /// {@macro glossary_card}
-  const GlossaryCard({
+  const new({
     required this.item,
     super.key,
     this.onTap,

@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 /// Manages a color as a pair: one source of truth for its dark and light forms.
 class ColorPair {
   /// Creates a color pair of two colors
-  const ColorPair({required this.dark, required this.light});
+  const new({required this.dark, required this.light});
 
   /// Color used when the theme is [Brightness.dark].
   final Color dark;

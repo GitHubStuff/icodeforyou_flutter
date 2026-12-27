@@ -30,7 +30,7 @@ class PlatformOptimizer {
   /// `platform` overrides runtime platform detection and exists
   /// primarily for testing. When omitted, every calculation resolves the
   /// platform lazily via [OSPlatform.current].
-  PlatformOptimizer({this._platform});
+  new({this._platform});
 
   /// Shared instance backing the static convenience methods.
   static final _default = PlatformOptimizer();
@@ -174,7 +174,7 @@ enum _RenderTier {
   // Enum values are canonicalized at compile time, so this constructor
   // never executes at runtime and records zero LCOV hits.
   // coverage:ignore-start
-  const _RenderTier({
+  new({
     required this.particleDensity,
     required this.particleStep,
     required this.isHighPerformance,

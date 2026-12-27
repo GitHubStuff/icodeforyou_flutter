@@ -7,7 +7,7 @@ import 'package:equatable/equatable.dart';
 /// the simulation never depends on the widget layer.
 class BallSpec extends Equatable {
   /// Creates a spec for a ball of the given [radius] moving at [speed].
-  const BallSpec({required this.radius, required this.speed})
+  const new({required this.radius, required this.speed})
     : assert(radius > 0, 'radius must be positive'),
       assert(speed >= 0, 'speed must not be negative');
 

@@ -19,7 +19,7 @@ final class ThemeModeCubit extends Cubit<ThemeMode> {
   ///
   /// The `storage` argument is where the selected mode is read from
   /// and written to.
-  ThemeModeCubit({required this._storage}) : super(.dark);
+  new({required this._storage}) : super(.dark);
 
   final AsyncStorageAbstract _storage;
 

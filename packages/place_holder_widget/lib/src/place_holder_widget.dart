@@ -16,7 +16,7 @@ import 'package:place_holder_widget/gen/assets.gen.dart';
 /// image asset is unavailable or just a placeholder widget.
 class PlaceholderWidget extends StatelessWidget {
   /// Creates a [PlaceholderWidget].
-  const PlaceholderWidget({super.key, this.header, this.body});
+  const new({super.key, this.header, this.body});
 
   /// Optional header, shown above [body] or the placeholder image.
   final Widget? header;

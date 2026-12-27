@@ -23,7 +23,7 @@ import 'package:sincewhen_widgets/sincewhen_widgets.dart'
         GlossaryItemCreateDialog;
 
 class _MockGlossaryEditCubit extends MockCubit<GlossaryEditState>
-    implements GlossaryEditCubit {}
+    implements GlossaryEditCubit;
 
 void main() {
   const colorArgb = 0xFF112233;

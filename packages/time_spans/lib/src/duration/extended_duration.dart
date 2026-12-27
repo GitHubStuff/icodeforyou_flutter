@@ -25,7 +25,7 @@ import 'package:time_spans/src/span.dart' show Span;
 /// * a calendar-aware factory anchored to real dates (declared `part of`
 ///   this library) that populates the resolved counts for exact conversion.
 class ExtendedDuration extends Equatable {
-  const ExtendedDuration._({
+  const new _({
     this.years = 0,
     this.months = 0,
     this.weeks = 0,
@@ -45,7 +45,7 @@ class ExtendedDuration extends Equatable {
   /// [resolvedMonthDays] stay `null`: a [Duration] is elapsed microseconds
   /// with no calendar anchor, so whole years and months are not derivable
   /// from it. For a negative [duration] every component shares its sign.
-  factory ExtendedDuration.from(Duration duration) {
+  factory from(Duration duration) {
     final clock = _decompose(duration);
     return ExtendedDuration._(
       weeks: clock.weeks,
@@ -65,7 +65,7 @@ class ExtendedDuration extends Equatable {
   /// shared sign. [resolvedYearDays] / [resolvedMonthDays] are `null` by
   /// definition: an unanchored span has no dates to resolve against, so
   /// [toDuration] estimates the calendar portion.
-  factory ExtendedDuration.period({
+  factory period({
     int years = 0,
     int months = 0,
     int weeks = 0,
@@ -107,7 +107,7 @@ class ExtendedDuration extends Equatable {
   /// Leave [resolvedYearDays] / [resolvedMonthDays] `null` to exercise the
   /// estimate path, or supply them to exercise the exact path.
   @visibleForTesting
-  factory ExtendedDuration.ofComponents({
+  factory ofComponents({
     int years = 0,
     int months = 0,
     int weeks = 0,

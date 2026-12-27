@@ -26,7 +26,7 @@ import 'package:material_ui/material_ui.dart';
 /// {@endtemplate}
 class RailColumn<T extends NavButtonProperties> extends StatelessWidget {
   /// {@macro rail_column}
-  const RailColumn({
+  const new({
     required this.buttons,
     required this.overflow,
     required this.size,

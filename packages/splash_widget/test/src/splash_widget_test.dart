@@ -19,7 +19,7 @@ const _oneFrame = Duration(milliseconds: 1);
 
 /// Records every visibility request and answers as configured.
 class _StatusBarVisibilityMock implements StatusBarVisibilityAbstract {
-  _StatusBarVisibilityMock({
+  new({
     this.initialized = false,
     this.isSupported = true,
     this.error,

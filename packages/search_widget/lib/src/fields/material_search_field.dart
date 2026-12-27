@@ -7,7 +7,7 @@ import 'package:search_widget/src/fields/search_field.dart' show SearchField;
 final class MaterialSearchField extends SearchField {
   // coverage:ignore-start
   /// Creates a Material search field.
-  const MaterialSearchField({
+  const new({
     required super.controller,
     required super.focusNode,
     required super.labels,

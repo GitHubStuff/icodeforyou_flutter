@@ -38,7 +38,7 @@ const _kPreviewItemCount = 100;
 /// arms below are defensive only.
 class SettingsScreen extends StatelessWidget {
   /// Full screen settings editor for [PickerVisualSettings]
-  const SettingsScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +63,7 @@ class SettingsScreen extends StatelessWidget {
 // ── Loaded view: pinned preview + scrollable controls ────────────────────────
 
 class _LoadedView extends StatelessWidget {
-  const _LoadedView({required this.state});
+  const new({required this.state});
 
   final SettingsLoaded state;
 

@@ -50,7 +50,7 @@ const _kCompactSeed = PickerVisualSettings(
 /// In-memory fake. `load()` returns whatever was last saved (or [_seed] if
 /// nothing). `save()` mutates an internal slot. `clear()` drops it.
 class _InMemoryRepository implements SettingsRepository {
-  _InMemoryRepository(this._seed);
+  new(this._seed);
 
   final PickerVisualSettings _seed;
   PickerVisualSettings? _stored;
@@ -110,7 +110,7 @@ enum _StateVariant {
   error('Error')
   ;
 
-  const _StateVariant(this.label);
+  new(this.label);
   final String label;
 }
 
@@ -120,7 +120,7 @@ enum _Seed {
   defaults('Defaults')
   ;
 
-  const _Seed(this.label);
+  new(this.label);
   final String label;
 }
 

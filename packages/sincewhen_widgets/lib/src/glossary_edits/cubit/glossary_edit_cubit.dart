@@ -20,7 +20,7 @@ import 'package:sincewhen_widgets/src/glossary_edits/cubit/glossary_edit_state.d
 /// table of colors/tags.
 class GlossaryEditCubit extends Cubit<GlossaryEditState> {
   /// Creates a [GlossaryEditCubit] backed by [_glossaryRepo] and [_uniqueTime].
-  GlossaryEditCubit({
+  new({
     required this._glossaryRepo,
     required this._uniqueTime,
     Color Function()? colorGenerator,

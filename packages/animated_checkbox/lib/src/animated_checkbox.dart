@@ -15,7 +15,7 @@ class AnimatedCheckbox extends StatefulWidget {
   /// When [draw] is `true` the checkmark animates in; when `false` it
   /// dissolves packages/animated_checkbox/lib/src/particle_generator.dartpackages/animated_checkbox/lib/src/particle_generator.dartout with a particle effect. [onAnimationComplete] is called
   /// with the final [draw] state once the animation finishes.
-  const AnimatedCheckbox({
+  const new({
     required this.draw,
     required this.onAnimationComplete,
     super.key,

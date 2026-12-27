@@ -156,7 +156,7 @@ Widget buildAnimatedCheckboxSizeGallery(BuildContext context) {
 
 /// Backdrop that centers [child] and scrolls it when space is short.
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 
@@ -178,7 +178,7 @@ final class _Stage extends StatelessWidget {
 ///
 /// [AnimatedCheckbox] has no tap handling of its own.
 final class _TapToToggle extends StatefulWidget {
-  const _TapToToggle({required this.builder});
+  const new({required this.builder});
 
   final Widget Function(bool, ValueChanged<bool>) builder;
 
@@ -215,7 +215,7 @@ final class _TapToToggleState extends State<_TapToToggle> {
 }
 
 final class _Loop extends StatefulWidget {
-  const _Loop();
+  const new();
 
   @override
   State<_Loop> createState() => _LoopState();
@@ -234,7 +234,7 @@ final class _LoopState extends State<_Loop> {
 }
 
 final class _Gallery extends StatelessWidget {
-  const _Gallery({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -252,7 +252,7 @@ final class _Gallery extends StatelessWidget {
 
 /// [child] above a [caption].
 final class _Captioned extends StatelessWidget {
-  const _Captioned({required this.caption, required this.child});
+  const new({required this.caption, required this.child});
 
   final String caption;
   final Widget child;

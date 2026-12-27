@@ -8,7 +8,7 @@ import 'package:sliders/sliders.dart';
 /// Simple/sample body for the 'Search' button/option
 class SharedSearchBody extends StatefulWidget {
   ///
-  const SharedSearchBody({super.key});
+  const new({super.key});
 
   @override
   State<SharedSearchBody> createState() => _SharedSearchBody();

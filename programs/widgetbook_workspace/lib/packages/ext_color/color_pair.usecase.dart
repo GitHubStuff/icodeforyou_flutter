@@ -95,7 +95,7 @@ Widget buildColorPairPresetGallery(BuildContext context) {
 /// Backdrop that supplies the `Material` ancestor, a bounded width, and
 /// scrolling.
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -123,7 +123,7 @@ final class _Stage extends StatelessWidget {
 /// Places [child] under a theme of the given [brightness], on that theme's
 /// surface.
 final class _Themed extends StatelessWidget {
-  const _Themed({required this.brightness, required this.child});
+  const new({required this.brightness, required this.child});
 
   final Brightness brightness;
 
@@ -146,7 +146,7 @@ final class _Themed extends StatelessWidget {
 
 /// Reports everything [pair] resolves to under the ambient theme.
 final class _PairPanel extends StatelessWidget {
-  const _PairPanel({required this.pair});
+  const new({required this.pair});
 
   final ColorPair pair;
 
@@ -167,7 +167,7 @@ final class _PairPanel extends StatelessWidget {
 
 /// Fills a bar with the color [pair] resolves to under the ambient theme.
 final class _CurrentColor extends StatelessWidget {
-  const _CurrentColor({required this.label, required this.pair});
+  const new({required this.label, required this.pair});
 
   final String label;
 

@@ -57,7 +57,7 @@ typedef ThemeProvider = ColorScheme Function(BuildContext context);
 @immutable
 class SystemTimeProvider implements TimeProvider {
   /// Creates a [SystemTimeProvider].
-  const SystemTimeProvider();
+  const new();
 
   @override
   DateTime get now => DateTime.now();
@@ -121,7 +121,7 @@ class AnalogClock extends StatefulWidget {
   ///
   /// Throws [ArgumentError] if [radius] is less than the minimum
   /// required size.
-  AnalogClock({
+  new({
     super.key,
     this.radius = defaultRadius,
     this.utcMinuteOffset,

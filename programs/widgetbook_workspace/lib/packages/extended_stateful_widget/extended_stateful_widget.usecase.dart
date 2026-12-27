@@ -115,7 +115,7 @@ Widget reportTextScaleFactorUseCase(BuildContext context) {
 /// lists its use cases under this showcase instead.
 class ExtendedStatefulWidgetShowcase extends StatelessWidget {
   /// Creates a showcase that presents [child] below [title] and [hint].
-  const ExtendedStatefulWidgetShowcase({
+  const new({
     required this.title,
     required this.hint,
     required this.child,
@@ -159,7 +159,7 @@ class ExtendedStatefulWidgetShowcase extends StatelessWidget {
 }
 
 class _AllHooks extends StatefulWidget {
-  const _AllHooks();
+  const new();
 
   @override
   State<_AllHooks> createState() => _AllHooksState();
@@ -198,7 +198,7 @@ class _AllHooksState extends ExtendedStatefulWidget<_AllHooks> {
 }
 
 class _AfterFirstLayout extends StatefulWidget {
-  const _AfterFirstLayout();
+  const new();
 
   @override
   State<_AfterFirstLayout> createState() => _AfterFirstLayoutState();
@@ -236,7 +236,7 @@ class _AfterFirstLayoutState extends ExtendedStatefulWidget<_AfterFirstLayout> {
 }
 
 class _AppLifecycleState extends StatefulWidget {
-  const _AppLifecycleState();
+  const new();
 
   @override
   State<_AppLifecycleState> createState() => _AppLifecycleStateState();
@@ -255,7 +255,7 @@ class _AppLifecycleStateState
 }
 
 class _Metrics extends StatefulWidget {
-  const _Metrics();
+  const new();
 
   @override
   State<_Metrics> createState() => _MetricsState();
@@ -283,7 +283,7 @@ class _MetricsState extends ExtendedStatefulWidget<_Metrics> {
 }
 
 class _PlatformBrightness extends StatefulWidget {
-  const _PlatformBrightness();
+  const new();
 
   @override
   State<_PlatformBrightness> createState() => _PlatformBrightnessState();
@@ -314,7 +314,7 @@ class _PlatformBrightnessState
 }
 
 class _TextScaleFactorChanges extends StatefulWidget {
-  const _TextScaleFactorChanges();
+  const new();
 
   @override
   State<_TextScaleFactorChanges> createState() =>
@@ -349,7 +349,7 @@ class _TextScaleFactorChangesState
 }
 
 class _TextScaleFactorReports extends StatefulWidget {
-  const _TextScaleFactorReports();
+  const new();
 
   @override
   State<_TextScaleFactorReports> createState() =>
@@ -370,7 +370,7 @@ class _TextScaleFactorReportsState
 
 /// The most recent [events], newest first, numbered in order of arrival.
 class _EventLog extends StatelessWidget {
-  const _EventLog({required this.events});
+  const new({required this.events});
 
   static const int _maxVisible = 12;
 
@@ -394,7 +394,7 @@ class _EventLog extends StatelessWidget {
 
 /// A label and its value on one row.
 class _ResultTile extends StatelessWidget {
-  const _ResultTile({required this.label, required this.value});
+  const new({required this.label, required this.value});
 
   final String label;
 

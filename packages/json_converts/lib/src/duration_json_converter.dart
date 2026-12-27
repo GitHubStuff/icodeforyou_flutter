@@ -37,7 +37,7 @@ import 'package:json_annotation/json_annotation.dart';
 /// ```
 class DurationJsonConverter implements JsonConverter<Duration, int> {
   /// Creates a [DurationJsonConverter].
-  const DurationJsonConverter();
+  const new();
 
   /// Converts a number of microseconds into a [Duration].
   @override

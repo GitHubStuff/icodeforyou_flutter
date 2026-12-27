@@ -10,7 +10,7 @@ import 'package:flutter/widgets.dart';
 /// around it, the look of each child, and any filtering of [settings].
 class MaterialSettings extends StatelessWidget {
   /// Lays out the floating [searchWidget] and the [settings] below it.
-  const MaterialSettings({
+  const new({
     required this.searchWidget,
     required this.settings,
     this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

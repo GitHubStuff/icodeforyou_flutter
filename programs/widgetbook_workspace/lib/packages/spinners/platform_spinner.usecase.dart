@@ -52,7 +52,7 @@ Widget buildPlatformSpinnerGallery(BuildContext context) {
 }
 
 class _GalleryTile extends StatelessWidget {
-  const _GalleryTile({required this.platform, this.color});
+  const new({required this.platform, this.color});
 
   final OSPlatform platform;
   final Color? color;

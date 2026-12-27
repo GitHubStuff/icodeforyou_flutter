@@ -31,7 +31,7 @@ class PingPongBall extends StatelessWidget {
   /// leave it `null` for a ball that collisions never remove.
   /// [exitAnimation] overrides the arena's exit for this ball only.
   /// [exitSound] is silent unless given.
-  const PingPongBall({
+  const new({
     required this.id,
     required this.radius,
     required this.child,
@@ -124,7 +124,7 @@ class PingPongBall extends StatelessWidget {
 /// The circular decoration also limits hit testing to the circle, so the
 /// corners of the ball's square ignore taps.
 class _BallFrame extends StatelessWidget {
-  const _BallFrame({
+  const new({
     required this.border,
     required this.color,
     required this.child,

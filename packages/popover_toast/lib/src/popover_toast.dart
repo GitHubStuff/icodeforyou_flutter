@@ -23,7 +23,7 @@ import 'package:material_ui/material_ui.dart';
 /// the [child]), it is removed from underneath and the covering route is
 /// left in place.
 class PopoverToast<T> extends StatefulWidget {
-  const PopoverToast._({
+  const new _({
     required this.child,
     required this.duration,
     required this.barrierDismissible,

@@ -7,7 +7,7 @@ import 'package:ping_pong_arena/src/entry/entry_wait.dart' show EntryWait;
 
 /// Returns the given values from [nextDouble], in order.
 class _ScriptedRandom extends Fake implements Random {
-  _ScriptedRandom(List<double> values) : _values = values.iterator;
+  new(List<double> values) : _values = values.iterator;
 
   final Iterator<double> _values;
 

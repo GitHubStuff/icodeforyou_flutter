@@ -23,7 +23,7 @@ import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.da
 /// [SnackBar].
 class StatusBarVisibilityDemo extends StatefulWidget {
   /// Creates a [StatusBarVisibilityDemo] driving [controller].
-  const StatusBarVisibilityDemo({required this.controller, super.key});
+  const new({required this.controller, super.key});
 
   /// The platform implementation under test.
   final StatusBarVisibilityAbstract controller;

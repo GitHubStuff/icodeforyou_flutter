@@ -44,7 +44,7 @@ const String _kSaveFailureMessage =
 /// {@endtemplate}
 class GlossaryEditView extends StatelessWidget {
   /// {@macro glossary_edit_view}
-  const GlossaryEditView({super.key});
+  const new({super.key});
 
   /// Whether [state] belongs to the dialog flow, which is drawn on top of
   /// whatever the view already shows.

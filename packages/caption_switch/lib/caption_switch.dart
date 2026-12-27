@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 /// receives every change through [onChanged].
 class CaptionSwitch extends StatelessWidget {
   /// Creates a captioned switch from arbitrary widgets.
-  const CaptionSwitch({
+  const new({
     required this.caption,
     required this.value,
     required this.onChanged,
@@ -18,7 +18,7 @@ class CaptionSwitch extends StatelessWidget {
   ///
   /// [textStyle] applies to [caption]; [subtitleStyle] applies to
   /// [subtitle]. Either left `null` falls back to the list-tile theme.
-  CaptionSwitch.text({
+  new text({
     required String caption,
     required this.value,
     required this.onChanged,

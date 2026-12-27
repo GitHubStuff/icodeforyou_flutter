@@ -10,7 +10,7 @@ import 'package:infinite_scroll_picking_settings/infinite_scroll_picking_setting
 final class _FakeRepository implements SettingsRepository {
   /// Creates a repository whose [load] resolves to [stored] or throws
   /// [error] when provided.
-  _FakeRepository({this.stored, this.error});
+  new({this.stored, this.error});
 
   /// Value returned by [load] when [error] is null.
   final PickerVisualSettings? stored;

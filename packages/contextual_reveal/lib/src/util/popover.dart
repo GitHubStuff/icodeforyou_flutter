@@ -21,7 +21,7 @@ part of '../contextual_reveal.dart';
 class _Popover {
   /// Creates a hidden popover that will display [_content] beside the
   /// widget identified by [anchorKey].
-  _Popover({
+  new({
     required this._content,
     required this._theme,
     required this.anchorKey,

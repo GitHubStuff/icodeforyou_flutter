@@ -14,7 +14,7 @@ void main() {
 /// The root widget of the [TemplateIos] plugin example application.
 class MyApp extends StatefulWidget {
   /// Creates an instance of [MyApp].
-  const MyApp({super.key});
+  const new({super.key});
 
   @override
   State<MyApp> createState() => _MyAppState();

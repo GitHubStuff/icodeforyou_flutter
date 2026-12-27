@@ -106,7 +106,7 @@ Widget buildRailScreenShort(BuildContext context) {
 /// Provides the [NavigationCubit] the screen reads and lays [child] out
 /// [height] tall, centred. Shared by every use case.
 class _Stage extends StatelessWidget {
-  const _Stage({
+  const new({
     required this.height,
     required this.child,
     this.initialDestinationName = '',

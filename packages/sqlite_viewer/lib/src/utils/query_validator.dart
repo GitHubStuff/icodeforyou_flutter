@@ -126,7 +126,7 @@ abstract final class QueryValidator {
 /// Comments, string literals, quoted identifiers, numbers and everything
 /// inside parentheses are skipped, following SQLite's own lexical rules.
 final class _TopLevelScanner {
-  _TopLevelScanner(this._sql);
+  new(this._sql);
 
   /// Opening quote characters mapped to the character that closes them.
   static const Map<String, String> _quoteClosers = {

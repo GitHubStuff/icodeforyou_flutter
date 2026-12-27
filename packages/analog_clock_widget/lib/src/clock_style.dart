@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart' show Color, Colors, immutable;
 @immutable
 class ClockStyle extends Equatable {
   /// Constructor
-  const ClockStyle({
+  const new({
     this.faceColor,
     this.borderColor,
     this.hourHandColor,

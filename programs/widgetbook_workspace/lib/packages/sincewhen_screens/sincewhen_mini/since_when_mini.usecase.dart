@@ -105,7 +105,7 @@ Widget buildSinceWhenMiniEditFlowUseCase(BuildContext context) {
 ///
 /// Widgetbook plumbing only.
 class _SinceWhenMiniLauncher extends StatefulWidget {
-  const _SinceWhenMiniLauncher({
+  const new({
     required this.item,
     super.key,
   });

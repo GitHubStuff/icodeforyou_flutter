@@ -12,7 +12,7 @@ const double settingsGap = 8;
 /// caller's state rather than in the row itself.
 class SettingsSliver extends StatelessWidget {
   /// Lays out [settings] top to bottom, [settingsGap] apart.
-  const SettingsSliver({required this.settings, super.key});
+  const new({required this.settings, super.key});
 
   /// The settings, in display order.
   final List<Widget> settings;

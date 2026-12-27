@@ -107,7 +107,7 @@ Widget buildContextualRevealPlacementGallery(BuildContext context) {
 /// Popovers and pages are built by the nearest [Navigator]. Hosting one here
 /// keeps them below Widgetbook's addons, so they follow the selected theme.
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 
@@ -129,7 +129,7 @@ final class _Stage extends StatelessWidget {
 
 /// [children] centered, wrapping where they run out of width.
 final class _CenteredWrap extends StatelessWidget {
-  const _CenteredWrap({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -148,7 +148,7 @@ final class _CenteredWrap extends StatelessWidget {
 
 /// The labelled box the gestures are detected on.
 final class _Anchor extends StatelessWidget {
-  const _Anchor(this.label);
+  const new(this.label);
 
   final String label;
 
@@ -174,7 +174,7 @@ final class _Anchor extends StatelessWidget {
 
 /// Passive content: a card with a line of text.
 final class _TextCard extends StatelessWidget {
-  const _TextCard(this.text);
+  const new(this.text);
 
   final String text;
 
@@ -189,7 +189,7 @@ final class _TextCard extends StatelessWidget {
 
 /// Interactive content: a button that counts its own presses.
 final class _CounterCard extends StatefulWidget {
-  const _CounterCard();
+  const new();
 
   @override
   State<_CounterCard> createState() => _CounterCardState();

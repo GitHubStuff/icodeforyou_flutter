@@ -16,7 +16,7 @@ import 'package:prism_bubble_widget/src/shader_load_exception.dart'
 /// one load is attempted per shader and a missing asset is reported as such
 /// rather than surfacing as a failed probe.
 class BubbleShaderManager {
-  BubbleShaderManager._();
+  new _();
 
   /// Uniform float buffer position for the X coordinate of the size vector.
   static const int uSizeXPos = 0;

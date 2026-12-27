@@ -70,14 +70,14 @@ enum _Dataset {
   ]),
   weekdays('Weekdays', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
 
-  const _Dataset(this.label, this.items);
+  new(this.label, this.items);
 
   final String label;
   final List<String> items;
 }
 
 class _PickerShowcase extends StatefulWidget {
-  const _PickerShowcase({
+  const new({
     required this.items,
     required this.pickerId,
     required this.magnification,

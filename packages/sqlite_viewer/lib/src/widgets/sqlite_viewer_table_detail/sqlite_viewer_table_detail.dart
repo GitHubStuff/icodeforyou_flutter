@@ -32,7 +32,7 @@ part 'sqlite_viewer_table_detail_items.dart';
 /// ```
 class SqliteViewerTableDetail extends StatefulWidget {
   /// [SqliteViewerTableDetail] constructor
-  const SqliteViewerTableDetail({
+  const new({
     required this.tableName,
     required this.columns,
     required this.tableInfo,

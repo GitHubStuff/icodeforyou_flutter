@@ -26,10 +26,10 @@ import 'package:path_provider/path_provider.dart';
 ///    for tests and dependency injection.
 class HivePreferences implements AbstractPreferencesInterface {
   /// Wraps an already-open [box]. The caller owns the box's lifecycle.
-  HivePreferences(this._box);
+  new(this._box);
 
   /// Internal constructor used by [create] after [_box] has been opened.
-  HivePreferences._(this._box);
+  new _(this._box);
 
   /// The underlying Hive box. Stores values keyed by [String].
   final Box<dynamic> _box;

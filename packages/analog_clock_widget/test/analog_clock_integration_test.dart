@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MockTimeProvider implements TimeProvider {
-  MockTimeProvider(this._currentTime);
+  new(this._currentTime);
   DateTime _currentTime;
 
   @override

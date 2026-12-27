@@ -15,7 +15,7 @@ import 'package:flutter/widgets.dart';
 /// around it, the look of each child, and any filtering of [settings].
 class CupertinoSettings extends StatelessWidget {
   /// Lays out [captionWidget], [settings] and the floating [searchWidget].
-  const CupertinoSettings({
+  const new({
     required this.searchWidget,
     required this.captionWidget,
     required this.settings,
@@ -69,7 +69,7 @@ class CupertinoSettings extends StatelessWidget {
 
 /// Holds the caption at the leading edge, one gap above the first setting.
 class _Caption extends StatelessWidget {
-  const _Caption({required this.child});
+  const new({required this.child});
 
   final Widget child;
 
@@ -84,7 +84,7 @@ class _Caption extends StatelessWidget {
 
 /// Keeps the search clear of the keyboard and the home indicator.
 class _FloatingSearch extends StatelessWidget {
-  const _FloatingSearch({required this.padding, required this.child});
+  const new({required this.padding, required this.child});
 
   final EdgeInsets padding;
   final Widget child;

@@ -41,7 +41,7 @@ import 'ping_pong_controller.dart' show PingPongController;
 /// balls again restarts the spawn sequence.
 class PingPong extends StatefulWidget {
   /// Creates the arena. [controller] is owned by the caller.
-  const PingPong({
+  const new({
     required this.controller,
     required this.pingpongBall,
     this.speed = defaultSpeed,
@@ -297,7 +297,7 @@ class _PingPongState extends State<PingPong>
 /// Index `i` of [balls] is the widget for spec `i` of [config], which is
 /// the index every `BallState` of that configuration carries.
 class _Arena {
-  const _Arena({required this.config, required this.balls});
+  const new({required this.config, required this.balls});
 
   /// No arena: nothing requested, or nothing applied to the controller.
   static const none = _Arena(config: null, balls: []);
@@ -312,7 +312,7 @@ class _Arena {
 /// drawing the right widget at the right place even if the list or
 /// the simulation moves on underneath it.
 class _Exit {
-  const _Exit({required this.state, required this.ball});
+  const new({required this.state, required this.ball});
 
   final BallState state;
   final PingPongBall ball;
@@ -322,7 +322,7 @@ class _Exit {
 /// nothing about its centre. Ignores pointers: a ball that is leaving
 /// should not take taps.
 class _ExitingBall extends StatelessWidget {
-  const _ExitingBall({required this.exit, required this.onEnd, super.key});
+  const new({required this.exit, required this.onEnd, super.key});
 
   final _Exit exit;
   final VoidCallback onEnd;

@@ -36,7 +36,7 @@ class LegalAge {
   /// Reads only the calendar date (year, month, day) of each argument. The
   /// [leapDayPolicy] resolves the birthday of a 29-February birth in common
   /// years and is ignored for every other birth date.
-  factory LegalAge.of({
+  factory of({
     required DateTime birth,
     required DateTime asOf,
     LeapDayPolicy leapDayPolicy = LeapDayPolicy.feb28,
@@ -63,7 +63,7 @@ class LegalAge {
   /// Creates an age from an already-computed year count.
   ///
   /// Private so that [LegalAge.of] is the single source of truth.
-  const LegalAge._({required this.years});
+  const new _({required this.years});
 
   /// Completed whole years of age. Never negative; an [asOf] earlier than
   /// [birth] yields zero.

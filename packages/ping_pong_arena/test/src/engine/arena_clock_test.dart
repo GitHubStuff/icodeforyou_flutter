@@ -79,7 +79,7 @@ void main() {
 }
 
 class _Vsync implements TickerProvider {
-  const _Vsync(this._onCreated);
+  const new(this._onCreated);
 
   final void Function(Ticker ticker) _onCreated;
 

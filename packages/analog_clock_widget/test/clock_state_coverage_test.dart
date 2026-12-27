@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 part '_clock_state_coverage_test_part.dart';
 
 class _MockTimeProvider implements TimeProvider {
-  _MockTimeProvider(this._currentTime);
+  new(this._currentTime);
   DateTime _currentTime;
 
   @override
@@ -19,7 +19,7 @@ class _MockTimeProvider implements TimeProvider {
 }
 
 class _AlternativeTimeProvider implements TimeProvider {
-  const _AlternativeTimeProvider(this._currentTime);
+  const new(this._currentTime);
   final DateTime _currentTime;
 
   @override

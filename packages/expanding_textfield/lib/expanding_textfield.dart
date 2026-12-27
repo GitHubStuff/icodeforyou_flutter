@@ -53,7 +53,7 @@ class ExpandingTextField extends StatelessWidget {
   ///
   /// The [minLines] must be greater than or equal to 1, and [maxLines]
   /// must be greater than or equal to [minLines].
-  const ExpandingTextField({
+  const new({
     required this.controller,
     required this.onChanged,
     this.minLines = _minimalLines,

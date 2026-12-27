@@ -27,7 +27,7 @@ class CheckmarkPainter extends CustomPainter {
   /// All parameters are required to ensure the painter can accurately calculate
   /// the path geometry and interpolate the animations at the current
   /// [progress].
-  const CheckmarkPainter({
+  const new({
     required this.progress,
     required this.strokeColor,
     required this.isDraw,

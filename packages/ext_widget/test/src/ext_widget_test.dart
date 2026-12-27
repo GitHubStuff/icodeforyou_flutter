@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Its [State] identity shows whether an extension preserved the element
 /// across a toggle, and [onTap] shows whether pointer events still reach it.
 class _Probe extends StatefulWidget {
-  const _Probe({this.onTap});
+  const new({this.onTap});
 
   static const double side = 50;
 

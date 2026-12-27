@@ -7,7 +7,7 @@ class EntryVelocity {
   /// Creates a picker of random directions.
   ///
   /// Pass a [random] to make the directions predictable in tests.
-  EntryVelocity({Random? random}) : _random = random ?? Random();
+  new({Random? random}) : _random = random ?? Random();
 
   final Random _random;
 

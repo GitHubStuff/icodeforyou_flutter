@@ -10,7 +10,7 @@ import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.da
 /// UI reflects what the platform actually applied, not what was requested.
 class StatusBarToggleCubit extends Cubit<bool> {
   /// Creates a cubit whose initial state is the service's current state.
-  StatusBarToggleCubit(this._statusBar) : super(_statusBar.isBarHidden());
+  new(this._statusBar) : super(_statusBar.isBarHidden());
 
   final StatusBarVisibilityAbstract _statusBar;
 

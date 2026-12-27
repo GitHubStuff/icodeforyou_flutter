@@ -38,7 +38,7 @@ Widget timezonesAnalogClockUseCase(BuildContext context) {
 }
 
 class _CityClock extends StatelessWidget {
-  const _CityClock({
+  const new({
     required this.city,
     required this.radius,
     required this.style,
@@ -70,7 +70,7 @@ class _CityClock extends StatelessWidget {
 }
 
 class _City extends Equatable {
-  const _City(this.name, this.utcMinuteOffset);
+  const new(this.name, this.utcMinuteOffset);
 
   final String name;
   final int utcMinuteOffset;

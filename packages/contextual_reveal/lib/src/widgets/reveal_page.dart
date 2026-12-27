@@ -18,7 +18,7 @@ class _RevealPage extends StatelessWidget {
   ///
   /// Pass `null` for [backButton] to use the platform's default
   /// [BackButton].
-  const _RevealPage({required this.backButton, required this.child});
+  const new({required this.backButton, required this.child});
 
   /// The leading widget of the [AppBar]; `null` selects the platform's
   /// default [BackButton].

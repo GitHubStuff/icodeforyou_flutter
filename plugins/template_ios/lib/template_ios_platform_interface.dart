@@ -10,7 +10,7 @@ import 'package:template_ios/template_ios_method_channel.dart'
 /// directly to allow new non-breaking members to be added in future versions.
 abstract class TemplateIosPlatform extends PlatformInterface {
   /// Constructs a [TemplateIosPlatform].
-  TemplateIosPlatform() : super(token: _token);
+  new() : super(token: _token);
 
   static final Object _token = Object();
 

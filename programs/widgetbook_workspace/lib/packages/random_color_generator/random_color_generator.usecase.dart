@@ -24,7 +24,7 @@ Widget randomColorGeneratorUseCase(BuildContext context) {
 /// Generates a palette of swatches on each rebuild and inspects them with
 /// the same isGenerated / toHex helpers the library exposes.
 class RandomColorGeneratorShowcase extends StatefulWidget {
-  const RandomColorGeneratorShowcase({required this.swatchCount, super.key});
+  const new({required this.swatchCount, super.key});
 
   final int swatchCount;
 
@@ -96,7 +96,7 @@ class _RandomColorGeneratorShowcaseState
 }
 
 class _Swatch extends StatelessWidget {
-  const _Swatch({required this.color});
+  const new({required this.color});
 
   final Color color;
 

@@ -17,7 +17,7 @@ class SpinController extends ChangeNotifier {
   /// Creates a controller with an initial signed [rpm].
   ///
   /// Throws an [ArgumentError] if [rpm] is zero or not finite.
-  SpinController({double rpm = 1}) : _rpm = _checkedRpm(rpm);
+  new({double rpm = 1}) : _rpm = _checkedRpm(rpm);
 
   double _rpm;
   double _baseTurns = 0;

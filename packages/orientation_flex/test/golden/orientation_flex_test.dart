@@ -53,7 +53,7 @@ void main() {
 /// [Directionality] is required by a horizontal [Flex]. [RepaintBoundary]
 /// makes the captured image exactly the [OrientationFlex] and nothing else.
 class _Subject extends StatelessWidget {
-  const _Subject();
+  const new();
 
   @override
   Widget build(BuildContext context) {

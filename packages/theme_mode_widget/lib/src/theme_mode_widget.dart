@@ -38,7 +38,7 @@ const BorderRadius _borderRadius = BorderRadius.all(Radius.circular(8));
 /// it; it supplies neither itself.
 final class ThemeModeWidget extends StatelessWidget {
   /// Creates a widget labelled by [dark], [light] and [system].
-  const ThemeModeWidget({
+  const new({
     required this.dark,
     required this.light,
     required this.system,
@@ -86,7 +86,7 @@ final class ThemeModeWidget extends StatelessWidget {
 
 /// One minimum-height radio row pairing [value] with [label].
 final class _ThemeModeRow extends StatelessWidget {
-  const _ThemeModeRow({required this.value, required this.label});
+  const new({required this.value, required this.label});
 
   final ThemeMode value;
 

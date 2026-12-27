@@ -65,7 +65,7 @@ Widget injectedProvidersAnalogClockUseCase(BuildContext context) {
 }
 
 class _FrozenTime extends Equatable {
-  const _FrozenTime({
+  const new({
     required this.hour,
     required this.minute,
     required this.second,
@@ -85,7 +85,7 @@ class _FrozenTime extends Equatable {
 }
 
 class _FrozenTimeProvider implements TimeProvider {
-  _FrozenTimeProvider(this.frozen);
+  new(this.frozen);
 
   final _FrozenTime frozen;
 

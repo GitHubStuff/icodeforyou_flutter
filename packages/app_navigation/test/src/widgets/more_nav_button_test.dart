@@ -19,7 +19,7 @@ enum _Items implements NavButtonProperties {
   iconOnly(NavSlot.overflow, Icons.star, null),
   captionOnly(NavSlot.overflow, null, 'Caption only');
 
-  const _Items(this.slot, this.iconData, this.caption);
+  new(this.slot, this.iconData, this.caption);
 
   @override
   final NavSlot slot;

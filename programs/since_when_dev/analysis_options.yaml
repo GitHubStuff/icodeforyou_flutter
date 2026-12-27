@@ -6,7 +6,7 @@ analyzer:
     always_use_package_imports: ignore
 
   exclude:
-    - '/ios/Runner/StatusBarFlutterViewController.swift'
+    - 'ios/Runner/StatusBarFlutterViewController.swift'
     - build/**
     - android/**
     - ios/**

@@ -11,7 +11,7 @@ import 'package:widgetbook_workspace/packages/platform_tools/showcase_stage.dart
 /// navigation tree.
 class UnsupportedPlatformExceptionShowcase extends StatelessWidget {
   /// Creates an [UnsupportedPlatformExceptionShowcase] around [children].
-  const UnsupportedPlatformExceptionShowcase({
+  const new({
     required this.children,
     super.key,
   });

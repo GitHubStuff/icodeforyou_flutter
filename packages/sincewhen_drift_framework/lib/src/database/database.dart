@@ -36,7 +36,7 @@ part 'database.g.dart';
 )
 class SinceWhenDatabase extends _$SinceWhenDatabase {
   /// Creates the database over [executor].
-  SinceWhenDatabase(QueryExecutor executor) : super(executor);
+  new(QueryExecutor executor) : super(executor);
 
   /// Turns on foreign key enforcement for the current connection.
   ///

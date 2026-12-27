@@ -13,7 +13,7 @@ import 'package:sincewhen_models/sincewhen_models.dart';
 /// {@endtemplate}
 final class DriftGlossaryRepository implements GlossaryRepository {
   /// {@macro drift_glossary_repository}
-  const DriftGlossaryRepository(this._dao);
+  const new(this._dao);
 
   final GlossaryItemsDao _dao;
 

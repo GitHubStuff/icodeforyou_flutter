@@ -61,7 +61,7 @@ Future<void> _expectGolden(
 /// A solid color keeps the golden independent of font rendering.
 /// [RepaintBoundary] makes the captured image exactly the swatch.
 class _Swatch extends StatelessWidget {
-  const _Swatch({required this.brightness});
+  const new({required this.brightness});
 
   /// The theme brightness the pair resolves against.
   final Brightness brightness;

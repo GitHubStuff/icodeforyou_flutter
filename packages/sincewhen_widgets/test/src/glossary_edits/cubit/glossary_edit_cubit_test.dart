@@ -9,7 +9,7 @@ import 'package:sincewhen_models/sincewhen_models.dart';
 import 'package:sincewhen_widgets/src/glossary_edits/cubit/glossary_edit_cubit.dart';
 import 'package:sincewhen_widgets/src/glossary_edits/cubit/glossary_edit_state.dart';
 
-class MockGlossaryRepository extends Mock implements GlossaryRepository {}
+class MockGlossaryRepository extends Mock implements GlossaryRepository;
 
 void main() {
   late MockGlossaryRepository mockGlossaryRepo;

@@ -112,7 +112,7 @@ Widget primaryTargetUseCase(BuildContext context) {
 /// cases under this showcase instead.
 class HapticIntensityShowcase extends StatelessWidget {
   /// Creates a showcase that presents [child] below [title] and [hint].
-  const HapticIntensityShowcase({
+  const new({
     required this.title,
     required this.hint,
     required this.child,
@@ -156,7 +156,7 @@ class HapticIntensityShowcase extends StatelessWidget {
 }
 
 class _Controls extends StatefulWidget {
-  const _Controls({required this.intensity, required this.isEnabled});
+  const new({required this.intensity, required this.isEnabled});
 
   final HapticIntensity intensity;
 
@@ -198,7 +198,7 @@ class _ControlsState extends State<_Controls> {
 }
 
 class _WrapDemo extends StatefulWidget {
-  const _WrapDemo();
+  const new();
 
   @override
   State<_WrapDemo> createState() => _WrapDemoState();
@@ -230,7 +230,7 @@ class _WrapDemoState extends State<_WrapDemo> {
 }
 
 class _WrapValueDemo extends StatefulWidget {
-  const _WrapValueDemo();
+  const new();
 
   @override
   State<_WrapValueDemo> createState() => _WrapValueDemoState();
@@ -275,7 +275,7 @@ class _WrapValueDemoState extends State<_WrapValueDemo> {
 }
 
 class _PrimaryTargetDemo extends StatefulWidget {
-  const _PrimaryTargetDemo();
+  const new();
 
   @override
   State<_PrimaryTargetDemo> createState() => _PrimaryTargetDemoState();
@@ -325,7 +325,7 @@ class _PrimaryTargetDemoState extends State<_PrimaryTargetDemo> {
 
 /// A label and its value on one row.
 class _ResultTile extends StatelessWidget {
-  const _ResultTile({required this.label, required this.value});
+  const new({required this.label, required this.value});
 
   final String label;
 

@@ -8,7 +8,7 @@
 /// gives a future small-screen variant one place to retune.
 /// {@endtemplate}
 abstract class SinceWhenMiniDimensions {
-  const SinceWhenMiniDimensions._();
+  const new _();
 
   // ── Screen chrome ────────────────────────────────────────────────
 

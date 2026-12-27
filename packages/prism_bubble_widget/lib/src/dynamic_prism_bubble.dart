@@ -18,7 +18,7 @@ class DynamicPrismBubble extends StatefulWidget {
   /// Creates a dynamic prism bubble driven by organic fluid motion curves.
   ///
   /// The [width] and [height] arguments specify the rendered dimensions.
-  const DynamicPrismBubble({
+  const new({
     required this.width,
     required this.height,
     super.key,

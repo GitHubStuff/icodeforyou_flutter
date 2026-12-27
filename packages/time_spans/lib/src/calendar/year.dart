@@ -14,7 +14,7 @@
 /// the Gregorian calendar was historically in use.
 class Year {
   /// Creates a [Year] for the given calendar [year] number.
-  const Year(this.year);
+  const new(this.year);
 
   /// The calendar year number, interpreted as in [DateTime.year].
   final int year;

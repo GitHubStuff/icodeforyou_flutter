@@ -91,7 +91,7 @@ bool _throwOnFinalTick(int tick) {
 
 /// Owns a [BoundaryTimer] and displays what each of its ticks did.
 class _BoundaryTimerShowcase extends StatefulWidget {
-  const _BoundaryTimerShowcase({
+  const new({
     required this.description,
     required this.unit,
     required this.work,
@@ -236,7 +236,7 @@ class _BoundaryTimerShowcaseState extends State<_BoundaryTimerShowcase> {
 
 /// A label and its current value on one row.
 class _ResultTile extends StatelessWidget {
-  const _ResultTile({required this.label, required this.value});
+  const new({required this.label, required this.value});
 
   final String label;
   final String value;

@@ -20,7 +20,7 @@ export 'src/material_settings.dart';
 /// [CupertinoSettings]. Fuchsia throws an [UnimplementedError].
 final class ApplicationSettingsWidget extends StatelessWidget {
   /// Creates the settings screen for the current platform.
-  const ApplicationSettingsWidget({super.key});
+  const new({super.key});
 
   /// Navigation table name.
   static const String route = '/application_settings_widget';

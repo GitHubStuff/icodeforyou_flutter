@@ -18,7 +18,7 @@ import 'package:uniform_cluster/uniform_cluster.dart' show UniformCluster;
 /// {@endtemplate}
 class ButtonPair extends StatelessWidget {
   /// {@macro save_cancel_bar.dart}
-  const ButtonPair({
+  const new({
     required this.onPrimary,
     required this.onSecondary,
     this.primaryText = 'Save',

@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 /// `NeonText` of the same colour.
 class NeonBorder extends StatelessWidget {
   /// Creates a neon-bordered container around [child].
-  const NeonBorder({
+  const new({
     required this.child,
     required this.color,
     this.width = 3,

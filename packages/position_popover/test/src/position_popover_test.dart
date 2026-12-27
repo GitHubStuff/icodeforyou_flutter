@@ -350,7 +350,7 @@ void main() {
 /// [SizedBox] does not hit-test itself, which makes [WidgetTester.tap]
 /// warn even though the surrounding gesture detector receives the tap.
 class _Parent extends StatelessWidget {
-  const _Parent();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -364,7 +364,7 @@ class _Parent extends StatelessWidget {
 
 /// A fixed-size, hit-testable stand-in for a leading or trailing icon.
 class _Icon extends StatelessWidget {
-  const _Icon({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -377,7 +377,7 @@ class _Icon extends StatelessWidget {
 
 /// A popover with one button that pops with `'picked'`.
 class _Popover extends StatelessWidget {
-  const _Popover();
+  const new();
 
   @override
   Widget build(BuildContext context) {

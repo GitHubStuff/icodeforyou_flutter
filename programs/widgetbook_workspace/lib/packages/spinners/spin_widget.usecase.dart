@@ -98,7 +98,7 @@ Widget buildSpinWidgetControlled(BuildContext context) {
 
 /// Owns a [SpinController] and exposes its full API through buttons.
 class _ControlledSpinDemo extends StatefulWidget {
-  const _ControlledSpinDemo({required this.rpm, required this.startAngle});
+  const new({required this.rpm, required this.startAngle});
 
   final double rpm;
   final double startAngle;

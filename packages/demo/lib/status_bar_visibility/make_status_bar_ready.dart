@@ -17,7 +17,7 @@ import 'package:status_bar_visibility/status_bar_visibility.dart'
 /// demo it wraps, it must be placed under a [Scaffold].
 class MakeStatusBarReady extends StatefulWidget {
   /// Creates the widget.
-  const MakeStatusBarReady({super.key});
+  const new({super.key});
 
   @override
   State<MakeStatusBarReady> createState() => _MakeStatusBarReadyState();

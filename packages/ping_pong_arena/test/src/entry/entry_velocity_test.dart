@@ -8,7 +8,7 @@ import 'package:ping_pong_arena/src/entry/entry_velocity.dart'
 
 /// Always returns the same value from [nextDouble].
 class _FixedRandom extends Fake implements Random {
-  _FixedRandom(this._value);
+  new(this._value);
 
   final double _value;
 

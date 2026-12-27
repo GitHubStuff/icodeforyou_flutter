@@ -11,7 +11,7 @@ import 'package:sqlite_viewer/src/models/database_metadata.dart';
 /// All states extend [Equatable] for proper BlocBuilder comparison.
 sealed class SqliteViewerState extends Equatable {
   /// Creates a [SqliteViewerState].
-  const SqliteViewerState();
+  const new();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -21,7 +21,7 @@ sealed class SqliteViewerState extends Equatable {
 /// Initial state — no database source attached.
 final class ViewerDisconnected extends SqliteViewerState {
   /// Creates a [ViewerDisconnected] state.
-  const ViewerDisconnected();
+  const new();
 
   @override
   List<Object?> get props => [];
@@ -30,7 +30,7 @@ final class ViewerDisconnected extends SqliteViewerState {
 /// Connecting to database source and loading initial metadata.
 final class ViewerConnecting extends SqliteViewerState {
   /// Creates a [ViewerConnecting] state.
-  const ViewerConnecting();
+  const new();
 
   @override
   List<Object?> get props => [];
@@ -39,7 +39,7 @@ final class ViewerConnecting extends SqliteViewerState {
 /// Failed to connect to database or load initial metadata.
 final class ViewerConnectionFailed extends SqliteViewerState {
   /// Creates a [ViewerConnectionFailed] state with the given [failure].
-  const ViewerConnectionFailed({required this.failure});
+  const new({required this.failure});
 
   /// The failure that occurred during connection.
   final SqliteViewerFailure failure;
@@ -55,7 +55,7 @@ final class ViewerConnectionFailed extends SqliteViewerState {
 /// Refreshing database metadata (path, version, size, tables).
 final class MetadataLoading extends SqliteViewerState {
   /// Creates a [MetadataLoading] state with existing [metadata].
-  const MetadataLoading({required this.metadata});
+  const new({required this.metadata});
 
   /// Previous metadata, shown during refresh.
   final DatabaseMetadata metadata;
@@ -69,7 +69,7 @@ final class MetadataLoading extends SqliteViewerState {
 /// This is the "home" state after successful connection.
 final class MetadataLoaded extends SqliteViewerState {
   /// Creates a [MetadataLoaded] state with the loaded [metadata].
-  const MetadataLoaded({required this.metadata});
+  const new({required this.metadata});
 
   /// The loaded database metadata.
   final DatabaseMetadata metadata;
@@ -81,7 +81,7 @@ final class MetadataLoaded extends SqliteViewerState {
 /// Failed to refresh database metadata.
 final class MetadataLoadFailed extends SqliteViewerState {
   /// Creates a [MetadataLoadFailed] state with the given [failure].
-  const MetadataLoadFailed({
+  const new({
     required this.failure,
     this.metadata,
   });
@@ -103,7 +103,7 @@ final class MetadataLoadFailed extends SqliteViewerState {
 /// Loading table detail (columns, indexes, foreign keys, rows).
 final class TableDetailLoading extends SqliteViewerState {
   /// Creates a [TableDetailLoading] state for the given [tableName].
-  const TableDetailLoading({
+  const new({
     required this.metadata,
     required this.tableName,
   });
@@ -121,7 +121,7 @@ final class TableDetailLoading extends SqliteViewerState {
 /// Table detail loaded and ready for display.
 final class TableDetailLoaded extends SqliteViewerState {
   /// Creates a [TableDetailLoaded] state with complete table details.
-  const TableDetailLoaded({
+  const new({
     required this.metadata,
     required this.tableName,
     required this.columns,
@@ -172,7 +172,7 @@ final class TableDetailLoaded extends SqliteViewerState {
 /// Failed to load table detail.
 final class TableDetailLoadFailed extends SqliteViewerState {
   /// Creates a [TableDetailLoadFailed] state with the given [failure].
-  const TableDetailLoadFailed({
+  const new({
     required this.metadata,
     required this.tableName,
     required this.failure,
@@ -198,7 +198,7 @@ final class TableDetailLoadFailed extends SqliteViewerState {
 /// Executing a custom SELECT query.
 final class QueryExecuting extends SqliteViewerState {
   /// Creates a [QueryExecuting] state for the given [query].
-  const QueryExecuting({
+  const new({
     required this.metadata,
     required this.query,
   });
@@ -216,7 +216,7 @@ final class QueryExecuting extends SqliteViewerState {
 /// Custom query executed successfully.
 final class QueryResultLoaded extends SqliteViewerState {
   /// Creates a [QueryResultLoaded] state with query results.
-  const QueryResultLoaded({
+  const new({
     required this.metadata,
     required this.query,
     required this.columns,
@@ -245,7 +245,7 @@ final class QueryResultLoaded extends SqliteViewerState {
 /// Custom query failed to execute.
 final class QueryFailed extends SqliteViewerState {
   /// Creates a [QueryFailed] state with the given [failure].
-  const QueryFailed({
+  const new({
     required this.metadata,
     required this.query,
     required this.failure,

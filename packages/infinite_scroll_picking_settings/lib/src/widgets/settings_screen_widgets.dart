@@ -10,7 +10,7 @@ const _kSliderValueWidth = 52.0;
 // ── AppBar actions ───────────────────────────────────────────────────────────
 
 class _SaveAction extends StatelessWidget {
-  const _SaveAction();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class _SaveAction extends StatelessWidget {
 }
 
 class _ResetAction extends StatelessWidget {
-  const _ResetAction();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +42,7 @@ class _ResetAction extends StatelessWidget {
 }
 
 class _ClearAction extends StatelessWidget {
-  const _ClearAction();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +57,7 @@ class _ClearAction extends StatelessWidget {
 // ── Error view ───────────────────────────────────────────────────────────────
 
 class _ErrorView extends StatelessWidget {
-  const _ErrorView({required this.message});
+  const new({required this.message});
 
   final String message;
 
@@ -80,7 +80,7 @@ class _ErrorView extends StatelessWidget {
 
 /// Says why the last save or clear failed, without replacing the editor.
 class _FailureBanner extends StatelessWidget {
-  const _FailureBanner({required this.message});
+  const new({required this.message});
 
   final String message;
 
@@ -111,7 +111,7 @@ class _FailureBanner extends StatelessWidget {
 // ── Generic UI primitives ────────────────────────────────────────────────────
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader(this.text);
+  const new(this.text);
 
   final String text;
 
@@ -132,7 +132,7 @@ class _SectionHeader extends StatelessWidget {
 }
 
 class _SliderRow extends StatelessWidget {
-  const _SliderRow({
+  const new({
     required this.label,
     required this.value,
     required this.range,
@@ -180,7 +180,7 @@ class _SliderRow extends StatelessWidget {
 }
 
 class _SwitchRow extends StatelessWidget {
-  const _SwitchRow({
+  const new({
     required this.label,
     required this.value,
     required this.onChanged,
@@ -203,7 +203,7 @@ class _SwitchRow extends StatelessWidget {
 }
 
 class _StateReadout extends StatelessWidget {
-  const _StateReadout({required this.settings, required this.isDirty});
+  const new({required this.settings, required this.isDirty});
 
   final PickerVisualSettings settings;
   final bool isDirty;

@@ -42,7 +42,7 @@ Widget sqliteViewerPageUseCase(BuildContext context) {
 }
 
 class _SqliteViewerShowcase extends StatefulWidget {
-  const _SqliteViewerShowcase({
+  const new({
     required this.showQueryInput,
     required this.showRowNumbers,
     required this.textHandling,

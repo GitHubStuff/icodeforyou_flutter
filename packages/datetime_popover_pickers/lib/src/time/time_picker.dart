@@ -8,7 +8,7 @@ import 'package:datetime_popover_pickers/datetime_popover_pickers.dart';
 /// measured width of each column's widest label.
 class TimePicker extends StatefulWidget {
   /// Constructor
-  const TimePicker({
+  const new({
     required this.onTimeChanged,
     required this.size,
     required this.showSeconds,

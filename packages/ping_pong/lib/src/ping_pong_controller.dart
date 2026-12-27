@@ -32,7 +32,7 @@ class PingPongController extends ChangeNotifier {
   ///
   /// Pass a seeded [random] for deterministic tests. [_physics] can be
   /// replaced to test the controller in isolation.
-  PingPongController({
+  new({
     Random? random,
     this._physics = const PingPhysics(),
   }) : _random = random ?? Random();

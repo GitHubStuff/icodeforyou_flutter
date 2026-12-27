@@ -237,7 +237,7 @@ Widget buildMessageBallHaptics(BuildContext context) {
 
 /// Scrollable, centered backdrop that wraps its [children] onto rows.
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -262,7 +262,7 @@ final class _Stage extends StatelessWidget {
 
 /// Text for a line of the ball, white unless told otherwise.
 final class _Line extends StatelessWidget {
-  const _Line(this.text, {this.fontSize = 14, this.color = Colors.white});
+  const new(this.text, {this.fontSize = 14, this.color = Colors.white});
 
   final String text;
   final double fontSize;
@@ -279,7 +279,7 @@ final class _Line extends StatelessWidget {
 
 /// Shows [caption] below [child].
 final class _Captioned extends StatelessWidget {
-  const _Captioned({required this.caption, required this.child});
+  const new({required this.caption, required this.child});
 
   final String caption;
   final Widget child;
@@ -297,7 +297,7 @@ final class _Captioned extends StatelessWidget {
 /// Counts the calls to the callback it hands to [builder], and shows the
 /// count below the built widget.
 final class _TapCounter extends StatefulWidget {
-  const _TapCounter({required this.builder});
+  const new({required this.builder});
 
   final Widget Function(VoidCallback onTap) builder;
 
@@ -321,7 +321,7 @@ final class _TapCounterState extends State<_TapCounter> {
 
 /// Paints the three specified bands over [child] without blocking its taps.
 final class _BandOverlay extends StatelessWidget {
-  const _BandOverlay({required this.child, this.isVisible = true});
+  const new({required this.child, this.isVisible = true});
 
   final Widget child;
   final bool isVisible;
@@ -340,7 +340,7 @@ final class _BandOverlay extends StatelessWidget {
 /// The fractions are the specified ones, stated here independently of the
 /// package so that a wrong band in the package shows up as a mismatch.
 final class _BandPainter extends CustomPainter {
-  const _BandPainter();
+  const new();
 
   static const List<({double start, double end})> _bands = [
     (start: 0.20, end: 0.30),

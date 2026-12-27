@@ -145,7 +145,7 @@ List<Widget> _materialSettings(int count) {
 /// Deliberately not a `Scaffold`, which would consume the keyboard inset
 /// before the settings widget could react to it.
 final class _CupertinoStage extends StatelessWidget {
-  const _CupertinoStage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 
@@ -160,7 +160,7 @@ final class _CupertinoStage extends StatelessWidget {
 
 /// Reports an open keyboard to [child] and paints a slab in its place.
 final class _SimulatedKeyboard extends StatelessWidget {
-  const _SimulatedKeyboard({required this.child});
+  const new({required this.child});
 
   final Widget child;
 
@@ -193,7 +193,7 @@ final class _SimulatedKeyboard extends StatelessWidget {
 
 /// Opaque search field, so settings stay unreadable behind it.
 final class _CupertinoSearch extends StatelessWidget {
-  const _CupertinoSearch();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -205,7 +205,7 @@ final class _CupertinoSearch extends StatelessWidget {
 }
 
 final class _CupertinoCaption extends StatelessWidget {
-  const _CupertinoCaption(this.caption);
+  const new(this.caption);
 
   final String caption;
 
@@ -223,7 +223,7 @@ final class _CupertinoCaption extends StatelessWidget {
 }
 
 final class _CupertinoSetting extends StatelessWidget {
-  const _CupertinoSetting({required this.icon, required this.label});
+  const new({required this.icon, required this.label});
 
   final IconData icon;
   final String label;
@@ -244,7 +244,7 @@ final class _CupertinoSetting extends StatelessWidget {
 }
 
 final class _MaterialSearch extends StatelessWidget {
-  const _MaterialSearch();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -256,7 +256,7 @@ final class _MaterialSearch extends StatelessWidget {
 }
 
 final class _MaterialSetting extends StatelessWidget {
-  const _MaterialSetting({required this.icon, required this.label});
+  const new({required this.icon, required this.label});
 
   final IconData icon;
   final String label;

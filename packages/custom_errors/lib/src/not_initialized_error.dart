@@ -9,7 +9,7 @@ class NotInitializedError extends Error {
   ///
   /// The [message] typically identifies the variable, property, or
   /// component that was accessed prior to initialization.
-  NotInitializedError(this.message);
+  new(this.message);
 
   /// A description or name of the uninitialized entity.
   final String message;

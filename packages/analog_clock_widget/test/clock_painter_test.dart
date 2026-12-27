@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Fixed time provider to deterministically tick the clock in tests.
 class _FixedTime implements TimeProvider {
-  _FixedTime(this._now);
+  new(this._now);
   DateTime _now;
   @override
   DateTime get now => _now;

@@ -11,7 +11,7 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 /// hang the use cases on and a shared layout to present them in.
 class CustomErrorsShowcase extends StatelessWidget {
   /// Creates a showcase that stacks [children] in a centred column.
-  const CustomErrorsShowcase({required this.children, super.key});
+  const new({required this.children, super.key});
 
   /// The tiles describing a single error.
   final List<Widget> children;
@@ -116,7 +116,7 @@ List<Widget> _errorTiles({
 }
 
 class _ResultTile extends StatelessWidget {
-  const _ResultTile({
+  const new({
     required this.label,
     required this.value,
     this.isCode = false,

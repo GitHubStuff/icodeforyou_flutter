@@ -30,7 +30,7 @@ Widget settingsWidgetUseCase(BuildContext context) {
 /// Builds three concrete [AppSettingsEntry] subclasses and surfaces a button
 /// that opens the sheet.
 class SettingsWidgetShowcase extends StatelessWidget {
-  const SettingsWidgetShowcase({
+  const new({
     required this.direction,
     required this.edgeGap,
     super.key,
@@ -67,7 +67,7 @@ class SettingsWidgetShowcase extends StatelessWidget {
 }
 
 class _ToggleEntry extends AppSettingsEntry {
-  const _ToggleEntry({required this.label, required this.initial});
+  const new({required this.label, required this.initial});
 
   final String label;
   final bool initial;
@@ -81,7 +81,7 @@ class _ToggleEntry extends AppSettingsEntry {
 }
 
 class _ToggleEntryView extends StatefulWidget {
-  const _ToggleEntryView({required this.title, required this.initial});
+  const new({required this.title, required this.initial});
 
   final Widget title;
   final bool initial;
@@ -117,7 +117,7 @@ class _ToggleEntryViewState extends State<_ToggleEntryView> {
 }
 
 class _LinkEntry extends AppSettingsEntry {
-  const _LinkEntry({required this.label});
+  const new({required this.label});
 
   final String label;
 

@@ -54,7 +54,7 @@ class IceChip extends StatelessWidget {
   ///
   /// The private label field is initialized to `null`, establishing the
   /// class invariant that exactly one of [child] / `_label` is non-null.
-  const IceChip(
+  const new(
     Widget this.child, {
     required this.backgroundColor,
     required this.showBorder,
@@ -69,7 +69,7 @@ class IceChip extends StatelessWidget {
   ///
   /// [child] is initialized to `null`, upholding the invariant that exactly
   /// one of [child] / `_label` is non-null.
-  IceChip.text(
+  new text(
     String label, {
     required this.backgroundColor,
     required this.showBorder,

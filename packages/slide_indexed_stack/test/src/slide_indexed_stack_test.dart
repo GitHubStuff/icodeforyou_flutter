@@ -296,7 +296,7 @@ void main() {
 /// contract survives slides.
 class _Counter extends StatefulWidget {
   /// Creates a test counter widget.
-  const _Counter({super.key});
+  const new({super.key});
 
   @override
   State<_Counter> createState() => _CounterState();

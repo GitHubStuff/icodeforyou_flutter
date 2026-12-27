@@ -24,7 +24,7 @@ import 'package:spinners/src/spin_widget/spin_widget.dart' show SpinWidget;
 /// so they resolve from any app or package that depends on it.
 class PlatformSpinner extends StatelessWidget {
   /// Creates a platform-adaptive spinner of the specified [size].
-  const PlatformSpinner({
+  const new({
     required this.size,
     this.color,
     this.osPlatform,

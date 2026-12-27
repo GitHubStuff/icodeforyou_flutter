@@ -117,7 +117,7 @@ Widget themedPresetsAnalogClockUseCase(BuildContext context) {
 }
 
 class _PresetTile extends StatelessWidget {
-  const _PresetTile({
+  const new({
     required this.preset,
     required this.radius,
     required this.effectiveStyle,
@@ -154,7 +154,7 @@ class _PresetTile extends StatelessWidget {
 }
 
 class _Preset extends Equatable {
-  const _Preset({
+  const new({
     required this.name,
     required this.background,
     required this.labelColor,

@@ -8,7 +8,7 @@ part of 'analog_clock.dart';
 /// Immutable for performance and predictable caching.
 @immutable
 class _ClockColors {
-  const _ClockColors({
+  const new({
     required this.face,
     required this.border,
     required this.hour,
@@ -22,7 +22,7 @@ class _ClockColors {
   ///
   /// Takes user-provided colors from [style] and fills in any null
   /// values with appropriate colors from the [colorScheme].
-  factory _ClockColors.fromTheme({
+  factory fromTheme({
     required ColorScheme colorScheme,
     required ClockStyle style,
   }) {
@@ -86,7 +86,7 @@ class _ClockColors {
 /// radius, ensuring consistent proportions across all clock sizes.
 @immutable
 class _ClockDimensions {
-  const _ClockDimensions({
+  const new({
     required this.radius,
     required this.fontSize,
     required this.numberOffset,
@@ -97,7 +97,7 @@ class _ClockDimensions {
   ///
   /// Uses the constants from [_ClockConstants] to maintain consistent
   /// proportions regardless of clock size.
-  factory _ClockDimensions.fromRadius(double radius) {
+  factory fromRadius(double radius) {
     return _ClockDimensions(
       radius: radius,
       fontSize: radius * _ClockConstants.fontMultiplier,
@@ -144,7 +144,7 @@ class _ClockDimensions {
 /// Used by the painter to render the clock.
 @immutable
 class _ClockConfiguration {
-  const _ClockConfiguration({
+  const new({
     required this.dimensions,
     required this.colors,
     required this.style,
@@ -180,7 +180,7 @@ class _ClockConfiguration {
 /// (hour, minute, or second) with the appropriate style.
 @immutable
 class _HandConfiguration {
-  const _HandConfiguration({
+  const new({
     required this.color,
     required this.length,
     required this.strokeWidth,
@@ -206,7 +206,7 @@ class _HandConfiguration {
 /// the appropriate style, including different lengths for hour vs minute marks.
 @immutable
 class _TickConfiguration {
-  const _TickConfiguration({
+  const new({
     required this.color,
     required this.strokeWidth,
     required this.shortLength,
@@ -221,7 +221,7 @@ class _TickConfiguration {
   /// - Classic: Standard proportions with all ticks
   /// - Modern: Larger, bolder ticks with rounded caps
   /// - Minimal: Tiny ticks that become dots
-  factory _TickConfiguration.fromDimensions(
+  factory fromDimensions(
     _ClockDimensions dimensions,
     Color color,
     ClockFaceStyle style,

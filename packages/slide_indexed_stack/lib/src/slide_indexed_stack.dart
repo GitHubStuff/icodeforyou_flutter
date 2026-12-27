@@ -45,7 +45,7 @@ const Curve _kDefaultCurve = Curves.easeInOutCubic;
 /// {@endtemplate}
 class SlideIndexedStack extends StatefulWidget {
   /// {@macro slide_indexed_stack}
-  const SlideIndexedStack({
+  const new({
     required this.index,
     required this.children,
     this.duration = _kDefaultDuration,

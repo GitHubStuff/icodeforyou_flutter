@@ -26,7 +26,7 @@ import 'package:sincewhen_screens/src/widgets/timestamp_row.dart'
 /// {@endtemplate}
 class SinceWhenMiniTimestampColumn extends StatelessWidget {
   /// {@macro since_when_mini_timestamp_column}
-  const SinceWhenMiniTimestampColumn({
+  const new({
     required this.state,
     required this.onEventSelected,
     required this.onEventCleared,

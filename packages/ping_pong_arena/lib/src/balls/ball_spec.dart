@@ -3,7 +3,7 @@
 /// What the engine needs to know about a ball, without its looks.
 class BallSpec {
   /// Creates the spec of the ball with the given [id].
-  const BallSpec({
+  const new({
     required this.id,
     required this.radius,
     required this.speed,

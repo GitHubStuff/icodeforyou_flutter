@@ -63,7 +63,7 @@ class HSliderWithButtons extends StatefulWidget {
   ///
   /// [min] must be less than [max], and [step] must be positive; both are
   /// enforced by assertions in debug builds.
-  const HSliderWithButtons({
+  const new({
     required this.step,
     this.initialValue,
     this.min = 0,

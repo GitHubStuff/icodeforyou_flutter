@@ -92,7 +92,7 @@ double _heightKnob(BuildContext context) {
 /// Widgetbook plumbing only — product state for this widget lives in
 /// `SinceWhenMiniCubit`, not here.
 class _TextColumnDemo extends StatefulWidget {
-  const _TextColumnDemo({
+  const new({
     required this.initialContent,
     required this.initialTldr,
     required this.initialMetaData,

@@ -17,7 +17,7 @@ import 'package:flutter/foundation.dart' show SynchronousFuture;
 /// ```
 class AbbreviatedMonth extends DefaultCupertinoLocalizations {
   /// Creates an [AbbreviatedMonth()].
-  const AbbreviatedMonth();
+  const new();
 
   /// Delegate that installs this localization for English locales.
   static const LocalizationsDelegate<CupertinoLocalizations> delegate =
@@ -48,7 +48,7 @@ class AbbreviatedMonth extends DefaultCupertinoLocalizations {
 
 class _AbbreviatedMonthCupertinoLocalizationsDelegate
     extends LocalizationsDelegate<CupertinoLocalizations> {
-  const _AbbreviatedMonthCupertinoLocalizationsDelegate();
+  const new();
 
   @override
   bool isSupported(Locale locale) => locale.languageCode == 'en';

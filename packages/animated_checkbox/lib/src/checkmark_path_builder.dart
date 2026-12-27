@@ -5,7 +5,7 @@ import 'dart:ui';
 /// Builds the checkmark path from normalized offset coordinates.
 class CheckmarkPathBuilder {
   /// Constructor
-  const CheckmarkPathBuilder({
+  const new({
     required this._width,
     required this._startOffset,
     required this._midOffset,
@@ -57,7 +57,7 @@ class CheckmarkPathBuilder {
 class CheckmarkPoints {
   /// Creates a [CheckmarkPoints] with the required [start], [middle],
   /// and [finish] offsets.
-  const CheckmarkPoints({
+  const new({
     required this.start,
     required this.middle,
     required this.finish,
@@ -77,7 +77,7 @@ class CheckmarkPoints {
 class PathSegments {
   /// Creates a [PathSegments] with the required stroke lengths
   /// and [CheckmarkPoints].
-  const PathSegments({
+  const new({
     required this.firstLength,
     required this.secondLength,
     required this.points,

@@ -40,7 +40,7 @@ const int _editorMaxLines = 8;
 /// {@endtemplate}
 class SqlCommand extends StatelessWidget {
   /// {@macro sql_command}
-  const SqlCommand({
+  const new({
     required this.onExecute,
     this.initialQuery,
     super.key,
@@ -85,7 +85,7 @@ class SqlCommand extends StatelessWidget {
 /// Pops with the trimmed query when the user presses Run, and with `null`
 /// when the dialog is cancelled or dismissed.
 class _SqlEditorDialog extends StatefulWidget {
-  const _SqlEditorDialog({required this.initialQuery});
+  const new({required this.initialQuery});
 
   final String initialQuery;
 

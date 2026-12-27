@@ -11,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 /// {@endtemplate}
 class PiledWidget extends StatelessWidget {
   /// {@macro piled_widget.dart}
-  const PiledWidget({
+  const new({
     required this.child,
     this.offset = Offset.zero,
     super.key,

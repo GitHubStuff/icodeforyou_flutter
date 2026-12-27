@@ -8,7 +8,7 @@ import 'package:ping_pong_arena/src/sounds/arena_sound.dart' show ArenaSound;
 /// Plays the sounds of an arena whose switch is on.
 class SoundPlayer {
   /// Creates a player that follows these [ArenaFeedback] settings.
-  const SoundPlayer(this._feedback);
+  const new(this._feedback);
 
   final ArenaFeedback _feedback;
 

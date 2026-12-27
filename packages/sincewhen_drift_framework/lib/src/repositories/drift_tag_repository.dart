@@ -13,7 +13,7 @@ import 'package:sincewhen_models/sincewhen_models.dart';
 /// {@endtemplate}
 final class DriftTagRepository implements TagRepository {
   /// {@macro drift_tag_repository}
-  const DriftTagRepository(this._dao);
+  const new(this._dao);
 
   final TagItemsDao _dao;
 

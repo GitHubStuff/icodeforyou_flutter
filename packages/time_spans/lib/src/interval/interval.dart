@@ -15,7 +15,7 @@
 /// needed, convert to a parts-based sealed library instead.
 abstract base class Interval {
   /// Creates an anchored span from [start] to [end].
-  const Interval(this.start, this.end);
+  const new(this.start, this.end);
 
   /// Inclusive start of the span.
   final DateTime start;

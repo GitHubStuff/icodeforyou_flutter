@@ -9,7 +9,7 @@ part of 'sqlite_viewer_page.dart';
 /// A placeholder view shown when no active database connection exists.
 class DisconnectedView extends StatelessWidget {
   /// Creates a [DisconnectedView].
-  const DisconnectedView({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +39,7 @@ class DisconnectedView extends StatelessWidget {
 /// A progress indicator display with an accompanying status [message].
 class LoadingView extends StatelessWidget {
   /// Creates a [LoadingView] displaying [message].
-  const LoadingView({required this.message, super.key});
+  const new({required this.message, super.key});
 
   /// The status or progress message shown below the indicator.
   final String message;
@@ -68,7 +68,7 @@ class LoadingView extends StatelessWidget {
 /// An error display that shows a [message] and an optional [onRetry] action.
 class ErrorView extends StatelessWidget {
   /// Creates an [ErrorView].
-  const ErrorView({required this.message, super.key, this.onRetry});
+  const new({required this.message, super.key, this.onRetry});
 
   /// The error description to display.
   final String message;
@@ -116,7 +116,7 @@ class ErrorView extends StatelessWidget {
 /// A placeholder view shown when no table has been selected yet.
 class EmptyDataView extends StatelessWidget {
   /// Creates an [EmptyDataView].
-  const EmptyDataView({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -146,7 +146,7 @@ class EmptyDataView extends StatelessWidget {
 /// A prompt instructing the user to choose a table or enter a custom query.
 class SelectTablePrompt extends StatelessWidget {
   /// Creates a [SelectTablePrompt].
-  const SelectTablePrompt({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +183,7 @@ class SelectTablePrompt extends StatelessWidget {
 /// Displays the results of an executed SQL query in a tabular format.
 class QueryResultView extends StatelessWidget {
   /// Creates a [QueryResultView].
-  const QueryResultView({
+  const new({
     required this.query,
     required this.columns,
     required this.rows,
@@ -312,7 +312,7 @@ class QueryResultView extends StatelessWidget {
 /// user runs is executed by the cubit, and the editor starts with the
 /// query of the current [state], if it has one.
 class _QueryCommandBar extends StatelessWidget {
-  const _QueryCommandBar({required this.state});
+  const new({required this.state});
 
   /// The viewer state the bar is shown for.
   final SqliteViewerState state;

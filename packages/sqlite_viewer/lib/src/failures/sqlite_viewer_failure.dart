@@ -9,7 +9,7 @@ import 'package:equatable/equatable.dart';
 /// Implementations should return [SqliteViewerFailure] in the `Left` side
 /// of `Either` for all 'SqliteViewerAbstract' methods.
 sealed class SqliteViewerFailure extends Equatable {
-  const SqliteViewerFailure();
+  const new();
 
   /// Human-readable error message.
   String get message;
@@ -21,7 +21,7 @@ sealed class SqliteViewerFailure extends Equatable {
 /// Database connection is not open or source not attached.
 final class ViewerDatabaseNotOpen extends SqliteViewerFailure {
   ///
-  const ViewerDatabaseNotOpen();
+  const new();
 
   @override
   String get message => 'Database is not open';
@@ -30,7 +30,7 @@ final class ViewerDatabaseNotOpen extends SqliteViewerFailure {
 /// Requested table does not exist in the database.
 final class ViewerTableNotFound extends SqliteViewerFailure {
   ///
-  const ViewerTableNotFound(this.tableName);
+  const new(this.tableName);
 
   ///
   final String tableName;
@@ -45,7 +45,7 @@ final class ViewerTableNotFound extends SqliteViewerFailure {
 /// Query is not a valid SELECT or WITH statement.
 final class ViewerInvalidQuery extends SqliteViewerFailure {
   ///
-  const ViewerInvalidQuery(this.query, [this.reason]);
+  const new(this.query, [this.reason]);
 
   /// SQLite query
   final String query;
@@ -63,7 +63,7 @@ final class ViewerInvalidQuery extends SqliteViewerFailure {
 
 /// Query execution failed at runtime.
 final class ViewerQueryFailed extends SqliteViewerFailure {
-  const ViewerQueryFailed(this.query, this.error);
+  const new(this.query, this.error);
 
   final String query;
   final String error;
@@ -77,7 +77,7 @@ final class ViewerQueryFailed extends SqliteViewerFailure {
 
 /// Failed to retrieve PRAGMA metadata.
 final class ViewerPragmaFailed extends SqliteViewerFailure {
-  const ViewerPragmaFailed(this.tableName, this.pragmaKey, this.error);
+  const new(this.tableName, this.pragmaKey, this.error);
 
   final String tableName;
   final String pragmaKey;
@@ -92,7 +92,7 @@ final class ViewerPragmaFailed extends SqliteViewerFailure {
 
 /// Failed to retrieve database metadata (version, size, etc.).
 final class ViewerMetadataFailed extends SqliteViewerFailure {
-  const ViewerMetadataFailed(this.operation, this.error);
+  const new(this.operation, this.error);
 
   final String operation;
   final String error;
@@ -106,7 +106,7 @@ final class ViewerMetadataFailed extends SqliteViewerFailure {
 
 /// Unexpected error not covered by other failure types.
 final class ViewerUnexpectedError extends SqliteViewerFailure {
-  const ViewerUnexpectedError(this.error);
+  const new(this.error);
 
   final String error;
 

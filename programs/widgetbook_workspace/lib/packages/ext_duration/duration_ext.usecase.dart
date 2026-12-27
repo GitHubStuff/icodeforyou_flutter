@@ -90,7 +90,7 @@ Widget animateTransitionsUseCase(BuildContext context) {
 /// [Type], so it cannot be the `type` of a use case itself.
 class DurationExtShowcase extends StatelessWidget {
   /// Creates a showcase that stacks [children] vertically.
-  const DurationExtShowcase({required this.children, super.key});
+  const new({required this.children, super.key});
 
   /// The samples to display.
   final List<Widget> children;
@@ -121,7 +121,7 @@ String _label(Duration duration) => '${duration.inMilliseconds} ms';
 
 /// Rebuilds its samples between two states each time its button is pressed.
 final class _ToggleHost extends StatefulWidget {
-  const _ToggleHost({required this.builder});
+  const new({required this.builder});
 
   /// Builds the samples for the current state.
   final List<Widget> Function(bool isToggled) builder;
@@ -151,7 +151,7 @@ final class _ToggleHostState extends State<_ToggleHost> {
 
 /// Places [caption] above a start-aligned [child].
 final class _Captioned extends StatelessWidget {
-  const _Captioned({required this.caption, required this.child});
+  const new({required this.caption, required this.child});
 
   final String caption;
 
@@ -173,7 +173,7 @@ final class _Captioned extends StatelessWidget {
 
 /// A marker that crosses its track over [duration] when [isMoved] changes.
 final class _SlidingMarker extends StatelessWidget {
-  const _SlidingMarker({required this.duration, required this.isMoved});
+  const new({required this.duration, required this.isMoved});
 
   final Duration duration;
 
@@ -199,7 +199,7 @@ final class _SlidingMarker extends StatelessWidget {
 
 /// A solid square of the given [color].
 final class _Marker extends StatelessWidget {
-  const _Marker({required this.color});
+  const new({required this.color});
 
   /// The length of each side, in logical pixels.
   static const double edge = 48;

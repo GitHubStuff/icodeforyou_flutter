@@ -28,7 +28,7 @@ abstract class PickerVisualSettings with _$PickerVisualSettings {
   )
   /// Visual and behavioral configuration for the wheel itself.
   @Assert('frameVerticalPadding >= 0', 'frameVerticalPadding must be >= 0')
-  const factory PickerVisualSettings({
+  const factory({
     /// Visual and behavioral configuration for the wheel itself.
     @Default(WheelSettings()) WheelSettings wheel,
 
@@ -48,6 +48,6 @@ abstract class PickerVisualSettings with _$PickerVisualSettings {
   }) = _PickerVisualSettings;
 
   /// Creates a [PickerVisualSettings] from a JSON map.
-  factory PickerVisualSettings.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       _$PickerVisualSettingsFromJson(json);
 }

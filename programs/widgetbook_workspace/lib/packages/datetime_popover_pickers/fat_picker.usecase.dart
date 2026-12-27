@@ -146,7 +146,7 @@ void _ignoreDateTime(DateTime dateTime) {}
 
 /// Builds a picker and shows the last value it emitted beneath it.
 class _Readout extends StatefulWidget {
-  const _Readout({required this.builder, super.key});
+  const new({required this.builder, super.key});
 
   /// Builds the picker, wiring [ValueChanged] to its change callback.
   final Widget Function(ValueChanged<DateTime> onChanged) builder;
@@ -178,7 +178,7 @@ class _ReadoutState extends State<_Readout> {
 
 /// A gallery entry: [child] above a [label] naming what it shows.
 class _Labelled extends StatelessWidget {
-  const _Labelled({required this.label, required this.child});
+  const new({required this.label, required this.child});
 
   final String label;
   final Widget child;
@@ -199,7 +199,7 @@ class _Labelled extends StatelessWidget {
 /// Centred, padded backdrop shared by every use case. Scrolls on both
 /// axes, because the larger presets are wider than a narrow viewport.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 

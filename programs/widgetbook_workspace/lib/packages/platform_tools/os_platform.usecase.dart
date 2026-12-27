@@ -11,7 +11,7 @@ import 'package:widgetbook_workspace/packages/platform_tools/showcase_stage.dart
 /// Anchors the [OSPlatform] use cases in the Widgetbook navigation tree.
 class OSPlatformShowcase extends StatelessWidget {
   /// Creates an [OSPlatformShowcase] around [children].
-  const OSPlatformShowcase({required this.children, super.key});
+  const new({required this.children, super.key});
 
   /// The results to display.
   final List<Widget> children;
@@ -94,7 +94,7 @@ String _readAs(OSPlatform? platform, String Function() read) {
 
 /// Explains why results show the host platform outside debug builds.
 class _OverrideDisabledNotice extends StatelessWidget {
-  const _OverrideDisabledNotice();
+  const new();
 
   @override
   Widget build(BuildContext context) => const ListTile(

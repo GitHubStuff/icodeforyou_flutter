@@ -67,7 +67,7 @@ Widget buildThemeModeWidgetGallery(BuildContext context) {
 
 /// Backdrop that supplies the `Material` ancestor and a bounded width.
 final class _Stage extends StatelessWidget {
-  const _Stage({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -91,7 +91,7 @@ final class _Stage extends StatelessWidget {
 /// Gives [child] its own [ThemeModeCubit], backed by in-memory
 /// storage and started at [initial].
 final class _Provided extends StatelessWidget {
-  const _Provided({required this.initial, required this.child});
+  const new({required this.initial, required this.child});
 
   final ThemeMode initial;
 

@@ -10,7 +10,7 @@ part of 'library.dart';
 @immutable
 class InfiniteScrollWheelConfig {
   /// Config for scroll wheel
-  const InfiniteScrollWheelConfig({
+  const new({
     this.itemExtent = 24.0,
     this.dividerThickness = 1.0,
     this.dividerInset = 4.0,

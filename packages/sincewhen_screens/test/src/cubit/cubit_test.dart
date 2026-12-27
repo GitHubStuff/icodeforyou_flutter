@@ -26,7 +26,7 @@ class _TestBlocObserver extends BlocObserver {
 /// A test cubit that forces the state into [SinceWhenMiniLoading]
 /// to verify branch coverage for loading guards.
 class _LoadingSinceWhenMiniCubit extends SinceWhenMiniCubit {
-  _LoadingSinceWhenMiniCubit()
+  new()
     : super(
         item: const SinceWhenItem(
           id: 1,

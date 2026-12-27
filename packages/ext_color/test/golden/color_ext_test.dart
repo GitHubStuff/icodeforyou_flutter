@@ -59,7 +59,7 @@ void main() {
 /// backdrop is what the translucent `withAlphaValue()` swatch blends
 /// over. [RepaintBoundary] makes the captured image exactly the grid.
 class _Swatches extends StatelessWidget {
-  const _Swatches();
+  const new();
 
   @override
   Widget build(BuildContext context) {

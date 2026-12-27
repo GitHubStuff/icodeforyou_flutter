@@ -20,7 +20,7 @@ Widget hiveInitModeOverview(BuildContext context) {
 /// Showcase for the [HiveInitMode] enum. Lists every variant with its
 /// storage location and intended use, and highlights the selected one.
 class HiveInitModeShowcase extends StatelessWidget {
-  const HiveInitModeShowcase({required this.selected, super.key});
+  const new({required this.selected, super.key});
 
   final HiveInitMode selected;
 

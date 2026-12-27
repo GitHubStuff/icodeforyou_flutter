@@ -12,12 +12,12 @@ import 'package:infinite_scroll_picking_settings/src/widgets/settings_screen.dar
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockSettingsHolder extends Mock implements SettingsHolder {}
+class _MockSettingsHolder extends Mock implements SettingsHolder;
 
-class _MockSettingsRepository extends Mock implements SettingsRepository {}
+class _MockSettingsRepository extends Mock implements SettingsRepository;
 
 class _TestSettingsCubit extends SettingsCubit {
-  _TestSettingsCubit({required super.holder, required super.repository});
+  new({required super.holder, required super.repository});
 
   int updateCount = 0;
 

@@ -10,7 +10,7 @@ class ThemeStorageException implements Exception {
   ///
   /// The [message] typically names the storage operation that failed,
   /// such as `ThemeMode write`.
-  ThemeStorageException(this.message);
+  new(this.message);
 
   /// A description or name of the storage operation that failed.
   final String message;

@@ -20,7 +20,7 @@ class ThreeDSphere extends StatelessWidget {
   ///
   /// [width], [height], and [sphereRadius] must be greater than zero,
   /// enforced by asserts in [build].
-  const ThreeDSphere({
+  const new({
     required this.width,
     required this.height,
     required this.color,
@@ -92,7 +92,7 @@ class ThreeDSphere extends StatelessWidget {
 /// layered on top of it.
 class _ThreeDSpherePainter extends CustomPainter {
   /// Creates a painter with the shading inputs supplied by [ThreeDSphere].
-  const _ThreeDSpherePainter({
+  const new({
     required this.color,
     required this.gradient,
     required this.lightSource,

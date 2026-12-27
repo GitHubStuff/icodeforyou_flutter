@@ -20,7 +20,7 @@ class ColorPointRamp extends Equatable {
   ///
   /// Throws [AssertionError] when [points] is empty, the first point is not
   /// `0`, or the points are not strictly ascending.
-  factory ColorPointRamp(List<ColorPoint> points) {
+  factory(List<ColorPoint> points) {
     assert(points.isNotEmpty, 'ColorPointRamp requires at least one point');
     assert(
       points.first.point == 0,
@@ -36,7 +36,7 @@ class ColorPointRamp extends Equatable {
     return ColorPointRamp._(List.unmodifiable(points));
   }
 
-  const ColorPointRamp._(this.points);
+  const new _(this.points);
 
   /// The validated, immutable list of points backing this ramp.
   final List<ColorPoint> points;

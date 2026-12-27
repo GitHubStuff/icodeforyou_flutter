@@ -49,7 +49,7 @@ class LaunchSplashScreen extends StatelessWidget {
   ///
   /// [timeoutDuration] must be at least [splashDuration] plus
   /// `minimumTimeoutMargin`.
-  const LaunchSplashScreen({
+  const new({
     required this.timeoutDuration,
     required this.spinner,
     required this.onCompleted,

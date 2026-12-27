@@ -72,7 +72,7 @@ enum _Palette {
   ]);
 
   /// Creates a palette with a human-readable [label] and its [colors].
-  const _Palette(this.label, this.colors);
+  new(this.label, this.colors);
 
   /// The label shown in the palette dropdown knob.
   final String label;

@@ -16,7 +16,7 @@ class GlossaryItemsDao extends DatabaseAccessor<SinceWhenDatabase>
     with _$GlossaryItemsDaoMixin
     implements GlossaryItemsDaoAbstract {
   /// Creates the accessor over the attached database.
-  GlossaryItemsDao(super.attachedDatabase);
+  new(super.attachedDatabase);
 
   /// Returns all glossary items ordered by tag.
   Future<List<GlossaryItem>> allItems() => _orderedByTag().get();

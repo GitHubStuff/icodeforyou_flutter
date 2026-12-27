@@ -24,7 +24,7 @@ import 'package:json_annotation/json_annotation.dart';
 /// ```
 class NullableColorConverter implements JsonConverter<Color?, int?> {
   /// Creates a [NullableColorConverter].
-  const NullableColorConverter();
+  const new();
 
   /// Converts a nullable ARGB [json] integer into a [Color].
   ///

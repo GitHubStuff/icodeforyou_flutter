@@ -183,7 +183,7 @@ T _enumKnob<T extends Enum>(
 
 /// Backdrop that supplies the `Material` ancestor and a bounded width.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -209,7 +209,7 @@ class _Stage extends StatelessWidget {
 
 /// Makes [child] see a viewport of [size], and scales it down to fit.
 class _Viewport extends StatelessWidget {
-  const _Viewport({
+  const new({
     required this.size,
     required this.child,
     this.squareTolerance = AspectShape.defaultSquareTolerance,
@@ -256,7 +256,7 @@ class _Viewport extends StatelessWidget {
 }
 
 class _Swatch extends StatelessWidget {
-  const _Swatch({required this.color});
+  const new({required this.color});
 
   static const double _extent = 64;
 

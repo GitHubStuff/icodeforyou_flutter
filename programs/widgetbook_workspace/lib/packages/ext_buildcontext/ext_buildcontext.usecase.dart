@@ -14,7 +14,7 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 /// whatever [child] it is given inside a consistent, padded frame.
 class ExtBuildContextShowcase extends StatelessWidget {
   /// Creates a showcase frame around [child].
-  const ExtBuildContextShowcase({required this.child, super.key});
+  const new({required this.child, super.key});
 
   /// The use-case content to display.
   final Widget child;
@@ -168,7 +168,7 @@ String _size(Size size) =>
 /// A text field to focus, its focus state, the [isKeyboardOpen] value
 /// read by the use case, and a button that calls `hideKeyboard()`.
 class _KeyboardDemo extends StatefulWidget {
-  const _KeyboardDemo({required this.isKeyboardOpen});
+  const new({required this.isKeyboardOpen});
 
   final bool isKeyboardOpen;
 
@@ -239,7 +239,7 @@ class _KeyboardDemoState extends State<_KeyboardDemo> {
 /// so the box is measured after each frame and the readout updated when
 /// the result changes.
 class _GeometryDemo extends StatefulWidget {
-  const _GeometryDemo({required this.boxSize, required this.inset});
+  const new({required this.boxSize, required this.inset});
 
   final Size boxSize;
   final Offset inset;
@@ -321,7 +321,7 @@ class _GeometryDemoState extends State<_GeometryDemo> {
 
 /// A labelled expression/result pair used by the use cases above.
 class _ResultTile extends StatelessWidget {
-  const _ResultTile({
+  const new({
     required this.label,
     required this.value,
     required this.textTheme,

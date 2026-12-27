@@ -25,7 +25,7 @@ class SettingsHolder extends ChangeNotifier
   /// Production code should construct the holder via `SettingsLoader.load`
   /// rather than calling this directly — the loader handles the
   /// disk-read + default-fallback flow.
-  SettingsHolder(PickerVisualSettings initialSettings)
+  new(PickerVisualSettings initialSettings)
     : _value = initialSettings;
 
   PickerVisualSettings _value;

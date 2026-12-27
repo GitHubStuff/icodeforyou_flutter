@@ -34,7 +34,7 @@ class ColorGrid extends StatelessWidget {
   /// {@macro color_grid.dart}
   ///
   /// [colors] must contain exactly fifteen ARGB values.
-  const ColorGrid({
+  const new({
     required this.colors,
     required this.onColorTapped,
     required this.onRefreshRequested,

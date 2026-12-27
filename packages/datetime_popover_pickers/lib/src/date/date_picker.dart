@@ -12,7 +12,7 @@ import 'package:intl/intl.dart' show DateFormat;
 /// column's widest label.
 class DatePicker extends StatefulWidget {
   /// Constructor
-  const DatePicker({
+  const new({
     required this.onDateChanged,
     this.size = .small,
     this.initialDate,
@@ -278,7 +278,7 @@ class _DatePickerState extends State<DatePicker> {
 /// Formats a [DateTime] as `21 Dec 2024`.
 class DateLabelFormatter {
   /// Creates a [DateLabelFormatter].
-  const DateLabelFormatter();
+  const new();
 
   static final DateFormat _format = DateFormat('d MMM yyyy');
 

@@ -80,7 +80,7 @@ double _extentKnob(BuildContext context, {required String label}) {
 
 /// Backdrop that supplies the `Material` ancestor and lays out [children].
 class _Stage extends StatelessWidget {
-  const _Stage({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 
@@ -104,7 +104,7 @@ class _Stage extends StatelessWidget {
 
 /// An outlined box of [size], standing in for a slot in a layout.
 class _Box extends StatelessWidget {
-  const _Box({required this.size, required this.child});
+  const new({required this.size, required this.child});
 
   final Size size;
 
@@ -124,7 +124,7 @@ class _Box extends StatelessWidget {
 }
 
 class _CustomBody extends StatelessWidget {
-  const _CustomBody();
+  const new();
 
   @override
   Widget build(BuildContext context) {

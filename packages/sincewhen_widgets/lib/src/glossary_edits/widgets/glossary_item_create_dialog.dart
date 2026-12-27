@@ -19,7 +19,7 @@ const double _buttonFontSize = 16;
 
 /// A [TextInputFormatter] that transforms incoming characters to upper case.
 class _UpperCaseTextFormatter extends TextInputFormatter {
-  const _UpperCaseTextFormatter();
+  const new();
 
   @override
   TextEditingValue formatEditUpdate(
@@ -46,7 +46,7 @@ class _UpperCaseTextFormatter extends TextInputFormatter {
 /// {@endtemplate}
 class GlossaryItemCreateDialog extends StatefulWidget {
   /// {@macro glossary_item_create_dialog}
-  const GlossaryItemCreateDialog({
+  const new({
     required this.createdTimestamp,
     required this.colorArgb,
     this.initialTag = '',

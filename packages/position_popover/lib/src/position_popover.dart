@@ -80,7 +80,7 @@ class PositionPopover<T> extends StatelessWidget {
   ///
   /// [parent] and [popover] are required; everything else has a default
   /// documented on the corresponding field.
-  const PositionPopover({
+  const new({
     required this.parent,
     required this.popover,
     super.key,
@@ -258,7 +258,7 @@ class PositionPopover<T> extends StatelessWidget {
 /// measured from the trigger, not from the row or the decorated box.
 class _Trigger extends StatelessWidget {
   /// Creates the tap region.
-  const _Trigger({required this.onTap, required this.child});
+  const new({required this.onTap, required this.child});
 
   /// Receives this widget's own [BuildContext] when [child] is tapped.
   final ValueChanged<BuildContext> onTap;

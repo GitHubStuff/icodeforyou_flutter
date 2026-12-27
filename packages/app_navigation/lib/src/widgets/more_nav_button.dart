@@ -32,7 +32,7 @@ import 'package:material_ui/material_ui.dart';
 /// {@endtemplate}
 class MoreNavButton<T extends NavButtonProperties> extends StatelessWidget {
   /// {@macro more_nav_button}
-  const MoreNavButton({
+  const new({
     required this.item,
     required this.size,
     required this.overflow,
@@ -108,7 +108,7 @@ class MoreNavButton<T extends NavButtonProperties> extends StatelessWidget {
 /// followed by its caption, if any. Filled with the primary colour when
 /// [selected]. Never smaller than [minimumSize].
 class _OverflowRow<T extends NavButtonProperties> extends StatelessWidget {
-  const _OverflowRow({
+  const new({
     required this.destination,
     required this.minimumSize,
     required this.selected,

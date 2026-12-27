@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart' show immutable;
 final class SearchLabels {
   // coverage:ignore-start
   /// Creates labels, in English unless given.
-  const SearchLabels({
+  const new({
     this.hint = 'Search',
     this.searchIcon = 'Search or clear',
     this.startDictation = 'Start dictation',

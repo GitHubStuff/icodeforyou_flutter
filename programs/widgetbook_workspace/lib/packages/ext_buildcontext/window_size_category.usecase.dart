@@ -95,7 +95,7 @@ String _rangeOf(WindowSizeCategory category) {
 /// Draws every [WindowSizeCategory] as a chip, highlights [category] and
 /// shows its name and range.
 class _CategoryDemo extends StatelessWidget {
-  const _CategoryDemo({required this.category});
+  const new({required this.category});
 
   final WindowSizeCategory category;
 
@@ -136,7 +136,7 @@ class _CategoryDemo extends StatelessWidget {
 
 /// A gallery entry: [child] above a [label] naming what it shows.
 class _Labelled extends StatelessWidget {
-  const _Labelled({required this.label, required this.child});
+  const new({required this.label, required this.child});
 
   final String label;
   final Widget child;
@@ -156,7 +156,7 @@ class _Labelled extends StatelessWidget {
 
 /// Centred, padded, scrollable backdrop shared by every use case.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 

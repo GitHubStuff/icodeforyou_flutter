@@ -46,7 +46,7 @@ final class _FakeRepository implements SettingsRepository {
 /// Cubit whose state can be forced, to reach states it never enters on
 /// its own.
 final class _SeedableCubit extends SettingsCubit {
-  _SeedableCubit({required super.holder, required super.repository});
+  new({required super.holder, required super.repository});
 
   void seed(SettingsState state) => emit(state);
 }

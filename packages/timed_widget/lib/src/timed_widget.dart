@@ -13,7 +13,7 @@ import 'package:flutter/widgets.dart';
 class TimedWidget extends StatefulWidget {
   /// Creates a [TimedWidget] that waits for [duration] before firing
   /// the [onFinish] callback.
-  const TimedWidget({
+  const new({
     required this.child,
     required this.onFinish,
     this.duration = const Duration(milliseconds: 1250),

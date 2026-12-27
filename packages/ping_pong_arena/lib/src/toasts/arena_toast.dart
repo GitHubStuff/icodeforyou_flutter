@@ -9,7 +9,7 @@ import 'package:flutter/widgets.dart';
 /// hide it at once.
 class ArenaToast extends StatefulWidget {
   /// Creates a toast that shows [message] after [delay].
-  const ArenaToast({required this.message, super.key});
+  const new({required this.message, super.key});
 
   /// How long the toast waits, in case its reason is gone by then.
   static const Duration delay = Duration(seconds: 1);
@@ -65,7 +65,7 @@ class _ArenaToastState extends State<ArenaToast> {
 }
 
 class _ToastBox extends StatelessWidget {
-  const _ToastBox({required this.message});
+  const new({required this.message});
 
   static const Color _background = Color(0xE6323232);
   static const Color _foreground = Color(0xFFFFFFFF);

@@ -56,7 +56,7 @@ class HorizontalSlider extends StatelessWidget {
   ///
   /// [min] must be less than [max]; this is enforced by an assertion in
   /// debug builds.
-  const HorizontalSlider({
+  const new({
     required this.value,
     this.onChanged,
     this.min = 0,

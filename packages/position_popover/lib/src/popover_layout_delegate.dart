@@ -54,7 +54,7 @@ class PopoverLayoutDelegate extends SingleChildLayoutDelegate {
   ///
   /// Both arguments are compared by value in [shouldRelayout], so two
   /// delegates built from equal inputs are interchangeable.
-  const PopoverLayoutDelegate({
+  const new({
     required this.anchor,
     required this.alignment,
   });

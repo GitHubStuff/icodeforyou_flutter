@@ -16,7 +16,7 @@ class AnimatedPrismBubble extends StatefulWidget {
   /// Creates an animated prism bubble wrapper.
   ///
   /// The [width] and [height] arguments must be provided.
-  const AnimatedPrismBubble({
+  const new({
     required this.width,
     required this.height,
     super.key,

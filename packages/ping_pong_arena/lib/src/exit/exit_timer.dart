@@ -6,7 +6,7 @@
 /// not choose or remove a ball.
 class ExitTimer {
   /// Creates a timer that is up after [limit].
-  ExitTimer({this.limit = defaultLimit})
+  new({this.limit = defaultLimit})
     : assert(limit > Duration.zero, 'limit must be positive');
 
   /// The time limit unless overridden.

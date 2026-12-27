@@ -154,7 +154,7 @@ Widget buildNeonTextOverflowGallery(BuildContext context) {
 
 /// Dark backdrop so the glow reads correctly, shared by every use case.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.child});
+  const new({required this.child});
 
   final Widget child;
 

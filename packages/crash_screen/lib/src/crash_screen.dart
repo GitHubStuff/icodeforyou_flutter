@@ -22,7 +22,7 @@ const double _kSectionGap = 12;
 /// {@endtemplate}
 final class CrashScreen extends StatelessWidget {
   /// {@macro crash_screen.dart}
-  const CrashScreen({
+  const new({
     required this.error,
     this.stackTrace,
     this.onResume,

@@ -65,7 +65,7 @@ Widget faceAndHandMatrixAnalogClockUseCase(BuildContext context) {
 }
 
 class _Label extends StatelessWidget {
-  const _Label(this.text);
+  const new(this.text);
   final String text;
 
   @override

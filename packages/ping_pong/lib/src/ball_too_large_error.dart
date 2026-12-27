@@ -10,7 +10,7 @@ import 'dart:ui' show Size;
 /// mistake surfaces at the first layout rather than after a long run.
 class BallTooLargeError extends Error {
   /// Creates the error for a ball of [radius] in an arena of [bounds].
-  BallTooLargeError({
+  new({
     required this.index,
     required this.radius,
     required this.bounds,

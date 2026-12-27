@@ -35,7 +35,7 @@ const _splashDuration = Duration(milliseconds: 2500);
 /// [ThemeModeCubit] and whose navigation is owned by [_router].
 class MaterialAppRouter extends StatelessWidget {
   /// Creates the root widget.
-  const MaterialAppRouter({
+  const new({
     this.theme,
     this.darkTheme,
     this.highContrastDarkTheme,
@@ -184,7 +184,7 @@ Future<void> _restoreThemeAfterCrossFade() async {
 /// transition has finished. //CHange
 class _AfterRouteTransition extends StatefulWidget {
   //CHange
-  const _AfterRouteTransition({
+  const new({
     //CHange
     required this.onCompleted, //CHange
     required this.child, //CHange

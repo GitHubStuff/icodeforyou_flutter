@@ -41,7 +41,7 @@ part 'sqlite_viewer_page_tablet_layout.dart';
 /// ```
 class SqliteViewerPage extends StatelessWidget {
   /// Creates [SqliteViewerPage].
-  const SqliteViewerPage({
+  const new({
     required this.source,
     super.key,
     this.title = 'SQLite Viewer',
@@ -57,7 +57,7 @@ class SqliteViewerPage extends StatelessWidget {
   /// The provided cubit is used directly via [BlocProvider.value] — no
   /// internal cubit is created and [connect] is not called.
   @visibleForTesting
-  const SqliteViewerPage.withCubit({
+  const new withCubit({
     required this.source,
     required SqliteViewerCubit this._cubit,
     super.key,
@@ -77,7 +77,7 @@ class SqliteViewerPage extends StatelessWidget {
   ///
   /// Identical to [SqliteViewerPage.withCubit] but without the
   /// [visibleForTesting] restriction.
-  const SqliteViewerPage.forWidgetbook({
+  const new forWidgetbook({
     required this.source,
     required SqliteViewerCubit this._cubit,
     super.key,
@@ -140,7 +140,7 @@ class SqliteViewerPage extends StatelessWidget {
 }
 
 class _SqliteViewerPageContent extends StatelessWidget {
-  const _SqliteViewerPageContent({
+  const new({
     required this.title,
     required this.showQueryInput,
     required this.sidebarWidth,

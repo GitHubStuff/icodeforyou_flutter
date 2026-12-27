@@ -119,7 +119,7 @@ class RangeProgressRing extends StatelessWidget {
   ///
   /// [color], [backgroundColor], and [child] are optional; see the
   /// corresponding fields for their defaults.
-  const RangeProgressRing({
+  const new({
     required this.startValue,
     required this.finishValue,
     required this.currentValue,

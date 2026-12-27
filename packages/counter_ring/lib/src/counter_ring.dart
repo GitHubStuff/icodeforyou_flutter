@@ -39,7 +39,7 @@ class CounterRing extends StatelessWidget {
   /// [size] and [strokeWidth] are forwarded to [RangeProgressRing];
   /// [color] and [backgroundColor] are forwarded as-is, so `null` leaves
   /// the ring's own defaults in effect.
-  const CounterRing({
+  const new({
     required this.ringCubit,
     this.onValueChanged,
     this.onFinish,
@@ -121,7 +121,7 @@ class CounterRing extends StatelessWidget {
 /// Whole numbers render without a decimal point (`40`); anything else
 /// renders to one decimal place (`12.5`).
 class _DefaultCenter extends StatelessWidget {
-  const _DefaultCenter({required this.state});
+  const new({required this.state});
 
   final CounterRingState state;
 

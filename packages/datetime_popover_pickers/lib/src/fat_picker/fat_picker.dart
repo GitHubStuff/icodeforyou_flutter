@@ -7,7 +7,7 @@ import 'package:datetime_popover_pickers/datetime_popover_pickers.dart';
 /// [DatePicker] and [TimePicker] and emits one merged [DateTime].
 class FatPicker extends StatefulWidget {
   /// Constructor
-  const FatPicker({
+  const new({
     required this.onDateTimeChanged,
     required this.size,
     required this.showSeconds,

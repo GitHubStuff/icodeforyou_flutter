@@ -180,7 +180,7 @@ Widget buildCounterRingPresetGalleryUseCase(BuildContext context) {
 /// Hosts a [CounterRing] with a controller it owns, plus Start/Stop/Cancel
 /// buttons and a readout of the last callback values.
 class _ControlledCounterRing extends StatefulWidget {
-  const _ControlledCounterRing({
+  const new({
     required this.start,
     required this.finish,
     required this.step,
