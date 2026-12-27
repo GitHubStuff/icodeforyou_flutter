@@ -3,7 +3,7 @@
 #
 # Mason brick creator for the icodeforyou_flutter monorepo.
 
-readonly VERSION='3.0.1-beta-1'
+readonly VERSION='3.1.0'
 
 readonly TAGLINE='Create a brick!🧱 in the /bricks folder'
 
@@ -28,14 +28,17 @@ from bricks/template/dart_brick.yaml for packages, plugins, and programs,
 and from bricks/template/plumbing_brick.yaml for plumbing. Every identity form
 in the source is replaced with its mustache case lambda, the description
 (and for plumbing, the positional contract) is templated, and the brick is
-registered in the root mason.yaml if absent.
+registered in the root mason.yaml if absent. Last, Mason's cache (.mason) is
+deleted and rebuilt with `mason get`, because a plain `mason get` keeps
+entries for deleted bricks and one dead entry breaks mason make for all.
 
 Whether the resulting brick is a widget or non-widget template is decided
 entirely by the source package: point this at a source that has the
 flutter dependency and test/golden scaffolding and you get a widget brick;
 point it at one without and you don't.
 
-Run from the monorepo root. Anything omitted is prompted for.
+Run from the monorepo root. Requires mason on PATH. Anything omitted is
+prompted for.
 
 Examples:
   % brick_creator package_template --source=packages    # Dart package brick
@@ -89,6 +92,10 @@ readonly PLUMBING_BRICK_YAML="${TEMPLATE_DIR}/plumbing_brick.yaml"
 
 # Reserved for bricks/template itself; can never be a brick name.
 readonly RESERVED_NAME='template'
+
+# Mason's local brick cache at the monorepo root. Disposable: `mason get`
+# rebuilds it from mason.yaml.
+readonly MASON_CACHE_DIR='.mason'
 
 # Suffix appended to an existing brick when it is moved aside. A hyphen is
 # deliberate: it can never collide with a snake_case brick name.
@@ -160,6 +167,8 @@ ${BOLD}WHAT IT DOES${RESET}
        mustache form.
     8. Verifies zero literal references remain in contents or file names;
        fails loudly if any do.
+    9. Deletes Mason's cache (${MASON_CACHE_DIR}) and rebuilds it with mason get, so
+       entries for deleted bricks cannot break mason make.
 
 ${BOLD}EXAMPLES${RESET}
     % ${GREEN}${SCRIPT_NAME}${RESET} package_template ${SOURCE_FLAG}=packages   ${CYAN}# Dart package brick${RESET}
@@ -171,7 +180,7 @@ ${BOLD}EXAMPLES${RESET}
     % ${GREEN}${SCRIPT_NAME}${RESET} --about -x                           ${CYAN}# what this script is, traced${RESET}
     % ${GREEN}${SCRIPT_NAME}${RESET} -a -h                                ${CYAN}# INVALID: solo flags cannot mix${RESET}
 
-    Run from the monorepo root.
+    Run from the monorepo root. Requires mason on PATH.
 
 EOF
 }
@@ -392,6 +401,13 @@ validate_source() {
 verify_monorepo_root() {
     if [[ ! -f 'pubspec.yaml' || ! -d 'bricks' ]]; then
         error_exit 'Run from the monorepo root (pubspec.yaml + bricks/ required).'
+    fi
+}
+
+# Checked before anything is written, because mason is needed last.
+verify_mason_available() {
+    if ! command -v mason > /dev/null 2>&1; then
+        error_exit 'mason not found on PATH; it is needed to rebuild the brick cache.'
     fi
 }
 
@@ -630,6 +646,19 @@ verify_brick_clean() {
     success "Brick created clean: ${brick_home}"
 }
 
+# --- 9. rebuild mason cache ------------------------------------------------
+
+# A plain `mason get` only adds to the cache, so a deleted brick stays listed
+# and stops mason make from loading any brick. Deleting the cache first leaves
+# only what mason.yaml registers.
+rebuild_mason_cache() {
+    rm -rf "$MASON_CACHE_DIR"
+    if ! mason get; then
+        error_exit "${brick_home} was created, but 'mason get' failed (see above). Fix mason.yaml, then run: mason get"
+    fi
+    plain_output 'Mason cache' "rebuilt (${MASON_CACHE_DIR})"
+}
+
 # --- next steps ------------------------------------------------------------
 
 show_next_steps() {
@@ -641,7 +670,7 @@ show_next_steps() {
     fi
     color_print "${WHITE}" "Create a NEW ${source_dir} member from this brick (from the monorepo root):"
     printf '\n'
-    printf "  mason_make ${GREEN}my_%s${RESET} -using=%s -dir=${YELLOW}%s${RESET}\n" "$snake" "$snake" "$source_dir"
+    printf "  mason_make ${GREEN}my_%s${RESET} --using=%s --dir=${YELLOW}%s${RESET}\n" "$snake" "$snake" "$source_dir"
     printf '\n'
     if is_plumbing; then
         return 0
@@ -703,6 +732,7 @@ main() {
     derive_paths
 
     verify_monorepo_root
+    verify_mason_available
     verify_inputs_exist
     verify_old_brick_slot_free
 
@@ -714,6 +744,7 @@ main() {
     template_description
     rename_template_paths
     verify_brick_clean
+    rebuild_mason_cache
 
     show_next_steps
 }

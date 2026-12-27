@@ -2,7 +2,7 @@
 name: icodeforyou_flutter
 publish_to: none
 description: "Collection of flutter packages"
-version: 9.9.1
+version: 9.9.4
 
 workspace:
   - packages/analog_clock_widget
@@ -50,6 +50,7 @@ workspace:
   - packages/orientation_flex
   - packages/p_log
   - packages/ping_pong
+  - packages/ping_pong_arena
   - packages/place_holder_widget
   - packages/platform_tools
   - packages/platform_utils
