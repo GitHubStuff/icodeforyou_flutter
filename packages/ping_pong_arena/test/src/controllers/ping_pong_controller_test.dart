@@ -204,7 +204,7 @@ void main() {
     test('dispose also disposes the engine', () {
       final other = PingPongController()..dispose();
 
-      expect(() => other.engine.addListener(() {}), throwsFlutterError);
+      expect(() => other.engine.addListener(() {}), throwsStateError);
     });
   });
 }
