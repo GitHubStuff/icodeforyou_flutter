@@ -6,12 +6,12 @@ resolution: workspace
 version: 1.0.0
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
     sdk: flutter
-  gap: ^3.1.0
+  gap: ^3.1.1
 
 dev_dependencies:
   flutter_test:

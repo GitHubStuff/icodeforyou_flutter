@@ -6,9 +6,9 @@ resolution: workspace
 version: 1.0.0
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.14.0
 {{#is_widget}}
-  flutter: ">=3.47.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:

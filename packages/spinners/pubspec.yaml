@@ -6,7 +6,7 @@ resolution: workspace
 version: 1.0.9
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.14.0
 
 dependencies:
   ext_string: ^1.0.0
@@ -16,8 +16,8 @@ dependencies:
   platform_tools: ^1.0.0
 
 dev_dependencies:
-  build_runner: 2.15.1
-  flutter_gen_runner: ^5.15.0
+  build_runner: ^2.16.1
+  flutter_gen_runner: ^5.15.1
   flutter_test:
     sdk: flutter
   icodeforyou_lints: ^1.0.0
