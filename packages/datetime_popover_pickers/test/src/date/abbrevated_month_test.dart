@@ -1,6 +1,6 @@
 // packages/datetime_popover_pickers/test/src/date/abbrevated_month_test.dart
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:datetime_popover_pickers/src/date/abbrevated_month.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

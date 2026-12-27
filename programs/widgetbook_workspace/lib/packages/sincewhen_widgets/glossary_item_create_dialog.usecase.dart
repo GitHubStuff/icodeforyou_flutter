@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/sincewhen_widgets/glossary_item_create_dialog.usecase.dart
 
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart' show Gap;
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_models/sincewhen_models.dart' show GlossaryItem;
 import 'package:sincewhen_widgets/sincewhen_widgets.dart'
     show GlossaryItemCreateDialog;

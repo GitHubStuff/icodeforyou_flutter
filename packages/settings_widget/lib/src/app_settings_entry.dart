@@ -1,6 +1,6 @@
 // packages/settings_widget/lib/src/app_settings_entry.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Abstract base for a single row in a settings list.
 ///

@@ -2,7 +2,7 @@
 
 import 'package:border_caption/src/border_position.dart' show BorderPosition;
 import 'package:ext_string/ext_string.dart' show ExtString;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Overlays a short text label "in" the top or bottom border of [child].
 ///

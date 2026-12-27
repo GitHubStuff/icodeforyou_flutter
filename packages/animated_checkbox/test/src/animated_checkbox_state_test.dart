@@ -1,8 +1,8 @@
 // packages/animated_checkbox/test/src/animated_checkbox_state_test.dart
 
 import 'package:animated_checkbox/animated_checkbox.dart' show AnimatedCheckbox;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double _checkboxWidth = 48;
 const Color _background = Colors.transparent;

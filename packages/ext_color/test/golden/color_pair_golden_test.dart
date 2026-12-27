@@ -1,7 +1,7 @@
 // packages/ext_color/test/golden/color_pair_golden_test.dart
 import 'package:ext_color/ext_color.dart' show ColorPair;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The pair under test. The two colors differ clearly, so a golden that
 /// picked the wrong side is obvious at a glance.

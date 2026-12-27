@@ -1,6 +1,6 @@
 // packages/expanding_textfield/lib/expanding_textfield.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const int _minimalLines = 4;
 const int _maxiumLines = 10;

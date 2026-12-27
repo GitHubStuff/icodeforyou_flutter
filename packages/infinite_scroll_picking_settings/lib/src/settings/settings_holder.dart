@@ -1,9 +1,9 @@
 // packages/infinite_scroll_picking_settings/lib/src/settings/settings_holder.dart
 
 import 'package:flutter/foundation.dart' show ChangeNotifier, ValueListenable;
-import 'package:flutter/material.dart';
 import 'package:infinite_scroll_picking_settings/infinite_scroll_picking_settings.dart'
     show PickerVisualSettings;
+import 'package:material_ui/material_ui.dart';
 
 /// App-wide source of truth for the current [PickerVisualSettings].
 ///

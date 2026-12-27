@@ -1,7 +1,7 @@
 // packages/app_navigation/lib/src/destination/nav_button_properties.dart
 import 'package:app_navigation/app_navigation.dart' show NavSlot;
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 
 /// Contract for navigation destinations carrying UI and view metadata.
 /// A List<> of these compose/hold the meta-data for buttons that appear

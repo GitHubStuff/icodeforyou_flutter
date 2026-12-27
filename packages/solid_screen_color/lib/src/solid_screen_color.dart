@@ -1,8 +1,8 @@
 // packages/solid_screen_color/lib/src/solid_screen_color.dart
 
-import 'package:flutter/material.dart' show Colors;
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Colors;
 
 /// Default fill color when none is provided.
 const Color _kBlack = Colors.black;

@@ -1,6 +1,5 @@
 // packages/infinite_scroll_picking_settings/test/src/widgets/settings_screen_widgets_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:infinite_scroll_picking_settings/src/picker_visual_settings/picker_visual_settings.dart'
@@ -15,6 +14,7 @@ import 'package:infinite_scroll_picking_settings/src/settings/settings_state/set
     show SettingsLoaded;
 import 'package:infinite_scroll_picking_settings/src/widgets/settings_screen.dart'
     show SettingsScreen;
+import 'package:material_ui/material_ui.dart';
 
 /// Repository recording interactions for the action-button tests.
 final class _FakeRepository implements SettingsRepository {

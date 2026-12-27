@@ -1,8 +1,8 @@
 // packages/caption_switch/test/src/caption_switch_test.dart
 
 import 'package:caption_switch/caption_switch.dart' show CaptionSwitch;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget _host(Widget child) => MaterialApp(home: Scaffold(body: child));
 

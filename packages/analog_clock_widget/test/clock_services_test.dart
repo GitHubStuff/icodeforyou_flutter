@@ -3,8 +3,8 @@
 // ignore_for_file: document_ignores
 
 import 'package:analog_clock_widget/analog_clock_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MockTimeProvider implements TimeProvider {
   MockTimeProvider(this._currentTime);

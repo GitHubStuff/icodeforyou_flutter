@@ -1,8 +1,8 @@
 // packages/demo/test/src/sequenced_animations_demo/sequenced_animations_demo_test.dart
 
 import 'package:demo/demo.dart' show SequencedAnimationsDemo;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sequenced_animations/sequenced_animations.dart'
     show SequencedGrow, SequencedOpacity, SequencedRotation;
 

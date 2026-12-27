@@ -2,7 +2,7 @@
 import 'package:boundary_timer/boundary_timer.dart' show BoundaryTimer;
 import 'package:datetime_delta/datetime_delta.dart' show DateTimeDelta;
 import 'package:ext_datetime/ext_datetime.dart' show DateTimeUnit;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 

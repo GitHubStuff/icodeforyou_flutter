@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/orientation_flex/orientation_flex.usecase.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:orientation_flex/orientation_flex.dart'
     show AspectShape, OrientationFlex;
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;

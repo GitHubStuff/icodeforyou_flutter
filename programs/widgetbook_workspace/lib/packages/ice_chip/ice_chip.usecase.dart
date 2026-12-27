@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/ice_chip/ice_chip.usecase.dart
 
-import 'package:flutter/material.dart';
 import 'package:ice_chip/ice_chip.dart' show IceChip;
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 

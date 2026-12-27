@@ -5,9 +5,9 @@ import 'package:app_navigation/app_navigation.dart'
 import 'package:app_navigation/src/widgets/more_nav_button.dart'
     show MoreNavButton;
 import 'package:app_navigation/src/widgets/nav_button.dart' show NavButton;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 
 Widget _placeholder() => const SizedBox.shrink();
 

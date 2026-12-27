@@ -1,8 +1,8 @@
 // programs/widgetbook_workspace/lib/packages/app_navigation/demo_nav_items.dart
 import 'package:app_navigation/app_navigation.dart'
     show NavButtonProperties, NavSlot;
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 
 /// Demo destinations shared by every `app_navigation` use case.
 ///

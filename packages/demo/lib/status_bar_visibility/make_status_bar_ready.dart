@@ -2,7 +2,7 @@
 
 import 'package:demo/status_bar_visibility/status_bar_visibility_demo.dart'
     show StatusBarVisibilityDemo;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_visibility/status_bar_visibility.dart'
     show StatusBarVisibility;
 

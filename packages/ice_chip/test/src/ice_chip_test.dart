@@ -1,8 +1,8 @@
 // packages/ice_chip/test/src/ice_chip_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ice_chip/ice_chip.dart' show IceChip;
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   const lightBackground = Color(0xFFFFFFFF);

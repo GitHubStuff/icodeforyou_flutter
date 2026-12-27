@@ -1,6 +1,6 @@
 // packages/datetime_popover_pickers/lib/src/fat_picker/fat_picker.dart
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:datetime_popover_pickers/datetime_popover_pickers.dart';
-import 'package:flutter/cupertino.dart';
 
 /// A single picker with date wheels (day / month / year) and time wheels
 /// (hour / minute / optional second / AM-PM) side by side. Composes

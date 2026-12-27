@@ -1,7 +1,7 @@
 // packages/place_holder_widget/test/src/place_holder_screen_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:place_holder_widget/place_holder_widget.dart'
     show PlaceholderScreen, PlaceholderWidget;
 

@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/haptic_intensity/haptic_intensity.usecase.dart
 
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' show UseCase;
 

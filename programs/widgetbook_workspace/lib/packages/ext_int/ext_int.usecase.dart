@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/ext_int/ext_int.usecase.dart
 
 import 'package:ext_int/ext_int.dart' show ExtInt;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 

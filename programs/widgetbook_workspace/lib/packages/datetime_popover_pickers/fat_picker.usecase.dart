@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/datetime_popover_pickers/fat_picker.usecase.dart
 import 'package:datetime_popover_pickers/datetime_popover_pickers.dart'
     show FatPicker, PickerSize;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 

@@ -1,7 +1,7 @@
 // packages/sqlite_viewer/lib/src/widgets/display_query_widget/display_query_widget.dart
 
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sqlite_viewer/sqlite_viewer.dart' show TextHandling;
 
 part 'display_query_widget_layout.dart';

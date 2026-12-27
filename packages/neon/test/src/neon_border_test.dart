@@ -1,7 +1,7 @@
 // packages/neon/test/src/neon_border_test.dart
 import 'package:ext_color/ext_color.dart' show ColorExt;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:neon/neon.dart';
 
 void main() {

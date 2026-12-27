@@ -1,8 +1,8 @@
 // programs/widgetbook_workspace/lib/packages/length_colored_border_field/length_colored_border_field.usecase.dart
 
-import 'package:flutter/material.dart';
 import 'package:length_colored_border_field/length_colored_border_field.dart'
     show ColorPoint, ColorPointRamp, LengthColoredBorderField;
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 

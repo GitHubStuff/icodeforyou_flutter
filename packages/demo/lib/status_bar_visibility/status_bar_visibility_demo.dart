@@ -1,6 +1,6 @@
 // packages/demo/lib/status_bar_visibility/status_bar_visibility_demo.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.dart'
     show StatusBarVisibilityAbstract;
 

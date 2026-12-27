@@ -1,6 +1,6 @@
 // packages/demo/lib/spinners/spin_widget_demo.dart
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart' show Gap;
+import 'package:material_ui/material_ui.dart';
 import 'package:spinners/spinners.dart'
     show PlatformSpinner, SpinController, SpinWidget;
 

@@ -1,7 +1,7 @@
 // packages/contextual_reveal/lib/src/contextual_reveal.dart
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'contextual_reveal_presentation.dart' show ContextualRevealPresentation;
 import 'contextual_reveal_theme.dart' show ContextualRevealTheme;

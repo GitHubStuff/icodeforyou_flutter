@@ -1,6 +1,6 @@
 // packages/ice_chip/lib/src/ice_chip.dart
 import 'package:ext_color/ext_color.dart' show ColorExt;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A stadium-shaped, tappable chip built on [FilterChip].
 ///

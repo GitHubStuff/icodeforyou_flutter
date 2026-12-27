@@ -1,10 +1,10 @@
 // packages/sincewhen_screens/test/src/widgets/event_timestamp_picker_sheet_test.dart
 
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPicker;
 import 'package:datetime_popover_pickers/datetime_popover_pickers.dart'
     show FatPicker, PickerSize;
-import 'package:flutter/cupertino.dart' show CupertinoPicker;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_screens/src/widgets/event_timestamp_picker_sheet.dart';
 
 /// Drives the host screen and the wheels of the sheet under test.

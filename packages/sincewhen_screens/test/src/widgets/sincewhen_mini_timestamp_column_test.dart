@@ -1,8 +1,8 @@
 // packages/sincewhen_screens/test/src/widgets/sincewhen_mini_timestamp_column_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gap/gap.dart' show Gap;
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_models/sincewhen_models.dart' show SinceWhenItem;
 import 'package:sincewhen_screens/sincewhen_screens.dart'
     show

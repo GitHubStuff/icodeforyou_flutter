@@ -161,7 +161,7 @@ this class:
 // application_startup/lib/src/app/splash_screen_configuration.dart
 import 'package:application_startup/src/app/splash_transitions.dart'
     show SplashTransitions;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Holds all configuration values for the splash screen displayed
 /// during application startup.

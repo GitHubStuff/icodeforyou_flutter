@@ -1,7 +1,7 @@
 // packages/crash_screen/lib/src/crash_screen.dart
 
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart' show Gap;
+import 'package:material_ui/material_ui.dart';
 
 /// Padding around the crash report content.
 const _kContentPadding = EdgeInsets.all(24);

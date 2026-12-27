@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/custom_errors/custom_errors.usecase.dart
 
 import 'package:custom_errors/custom_errors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 

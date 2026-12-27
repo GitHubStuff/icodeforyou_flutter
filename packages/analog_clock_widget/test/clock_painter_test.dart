@@ -5,8 +5,8 @@
 
 import 'package:analog_clock_widget/analog_clock_widget.dart'
     show AnalogClock, ClockFaceStyle, ClockStyle, HandStyle, TimeProvider;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Fixed time provider to deterministically tick the clock in tests.
 class _FixedTime implements TimeProvider {

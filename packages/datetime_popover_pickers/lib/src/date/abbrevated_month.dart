@@ -1,6 +1,6 @@
 // packages/datetime_popover_pickers/lib/src/date/abbrevated_month.dart
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 
 /// [CupertinoLocalizations] that renders date-picker months as three-letter

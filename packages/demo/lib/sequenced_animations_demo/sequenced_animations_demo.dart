@@ -1,6 +1,6 @@
 // packages/demo/lib/sequenced_animations_demo/sequenced_animations_demo.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sequenced_animations/sequenced_animations.dart'
     show
         AnimationRange,

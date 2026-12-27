@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/message_ball/message_ball.usecase.dart
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 import 'package:message_ball/message_ball.dart' show MessageBall;
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;

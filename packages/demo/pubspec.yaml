@@ -14,6 +14,7 @@ dependencies:
     sdk: flutter
   google_fonts: ^9.0.0
   haptic_intensity: ^1.0.0
+  material_ui: ^1.14.0
   popover_toast: ^1.0.0
   sequenced_animations: ^1.0.0
   status_bar_visibility: ^1.0.0

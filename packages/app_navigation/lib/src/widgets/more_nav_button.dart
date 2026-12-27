@@ -2,7 +2,7 @@
 
 import 'package:app_navigation/app_navigation.dart' show NavButtonProperties;
 import 'package:app_navigation/src/widgets/nav_button.dart' show NavButton;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template more_nav_button}
 /// The `more` button of a dock: a [NavButton] for [item] that, when

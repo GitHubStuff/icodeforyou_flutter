@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/splash_widget/splash_widget.usecase.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:splash_widget/splash_widget.dart' show SplashWidget;
 import 'package:status_bar_visibility/status_bar_visibility.dart'
     show StatusBarVisibility;

@@ -1,8 +1,8 @@
 // packages/launch_splash_screen/test/golden/launch_splash_screen_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:launch_splash_screen/launch_splash_screen.dart'
     show LaunchSplashScreen;
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   /// Tag that keeps these tests out of the coverage run.

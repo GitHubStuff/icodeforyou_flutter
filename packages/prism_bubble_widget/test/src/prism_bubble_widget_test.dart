@@ -1,6 +1,6 @@
 // packages/prism_bubble_widget/test/src/prism_bubble_widget_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prism_bubble_widget/src/bubble_shader_manager.dart';
 import 'package:prism_bubble_widget/src/bubble_shader_painter.dart';
 import 'package:prism_bubble_widget/src/prism_bubble_widget.dart';

@@ -7,8 +7,8 @@ import 'package:application_settings_widget/application_settings_widget.dart'
     show ApplicationSettingsWidget;
 import 'package:demo/default_home_screen/default_welcome_screen.dart'
     show DefaultWelcomeScreen;
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 import 'package:since_when_dev/example_menu_screen/shared_search_body.dart'
     show SharedSearchBody;
 

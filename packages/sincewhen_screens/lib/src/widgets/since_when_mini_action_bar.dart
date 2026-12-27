@@ -1,7 +1,7 @@
 // packages/sincewhen_screens/lib/src/widgets/since_when_mini_action_bar.dart
 
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_screens/sincewhen_screens.dart'
     show SinceWhenMiniAction;
 import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart'

@@ -1,7 +1,7 @@
 // packages/prism_bubble_widget/lib/src/bubble_shader_painter.dart
 
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prism_bubble_widget/src/bubble_shader_manager.dart'
     show BubbleShaderManager;
 

@@ -1,7 +1,7 @@
 // programs/since_when_dev/lib/example_menu_screen/shared_search_body.dart
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:ice_chip/ice_chip.dart' show IceChip;
+import 'package:material_ui/material_ui.dart';
 import 'package:prism_bubble_widget/prism_bubble_widget.dart';
 import 'package:sliders/sliders.dart';
 

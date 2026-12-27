@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/sincewhen_screens/widgets/since_when_mini_text_column.usecase.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_screens/sincewhen_screens.dart'
     show SinceWhenMiniTextColumn;
 import 'package:widgetbook/widgetbook.dart';

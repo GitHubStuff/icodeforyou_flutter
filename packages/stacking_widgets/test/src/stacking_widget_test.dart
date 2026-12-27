@@ -1,7 +1,7 @@
 // packages/stacking_widgets/test/src/stacking_widget_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stacking_widgets/stacking_widgets.dart'
     show PiledWidget, StackingWidgets;
 

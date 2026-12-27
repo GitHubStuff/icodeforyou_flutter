@@ -1,7 +1,7 @@
 // packages/app_navigation/lib/src/widgets/nav_button.dart
 
 import 'package:app_navigation/app_navigation.dart' show NavButtonProperties;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template nav_button}
 /// A tappable rendering of a single [NavButtonProperties] destination:

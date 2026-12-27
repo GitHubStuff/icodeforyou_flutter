@@ -4,7 +4,7 @@ import 'package:app_navigation/app_navigation.dart'
     show NavButton, NavButtonProperties, NavSlot;
 import 'package:app_navigation/src/widgets/more_nav_button.dart'
     show MoreNavButton;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template dock_row}
 /// A horizontal row of buttons for the bottom of the screen.

@@ -3,8 +3,8 @@
 import 'dart:async' show Completer;
 
 import 'package:async_storage/async_storage.dart' show AsyncStorageAbstract;
-import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:theme_mode_widget/src/theme_mode_cubit.dart'
     show ThemeModeCubit;
 

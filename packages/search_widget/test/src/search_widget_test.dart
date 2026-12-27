@@ -1,8 +1,8 @@
 // packages/search_widget/test/src/search_widget_test.dart
-import 'package:flutter/cupertino.dart'
+import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoApp, CupertinoIcons, CupertinoPageScaffold;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:platform_tools/platform_tools.dart' show OSPlatform;
 import 'package:search_widget/search_widget.dart';
 import 'package:search_widget/src/fields/cupertino_search_field.dart'

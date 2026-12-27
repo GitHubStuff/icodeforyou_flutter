@@ -1,8 +1,8 @@
 // plugins/status_bar_ios/example/test/main_test.dart
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_ios/status_bar_ios.dart' show StatusBarIosPlatform;
 import 'package:status_bar_ios_example/main.dart' as app;
 

@@ -2,10 +2,10 @@
 
 import 'dart:async' show Completer, TimeoutException;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:launch_splash_screen/launch_splash_screen.dart'
     show LaunchCompletedCallback, LaunchSplashScreen, LaunchTask;
+import 'package:material_ui/material_ui.dart';
 
 const splash = Duration(milliseconds: 750);
 const timeout = Duration(milliseconds: 2000);

@@ -2,7 +2,7 @@
 
 import 'dart:async' show unawaited;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:since_when_dev/main_app/configure_dependencies.dart' show getIt;
 import 'package:since_when_dev/menu_bar/menu_bar_screen.dart'
     show MenuBarScreen;

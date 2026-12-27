@@ -7,7 +7,7 @@ import 'package:animated_checkbox/src/checkmark_path_builder.dart'
 import 'package:animated_checkbox/src/dissolve_particle.dart'
     show DissolveParticle;
 import 'package:flutter/foundation.dart' show clampDouble;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A [CustomPainter] responsible for rendering the visual states of
 /// an animated checkmark.

@@ -1,9 +1,9 @@
 // packages/datetime_popover_pickers/lib/src/date/date_picker.dart
 import 'dart:math' show max, min;
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:datetime_popover_pickers/datetime_popover_pickers.dart'
     show PickerSize;
-import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 /// Refined date picker with day, abbreviated-month and year wheels, composed

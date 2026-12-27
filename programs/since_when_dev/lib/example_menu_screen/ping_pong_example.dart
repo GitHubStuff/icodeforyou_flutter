@@ -2,7 +2,7 @@
 
 import 'dart:math' show Random;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ping_pong/ping_pong.dart'
     show BallCaption, PingPong, PingPongBall, PingPongController;
 

@@ -1,8 +1,8 @@
 // programs/widgetbook_workspace/lib/packages/launch_splash_screen/launch_splash_screen.usecase.dart
 
-import 'package:flutter/material.dart';
 import 'package:launch_splash_screen/launch_splash_screen.dart'
     show LaunchSplashScreen, minimumTimeoutMargin;
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 

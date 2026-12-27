@@ -38,7 +38,7 @@ needed.
 A pair of buttons that step a value the parent owns:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sliders/sliders.dart';
 
 class StepButtons extends StatelessWidget {

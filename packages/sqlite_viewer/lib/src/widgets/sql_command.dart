@@ -1,6 +1,6 @@
 // packages/sqlite_viewer/lib/src/widgets/sql_command.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sqlite_viewer/src/utils/query_validator.dart';
 
 /// The text style of the button's label.

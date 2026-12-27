@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/dip_scale/dip_scale.usecase.dart
 import 'package:dip_scale/dip_scale.dart' show DipScale, Spacing;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 

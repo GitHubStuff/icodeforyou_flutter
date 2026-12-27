@@ -1,7 +1,8 @@
 // packages/theme_mode_widget/lib/src/theme_mode_widget.dart
 import 'dart:async' show unawaited;
 
-import 'package:flutter/material.dart'
+import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder, ReadContext;
+import 'package:material_ui/material_ui.dart'
     show
         Border,
         BorderRadius,
@@ -19,7 +20,6 @@ import 'package:flutter/material.dart'
         ThemeMode,
         VisualDensity,
         Widget;
-import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder, ReadContext;
 import 'package:theme_mode_widget/src/theme_mode_cubit.dart' show ThemeModeCubit;
 
 const BorderRadius _borderRadius = BorderRadius.all(Radius.circular(8));

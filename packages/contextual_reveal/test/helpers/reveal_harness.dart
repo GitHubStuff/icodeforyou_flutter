@@ -1,8 +1,8 @@
 // packages/contextual_reveal/test/helpers/reveal_harness.dart
 import 'package:contextual_reveal/contextual_reveal.dart'
     show ContextualReveal, ContextualRevealPresentation, ContextualRevealTheme;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The text of the anchor every test gestures on.
 const anchorLabel = 'anchor';

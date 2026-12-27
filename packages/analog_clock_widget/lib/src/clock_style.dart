@@ -3,7 +3,7 @@
 import 'package:analog_clock_widget/src/analog_clock.dart'
     show ClockFaceStyle, HandStyle;
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart' show Color, Colors, immutable;
+import 'package:material_ui/material_ui.dart' show Color, Colors, immutable;
 
 /// Describes how a clock is styled.
 @immutable

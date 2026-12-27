@@ -2,9 +2,9 @@
 
 import 'package:extended_stateful_widget/extended_stateful_widget.dart'
     show ExtendedStatefulWidget;
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A subclass that overrides nothing, so every default hook body executes.
 class _BareWidget extends StatefulWidget {

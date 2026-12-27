@@ -1,6 +1,6 @@
 // packages/uniform_cluster/test/golden/button_pair_golden_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:uniform_cluster/uniform_cluster.dart' show ButtonPair;
 
 /// Tag that keeps these tests out of the coverage run.

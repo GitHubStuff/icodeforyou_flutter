@@ -24,6 +24,7 @@ dependencies:
   contextual_reveal: ^1.0.0
   counter_ring: ^1.0.0
   crash_screen: ^1.0.0
+  cupertino_ui: ^1.1.8
   custom_errors: ^1.0.0
   data_grid: ^1.0.0
   datetime_delta: ^1.0.0
@@ -54,6 +55,7 @@ dependencies:
   json_converts: ^1.0.0
   launch_splash_screen: ^1.0.0
   length_colored_border_field: ^1.0.0
+  material_ui: ^1.14.0
   message_ball: ^1.0.0
   # my_logger
   neon: ^1.0.0

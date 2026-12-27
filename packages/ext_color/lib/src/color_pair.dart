@@ -1,5 +1,5 @@
 // packages/ext_color/lib/src/color_pair.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Manages a color as a pair: one source of truth for its dark and light forms.
 class ColorPair {

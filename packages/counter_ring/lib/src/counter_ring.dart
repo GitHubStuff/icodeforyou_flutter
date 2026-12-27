@@ -2,8 +2,8 @@
 
 import 'package:counter_ring/counter_ring.dart'
     show CounterRingCubit, CounterRingState, RangeProgressRing;
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A circular progress ring driven by a [CounterRingCubit].
 ///

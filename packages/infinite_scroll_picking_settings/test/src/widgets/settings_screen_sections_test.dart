@@ -1,6 +1,5 @@
 // packages/infinite_scroll_picking_settings/test/src/widgets/settings_screen_sections_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:infinite_scroll_picking/infinite_scroll_picking.dart'
@@ -17,6 +16,7 @@ import 'package:infinite_scroll_picking_settings/src/settings/settings_state/set
     show SettingsLoaded;
 import 'package:infinite_scroll_picking_settings/src/widgets/settings_screen.dart'
     show SettingsScreen;
+import 'package:material_ui/material_ui.dart';
 
 /// No-op repository — section tests never persist.
 final class _FakeRepository implements SettingsRepository {

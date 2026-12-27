@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/json_converts/converter_stage.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Backdrop shared by the `json_converts` use cases.
 class ConverterStage extends StatelessWidget {

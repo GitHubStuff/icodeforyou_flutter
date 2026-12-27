@@ -1,6 +1,6 @@
 // packages/ext_int/lib/src/ext_int.dart
 
-import 'package:flutter/material.dart' show Color;
+import 'dart:ui' show Color;
 
 /// Extension methods on [int] for common conversions used throughout the
 /// monorepo: colours, human-readable pluralised phrases, and UTC timestamps.

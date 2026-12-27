@@ -41,7 +41,7 @@ import 'package:popover_toast/popover_toast.dart';
 ### A simple toast
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:popover_toast/popover_toast.dart';
 
 Future<void> showSaved(BuildContext context) {
@@ -76,7 +76,7 @@ The defaults for `duration` and `barrierColor` are also available as
 ### Position, colour and haptic
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:haptic_intensity/haptic_intensity.dart';
 import 'package:popover_toast/popover_toast.dart';
 
@@ -117,7 +117,7 @@ completes the `Future`; every other way of closing completes it with
 `null`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:popover_toast/popover_toast.dart';
 
 Future<bool> confirmUndo(BuildContext context) async {

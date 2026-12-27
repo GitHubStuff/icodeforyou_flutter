@@ -1,7 +1,7 @@
 // plugins/status_bar_android/example/lib/main.dart
 // Version: 0.0.1-a StatusBarAndroid
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_android/status_bar_android.dart' show StatusBar;
 
 Future<void> main() async {

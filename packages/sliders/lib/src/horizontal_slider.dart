@@ -1,5 +1,5 @@
 // packages/sliders/lib/src/horizontal_slider.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A horizontal slider that reports value changes to its parent.
 ///

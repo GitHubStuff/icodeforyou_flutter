@@ -1,7 +1,7 @@
 // packages/position_popover/test/src/position_popover_route_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:position_popover/src/popover_layout_delegate.dart'
     show PopoverLayoutDelegate;
 import 'package:position_popover/src/position_popover_route.dart'

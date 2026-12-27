@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/sincewhen_screens/widgets/event_timestamp_row.usecase.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:sincewhen_screens/sincewhen_screens.dart'
     show EventTimestampRow, TimestampDisplay;

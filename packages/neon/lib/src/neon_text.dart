@@ -2,7 +2,7 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:ext_color/ext_color.dart' show ColorExt;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Renders [text] as a glowing neon sign.
 ///

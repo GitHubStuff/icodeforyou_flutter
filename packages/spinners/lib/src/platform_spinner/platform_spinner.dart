@@ -1,9 +1,9 @@
 // packages/spinners/lib/src/platform_spinner/platform_spinner.dart
 
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoActivityIndicator;
 import 'package:ext_string/ext_string.dart' show ExtString;
 import 'package:ext_widget/ext_widget.dart' show ExtWidget;
-import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:platform_tools/platform_tools.dart' show OSPlatform;
 import 'package:spinners/gen/assets.gen.dart' show Assets;
 import 'package:spinners/src/spin_widget/spin_widget.dart' show SpinWidget;

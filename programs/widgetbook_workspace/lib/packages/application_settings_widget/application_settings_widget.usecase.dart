@@ -1,13 +1,13 @@
 // programs/widgetbook_workspace/lib/packages/application_settings_widget/application_settings_widget.usecase.dart
 import 'package:application_settings_widget/application_settings_widget.dart'
     show CupertinoSettings, MaterialSettings;
-import 'package:flutter/cupertino.dart'
+import 'package:cupertino_ui/cupertino_ui.dart'
     show
         CupertinoColors,
         CupertinoListTile,
         CupertinoListTileChevron,
         CupertinoSearchTextField;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 

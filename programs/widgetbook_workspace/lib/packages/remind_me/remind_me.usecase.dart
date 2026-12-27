@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/remind_me/remind_me.usecase.dart
 // ignore_for_file: public_member_api_docs
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:remind_me/remind_me.dart' show RemindMe;
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;

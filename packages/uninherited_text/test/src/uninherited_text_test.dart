@@ -4,8 +4,8 @@
 // runtime and registers in LCOV; const invocations are canonicalized
 // at compile time and never hit it.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:uninherited_text/uninherited_text.dart' show UninheritedText;
 
 void main() {

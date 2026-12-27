@@ -1,8 +1,8 @@
 // packages/position_popover/lib/src/position_popover.dart
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 import 'package:position_popover/src/position_popover_route.dart'
     show PositionPopoverRoute;
 

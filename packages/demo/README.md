@@ -49,7 +49,7 @@ and a live readout of the angle, the rpm and the value last returned by
 
 ```dart
 import 'package:demo/demo.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SpinnersScreen extends StatelessWidget {
   const SpinnersScreen({super.key});
@@ -73,7 +73,7 @@ Rewind, Pause and Loop.
 
 ```dart
 import 'package:demo/demo.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimationsScreen extends StatelessWidget {
   const AnimationsScreen({super.key});
@@ -98,7 +98,7 @@ below centre, with a light haptic.
 
 ```dart
 import 'package:demo/demo.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ToastScreen extends StatelessWidget {
   const ToastScreen({super.key});
@@ -117,7 +117,7 @@ only as an app root; inside an existing app use `ToastButton`.
 
 ```dart
 import 'package:demo/demo.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const StaticChildDemo());
 ```
@@ -135,7 +135,7 @@ Feedback is shown in a `SnackBar`, so the demo must sit under a
 
 ```dart
 import 'package:demo/demo.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_visibility/status_bar_visibility.dart';
 
 class StatusBarScreen extends StatefulWidget {
@@ -170,7 +170,7 @@ controller of its own to pass in.
 
 ```dart
 import 'package:demo/demo.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class StatusBarScreen extends StatelessWidget {
   const StatusBarScreen({super.key});

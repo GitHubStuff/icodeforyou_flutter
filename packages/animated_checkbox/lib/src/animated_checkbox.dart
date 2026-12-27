@@ -4,7 +4,7 @@ import 'package:animated_checkbox/src/checkmark_painter.dart' show CheckmarkPain
 import 'package:animated_checkbox/src/checkmark_path_builder.dart' show CheckmarkPathBuilder;
 import 'package:animated_checkbox/src/dissolve_particle.dart' show DissolveParticle;
 import 'package:animated_checkbox/src/particle_generator.dart' show ParticleGenerator;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'animated_checkbox_state.dart';
 

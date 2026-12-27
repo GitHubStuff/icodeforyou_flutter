@@ -9,10 +9,12 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  cupertino_ui: ^1.1.8
   ext_string: ^1.0.0
   ext_widget: ^1.0.0
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
   platform_tools: ^1.0.0
 
 dev_dependencies:

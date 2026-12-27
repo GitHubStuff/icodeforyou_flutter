@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/ext_buildcontext/ext_buildcontext.usecase.dart
 
 import 'package:ext_buildcontext/ext_buildcontext.dart' show ExtBuildContext;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 

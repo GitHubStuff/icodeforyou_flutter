@@ -2,8 +2,8 @@
 
 import 'package:demo/demo.dart'
     show MakeStatusBarReady, StatusBarVisibilityDemo;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_visibility/status_bar_visibility.dart'
     show StatusBarVisibility;
 

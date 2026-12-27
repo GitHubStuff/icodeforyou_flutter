@@ -1,5 +1,5 @@
 // packages/search_widget/lib/src/fields/cupertino_search_field.dart
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:search_widget/src/dictation/dictation_status.dart' show DictationStatus;
 import 'package:search_widget/src/fields/search_field.dart' show SearchField;
 

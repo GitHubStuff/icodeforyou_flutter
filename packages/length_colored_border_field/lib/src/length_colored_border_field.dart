@@ -1,10 +1,10 @@
 // packages/length_colored_border_field/lib/src/length_colored_border_field.dart
 
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:length_colored_border_field/src/color_point_ramp.dart'
     show ColorPointRamp;
+import 'package:material_ui/material_ui.dart';
 
 /// A [TextField] whose border color is driven by current text length,
 /// resolved through a [ColorPointRamp].

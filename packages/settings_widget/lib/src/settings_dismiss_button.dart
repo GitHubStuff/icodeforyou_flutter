@@ -1,5 +1,5 @@
 // packages/settings_widget/lib/src/settings_dismiss_button.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The close affordance for the settings surface: a top-right-aligned
 /// [IconButton] bearing [Icons.close].

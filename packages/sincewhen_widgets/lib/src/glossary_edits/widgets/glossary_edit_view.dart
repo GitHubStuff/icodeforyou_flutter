@@ -3,8 +3,8 @@
 import 'dart:async';
 
 import 'package:color_grid/color_grid.dart' show ColorGrid;
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_models/sincewhen_models.dart' show GlossaryItem;
 import 'package:sincewhen_widgets/sincewhen_widgets.dart'
     show

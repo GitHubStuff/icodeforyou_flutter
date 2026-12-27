@@ -1,6 +1,6 @@
 // packages/sliders/test/src/horizontal_slider_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sliders/sliders.dart' show HorizontalSlider;
 
 const _width = 340.0;

@@ -1,5 +1,4 @@
 // packages/length_colored_border_field/test/golden/length_colored_border_field_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:length_colored_border_field/src/color_point.dart'
     show ColorPoint;
@@ -7,6 +6,7 @@ import 'package:length_colored_border_field/src/color_point_ramp.dart'
     show ColorPointRamp;
 import 'package:length_colored_border_field/src/length_colored_border_field.dart'
     show LengthColoredBorderField;
+import 'package:material_ui/material_ui.dart';
 
 const _red = Color(0xFFFF0000);
 const _blue = Color(0xFF0000FF);

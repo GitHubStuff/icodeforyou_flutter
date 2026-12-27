@@ -1,7 +1,7 @@
 // packages/sincewhen_screens/lib/src/widgets/sincewhen_mini_timestamp_column.dart
 
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_screens/src/cubit/state.dart' show SinceWhenMiniReady;
 import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart'
     show SinceWhenMiniDimensions;

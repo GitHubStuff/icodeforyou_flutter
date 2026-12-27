@@ -1,5 +1,5 @@
 // programs/widgetbook_workspace/lib/packages/neon/neon_border.usecase.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:neon/neon.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;

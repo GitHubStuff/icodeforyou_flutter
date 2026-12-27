@@ -47,7 +47,7 @@ image is bundled by this package.
 Import the barrel and place the widget wherever a view is still to come:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:place_holder_widget/place_holder_widget.dart';
 
 class SettingsScreen extends StatelessWidget {

@@ -5,8 +5,8 @@ import 'package:app_navigation/app_navigation.dart'
 import 'package:app_navigation/src/utils/button_list_manager.dart'
     show ButtonListManager;
 import 'package:app_navigation/src/widgets/rail_column.dart' show RailColumn;
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template rail_screen}
 /// A screen whose left edge is a [RailColumn] and whose body is the

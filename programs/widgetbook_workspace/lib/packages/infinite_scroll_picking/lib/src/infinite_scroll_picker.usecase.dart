@@ -1,9 +1,9 @@
 // programs/widgetbook_workspace/lib/packages/infinite_scroll_picking/lib/src/infinite_scroll_picker.usecase.dart
 // ignore_for_file: public_member_api_docs
 
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:infinite_scroll_picking/infinite_scroll_picking.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 

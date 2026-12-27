@@ -1,5 +1,5 @@
 // packages/settings_widget/lib/src/settings_transition.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:settings_widget/src/settings_direction.dart';
 
 /// Slides its [child] into place from the edge indicated by [direction].

@@ -1,6 +1,6 @@
 // packages/counter_ring/lib/src/range_progress_ring.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A circular ring that shows how far [currentValue] has travelled from
 /// [startValue] toward [finishValue].

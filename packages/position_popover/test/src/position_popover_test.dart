@@ -1,9 +1,9 @@
 // packages/position_popover/test/src/position_popover_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 import 'package:position_popover/position_popover.dart' show PositionPopover;
 import 'package:position_popover/src/popover_layout_delegate.dart'
     show PopoverLayoutDelegate;

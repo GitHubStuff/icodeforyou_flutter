@@ -3,8 +3,8 @@
 import 'dart:async' show unawaited;
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 
 /// Default width, in logical pixels, for a column with no override.
 const double _kDefaultColumnWidth = 120;

@@ -1,8 +1,8 @@
 // packages/sincewhen_screens/lib/src/sincewhen_mini/sincewhen_mini.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart' show Gap;
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_models/sincewhen_models.dart' show SinceWhenItem;
 import 'package:sincewhen_screens/sincewhen_screens.dart'
     show SinceWhenMiniState;

@@ -1,7 +1,7 @@
 // packages/sincewhen_screens/test/src/widgets/event_timestamp_row_test.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_screens/sincewhen_screens.dart'
     show EventTimestampPickerSheet, EventTimestampRow, TimestampDisplay;
 import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart'

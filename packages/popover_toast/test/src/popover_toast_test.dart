@@ -1,8 +1,8 @@
 // packages/popover_toast/test/src/popover_toast_test.dart
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:popover_toast/popover_toast.dart';
 
 const _showButton = 'show';

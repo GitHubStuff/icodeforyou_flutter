@@ -2,7 +2,7 @@
 
 import 'dart:async' show unawaited;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_screens/sincewhen_screens.dart'
     show EventTimestampPickerSheet;
 import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart'

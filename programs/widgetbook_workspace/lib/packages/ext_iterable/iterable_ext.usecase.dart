@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/ext_iterable/iterable_ext.usecase.dart
 import 'package:ext_iterable/ext_iterable.dart' show IterableExt;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' show UseCase;
 

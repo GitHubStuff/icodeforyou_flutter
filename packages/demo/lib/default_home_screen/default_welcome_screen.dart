@@ -1,9 +1,9 @@
 // packages/demo/lib/default_home_screen/default_welcome_screen.dart
 import 'package:analog_clock_widget/analog_clock_widget.dart'
     show AnalogClock, ClockStyle;
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart' show Gap;
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:three_d_sphere/three_d_sphere.dart' show ThreeDSphere;
 
 /// Horizontal gap between elements.

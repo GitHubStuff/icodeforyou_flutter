@@ -1,8 +1,8 @@
 // programs/widgetbook_workspace/lib/packages/random_color_generator/random_color_generator.usecase.dart
 // ignore_for_file: public_member_api_docs
 
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:random_color_generator/random_color_generator.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart'

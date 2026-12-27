@@ -1,6 +1,6 @@
 // packages/sincewhen_widgets/lib/src/glossary_edits/widgets/glossary_card.dart
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart' show Gap;
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_models/sincewhen_models.dart';
 
 const double _colorBoxSize = 48;

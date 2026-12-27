@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/platform_tools/showcase_stage.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double _maxWidth = 480;
 const double _padding = 24;

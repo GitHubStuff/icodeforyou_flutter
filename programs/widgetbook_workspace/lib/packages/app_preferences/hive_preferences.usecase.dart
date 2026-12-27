@@ -3,7 +3,7 @@
 
 import 'package:app_preferences/app_preferences.dart'
     show AbstractPreferencesInterface, HiveInitMode, HivePreferences;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 @widgetbook.UseCase(name: 'Playground', type: HivePreferencesShowcase)

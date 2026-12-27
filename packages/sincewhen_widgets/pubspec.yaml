@@ -20,6 +20,7 @@ dependencies:
   gap: ^3.1.1
   haptic_intensity: ^1.0.0
   ice_chip: ^1.0.0
+  material_ui: ^1.14.0
   random_color_generator: ^1.0.1
   sincewhen_drift_framework: ^1.0.0
   sincewhen_models: ^1.0.0

@@ -1,6 +1,6 @@
 // packages/caption_switch/lib/caption_switch.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A labelled on/off switch. Controlled: the parent owns [value] and
 /// receives every change through [onChanged].

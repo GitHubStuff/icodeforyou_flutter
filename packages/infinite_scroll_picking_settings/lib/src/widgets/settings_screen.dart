@@ -1,13 +1,12 @@
 // packages/infinite_scroll_picking_settings/lib/src/widgets/settings_screen.dart
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_picking/infinite_scroll_picking.dart';
-
 import 'package:infinite_scroll_picking_settings/src/picker_visual_settings/picker_visual_settings.dart';
 import 'package:infinite_scroll_picking_settings/src/settings/settings_cubit.dart';
 import 'package:infinite_scroll_picking_settings/src/settings/settings_mapper.dart';
 import 'package:infinite_scroll_picking_settings/src/settings/settings_state/settings_state.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'settings_screen_sections.dart';
 part 'settings_screen_widgets.dart';

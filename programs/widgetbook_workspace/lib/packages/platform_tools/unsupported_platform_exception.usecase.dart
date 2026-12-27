@@ -1,6 +1,6 @@
 // programs/widgetbook_workspace/lib/packages/platform_tools/unsupported_platform_exception.usecase.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:platform_tools/platform_tools.dart'
     show OSPlatform, UnsupportedPlatformException;
 import 'package:widgetbook/widgetbook.dart';

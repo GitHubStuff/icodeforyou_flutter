@@ -1,7 +1,7 @@
 // packages/demo/lib/popover_toast_demo/static_child_demo.dart
 
-import 'package:flutter/material.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 import 'package:popover_toast/popover_toast.dart' show PopoverToast;
 
 // import 'package:haptic_intensity/haptic_intensity.dart';

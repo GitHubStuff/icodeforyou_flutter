@@ -1,6 +1,6 @@
 // packages/uninherited_text/lib/src/uninherited_text.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template uninherited_text}
 /// A centered message that renders correctly with no inherited widgets

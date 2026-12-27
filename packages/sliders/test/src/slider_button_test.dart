@@ -1,9 +1,9 @@
 // packages/sliders/test/src/slider_button_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show SemanticsNode;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
+import 'package:material_ui/material_ui.dart';
 import 'package:sliders/sliders.dart' show SliderButton;
 import 'package:sliders/src/constants.dart' show Constants;
 

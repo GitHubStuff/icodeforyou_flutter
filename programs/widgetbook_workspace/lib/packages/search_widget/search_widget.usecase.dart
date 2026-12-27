@@ -1,7 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/search_widget/search_widget.usecase.dart
 import 'dart:async' show Timer;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:search_widget/search_widget.dart'
     show SearchLabels, SearchWidget;
 import 'package:speech_input/speech_input.dart'

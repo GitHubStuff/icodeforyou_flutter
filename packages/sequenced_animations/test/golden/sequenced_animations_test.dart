@@ -1,6 +1,6 @@
 // packages/sequenced_animations/test/golden/sequenced_animations_test.dart
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sequenced_animations/sequenced_animations.dart'
     show AnimationRange, SequencedGrow;
 

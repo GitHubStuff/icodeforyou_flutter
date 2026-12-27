@@ -2,9 +2,9 @@
 
 import 'package:expanding_textfield/expanding_textfield.dart'
     show ExpandingTextField;
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sincewhen_screens/src/util/sincewhen_mini_constants.dart';
 import 'package:sincewhen_screens/src/widgets/since_when_mini_text_column.dart';
 

@@ -1,7 +1,7 @@
 // packages/three_d_sphere/lib/src/three_d_sphere.dart
 
-import 'package:flutter/material.dart' show Colors;
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Colors;
 import 'package:three_d_sphere/src/quadrant.dart' show Quadrant;
 
 /// {@template three_d_sphere.dart}

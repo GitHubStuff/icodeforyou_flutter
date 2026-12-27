@@ -1,7 +1,7 @@
 // packages/contextual_reveal/lib/src/contextual_reveal_theme.dart
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template contextual_reveal_theme}
 /// The colours, spacing and timings a `ContextualReveal` uses for the

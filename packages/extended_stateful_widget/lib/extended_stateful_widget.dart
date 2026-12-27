@@ -3,7 +3,7 @@
 /// @docImport 'dart:ui';
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A [State] base class that wires up a [WidgetsBindingObserver] for you and
 /// exposes the observer callbacks as overridable hooks.
