@@ -93,7 +93,7 @@ class _HivePreferencesShowcaseState extends State<HivePreferencesShowcase> {
     if (d != null) return d;
     final b = await p.getBool(key);
     if (b != null) return b;
-    return await p.getStringList(key);
+    return p.getStringList(key);
   }
 
   Future<void> _run(

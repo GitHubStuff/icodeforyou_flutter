@@ -77,11 +77,11 @@ class _AbstractPreferencesInterfaceShowcaseState
     final AbstractPreferencesInterface p = MockPreferences();
     switch (widget.mode) {
       case Mode.typeFiltering:
-        return await _runTypeFiltering(p);
+        return _runTypeFiltering(p);
       case Mode.absentKeys:
-        return await _runAbsentKeys(p);
+        return _runAbsentKeys(p);
       case Mode.structural:
-        return await _runStructural(p);
+        return _runStructural(p);
     }
   }
 
