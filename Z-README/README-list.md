@@ -1,7 +1,3 @@
-Luna Berg - 156 {5-nov-2026} [0002][0002]
-404HotFound - 67 [0039]
-Abby Lovee7 - 55 {1-nov-2026} --- Ugly tats [0065]
-Alexa Bunny - X
 Alina Angel - 107 [0108]
 Alina Rai - 103 [0031]
 Alisa Wonderland - 157 [0109]
@@ -96,6 +92,7 @@ LivAnders69 - X {hide face}
 Lizzy Wild - 200 {7-Nov-2026} [0047]
 Loly Lips
 Lolyamateur - 442 {16-nov-2016} [0107]
+Luna Berg - 156 {5-nov-2026} [0002][0002]
 Luna Roul - 152 [0010][0010]
 Luna Roulette - 397 [0077]
 Madiiitay - 25 [0098]

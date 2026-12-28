@@ -1,0 +1,27 @@
+# packages/datetime_keeper/pubspec.yaml
+name: datetime_keeper
+description: "Handles DateTime with click speed adjustment."
+publish_to: none
+resolution: workspace
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  gap: ^3.1.1
+
+dev_dependencies:
+
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0
+  material_ui: ^1.14.0
+
+flutter:
+  uses-material-design: true
+

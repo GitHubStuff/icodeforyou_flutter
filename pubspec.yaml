@@ -2,7 +2,7 @@
 name: icodeforyou_flutter
 publish_to: none
 description: "Collection of flutter packages"
-version: 9.9.4
+version: 9.9.5
 
 workspace:
   - packages/analog_clock_widget
@@ -23,6 +23,7 @@ workspace:
   - packages/custom_errors
   - packages/data_grid
   - packages/datetime_delta
+  - packages/datetime_keeper
   - packages/datetime_popover_pickers
   - packages/demo
   - packages/dip_scale
