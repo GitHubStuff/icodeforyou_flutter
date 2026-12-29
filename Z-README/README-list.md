@@ -18,8 +18,8 @@ Ariana Lopes - X
 Arisha Mills - 182 {7-nov-2026} [0045]
 Autumn Falls - 16 [0021]
 AvaDyson - 177 [0044]
-BarbieAngeL - 83 {16-nov-2026}
-Billie Star - 16 [0111]
+BarbieAngeL - 84 {28-dec-2026}
+Billie Star - X
 Blondessa - 214 [0078]
 BootyFrutti - 200+ [0008][0008]
 Bratty Milf = 200+ [0061]
@@ -51,6 +51,7 @@ Endorphin Baby - 138 [0006][0005]
 Eva Soda - 96 {15-nov-2026} [0100]
 FantasyPOV - 45
 Fiamurr - 48 [0050]
+Flexy Lover - 163
 Forgotten sweetness - X
 FoxAlinaLive - 121 {8-nov-2026} [0053]
 FunsizedMegan - X
