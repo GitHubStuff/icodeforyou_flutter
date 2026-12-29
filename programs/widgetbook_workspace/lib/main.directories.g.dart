@@ -84,6 +84,18 @@ import 'package:widgetbook_workspace/packages/dual_selection/dual_selection.usec
     as _widgetbook_workspace_packages_dual_selection_dual_selection_usecase;
 import 'package:widgetbook_workspace/packages/dual_selection/single_selection.usecase.dart'
     as _widgetbook_workspace_packages_dual_selection_single_selection_usecase;
+import 'package:widgetbook_workspace/packages/duration_display/duration_board.usecase.dart'
+    as _widgetbook_workspace_packages_duration_display_duration_board_usecase;
+import 'package:widgetbook_workspace/packages/duration_display/duration_full.usecase.dart'
+    as _widgetbook_workspace_packages_duration_display_duration_full_usecase;
+import 'package:widgetbook_workspace/packages/duration_display/duration_headline.usecase.dart'
+    as _widgetbook_workspace_packages_duration_display_duration_headline_usecase;
+import 'package:widgetbook_workspace/packages/duration_display/duration_rings.usecase.dart'
+    as _widgetbook_workspace_packages_duration_display_duration_rings_usecase;
+import 'package:widgetbook_workspace/packages/duration_display/duration_sentence.usecase.dart'
+    as _widgetbook_workspace_packages_duration_display_duration_sentence_usecase;
+import 'package:widgetbook_workspace/packages/duration_display/duration_thumbnail.usecase.dart'
+    as _widgetbook_workspace_packages_duration_display_duration_thumbnail_usecase;
 import 'package:widgetbook_workspace/packages/expanding_textfield/expanding_textfield.usecase.dart'
     as _widgetbook_workspace_packages_expanding_textfield_expanding_textfield_usecase;
 import 'package:widgetbook_workspace/packages/ext_buildcontext/ext_buildcontext.usecase.dart'
@@ -2235,6 +2247,72 @@ final directories = <_widgetbook.WidgetbookNode>[
             builder:
                 _widgetbook_workspace_packages_app_navigation_dock_screen_usecase
                     .buildDockScreenOverflowSelected,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'DurationBoard',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Interactive',
+            builder:
+                _widgetbook_workspace_packages_duration_display_duration_board_usecase
+                    .buildDurationBoardInteractive,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'DurationFull',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Interactive',
+            builder:
+                _widgetbook_workspace_packages_duration_display_duration_full_usecase
+                    .buildDurationFullInteractive,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'DurationHeadline',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Interactive',
+            builder:
+                _widgetbook_workspace_packages_duration_display_duration_headline_usecase
+                    .buildDurationHeadlineInteractive,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'DurationRings',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Interactive',
+            builder:
+                _widgetbook_workspace_packages_duration_display_duration_rings_usecase
+                    .buildDurationRingsInteractive,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'DurationSentence',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Interactive',
+            builder:
+                _widgetbook_workspace_packages_duration_display_duration_sentence_usecase
+                    .buildDurationSentenceInteractive,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'DurationThumbnail',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Interactive',
+            builder:
+                _widgetbook_workspace_packages_duration_display_duration_thumbnail_usecase
+                    .buildDurationThumbnailInteractive,
           ),
         ],
       ),

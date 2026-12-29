@@ -75,6 +75,18 @@ import 'package:widgetbook_workspace/packages/dual_selection/dual_selection.usec
     as dual_selection_dual_selection;
 import 'package:widgetbook_workspace/packages/dual_selection/single_selection.usecase.dart'
     as dual_selection_single_selection;
+import 'package:widgetbook_workspace/packages/duration_display/duration_board.usecase.dart'
+    as duration_display_duration_board;
+import 'package:widgetbook_workspace/packages/duration_display/duration_full.usecase.dart'
+    as duration_display_duration_full;
+import 'package:widgetbook_workspace/packages/duration_display/duration_headline.usecase.dart'
+    as duration_display_duration_headline;
+import 'package:widgetbook_workspace/packages/duration_display/duration_rings.usecase.dart'
+    as duration_display_duration_rings;
+import 'package:widgetbook_workspace/packages/duration_display/duration_sentence.usecase.dart'
+    as duration_display_duration_sentence;
+import 'package:widgetbook_workspace/packages/duration_display/duration_thumbnail.usecase.dart'
+    as duration_display_duration_thumbnail;
 import 'package:widgetbook_workspace/packages/expanding_textfield/expanding_textfield.usecase.dart'
     as expanding_textfield_expanding_textfield;
 import 'package:widgetbook_workspace/packages/ext_buildcontext/ext_buildcontext.usecase.dart'
@@ -889,6 +901,71 @@ final directories = <WidgetbookNode>[
             name: 'Square Corners, No Border',
             builder: dual_selection_single_selection
                 .buildSingleSelectionSquareNoBorderUseCase,
+          ),
+        ],
+      ),
+    ],
+  ),
+  WidgetbookFolder(
+    name: 'duration_display',
+    children: [
+      WidgetbookComponent(
+        name: 'DurationBoard',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Interactive',
+            builder:
+                duration_display_duration_board.buildDurationBoardInteractive,
+          ),
+        ],
+      ),
+      WidgetbookComponent(
+        name: 'DurationFull',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Interactive',
+            builder:
+                duration_display_duration_full.buildDurationFullInteractive,
+          ),
+        ],
+      ),
+      WidgetbookComponent(
+        name: 'DurationHeadline',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Interactive',
+            builder: duration_display_duration_headline
+                .buildDurationHeadlineInteractive,
+          ),
+        ],
+      ),
+      WidgetbookComponent(
+        name: 'DurationRings',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Interactive',
+            builder:
+                duration_display_duration_rings.buildDurationRingsInteractive,
+          ),
+        ],
+      ),
+      WidgetbookComponent(
+        name: 'DurationSentence',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Interactive',
+            builder: duration_display_duration_sentence
+                .buildDurationSentenceInteractive,
+          ),
+        ],
+      ),
+      WidgetbookComponent(
+        name: 'DurationThumbnail',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Interactive',
+            builder: duration_display_duration_thumbnail
+                .buildDurationThumbnailInteractive,
           ),
         ],
       ),

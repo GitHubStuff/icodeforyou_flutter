@@ -32,6 +32,7 @@ dependencies:
   demo: ^1.0.0
   dip_scale: ^1.0.0
   dual_selection: ^1.0.0
+  duration_display: ^1.0.0
   expanding_textfield: ^1.0.0
   ext_buildcontext: ^1.0.0
   ext_color: ^1.0.0

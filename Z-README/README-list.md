@@ -23,7 +23,7 @@ Billie Star - X
 Blondessa - 214 [0078]
 BootyFrutti - 200+ [0008][0008]
 Bratty Milf = 200+ [0061]
-Britney Amber - 282 [0082]
+Britney Amber - 286 [0082]
 Brooke Tilli - 17 [0052]
 BukowskiDirtyWife - 150
 Bunny Madison - 200+ [0066]
@@ -51,7 +51,7 @@ Endorphin Baby - 138 [0006][0005]
 Eva Soda - 96 {15-nov-2026} [0100]
 FantasyPOV - 45
 Fiamurr - 48 [0050]
-Flexy Lover - 163
+-- Flexy Lover - 163
 Forgotten sweetness - X
 FoxAlinaLive - 121 {8-nov-2026} [0053]
 FunsizedMegan - X

@@ -442,6 +442,83 @@ void main() {
         expect(style.fontSize, PickerSize.large.fontSize);
       });
     });
+
+    group('dark mode', () {
+      final dark = CupertinoColors.label.darkColor.toARGB32();
+      final light = CupertinoColors.label.color.toARGB32();
+
+      DatePicker picker({TextStyle? textStyle}) => DatePicker(
+        initialDate: DateTime(2024, 2, 29),
+        textStyle: textStyle,
+        onDateChanged: (_) {},
+      );
+
+      testWidgets('uses light labels under a dark theme', (tester) async {
+        await tester.pumpPicker(picker(), brightness: Brightness.dark);
+
+        expect(tester.labelColor('29'), dark);
+        expect(tester.labelColor('Feb'), dark);
+        expect(tester.labelColor('2024'), dark);
+      });
+
+      testWidgets('greys out invalid days in the dark shade', (tester) async {
+        await tester.pumpPicker(picker(), brightness: Brightness.dark);
+
+        expect(
+          tester.labelColor('30'),
+          CupertinoColors.inactiveGray.darkColor.toARGB32(),
+        );
+      });
+
+      testWidgets('stays readable on a dark surface in a light app', (
+        tester,
+      ) async {
+        await tester.pumpOnSurface(
+          picker(),
+          textColor: const Color(0xFFFFFFFF),
+          system: Brightness.dark,
+          appTheme: Brightness.light,
+        );
+
+        expect(tester.labelColor('29'), dark);
+        expect(tester.labelColor('Feb'), dark);
+        expect(tester.labelColor('2024'), dark);
+      });
+
+      testWidgets('stays readable on a light surface in a dark system', (
+        tester,
+      ) async {
+        await tester.pumpOnSurface(
+          picker(),
+          textColor: const Color(0xFF000000),
+          system: Brightness.dark,
+        );
+
+        expect(tester.labelColor('29'), light);
+        expect(tester.labelColor('Feb'), light);
+        expect(tester.labelColor('2024'), light);
+      });
+
+      testWidgets('keeps the wheel positions when the surface changes', (
+        tester,
+      ) async {
+        await tester.pumpOnSurface(
+          picker(),
+          textColor: const Color(0xFF000000),
+          system: Brightness.dark,
+        );
+        await tester.spinWheel(dayWheel, 9);
+
+        await tester.pumpOnSurface(
+          picker(),
+          textColor: const Color(0xFFFFFFFF),
+          system: Brightness.dark,
+        );
+
+        expect(tester.wheel(dayWheel).selectedItem, 9);
+        expect(tester.labelColor('10'), dark);
+      });
+    });
   });
 
   group('DateLabelFormatter', () {

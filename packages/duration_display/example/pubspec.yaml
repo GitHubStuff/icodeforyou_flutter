@@ -1,0 +1,25 @@
+# packages/duration_display/example/pubspec.yaml
+name: duration_display_example
+description: "Shows every look of duration_display with its flags."
+publish_to: none
+resolution: workspace
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  datetime_keeper: ^1.0.0
+  duration_display: ^1.0.0
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0
+
+flutter:
+  uses-material-design: true

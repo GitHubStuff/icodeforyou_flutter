@@ -8,6 +8,8 @@ After running `melos build`, the generated `main.directories.dart` will be alpha
 
 ```zsh
 cd programs/widgetbook_workspace
+
+
 dart run build_runner build
 ```
 

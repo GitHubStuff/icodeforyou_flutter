@@ -477,5 +477,54 @@ void main() {
         expect(style.fontSize, PickerSize.large.fontSize);
       });
     });
+
+    group('dark mode', () {
+      TimePicker picker() => TimePicker(
+        size: PickerSize.medium,
+        showSeconds: true,
+        initialTime: DateTime(2024, 1, 1, 9, 30, 45),
+        onTimeChanged: (_) {},
+      );
+
+      testWidgets('uses light labels under a dark theme', (tester) async {
+        await tester.pumpPicker(picker(), brightness: Brightness.dark);
+
+        final dark = CupertinoColors.label.darkColor.toARGB32();
+        for (final label in ['9', '30', '45', 'AM']) {
+          expect(tester.labelColor(label), dark, reason: label);
+        }
+      });
+
+      testWidgets('stays readable on a dark surface in a light app', (
+        tester,
+      ) async {
+        await tester.pumpOnSurface(
+          picker(),
+          textColor: const Color(0xFFFFFFFF),
+          system: Brightness.dark,
+          appTheme: Brightness.light,
+        );
+
+        final dark = CupertinoColors.label.darkColor.toARGB32();
+        for (final label in ['9', '30', '45', 'AM']) {
+          expect(tester.labelColor(label), dark, reason: label);
+        }
+      });
+
+      testWidgets('stays readable on a light surface in a dark system', (
+        tester,
+      ) async {
+        await tester.pumpOnSurface(
+          picker(),
+          textColor: const Color(0xFF000000),
+          system: Brightness.dark,
+        );
+
+        final light = CupertinoColors.label.color.toARGB32();
+        for (final label in ['9', '30', '45', 'AM']) {
+          expect(tester.labelColor(label), light, reason: label);
+        }
+      });
+    });
   });
 }

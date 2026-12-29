@@ -18,7 +18,7 @@ enum PickerSize {
     groupSpacing: 10,
   ),
 
-  /// 22 px labels. Small popovers.
+  /// 22 px labels. Small popovers. The default of `DatePicker`.
   small(
     fontSize: 22,
     itemExtent: 34,
@@ -27,7 +27,7 @@ enum PickerSize {
     groupSpacing: 12,
   ),
 
-  /// 24 px labels. The default.
+  /// 24 px labels. Roomy popovers and inline cards.
   medium(
     fontSize: 24,
     itemExtent: 36,

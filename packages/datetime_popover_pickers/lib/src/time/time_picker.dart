@@ -1,6 +1,7 @@
 // packages/datetime_popover_pickers/lib/src/time/time_picker.dart
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:datetime_popover_pickers/datetime_popover_pickers.dart';
+import 'package:datetime_popover_pickers/src/util/picker_surface.dart';
 
 /// Refined 12-hour time picker with hour, minute, optional second, and AM/PM
 /// wheels, composed from [CupertinoPicker] columns sharing one selection
@@ -128,11 +129,6 @@ class _TimePickerState extends State<TimePicker> {
 
   static String _twoDigits(int value) => value.toString().padLeft(2, '0');
 
-  TextStyle _resolveTextStyle(BuildContext context) =>
-      CupertinoTheme.of(context).textTheme.pickerTextStyle
-          .merge(widget.textStyle)
-          .merge(widget.size.textStyle);
-
   static double _measure(
     BuildContext context,
     String text,
@@ -219,10 +215,10 @@ class _TimePickerState extends State<TimePicker> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final style = _resolveTextStyle(context);
-
-    return SizedBox(
+  Widget build(BuildContext context) => PickerSurface(
+    size: widget.size,
+    textStyle: widget.textStyle,
+    builder: (context, style) => SizedBox(
       height: widget.size.height,
       child: Stack(
         children: [
@@ -241,9 +237,6 @@ class _TimePickerState extends State<TimePicker> {
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
 }
-
-/// Formats a [DateTime] as `1:47:22 AM`, or `1:47 AM` when seconds are
-/// hidden.

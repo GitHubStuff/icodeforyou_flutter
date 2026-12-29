@@ -33,9 +33,10 @@ and place.
   AM-PM wheels. Emits a `DateTime` in 24-hour form.
 - **`FatPicker`** — `DatePicker` and `TimePicker` side by side, merged into
   one `DateTime` callback.
-- **`PickerSize`** — four presets (`compact`, `regular`, `large`,
-  `expanded`) that fix font size, row height, visible rows, column padding
-  and group spacing together, so typography and geometry never drift apart.
+- **`PickerSize`** — six presets (`extraSmall`, `small`, `medium`,
+  `large`, `extraLarge`, `huge`) that fix font size, row height, visible
+  rows, column padding and group spacing together, so typography and
+  geometry never drift apart.
 - **Measured column widths.** Each column is as wide as its widest label
   (`88`, `8888`, the longest month, `AM`/`PM`) plus padding, measured with
   the resolved text style and the ambient `TextScaler`. Columns do not
@@ -47,6 +48,10 @@ and place.
   `CupertinoTheme.of(context).textTheme.pickerTextStyle`, merged with your
   `textStyle` for colour / weight / family, with the font size always taken
   from the `PickerSize`.
+- **Readable in light and dark mode.** Labels, greyed-out days and the
+  selection overlay match the surface the picker is on: light text around
+  the picker means a dark surface, dark text a light one. A `CupertinoTheme`
+  closer to the picker than that text colour decides instead.
 - **Time-of-day preserved.** `DatePicker` keeps the hour, minute and second
   of `initialDate` in every value it emits; `TimePicker` keeps the calendar
   date of `initialTime`.
@@ -77,6 +82,10 @@ The pickers read `CupertinoTheme`, `Directionality` and `MediaQuery` from
 the tree. They work inside `CupertinoApp` directly; inside `MaterialApp`
 they also work because Material installs a `CupertinoTheme` for you.
 
+Put the picker inside a `Material` or a `CupertinoApp`, so that the text
+colour around it matches the surface. A container that you paint yourself
+needs a matching `CupertinoTheme`, `DefaultTextStyle` or `textStyle` colour.
+
 > **Name clash.** `DatePicker` and `TimePicker` do not collide with any
 > Flutter widget, but if you also import a package that exports those names,
 > import this one with a prefix:
@@ -102,7 +111,7 @@ DatePicker(
 
 #### A date picker with defaults
 
-`size` defaults to `PickerSize.regular`, the year range to `1800`–`2100`,
+`size` defaults to `PickerSize.small`, the year range to `1800`–`2100`,
 and `initialDate` to `DateTime.now()`.
 
 ```dart
@@ -132,7 +141,7 @@ Hour, minute and AM/PM wheels. Emitted values always have `second == 0`.
 
 ```dart
 TimePicker(
-  size: PickerSize.regular,
+  size: PickerSize.medium,
   showSeconds: false,
   initialTime: DateTime(2024, 1, 1, 9, 30),
   onTimeChanged: (time) => setState(() => _alarm = time),
@@ -143,7 +152,7 @@ TimePicker(
 
 ```dart
 TimePicker(
-  size: PickerSize.compact,
+  size: PickerSize.small,
   showSeconds: true,
   initialTime: DateTime.now(),
   onTimeChanged: (time) => debugPrint('${time.hour}:${time.minute}:${time.second}'),
@@ -160,7 +169,7 @@ separated by `size.groupSpacing`.
 
 ```dart
 FatPicker(
-  size: PickerSize.regular,
+  size: PickerSize.medium,
   showSeconds: false,
   initialDateTime: DateTime.now(),
   onDateTimeChanged: (dateTime) => setState(() => _scheduledAt = dateTime),
@@ -171,7 +180,7 @@ With seconds and a bounded year range:
 
 ```dart
 FatPicker(
-  size: PickerSize.compact,
+  size: PickerSize.small,
   showSeconds: true,
   minimumYear: 2020,
   maximumYear: 2030,
@@ -186,25 +195,27 @@ Each preset fully determines font size, row height and padding. Pick by the
 space you have, not by the font you want.
 
 ```dart
-// 22 sp labels, 34 px rows, 136 px tall — fits a small popover.
-DatePicker(size: PickerSize.compact, onDateChanged: _onDate)
+// 22 sp labels, 34 px rows, 136 px tall — the default; fits a small popover.
+DatePicker(size: PickerSize.small, onDateChanged: _onDate)
 
-// 24 sp labels, 36 px rows, 144 px tall — the default.
-DatePicker(size: PickerSize.regular, onDateChanged: _onDate)
+// 24 sp labels, 36 px rows, 144 px tall — roomy popovers.
+DatePicker(size: PickerSize.medium, onDateChanged: _onDate)
 
 // 28 sp labels, 42 px rows, 168 px tall — bottom sheets.
 DatePicker(size: PickerSize.large, onDateChanged: _onDate)
 
 // 32 sp labels, 48 px rows, 192 px tall — tablets and large phones.
-DatePicker(size: PickerSize.expanded, onDateChanged: _onDate)
+DatePicker(size: PickerSize.extraLarge, onDateChanged: _onDate)
 ```
 
-| Preset     | Font | Row  | Rows | Height | Column pad | Group gap |
-| ---------- | ---- | ---- | ---- | ------ | ---------- | --------- |
-| `compact`  | 22   | 34   | 4    | 136    | 6          | 12        |
-| `regular`  | 24   | 36   | 4    | 144    | 7          | 14        |
-| `large`    | 28   | 42   | 4    | 168    | 8          | 16        |
-| `expanded` | 32   | 48   | 4    | 192    | 10         | 20        |
+| Preset       | Font | Row  | Rows | Height | Column pad | Group gap |
+| ------------ | ---- | ---- | ---- | ------ | ---------- | --------- |
+| `extraSmall` | 18   | 28   | 4    | 112    | 5          | 10        |
+| `small`      | 22   | 34   | 4    | 136    | 6          | 12        |
+| `medium`     | 24   | 36   | 4    | 144    | 7          | 14        |
+| `large`      | 28   | 42   | 4    | 168    | 8          | 16        |
+| `extraLarge` | 32   | 48   | 4    | 192    | 10         | 20        |
+| `huge`       | 40   | 60   | 4    | 240    | 12         | 24        |
 
 The height is available as `size.height`:
 
@@ -228,7 +239,7 @@ from the preset and cannot be overridden here — set `size` instead.
 
 ```dart
 TimePicker(
-  size: PickerSize.regular,
+  size: PickerSize.medium,
   showSeconds: false,
   textStyle: const TextStyle(
     color: CupertinoColors.activeBlue,
@@ -298,7 +309,7 @@ Future<void> showTimeSheet(BuildContext context) {
       padding: const EdgeInsets.all(24),
       child: Center(
         child: TimePicker(
-          size: PickerSize.expanded,
+          size: PickerSize.extraLarge,
           showSeconds: false,
           initialTime: DateTime.now(),
           onTimeChanged: (time) => context.read<ReminderCubit>().setTime(time),
@@ -342,7 +353,7 @@ class _DateFieldState extends State<DateField> {
           offset: const Offset(0, 48),
           child: CupertinoPopupSurface(
             child: DatePicker(
-              size: PickerSize.compact,
+              size: PickerSize.small,
               initialDate: _value,
               onDateChanged: (date) => setState(() => _value = date),
             ),
@@ -392,7 +403,7 @@ Likewise `TimePicker` keeps the year, month and day of `initialTime`:
 
 ```dart
 TimePicker(
-  size: PickerSize.regular,
+  size: PickerSize.medium,
   showSeconds: false,
   initialTime: _appointment,
   onTimeChanged: (time) {
@@ -433,7 +444,7 @@ BlocBuilder<EventCubit, EventState>(
   builder: (context, state) {
     return FatPicker(
       key: ValueKey(state.id),
-      size: PickerSize.regular,
+      size: PickerSize.medium,
       showSeconds: false,
       initialDateTime: state.startsAt,
       onDateTimeChanged: context.read<EventCubit>().setStartsAt,
@@ -454,14 +465,14 @@ Column(
   children: [
     const Text('From'),
     DatePicker(
-      size: PickerSize.compact,
+      size: PickerSize.small,
       initialDate: _from,
       onDateChanged: (date) => setState(() => _from = date),
     ),
     const SizedBox(height: 12),
     const Text('To'),
     DatePicker(
-      size: PickerSize.compact,
+      size: PickerSize.small,
       initialDate: _to,
       minimumYear: _from.year,
       onDateChanged: (date) => setState(() => _to = date),
@@ -497,7 +508,7 @@ testWidgets('scrolling the hour wheel emits the new hour', (tester) async {
     CupertinoApp(
       home: Center(
         child: TimePicker(
-          size: PickerSize.regular,
+          size: PickerSize.medium,
           showSeconds: false,
           initialTime: DateTime(2024, 1, 1, 9, 0),
           onTimeChanged: emitted.add,
@@ -507,7 +518,7 @@ testWidgets('scrolling the hour wheel emits the new hour', (tester) async {
   );
 
   // Move the hour wheel down one row: 9 -> 10.
-  await tester.drag(find.text('9'), Offset(0, -PickerSize.regular.itemExtent));
+  await tester.drag(find.text('9'), Offset(0, -PickerSize.medium.itemExtent));
   await tester.pumpAndSettle();
 
   expect(emitted.last.hour, 10);
@@ -544,7 +555,7 @@ testWidgets('scrolling the hour wheel emits the new hour', (tester) async {
 | `DatePicker` | `StatefulWidget` — day / month / year        |
 | `TimePicker` | `StatefulWidget` — hour / minute / [second] / AM-PM |
 | `FatPicker`  | `StatefulWidget` — `DatePicker` + `TimePicker` |
-| `PickerSize` | `enum` — `compact`, `regular`, `large`, `expanded` |
+| `PickerSize` | `enum` — `extraSmall`, `small`, `medium`, `large`, `extraLarge`, `huge` |
 
 `DatePicker.defaultMinimumYear` (`1800`) and `DatePicker.defaultMaximumYear`
 (`2100`) are also public.

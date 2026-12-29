@@ -4,6 +4,7 @@ import 'dart:math' show max, min;
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:datetime_popover_pickers/datetime_popover_pickers.dart'
     show PickerSize;
+import 'package:datetime_popover_pickers/src/util/picker_surface.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 /// Refined date picker with day, abbreviated-month and year wheels, composed
@@ -158,11 +159,6 @@ class _DatePickerState extends State<DatePicker> {
     _emit();
   }
 
-  TextStyle _resolveTextStyle(BuildContext context) =>
-      CupertinoTheme.of(context).textTheme.pickerTextStyle
-          .merge(widget.textStyle)
-          .merge(widget.size.textStyle);
-
   static double _measure(
     BuildContext context,
     String text,
@@ -200,7 +196,7 @@ class _DatePickerState extends State<DatePicker> {
     ),
   );
 
-  Widget _dayItem(int index, TextStyle style) {
+  Widget _dayItem(BuildContext context, int index, TextStyle style) {
     final day = index + 1;
     final valid = day <= _daysInSelectedMonth;
     return Center(
@@ -208,7 +204,12 @@ class _DatePickerState extends State<DatePicker> {
         '$day',
         style: valid
             ? style
-            : style.copyWith(color: CupertinoColors.inactiveGray),
+            : style.copyWith(
+                color: CupertinoDynamicColor.resolve(
+                  CupertinoColors.inactiveGray,
+                  context,
+                ),
+              ),
       ),
     );
   }
@@ -224,7 +225,7 @@ class _DatePickerState extends State<DatePicker> {
       _column(
         controller: _dayController,
         itemCount: _maxDaysPerMonth,
-        item: (index) => _dayItem(index, style),
+        item: (index) => _dayItem(context, index, style),
         onChanged: _onDayChanged,
         width: dayWidth,
       ),
@@ -249,10 +250,10 @@ class _DatePickerState extends State<DatePicker> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final style = _resolveTextStyle(context);
-
-    return SizedBox(
+  Widget build(BuildContext context) => PickerSurface(
+    size: widget.size,
+    textStyle: widget.textStyle,
+    builder: (context, style) => SizedBox(
       height: widget.size.height,
       child: Stack(
         children: [
@@ -271,8 +272,8 @@ class _DatePickerState extends State<DatePicker> {
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// Formats a [DateTime] as `21 Dec 2024`.
