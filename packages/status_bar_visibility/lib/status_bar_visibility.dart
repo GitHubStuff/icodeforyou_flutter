@@ -1,4 +1,4 @@
-// packages/status_bar_visibility/lib/src/status_bar_visibility.dart
+// packages/status_bar_visibility/lib/status_bar_visibility.dart
 
 import 'package:custom_errors/custom_errors.dart'
     show AlreadyInitializedError, NotInitializedError, PluginError;
@@ -128,10 +128,7 @@ class StatusBarVisibility implements StatusBarVisibilityAbstract {
           return false;
       }
     } on Exception catch (exception, stackTrace) {
-      Error.throwWithStackTrace(
-        PluginError('$_name ($exception)'),
-        stackTrace,
-      );
+      Error.throwWithStackTrace(PluginError('$_name ($exception)'), stackTrace);
     }
   }
 

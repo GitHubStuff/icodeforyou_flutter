@@ -1,4 +1,4 @@
-// lib/src/date_time_keeper.dart
+// packages/datetime_keeper/lib/src/date_time_keeper.dart
 
 import 'package:datetime_keeper/src/time_source.dart';
 

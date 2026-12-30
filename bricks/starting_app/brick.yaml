@@ -1,0 +1,19 @@
+# bricks/starting_app/brick.yaml
+name: starting_app
+description: A Flutter app that opens with a timed start-up sequence.
+version: 0.1.0
+
+environment:
+  mason: ">=0.1.0 <0.2.0"
+
+vars:
+  name:
+    type: string
+    description: The name of the app
+    default: my_app
+    prompt: What is the app called?
+  org_name:
+    type: string
+    description: The organisation, in reverse domain form
+    default: com.icodeforyou
+    prompt: What is the organisation, for example com.icodeforyou?

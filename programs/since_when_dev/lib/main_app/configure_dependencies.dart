@@ -35,9 +35,7 @@ void configureDependencies({GetIt? locator}) {
 /// [AsyncStorageAbstract]. Calling `initialize` is a startup action and
 /// is not done here.
 void _registerStorage(GetIt container) {
-  container.registerSingleton<AsyncStorageAbstract>(
-    AsyncStorage(),
-  );
+  container.registerSingleton<AsyncStorageAbstract>(AsyncStorage());
 }
 
 /// Controls the visibility of the StatusBar.

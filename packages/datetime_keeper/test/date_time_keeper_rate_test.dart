@@ -1,4 +1,4 @@
-// test/date_time_keeper_rate_test.dart
+// packages/datetime_keeper/test/date_time_keeper_rate_test.dart
 
 import 'package:datetime_keeper/datetime_keeper.dart';
 import 'package:test/test.dart';

@@ -1,7 +1,7 @@
 #!/bin/zsh
 # mason_make - Mason brick consumer for the icodeforyou_flutter monorepo
 
-readonly VERSION='1.1.0-beta'
+readonly VERSION='1.1.2'
 
 readonly TAGLINE='creating monorepo members from Mason bricks'
 
@@ -30,7 +30,10 @@ It runs `mason get`, then generates the new member at <subfolder>/<name>.
 When done it prints the path to the new member and puts a ready-to-paste
 `cd` command in the clipboard.
 
-Run from the monorepo root. Requires mason on PATH.
+Mason runs through `fvm exec`, so brick hooks compile and run with the
+monorepo's pinned Flutter and Dart, not whichever `dart` is first on PATH.
+
+Run from the monorepo root. Requires fvm and mason on PATH.
 
 Examples:
   % mason_make sincewhen_models --using=template_dart --dir=packages
@@ -72,6 +75,9 @@ readonly POSITIONAL_NAME='<name>'
 # Monorepo subfolders that may receive a new member. Add new content
 # directories here as the monorepo grows.
 readonly -a ALLOWED_DIRS=('packages' 'plugins' 'programs' 'plumbing')
+
+# Commands that must be on PATH.
+readonly -a REQUIRED_COMMANDS=('fvm' 'mason')
 
 # Files and folders that must exist at the monorepo root.
 readonly ROOT_PUBSPEC='pubspec.yaml'
@@ -120,8 +126,8 @@ ${BOLD}OPTIONS${RESET}
                            (no other parameters)
 
 ${BOLD}WHAT IT DOES${RESET}
-    1. Verifies it is running from the monorepo root
-       (${ROOT_PUBSPEC}, ${ROOT_MASON} and /${BRICKS_DIR} required).
+    1. Verifies ${(j: and :)REQUIRED_COMMANDS} are on PATH and that it is running from the
+       monorepo root (${ROOT_PUBSPEC}, ${ROOT_MASON} and /${BRICKS_DIR} required).
     2. Verifies <subfolder> is allowed and exists.
     3. Verifies every path brick registered in ${ROOT_MASON} exists under
        /${BRICKS_DIR} (one stale entry breaks mason make for all bricks).
@@ -131,9 +137,9 @@ ${BOLD}WHAT IT DOES${RESET}
     6. Reads the brick's ${BRICK_YAML} and passes the variables it knows:
        '${NAME_VAR}' <- ${POSITIONAL_NAME}, '${FOLDER_VAR}' <- <subfolder>. Mason prompts
        for the rest, per ${BRICK_YAML}.
-    7. Runs mason get.
-    8. Runs: mason make <brick> --${NAME_VAR} ${POSITIONAL_NAME} [--${FOLDER_VAR} <subfolder>]
-             -o <subfolder>/${POSITIONAL_NAME}
+    7. Runs fvm exec mason get.
+    8. Runs: fvm exec mason make <brick> --${NAME_VAR} ${POSITIONAL_NAME}
+             [--${FOLDER_VAR} <subfolder>] -o <subfolder>/${POSITIONAL_NAME}
     9. Prints the full path to the new member and puts a ready-to-paste
        'cd <path>' command in the clipboard (pbcopy).
 
@@ -359,6 +365,16 @@ brick_yaml() {
 
 # --- validation ------------------------------------------------------------
 
+# Every command in REQUIRED_COMMANDS must be on PATH.
+validate_required_commands() {
+    local name
+    for name in "${REQUIRED_COMMANDS[@]}"; do
+        if ! command -v "$name" > /dev/null 2>&1; then
+            error_exit "${name} not found on PATH"
+        fi
+    done
+}
+
 # The new member name must be snake_case: it becomes the output folder and
 # the brick's name variable, which the bricks use as a Dart identifier.
 validate_member_name() {
@@ -412,7 +428,7 @@ validate_registered_bricks() {
     done < "$ROOT_MASON"
 
     if (( ${#missing[@]} > 0 )); then
-        error_exit "${ROOT_MASON} registers bricks that do not exist on disk; remove the entries or restore the folders, then run 'rm -rf .mason && mason get': ${(j:, :)missing}"
+        error_exit "${ROOT_MASON} registers bricks that do not exist on disk; remove the entries or restore the folders, then run 'rm -rf .mason && fvm exec mason get': ${(j:, :)missing}"
     fi
 }
 
@@ -476,8 +492,15 @@ brick_declares() {
 
 # --- work ------------------------------------------------------------------
 
+# Runs mason with the monorepo's pinned SDK first on PATH. Mason compiles
+# hooks with whichever `dart` it finds there, and hooks call `dart` and
+# `flutter` the same way.
+pinned_mason() {
+    fvm exec mason "$@"
+}
+
 run_mason_get() {
-    mason get
+    pinned_mason get
     info 'mason get complete'
 }
 
@@ -488,7 +511,7 @@ run_mason_make() {
         mason_vars+=("--${FOLDER_VAR}" "$target_dir")
     fi
 
-    mason make "$brick" "${mason_vars[@]}" -o "$(target_path)"
+    pinned_mason make "$brick" "${mason_vars[@]}" -o "$(target_path)"
     info '% run pubspec_updater to make it part of the melos repo'
     success "generated: $(target_path)"
 }
@@ -563,6 +586,7 @@ main() {
         set -x
     fi
 
+    validate_required_commands
     validate_member_name
     validate_monorepo_root
     validate_target_dir

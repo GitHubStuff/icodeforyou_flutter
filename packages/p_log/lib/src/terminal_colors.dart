@@ -1,6 +1,6 @@
 // packages/p_log/lib/src/terminal_colors.dart
 
-///
+/// ANSI foreground colors for terminal output.
 enum TerminalColor {
   /// SGR 30 — standard black foreground.
   black('\x1B[30m'),
@@ -72,7 +72,7 @@ enum TerminalColor {
   ///
   /// Example:
   /// ```dart
-  /// print(LogColor.cyan.wrap('Connected to server'));
+  /// print(TerminalColor.cyan.wrap('Connected to server'));
   /// ```
   String wrap(String text) => '$code$text$reset';
 }

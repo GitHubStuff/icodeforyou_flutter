@@ -1,0 +1,27 @@
+# pubspec.yaml
+name: {{name.snakeCase()}}
+description: An app that opens with a timed start-up sequence.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  cupertino_ui: ^1.1.8
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.4
+  gap: ^3.1.1
+  get_it: ^9.3.0
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  bloc_test: ^10.0.2
+  fake_async: ^1.3.3
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0
+
+flutter:
+  uses-material-design: true

@@ -16,25 +16,14 @@ void main() {
   const middleKey = Key('middle');
   const bottomKey = Key('bottom');
 
-  // The band of each line, and the width of the circle at its narrowest edge.
-  const bands =
-      <({Key key, String name, double start, double end, double maxWidth})>[
-        (key: topKey, name: 'topLine', start: 40, end: 60, maxWidth: 160),
-        (
-          key: middleKey,
-          name: 'middleLine',
-          start: 80,
-          end: 120,
-          maxWidth: 195.959,
-        ),
-        (
-          key: bottomKey,
-          name: 'bottomLine',
-          start: 130,
-          end: 150,
-          maxWidth: 173.205,
-        ),
-      ];
+  const gap = 8.0;
+
+  // The largest size of each line in a ball with a radius of 100.
+  const limits = <({Key key, String name, double height, double width})>[
+    (key: topKey, name: 'topLine', height: 37.439, width: 141.421),
+    (key: middleKey, name: 'middleLine', height: 50.543, width: 193.508),
+    (key: bottomKey, name: 'bottomLine', height: 37.439, width: 141.421),
+  ];
 
   final ball = find.byType(MessageBall);
 
@@ -66,13 +55,26 @@ void main() {
         ),
       );
 
-  MessageBall ballWithBoxes(Size size) => MessageBall(
-    topLine: SizedBox.fromSize(key: topKey, size: size),
-    middleLine: SizedBox.fromSize(key: middleKey, size: size),
-    bottomLine: SizedBox.fromSize(key: bottomKey, size: size),
+  MessageBall ballWithSizes({
+    required Size top,
+    required Size middle,
+    required Size bottom,
+    double ballRadius = radius,
+  }) => MessageBall(
+    topLine: SizedBox.fromSize(key: topKey, size: top),
+    middleLine: SizedBox.fromSize(key: middleKey, size: middle),
+    bottomLine: SizedBox.fromSize(key: bottomKey, size: bottom),
     color: color,
-    radius: radius,
+    radius: ballRadius,
   );
+
+  MessageBall ballWithBoxes(Size size, {double ballRadius = radius}) =>
+      ballWithSizes(
+        top: size,
+        middle: size,
+        bottom: size,
+        ballRadius: ballRadius,
+      );
 
   MessageBall ballWithText({VoidCallback? onTap, HapticIntensity? haptic}) =>
       haptic == null
@@ -97,6 +99,26 @@ void main() {
   // The bounds of a line, relative to the top left corner of the ball.
   Rect lineRect(WidgetTester tester, Key key) =>
       tester.getRect(find.byKey(key)).shift(-tester.getTopLeft(ball));
+
+  // Checks that the middle line is centered in a ball of [ballRadius], with
+  // the other two lines centered above and below it at the fixed gap.
+  void expectSpacing(WidgetTester tester, {double ballRadius = radius}) {
+    final top = lineRect(tester, topKey);
+    final middle = lineRect(tester, middleKey);
+    final bottom = lineRect(tester, bottomKey);
+
+    expect(
+      middle.center,
+      within<Offset>(distance: tolerance, from: Offset(ballRadius, ballRadius)),
+    );
+    expect(top.center.dx, moreOrLessEquals(ballRadius, epsilon: tolerance));
+    expect(bottom.center.dx, moreOrLessEquals(ballRadius, epsilon: tolerance));
+    expect(middle.top - top.bottom, moreOrLessEquals(gap, epsilon: tolerance));
+    expect(
+      bottom.top - middle.bottom,
+      moreOrLessEquals(gap, epsilon: tolerance),
+    );
+  }
 
   group('MessageBall', () {
     group('radius', () {
@@ -136,54 +158,110 @@ void main() {
     });
 
     group('layout', () {
-      for (final band in bands) {
-        final center = Offset(radius, (band.start + band.end) / 2);
+      for (final (name, size) in const [
+        ('small', Size(30, 10)),
+        ('tall', Size(10, 1000)),
+        ('wide', Size(1000, 10)),
+        ('large', Size.square(1000)),
+      ]) {
+        testWidgets('keeps 8 pixels around a $name middle line', (
+          tester,
+        ) async {
+          await pumpBall(tester, ballWithBoxes(size));
 
-        testWidgets(
-          '${band.name} keeps its natural size, centered in its band',
-          (tester) async {
-            await pumpBall(tester, ballWithBoxes(const Size(30, 10)));
+          expectSpacing(tester);
+        });
 
-            final rect = lineRect(tester, band.key);
+        testWidgets('keeps $name lines inside the circle', (tester) async {
+          await pumpBall(tester, ballWithBoxes(size));
 
-            expect(rect.width, moreOrLessEquals(30, epsilon: tolerance));
-            expect(rect.height, moreOrLessEquals(10, epsilon: tolerance));
-            expect(
-              rect.center,
-              within<Offset>(distance: tolerance, from: center),
-            );
-          },
+          for (final limit in limits) {
+            final rect = lineRect(tester, limit.key);
+
+            for (final corner in [
+              rect.topLeft,
+              rect.topRight,
+              rect.bottomLeft,
+              rect.bottomRight,
+            ]) {
+              expect(
+                (corner - const Offset(radius, radius)).distance,
+                lessThanOrEqualTo(radius + tolerance),
+              );
+            }
+          }
+        });
+      }
+
+      testWidgets('centers the middle line between lines of unequal height', (
+        tester,
+      ) async {
+        await pumpBall(
+          tester,
+          ballWithSizes(
+            top: const Size(30, 30),
+            middle: const Size(30, 20),
+            bottom: const Size(30, 5),
+          ),
         );
 
-        testWidgets('${band.name} shrinks to the height of its band', (
+        expectSpacing(tester);
+      });
+
+      testWidgets('follows a new radius', (tester) async {
+        await pumpBall(tester, ballWithBoxes(const Size.square(1000)));
+        await pumpBall(
+          tester,
+          ballWithBoxes(const Size.square(1000), ballRadius: 50),
+        );
+
+        expectSpacing(tester, ballRadius: 50);
+      });
+
+      testWidgets('drops the lines when the gaps leave no room', (
+        tester,
+      ) async {
+        await pumpBall(
+          tester,
+          ballWithBoxes(const Size.square(10), ballRadius: 5),
+        );
+
+        final lines = tester.renderObjectList<RenderBox>(
+          find.descendant(of: ball, matching: find.byType(FittedBox)),
+        );
+
+        expect(lines.map((line) => line.size), everyElement(Size.zero));
+      });
+
+      for (final limit in limits) {
+        testWidgets('${limit.name} keeps its natural size', (tester) async {
+          await pumpBall(tester, ballWithBoxes(const Size(30, 10)));
+
+          final rect = lineRect(tester, limit.key);
+
+          expect(rect.width, moreOrLessEquals(30, epsilon: tolerance));
+          expect(rect.height, moreOrLessEquals(10, epsilon: tolerance));
+        });
+
+        testWidgets('${limit.name} shrinks to its largest height', (
           tester,
         ) async {
           await pumpBall(tester, ballWithBoxes(const Size.square(1000)));
 
-          final rect = lineRect(tester, band.key);
-
-          expect(rect.top, moreOrLessEquals(band.start, epsilon: tolerance));
-          expect(rect.bottom, moreOrLessEquals(band.end, epsilon: tolerance));
           expect(
-            rect.center,
-            within<Offset>(distance: tolerance, from: center),
+            lineRect(tester, limit.key).height,
+            moreOrLessEquals(limit.height, epsilon: tolerance),
           );
         });
 
-        testWidgets('${band.name} shrinks to the width of the circle', (
+        testWidgets('${limit.name} shrinks to the width of the circle', (
           tester,
         ) async {
           await pumpBall(tester, ballWithBoxes(const Size(1000, 10)));
 
-          final rect = lineRect(tester, band.key);
-
           expect(
-            rect.width,
-            moreOrLessEquals(band.maxWidth, epsilon: tolerance),
-          );
-          expect(
-            rect.center,
-            within<Offset>(distance: tolerance, from: center),
+            lineRect(tester, limit.key).width,
+            moreOrLessEquals(limit.width, epsilon: tolerance),
           );
         });
       }

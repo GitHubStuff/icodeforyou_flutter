@@ -1,4 +1,4 @@
-// lib/datetime_keeper.dart
+// packages/datetime_keeper/lib/datetime_keeper.dart
 
 /// A clock that reads like a [DateTime] and can tick at any rate.
 library;

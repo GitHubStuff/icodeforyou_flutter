@@ -1,4 +1,4 @@
-// test/fake_time_source.dart
+// packages/datetime_keeper/test/fake_time_source.dart
 
 /// A real-time source that tests move by hand.
 class FakeTimeSource {

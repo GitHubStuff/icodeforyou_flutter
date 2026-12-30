@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # melos_tool/melos_audit
 # Workspace hygiene audit for a pub-workspace / melos monorepo.
-readonly VERSION="3.0.0"
+readonly VERSION="3.0.2"
 
 # ─── configuration ──────────────────────────────────────────────────────────
 # per-repo configurations
@@ -78,7 +78,9 @@ readonly IGNORED_PACKAGES=(
 #      reported as warnings, not failures. Generated files are exempt.
 #   4. Duplicate basenames — the same *_test.dart basename appearing more
 #      than once within a single package's test/ tree almost always means
-#      a stray scaffold stub shadowing the real test in test/src/.
+#      a stray scaffold stub shadowing the real test in test/src/. Tests
+#      under a golden/ directory are exempt: a golden test shares its
+#      basename with the behavior test of the same widget by design.
 #   5. Nested SDK pins — a .fvmrc file or .fvm/ directory below the
 #      workspace root overrides the root pin for anything executed inside
 #      that package, silently running tests under a stale Dart SDK. The
@@ -413,6 +415,38 @@ check_header_truth() {
 
 # ─── check 4: duplicate *_test.dart basenames within one package ───────────
 
+check_duplicate_basenames() {
+  check_number=$((check_number + 1))
+  print "🔍 [${check_number}/${total_checks}] Duplicate basenames — unique *_test.dart names within each package"
+
+  local tier pkg_dir pkg f name
+  local -A paths_by_name
+  for tier in $TIERS; do
+    for pkg_dir in ${tier}/*(N/); do
+      pkg="${pkg_dir%/}"
+      [[ -f "${pkg}/pubspec.yaml" && -d "${pkg}/test" ]] || continue
+      is_ignored "$pkg" && continue
+
+      paths_by_name=()
+      while IFS= read -r f; do
+        name="${f:t}"
+        paths_by_name[$name]+="${f}"$'\n'
+      done < <(find "${pkg}/test" -name '*_test.dart' -type f \
+        -not -path '*/golden/*' $PATH_FILTERS 2>/dev/null | sort)
+
+      for name in ${(ko)paths_by_name}; do
+        local -a paths=(${(f)paths_by_name[$name]})
+        (( ${#paths} > 1 )) || continue
+        print ""
+        print "  ❌ duplicate basename: ${name} (${#paths} copies in ${pkg})"
+        for f in $paths; do print "     ${f}"; done
+        failures=$((failures + 1))
+        check_fail_fast
+      done
+    done
+  done
+}
+
 # ─── check 5: no nested .fvmrc / .fvm below the workspace root ─────────────
 
 check_nested_sdk_pins() {
@@ -513,6 +547,7 @@ if (( run_local )); then
   check_test_presence
   check_test_entrypoints
   check_header_truth
+  check_duplicate_basenames
   check_nested_sdk_pins
 fi
 

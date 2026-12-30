@@ -42,16 +42,15 @@ Danielle Renae - 335 [0088]
 Darkside - 175 [0025]
 Denise Anders - X
 Dollorgasm - 15 [0093]
-Dolly Rud - 1045 {18-nov-2026} [0011][0011]
+Dolly Rud - 107 {18-nov-2026} [0011][0011]
 Elena Ross - 200+
 Elly Clutch Two - 36 {8-nov-2026} [0058]
 Emanuelly Raquel - X
 Emma Hix - 42 [0087]
-Endorphin Baby - 138 [0006][0005]
-Eva Soda - 96 {15-nov-2026} [0100]
+Eva Soda - 102 {15-nov-2026} [0100]
 FantasyPOV - 45
 Fiamurr - 48 [0050]
--- Flexy Lover - 163
+Flexy Lover - 163
 Forgotten sweetness - X
 FoxAlinaLive - 121 {8-nov-2026} [0053]
 FunsizedMegan - X
@@ -69,10 +68,10 @@ Jasmine Summer - 6
 JennxXxChars - X
 Jenny Kitty - 133 {1-nov-2026}. [0038]
 Jenny Lux - 149 [0095]
-Jewelz Blu - 66 {16-nov-2026} [0091]
-Julie Jesse
-Kali Roses - 40 [0024]
-Kandy Lux + 200 [0036]
+Jewelz Blu - X
+Julie Jesse - 274
+Kali Roses - X
+Kandy Lux + 1,106 [0036]
 Kate Kravets - X
 Katty Soarez - X
 Kenia Music - 463 -[0094]

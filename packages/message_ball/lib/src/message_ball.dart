@@ -1,23 +1,21 @@
 // packages/message_ball/lib/src/message_ball.dart
-import 'dart:math' as math show max, sqrt;
+import 'dart:math' as math show max, sqrt, sqrt2;
 
 import 'package:flutter/widgets.dart';
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 
 /// A solid, tappable circle that shows three centered lines of content.
 ///
-/// Each line is centered in its own horizontal band, measured from the top
-/// of the ball:
-///
-/// | Line         | Band      |
-/// |--------------|-----------|
-/// | [topLine]    | 20% - 30% |
-/// | [middleLine] | 40% - 60% |
-/// | [bottomLine] | 65% - 75% |
+/// [middleLine] sits in the center of the ball, with [topLine] exactly 8
+/// logical pixels above it and [bottomLine] exactly 8 below it.
 ///
 /// A line keeps its natural size and is scaled down, never up, when it is too
-/// large for its band. Bands are only as wide as the circle is at that height,
-/// so a line never crosses the edge of the ball.
+/// large. Together the lines and the gaps never grow taller than the largest
+/// square that fits in the ball, and [middleLine] may grow 35% taller than
+/// the other two. No line crosses the edge of the ball.
+///
+/// The gaps are never scaled, so a ball with a [radius] below 12 has no room
+/// left for its lines and shows only its [color].
 ///
 /// Lines are laid out without size limits before being scaled, so a [Text]
 /// stays on one line, and a widget that expands to fill its parent must be
@@ -50,13 +48,13 @@ class MessageBall extends StatelessWidget {
     super.key,
   }) : assert(radius > 0, 'radius must be greater than zero');
 
-  /// The content centered between 20% and 30% from the top.
+  /// The content shown 8 logical pixels above [middleLine].
   final Widget topLine;
 
-  /// The content centered between 40% and 60% from the top.
+  /// The content shown in the center of the ball.
   final Widget middleLine;
 
-  /// The content centered between 65% and 75% from the top.
+  /// The content shown 8 logical pixels below [middleLine].
   final Widget bottomLine;
 
   /// The color that fills the ball.
@@ -74,96 +72,91 @@ class MessageBall extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final diameter = radius * 2;
-
-    return Semantics(
-      container: true,
-      button: onTap != null,
-      child: GestureDetector(
-        onTap: haptic.wrap(onTap),
-        child: DecoratedBox(
-          // A circular decoration also limits hit testing to the circle.
-          decoration: BoxDecoration(color: color, shape: .circle),
-          child: SizedBox.square(
-            dimension: diameter,
-            child: Stack(
-              children: [
-                _BandedLine(band: .top, diameter: diameter, child: topLine),
-                _BandedLine(
-                  band: .middle,
-                  diameter: diameter,
-                  child: middleLine,
-                ),
-                _BandedLine(
-                  band: .bottom,
-                  diameter: diameter,
-                  child: bottomLine,
-                ),
-              ],
-            ),
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    button: onTap != null,
+    child: GestureDetector(
+      onTap: haptic.wrap(onTap),
+      child: DecoratedBox(
+        // A circular decoration also limits hit testing to the circle.
+        decoration: BoxDecoration(color: color, shape: .circle),
+        child: SizedBox.square(
+          dimension: radius * 2,
+          child: CustomMultiChildLayout(
+            delegate: _LinesLayout(),
+            children: [
+              _line(.top, topLine),
+              _line(.middle, middleLine),
+              _line(.bottom, bottomLine),
+            ],
           ),
         ),
       ),
-    );
-  }
-}
+    ),
+  );
 
-/// Centers [child] in its [band], scaling it down only when it does not fit.
-class _BandedLine extends StatelessWidget {
-  const new({
-    required this.band,
-    required this.diameter,
-    required this.child,
-  });
-
-  final _Band band;
-  final double diameter;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Positioned.fromRect(
-    rect: band.rectWithin(diameter),
+  Widget _line(_Line id, Widget child) => LayoutId(
+    id: id,
     child: FittedBox(fit: .scaleDown, child: child),
   );
 }
 
-/// The horizontal slices of the ball that hold its lines.
-///
-/// [start] and [end] are fractions of the diameter, measured from the top.
-enum _Band {
-  // top(start: 0.10, end: 0.28),
-  // middle(start: 0.30, end: 0.70),
-  // bottom(start: 0.72, end: 0.90);
+/// Identifies the lines of the ball to [_LinesLayout].
+enum _Line { top, middle, bottom }
 
-  // top(start: 0.12, end: 0.30),
-  // middle(start: 0.31, end: 0.69),
-  // bottom(start: 0.70, end: 0.88);
+/// Centers the middle line and places the other two a fixed gap away from it.
+class _LinesLayout extends MultiChildLayoutDelegate {
+  /// The space above and below the middle line, in logical pixels.
+  static const double _gap = 8;
 
-  top(start: 0.14, end: 0.32),
-  middle(start: 0.32, end: 0.68),
-  bottom(start: 0.68, end: 0.86);
+  /// How tall the middle line may grow, relative to the other two.
+  static const double _middleRatio = 1.35;
 
-  new({required this.start, required this.end});
+  @override
+  void performLayout(Size size) {
+    final radius = size.shortestSide / 2;
+    // The side of the largest square inside the circle. It is also the width
+    // of the circle at the top and bottom edges of that square.
+    final side = radius * math.sqrt2;
+    final outerHeight = math.max<double>(
+      0,
+      (side - 2 * _gap) / (2 + _middleRatio),
+    );
+    final middleHeight = outerHeight * _middleRatio;
 
-  static const double _center = 0.5;
+    final outerLimits = BoxConstraints(maxWidth: side, maxHeight: outerHeight);
+    final top = layoutChild(_Line.top, outerLimits);
+    final bottom = layoutChild(_Line.bottom, outerLimits);
+    final middle = layoutChild(
+      _Line.middle,
+      BoxConstraints(
+        maxWidth: _circleWidthAt(middleHeight / 2, radius),
+        maxHeight: middleHeight,
+      ),
+    );
 
-  final double start;
-  final double end;
+    final center = size.center(Offset.zero);
+    final middleTop = center.dy - middle.height / 2;
+    final middleBottom = center.dy + middle.height / 2;
 
-  /// The largest centered rectangle of this band inside a circle of
-  /// [diameter].
-  Rect rectWithin(double diameter) => Rect.fromCenter(
-    center: Offset(_center, (start + end) / 2) * diameter,
-    width: _widthFraction * diameter,
-    height: (end - start) * diameter,
-  );
-
-  /// The width of the circle, as a fraction of its diameter, at whichever
-  /// edge of this band is farther from the center.
-  double get _widthFraction {
-    final distance = math.max((_center - start).abs(), (_center - end).abs());
-
-    return 2 * math.sqrt(_center * _center - distance * distance);
+    positionChild(
+      _Line.top,
+      Offset(center.dx - top.width / 2, middleTop - _gap - top.height),
+    );
+    positionChild(
+      _Line.middle,
+      Offset(center.dx - middle.width / 2, middleTop),
+    );
+    positionChild(
+      _Line.bottom,
+      Offset(center.dx - bottom.width / 2, middleBottom + _gap),
+    );
   }
+
+  /// The width of a circle of [radius] at [distance] from its center.
+  static double _circleWidthAt(double distance, double radius) =>
+      2 * math.sqrt(radius * radius - distance * distance);
+
+  @override
+  bool shouldRelayout(_LinesLayout oldDelegate) => false;
 }

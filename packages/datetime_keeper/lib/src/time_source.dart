@@ -1,4 +1,4 @@
-// lib/src/time_source.dart
+// packages/datetime_keeper/lib/src/time_source.dart
 
 /// Returns the current real time.
 ///

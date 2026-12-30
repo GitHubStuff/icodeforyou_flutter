@@ -1,4 +1,4 @@
-// packages/analog_clock_widget/test/src/system_time_provider_test.dart
+// packages/analog_clock_widget/test/system_time_provider_test.dart
 
 // Const instances are canonicalized to one object, which would satisfy
 // identical() and never reach the runtimeType comparison.

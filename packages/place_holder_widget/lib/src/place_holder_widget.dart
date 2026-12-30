@@ -28,9 +28,7 @@ class PlaceholderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: _column(),
-    ).withSymmetricPadding(horizontal: 8);
+    return Center(child: _column()).withSymmetricPadding(horizontal: 8);
   }
 
   Widget _column() => (header == null)

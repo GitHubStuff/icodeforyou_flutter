@@ -246,7 +246,8 @@ void main() {
           shortestWait: Duration.zero,
           longestWait: Duration.zero,
           speed: 200,
-          spotTries: 1000,
+          // Enough to find even the smallest gap beside the first ball.
+          spotTries: 100000,
         ),
       );
       controller
@@ -371,6 +372,12 @@ void main() {
 
   group('exits', () {
     testWidgets('a ball at its limit leaves and later returns', (tester) async {
+      // Longer than the exit, so that the ball cannot come back, hit a wall
+      // and leave again before the test looks.
+      const wait = Duration(seconds: 2);
+      controller = createController(
+        rules: const ArenaRules(shortestWait: wait, longestWait: wait),
+      );
       controller.add(ball(1, speed: 2000, limit: 1));
       await show(tester);
       await run(tester, const Duration(milliseconds: 320));

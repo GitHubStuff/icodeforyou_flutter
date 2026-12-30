@@ -1,0 +1,6 @@
+# programs/test_app/test/analysis_options.yaml
+include: ../analysis_options.yaml
+
+analyzer:
+  errors:
+    lines_longer_than_80_chars: ignore

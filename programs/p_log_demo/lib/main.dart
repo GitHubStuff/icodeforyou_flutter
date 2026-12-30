@@ -21,7 +21,8 @@ Future<void> main() async {
 
 /// Root widget of the app.
 ///
-/// Shows the status bar once, a short delay after launch.
+/// Shows the status bar once, a short delay after launch, on platforms
+/// that support it.
 class MainApp extends StatefulWidget {
   /// Creates the root widget.
   const new({super.key});
@@ -47,8 +48,13 @@ class _MainAppState extends State<MainApp> {
     super.dispose();
   }
 
-  void _showStatusBar() =>
-      unawaited(_statusBar.setStatusBarVisibility(isHidden: false));
+  void _showStatusBar() {
+    // Stays uninitialized on platforms without a controllable status bar,
+    // where changing the visibility would throw.
+    if (!_statusBar.isInitialized()) return;
+
+    unawaited(_statusBar.setStatusBarVisibility(isHidden: false));
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -11,12 +11,10 @@ import 'package:status_bar_android/src/status_bar_android_platform_interface.dar
 /// platform where the Android plugin is not registered, the call completes
 /// with a `MissingPluginException`.
 abstract final class StatusBar {
-  /// Sets the visibility of the Android system status bar.
+  /// Hides the status bar when [isHidden] is `true`, shows it otherwise.
   ///
-  /// Set [isHidden] to `true` to hide the status bar, or `false` to display it.
-  /// Defaults to `true`.
-  ///
-  /// Throws an [UnsupportedError] if invoked on a non-Android platform.
+  /// Completes with a `PlatformException` when the native side cannot
+  /// change the status bar.
   static Future<void> setVisibility({required bool isHidden}) {
     return StatusBarAndroidPlatform.instance.setVisibility(isHidden: isHidden);
   }

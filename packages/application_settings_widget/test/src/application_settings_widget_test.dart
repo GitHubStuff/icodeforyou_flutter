@@ -1,4 +1,4 @@
-// packages/application_settings_widget/test/application_settings_widget_test.dart
+// packages/application_settings_widget/test/src/application_settings_widget_test.dart
 
 import 'package:application_settings_widget/application_settings_widget.dart'
     show ApplicationSettingsWidget, CupertinoSettings, MaterialSettings;

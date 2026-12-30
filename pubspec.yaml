@@ -94,6 +94,7 @@ workspace:
   - plugins/template_ios/example
   - programs/p_log_demo
   - programs/since_when_dev
+  - programs/test_app
   - programs/widgetbook_workspace
 
 environment:

@@ -1,4 +1,4 @@
-// packages/anchored/lib/src/anchored.dart
+// packages/anchored/lib/anchored.dart
 
 import 'package:flutter/widgets.dart';
 

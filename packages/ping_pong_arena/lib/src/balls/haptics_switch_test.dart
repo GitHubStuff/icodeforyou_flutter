@@ -1,4 +1,4 @@
-// packages/ping_pong_arena/test/src/balls/haptics_switch_test.dart
+// packages/ping_pong_arena/lib/src/balls/haptics_switch_test.dart
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
