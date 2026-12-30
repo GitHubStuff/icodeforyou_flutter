@@ -59,7 +59,9 @@ Future<Future<T?>> _present<T>(
   await tester.tap(find.text(_showButton));
   await tester.pumpAndSettle();
 
-  // Hands back the pending future so callers can await it later.
+  // Hands back the pending future so callers can await it later. Awaiting it
+  // here would block until the toast is dismissed.
+  // ignore: async_return_with_no_await
   return result;
 }
 

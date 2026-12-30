@@ -76,9 +76,9 @@ Kate Kravets - X
 Katty Soarez - X
 Kenia Music - 463 -[0094]
 Kera Bear - 86 [0009]
-Kira Noir - 200+ [0019]
+Kira Noir - X
 Kira Wolf - 5 [0076]
-Kiraxxcherry - 193 {16-nov-2026} [0103]
+Kiraxxcherry - 202 {16-nov-2026} [0103]
 Kisselka - 63 [0046]
 Kukupaiii - 38 [0012][0012]
 Kuporovaa Krupa - 156 {1-nov-2026} [0034]

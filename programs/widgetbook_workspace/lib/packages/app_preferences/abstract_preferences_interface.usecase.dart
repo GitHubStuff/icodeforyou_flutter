@@ -1,4 +1,4 @@
-// programs/widgetbook_workspace/lib/packages/app_preferences/abstract_preferences_interface.usecase.dart
+// /Users/denm4/AppDevelopment/icodeforyou_flutter/programs/widgetbook_workspace/lib/packages/app_preferences/abstract_preferences_interface.usecase.dart
 
 import 'package:app_preferences/app_preferences.dart'
     show AbstractPreferencesInterface, MockPreferences;
@@ -10,9 +10,7 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
   type: AbstractPreferencesInterfaceShowcase,
 )
 Widget abstractPreferencesContractTyping(BuildContext context) {
-  return const AbstractPreferencesInterfaceShowcase(
-    mode: Mode.typeFiltering,
-  );
+  return const AbstractPreferencesInterfaceShowcase(mode: Mode.typeFiltering);
 }
 
 @widgetbook.UseCase(
@@ -73,21 +71,16 @@ class _AbstractPreferencesInterfaceShowcaseState
     }
   }
 
-  Future<List<_Check>> _run() async {
+  Future<List<_Check>> _run() {
     final AbstractPreferencesInterface p = MockPreferences();
-    switch (widget.mode) {
-      case Mode.typeFiltering:
-        return _runTypeFiltering(p);
-      case Mode.absentKeys:
-        return _runAbsentKeys(p);
-      case Mode.structural:
-        return _runStructural(p);
-    }
+    return switch (widget.mode) {
+      Mode.typeFiltering => _runTypeFiltering(p),
+      Mode.absentKeys => _runAbsentKeys(p),
+      Mode.structural => _runStructural(p),
+    };
   }
 
-  Future<List<_Check>> _runTypeFiltering(
-    AbstractPreferencesInterface p,
-  ) async {
+  Future<List<_Check>> _runTypeFiltering(AbstractPreferencesInterface p) async {
     await p.setInt('count', 42);
     final asInt = await p.getInt('count');
     final asString = await p.getString('count');
@@ -106,11 +99,7 @@ class _AbstractPreferencesInterfaceShowcaseState
         asDouble == null,
         'got: $asDouble',
       ),
-      _Check(
-        'getBool on an int returns null',
-        asBool == null,
-        'got: $asBool',
-      ),
+      _Check('getBool on an int returns null', asBool == null, 'got: $asBool'),
       _Check(
         'getStringList on an int returns null',
         asList == null,
@@ -119,9 +108,7 @@ class _AbstractPreferencesInterfaceShowcaseState
     ];
   }
 
-  Future<List<_Check>> _runAbsentKeys(
-    AbstractPreferencesInterface p,
-  ) async {
+  Future<List<_Check>> _runAbsentKeys(AbstractPreferencesInterface p) async {
     final s = await p.getString('missing');
     final i = await p.getInt('missing');
     final d = await p.getDouble('missing');
@@ -138,9 +125,7 @@ class _AbstractPreferencesInterfaceShowcaseState
     ];
   }
 
-  Future<List<_Check>> _runStructural(
-    AbstractPreferencesInterface p,
-  ) async {
+  Future<List<_Check>> _runStructural(AbstractPreferencesInterface p) async {
     await p.setString('a', 'A');
     await p.setString('b', 'B');
     final hasA = await p.contains('a');
@@ -153,21 +138,9 @@ class _AbstractPreferencesInterfaceShowcaseState
     return [
       _Check('contains after set → true', hasA, 'got: $hasA'),
       _Check('contains after remove → false', !hasAStill, 'got: $hasAStill'),
-      _Check(
-        'remove leaves other keys intact',
-        hasB,
-        'got: $hasB',
-      ),
-      _Check(
-        'clear removes everything (a)',
-        !hasAFinal,
-        'got: $hasAFinal',
-      ),
-      _Check(
-        'clear removes everything (b)',
-        !hasBFinal,
-        'got: $hasBFinal',
-      ),
+      _Check('remove leaves other keys intact', hasB, 'got: $hasB'),
+      _Check('clear removes everything (a)', !hasAFinal, 'got: $hasAFinal'),
+      _Check('clear removes everything (b)', !hasBFinal, 'got: $hasBFinal'),
     ];
   }
 
@@ -208,9 +181,7 @@ class _AbstractPreferencesInterfaceShowcaseState
                   future: _checks,
                   builder: (context, snapshot) {
                     if (snapshot.connectionState != ConnectionState.done) {
-                      return const Center(
-                        child: CircularProgressIndicator(),
-                      );
+                      return const Center(child: CircularProgressIndicator());
                     }
                     final checks = snapshot.data!;
                     return ListView.separated(

@@ -112,7 +112,6 @@ GoRoute _crashRoute = GoRoute(
       error: args?.error ?? 'Unknown error',
       stackTrace: args?.stackTrace,
       onResume: args?.onResume,
-      onReport: null,
     );
   },
 );
