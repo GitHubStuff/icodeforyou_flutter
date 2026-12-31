@@ -2,7 +2,7 @@
 include: package:icodeforyou_lints/analysis_options.yaml
 analyzer:
   errors:
-    always_use_package_imports: ignore
+    unnecessary_type_name_in_constructor: ignore
   exclude:
     - build/**
     - android/**

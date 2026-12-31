@@ -1,4 +1,4 @@
-// /Users/denm4/AppDevelopment/icodeforyou_flutter/programs/test_app/android/app/src/main/kotlin/com/icodeforyou/test_app/MainActivity.kt
+// programs/test_app/android/app/src/main/kotlin/com/icodeforyou/test_app/MainActivity.kt
 package com.icodeforyou.test_app
 
 import android.os.Bundle

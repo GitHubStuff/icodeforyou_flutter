@@ -7,6 +7,9 @@ class DefaultSplashArt extends StatelessWidget {
   /// Creates the splash screen.
   const DefaultSplashArt({super.key});
 
+  /// Navigation rouute
+  static String get route => '/default_splash_art';
+
   @override
   Widget build(BuildContext context) {
     return const Scaffold(body: Center(child: FlutterLogo(size: 120)));

@@ -9,7 +9,7 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
-  equatable: ^3.0.0
+  equatable: ^2.1.0
   ext_int: ^1.0.0
 
 dev_dependencies:

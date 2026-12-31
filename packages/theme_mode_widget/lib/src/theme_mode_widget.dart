@@ -20,16 +20,20 @@ import 'package:material_ui/material_ui.dart'
         ThemeMode,
         VisualDensity,
         Widget;
-import 'package:theme_mode_widget/src/theme_mode_cubit.dart' show ThemeModeCubit;
+import 'package:theme_mode_widget/src/theme_mode_cubit.dart'
+    show ThemeModeCubit;
 
 const BorderRadius _borderRadius = BorderRadius.all(Radius.circular(8));
+
+/// How much larger than its default size each radio button is drawn.
+const double _radioScale = 1.8;
 
 /// A bordered column of three radio rows for choosing the app's
 /// [ThemeMode].
 ///
 /// Each row pairs a radio button with a caller-supplied label widget,
-/// in the order dark, light, system, at the smallest height the rows
-/// allow. A single rounded border surrounds all three. The selected
+/// in the order dark, light, system, in rows at least 48 logical pixels
+/// high. A single rounded border surrounds all three. The selected
 /// radio mirrors the current state of the nearest [ThemeModeCubit];
 /// tapping anywhere on a row calls [ThemeModeCubit.setTheme] with
 /// that row's mode.
@@ -38,7 +42,7 @@ const BorderRadius _borderRadius = BorderRadius.all(Radius.circular(8));
 /// it; it supplies neither itself.
 final class ThemeModeWidget extends StatelessWidget {
   /// Creates a widget labelled by [dark], [light] and [system].
-  const new({
+  const ThemeModeWidget({
     required this.dark,
     required this.light,
     required this.system,
@@ -84,7 +88,9 @@ final class ThemeModeWidget extends StatelessWidget {
   }
 }
 
-/// One minimum-height radio row pairing [value] with [label].
+/// One touch-friendly radio row pairing [value] with [label].
+///
+/// The whole row is tappable and at least 48 logical pixels high.
 final class _ThemeModeRow extends StatelessWidget {
   const new({required this.value, required this.label});
 
@@ -98,9 +104,8 @@ final class _ThemeModeRow extends StatelessWidget {
       value: value,
       title: label,
       dense: true,
-      visualDensity: const VisualDensity(
-        vertical: VisualDensity.minimumDensity,
-      ),
+      radioScaleFactor: _radioScale,
+      visualDensity: VisualDensity.standard,
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
     );
   }

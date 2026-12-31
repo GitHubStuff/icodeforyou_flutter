@@ -1,4 +1,4 @@
-// /Users/denm4/AppDevelopment/icodeforyou_flutter/programs/widgetbook_workspace/lib/packages/app_preferences/hive_preferences.usecase.dart
+// programs/widgetbook_workspace/lib/packages/app_preferences/hive_preferences.usecase.dart
 // ignore_for_file: public_member_api_docs
 
 import 'package:app_preferences/app_preferences.dart'
@@ -244,11 +244,7 @@ class _OperationsCard extends StatelessWidget {
 }
 
 class _Group extends StatelessWidget {
-  const new({
-    required this.title,
-    required this.items,
-    required this.onRun,
-  });
+  const new({required this.title, required this.items, required this.onRun});
 
   final String title;
   final List<(String, Future<Object?> Function(AbstractPreferencesInterface))>

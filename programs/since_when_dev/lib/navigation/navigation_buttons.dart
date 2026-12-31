@@ -3,8 +3,6 @@
 // <repo-relative path — give it to me and I'll fill this in>
 import 'package:app_navigation/app_navigation.dart'
     show NavButtonProperties, NavSlot;
-import 'package:application_settings_widget/application_settings_widget.dart'
-    show ApplicationSettingsWidget;
 import 'package:demo/default_home_screen/default_welcome_screen.dart'
     show DefaultWelcomeScreen;
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
@@ -33,13 +31,7 @@ enum NavigationButtons implements NavButtonProperties {
   ),
 
   /// The settings destination.
-  settings(
-    slot: .overflow,
-    iconData: Icons.settings_outlined,
-    caption: 'Settings',
-    haptic: HapticIntensity.primary,
-    viewBuilder: ApplicationSettingsWidget.new,
-  ),
+  
 
   /// The search destination.
   search(
@@ -48,10 +40,9 @@ enum NavigationButtons implements NavButtonProperties {
     caption: 'Search',
     haptic: HapticIntensity.primary,
     viewBuilder: SharedSearchBody.new,
-  ),
-  ;
+  );
 
-  new({
+  NavigationButtons({
     required this.slot,
     required this.iconData,
     required this.caption,
@@ -85,7 +76,7 @@ enum NavigationButtons implements NavButtonProperties {
     home,
     more,
     search,
-    settings,
+    
   ];
 
   /// List of buttons in the rail
@@ -93,6 +84,6 @@ enum NavigationButtons implements NavButtonProperties {
     home,
     search,
     more,
-    settings,
+    
   ];
 }

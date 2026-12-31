@@ -1,0 +1,36 @@
+#!/usr/bin/env zsh
+# bricks/make_app_brick
+#
+# Turns an app in programs/ into a Mason brick in bricks/.
+# Usage: make_app_brick --source=app_name --brick=brick_name [--force]
+
+source "${0:A:h}/src/brick_maker"
+
+readonly SOURCE_KIND='app'
+readonly SOURCES_DIR='programs'
+readonly PROMPT_FILE='bricks/prompts/app_prompt.yaml'
+
+# Prints each distinct app id, one per line, from every platform that has one.
+find_app_ids() {
+  local app_dir=$1
+  local -a files=(
+    $app_dir/android/app/build.gradle(|.kts)(N)
+    $app_dir/(ios|macos)/Runner.xcodeproj/project.pbxproj(N)
+    $app_dir/macos/Runner/Configs/AppInfo.xcconfig(N)
+    $app_dir/linux/CMakeLists.txt(N)
+  )
+  local ids=''
+  (( ! $#files )) || ids=$(perl -ne '
+    next unless /\b(?:applicationId|namespace|PRODUCT_BUNDLE_IDENTIFIER
+                 |APPLICATION_ID)\b[\s="\x27]+([\w-]+(?:\.[\w-]+){2,})/x;
+    (my $id = $1) =~ s/\.\w*Tests$//;
+    print "$id\n" unless $seen{$id}++;
+  ' $files)
+  [[ -n $ids ]] || warn 'found no app id, so org_name will not be used.'
+  print -r -- "$ids"
+}
+
+# An app's content needs no final changes.
+customize_content() { : }
+
+make_brick "$@"

@@ -1,13 +1,1 @@
-# mason.yaml
-# After runing ./mason_make: % rm -rf .mason && fvm exec mason get
 bricks:
-  starting_app:
-    path: bricks/starting_app
-  template_dart:
-    path: bricks/template_dart
-  template_plumbing:
-    path: bricks/template_plumbing
-  template_program:
-    path: bricks/template_program
-  template_ios:
-    path: bricks/template_ios

@@ -10,7 +10,7 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
-  equatable: ^3.0.0
+  equatable: ^2.1.0
   meta: ^1.19.0
 
 dev_dependencies:

@@ -1,4 +1,4 @@
-// packages/status_bar_visibility_abstract/test/status_bar_visibility_abstract_test.dart
+// packages/status_bar_visibility_abstract/test/src/status_bar_visibility_abstract_test.dart
 import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.dart';
 import 'package:test/test.dart';
 

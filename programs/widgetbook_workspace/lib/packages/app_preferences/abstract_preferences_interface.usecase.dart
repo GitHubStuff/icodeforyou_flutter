@@ -1,4 +1,4 @@
-// /Users/denm4/AppDevelopment/icodeforyou_flutter/programs/widgetbook_workspace/lib/packages/app_preferences/abstract_preferences_interface.usecase.dart
+// programs/widgetbook_workspace/lib/packages/app_preferences/abstract_preferences_interface.usecase.dart
 
 import 'package:app_preferences/app_preferences.dart'
     show AbstractPreferencesInterface, MockPreferences;

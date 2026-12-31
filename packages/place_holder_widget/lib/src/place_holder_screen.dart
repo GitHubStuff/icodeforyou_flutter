@@ -13,9 +13,9 @@ import 'package:place_holder_widget/src/place_holder_widget.dart'
 ///
 ///  * [PlaceholderWidget], the presentation widget rendering the content.
 class PlaceholderScreen extends StatelessWidget {
+
   /// Creates a [PlaceholderScreen] with an optional [header] and [body].
   const new({super.key, this.header, this.body});
-
   /// Creates a [PlaceholderScreen] displaying [string] as a stylized header.
   factory withString(String string, {Widget? body}) {
     final textWidget = Text(
@@ -27,10 +27,7 @@ class PlaceholderScreen extends StatelessWidget {
         color: Colors.deepPurpleAccent,
       ),
     );
-    return PlaceholderScreen(
-      header: textWidget,
-      body: body,
-    );
+    return PlaceholderScreen(header: textWidget, body: body);
   }
 
   /// The route path used by routing packages such as `GoRouter`.
@@ -45,10 +42,7 @@ class PlaceholderScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: PlaceholderWidget(
-        header: header,
-        body: body,
-      ),
+      body: PlaceholderWidget(header: header, body: body),
     );
   }
 }

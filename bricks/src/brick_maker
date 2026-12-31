@@ -1,0 +1,439 @@
+# bricks/src/brick_maker
+#
+# Shared by the make_*_brick commands: turns a source folder into a Mason brick
+# in bricks/. The source is only ever read, never changed.
+#
+# A command sources this file, then defines what is special about its kind:
+#   SOURCE_KIND        What the source is called in messages, such as "app".
+#   SOURCES_DIR        Folder that holds the sources, such as "programs".
+#   PROMPT_FILE        Template for brick.yaml, relative to the repo root.
+#   find_app_ids       Function: prints the app ids in a source folder, if any.
+#   customize_content  Function: makes final changes to the brick's content.
+# and finally calls: make_brick "$@"
+#
+# Needs: zsh, git, perl (all present on a Mac that can build Flutter apps).
+
+emulate zsh
+setopt err_exit no_unset pipe_fail extended_glob
+
+readonly COMMAND_NAME=${ZSH_ARGZERO:t}
+readonly BRICKS_DIR='bricks'
+readonly BRICK_CONFIG='brick.yaml'   # Mason only recognises this file name.
+readonly BRICK_CONTENT='__brick__'   # Mason only recognises this folder name.
+
+# Folders in bricks/ that are not bricks.
+readonly -a RESERVED_BRICKS=(prompts src)
+
+# Names that Flutter's own files and folders use, so replacing them breaks code.
+readonly -a RESERVED_NAMES=(
+  android app assets dart flutter ios lib linux macos main runner src test web
+  windows
+)
+
+typeset -g work_dir=''
+
+remove_work_dir() {
+  [[ -z $work_dir ]] || rm -rf -- "${work_dir:?}"
+  work_dir=''
+}
+
+# Set outside any function, so that it runs when the whole command ends.
+trap remove_work_dir EXIT
+trap 'remove_work_dir; exit 130' HUP INT TERM
+
+# --- Messages ----------------------------------------------------------------
+
+usage() {
+  print -r -- "Usage:
+  $COMMAND_NAME --source=${SOURCE_KIND}_name --brick=brick_name [--force]
+
+  --source  Folder in $SOURCES_DIR/ to turn into a brick.
+  --brick   Name of the brick to create in $BRICKS_DIR/ (snake_case).
+  --force   Replace the config and content of a brick that already exists.
+  --help    Show this message."
+}
+
+fail() {
+  print -ru2 -- "$COMMAND_NAME: $1"
+  exit 1
+}
+
+warn() {
+  print -ru2 -- "warning: $1"
+}
+
+# --- Checks and lookups ------------------------------------------------------
+
+require_commands() {
+  local command_name
+  for command_name in git perl; do
+    (( $+commands[$command_name] )) || fail "'$command_name' is not installed."
+  done
+}
+
+require_snake_case() {
+  local option=$1 value=$2
+  [[ -n $value ]] || fail "$option is required. Try --help."
+  [[ $value == [a-z][a-z0-9_]# ]] ||
+    fail "$option must be snake_case, but was '$value'."
+}
+
+read_package_name() {
+  perl -ne 'if (/^name:\s*["\x27]?(\w+)/) { print $1; exit }' "$1/pubspec.yaml"
+}
+
+uses_workspace() {
+  grep -Eq '^resolution:[[:space:]]*workspace' "$1/pubspec.yaml"
+}
+
+# --- Choosing files ----------------------------------------------------------
+
+# Prints the source's files, NUL-separated, leaving out whatever git ignores.
+list_app_files() {
+  local source_dir=$1
+  local -a list=(ls-files -z --cached --others --exclude-standard)
+  if git -C "$source_dir" rev-parse --is-inside-work-tree &>/dev/null; then
+    git -C "$source_dir" $list
+  else
+    git init --quiet --bare "$work_dir/git"
+    git -C "$source_dir" --git-dir="$work_dir/git" --work-tree=. $list
+  fi
+}
+
+is_generated() {
+  [[ $1 == (build|.idea|.git)/* || $1 == (|*/)(.dart_tool|Pods|.gradle)/* ||
+     $1 == *.iml || ${1:t} == (local.properties|.DS_Store) ]]
+}
+
+is_secret() {
+  local file_name=${1:t}
+  [[ $file_name == .env.(example|sample|template) ]] && return 1
+  [[ $file_name == (.env|.env.*|key.properties|google-services.json) ||
+     $file_name == (GoogleService-Info.plist|*.mobileprovision) ||
+     $file_name == *.(jks|keystore|p12|p8|pem) ]]
+}
+
+copy_source() {
+  local source_dir=$1 content_dir=$2 file
+  local -a files=("${(@0)$(list_app_files "$source_dir")}")
+  local -i copied=0
+  for file in ${files:#}; do
+    [[ -e $source_dir/$file || -L $source_dir/$file ]] || continue
+    is_generated "$file" && continue
+    if is_secret "$file"; then
+      warn "left out $file, because it can hold secrets."
+      continue
+    fi
+    mkdir -p "$content_dir/${file:h}"
+    cp -pP "$source_dir/$file" "$content_dir/$file"
+    copied+=1
+  done
+  (( copied )) || fail "found no files to copy in $source_dir."
+}
+
+# --- Writing the brick -------------------------------------------------------
+
+# Replaces the source's name, app ids and description with Mason variables, in
+# file contents and in paths.
+# Arguments: content folder, package name, SOURCES_DIR, source folder name,
+# app ids...
+templatize() {
+  perl - "$@" <<'PERL'
+use strict;
+use warnings;
+use Encode qw(decode encode FB_CROAK);
+use File::Basename qw(dirname);
+use File::Find qw(find);
+use File::Path qw(make_path);
+
+my ($root, $package, $sources_dir, $folder, @app_ids) = @ARGV;
+my @words = split /_+/, $package;
+my $is_single_word = @words == 1;
+my @tags;    # Mason tags, referred to in text as \x01<index>\x02.
+
+sub mark {
+    push @tags, shift;
+    return "\x01$#tags\x02";
+}
+
+my %NAME = map { $_ => mark("{{name.${_}Case()}}") }
+    qw(snake camel pascal title sentence param constant);
+my $ORG         = mark('{{{org_name}}}');
+my $ORG_PATH    = mark('{{org_name.pathCase()}}');
+my $DESCRIPTION = mark('{{{description}}}');
+my $LEFT        = mark('{{__LEFT_CURLY_BRACKET__}}');
+my $RIGHT       = mark('{{__RIGHT_CURLY_BRACKET__}}');
+
+# Each rule is [pattern, replacement].
+sub id_rules {
+    my $path = shift;
+    my $is_apple = $path =~ m{^(?:ios|macos)/};
+    my (@full, @orgs, %seen);
+    for my $id (sort { length $b <=> length $a } @app_ids) {
+        my ($org, $last) = $id =~ /^(.+)\.([^.]+)$/;
+        # Apple ids cannot hold underscores, so they always use camelCase.
+        my $case = !$is_apple && $last eq $package ? 'snake' : 'camel';
+        (my $org_path = $org) =~ tr{.}{/};
+        push @full,
+            [qr/(?<![\w-])\Q$org.$last\E(?![\w-])/, "$ORG.$NAME{$case}"],
+            [qr/(?<![\w-])\Q$org_path\/$last\E(?![\w-])/,
+             "$ORG_PATH/$NAME{$case}"];
+        next if $seen{$org}++;
+        push @orgs,
+            [qr/(?<![\w-])\Q$org\E(?![\w-])/, $ORG],
+            [qr/(?<![\w-])\Q$org_path\E(?![\w-])/, $ORG_PATH];
+    }
+    return (@full, @orgs);
+}
+
+# A one-word name is often an ordinary word too, so in Dart code it is only
+# replaced where it must be the package: in imports, in the names of Dart files
+# (but not another package's files), and in "library" lines.
+sub single_word_rules {
+    my $path = shift;
+    my $name = qr/(?<![\w-])\Q$package\E/;
+    my $other_package = qr/package:(?!\Q$package\E\/)\w+\/[^'"\s]*/;
+    my @dart_file =
+        [qr/$other_package(*SKIP)(*FAIL)|$name(?=(?:_\w+)?\.dart\b)/,
+         $NAME{snake}];
+    return (
+        @dart_file,
+        [qr/(?<=package:)\Q$package\E(?=\/)/, $NAME{snake}],
+        [qr/(?<=^library )\Q$package\E(?=;)/m, $NAME{snake}],
+    ) if $path =~ /\.dart$/;
+    return (
+        @dart_file,
+        [qr/$name(?![\w-])/, $NAME{snake}],
+        [qr/(?<![\w-])\Q${\ucfirst $package}\E(?![\w-])/, $NAME{title}],
+    );
+}
+
+sub multi_word_rules {
+    my @caps = map { ucfirst } @words;
+    my $start = qr/(?<![A-Za-z0-9])/;
+    my $end   = qr/(?![a-z0-9])/;
+    my $camel = join '', $words[0], @caps[1 .. $#caps];
+    my $pascal = join '', @caps;
+    my $title = join ' ', @caps;
+    my $sentence = join ' ', $caps[0], @words[1 .. $#words];
+    my $param = join '-', @words;
+    my $constant = uc $package;
+    return (
+        [qr/$start\Q$package\E$end/,  $NAME{snake}],
+        [qr/$start\Q$camel\E$end/,    $NAME{camel}],
+        [qr/\Q$pascal\E$end/,         $NAME{pascal}],
+        [qr/$start\Q$title\E$end/,    $NAME{title}],
+        [qr/$start\Q$sentence\E$end/, $NAME{sentence}],
+        [qr/$start\Q$param\E$end/,    $NAME{param}],
+        [qr/$start\Q$constant\E(?![A-Za-z0-9])/, $NAME{constant}],
+    );
+}
+
+sub rules_for {
+    my $path = shift;
+    return (
+        id_rules($path),
+        [qr/(?<=\b\Q$sources_dir\E\/)\Q$folder\E(?![\w-])/, $NAME{snake}],
+        $is_single_word ? single_word_rules($path) : multi_word_rules(),
+    );
+}
+
+sub apply_rules {
+    my ($text, @rules) = @_;
+    $text =~ s/$_->[0]/$_->[1]/g for @rules;
+    return $text;
+}
+
+# Keeps the source's own braces from being read as, or joined to, Mason tags.
+sub protect_braces {
+    my $text = shift;
+    $text =~ s/(\{{2,})/$LEFT x length $1/ge;
+    $text =~ s/\{(?=\x01)/$LEFT/g;
+    $text =~ s/(?<=\x02)(\}+)/$RIGHT x length $1/ge;
+    return $text;
+}
+
+sub expand_tags {
+    my $text = shift;
+    $text =~ s/\x01(\d+)\x02/$tags[$1]/g;
+    return $text;
+}
+
+# Replaces the description in pubspec.yaml, on one line or folded over several.
+# Returns the new text, and the old description when it was on one line.
+sub template_pubspec_description {
+    my $text = shift;
+    my $old = '';
+    $text =~ s{^description:[ \t]*(.*)\n((?:[ \t]+\S.*\n|[ \t]*\n(?=[ \t]))*)}{
+        my ($value, $more) = ($1, $2);
+        if ($more eq '' && $value =~ /^(["']?)(.+?)\1\s*$/) { $old = $2 }
+        qq(description: "$DESCRIPTION"\n);
+    }me;
+    return ($text, $old);
+}
+
+sub read_text {
+    my $file = shift;
+    open my $in, '<:raw', $file or die "Cannot read $file: $!\n";
+    my $bytes = do { local $/; <$in> } // '';
+    return if $bytes =~ /[\x00-\x02]/;    # Binary.
+    return eval { decode('UTF-8', $bytes, FB_CROAK) };
+}
+
+sub write_text {
+    my ($file, $text) = @_;
+    open my $out, '>:raw', $file or die "Cannot write $file: $!\n";
+    print {$out} encode('UTF-8', $text);
+    close $out or die "Cannot write $file: $!\n";
+}
+
+sub still_names_source {
+    my $text = shift;
+    $text =~ s/\x01\d+\x02/\x01/g;
+    my $loose = join '[-_ ]?', map { quotemeta } @words;
+    return $text =~ /$loose/i;
+}
+
+my @files;
+find({ no_chdir => 1, wanted => sub {
+    push @files, substr $_, 1 + length $root if -f || -l;
+} }, $root);
+
+my $old_description = '';
+if (defined(my $pubspec = read_text("$root/pubspec.yaml"))) {
+    ($pubspec, $old_description) = template_pubspec_description($pubspec);
+    write_text("$root/pubspec.yaml", expand_tags(protect_braces(
+        apply_rules($pubspec, rules_for('pubspec.yaml')))));
+}
+
+for my $path (sort @files) {
+    my @rules = rules_for($path);
+    my $file = "$root/$path";
+    my $text = -l $file || $path eq 'pubspec.yaml' ? undef : read_text($file);
+    if (defined $text) {
+        # One-word descriptions are too likely to match unrelated text.
+        my @description = $old_description =~ /\s/
+            ? [qr/\Q$old_description\E/, $DESCRIPTION] : ();
+        my $new = apply_rules($text, @description, @rules);
+        print STDERR "warning: $path still mentions the old name.\n"
+            if !$is_single_word && still_names_source($new);
+        $new = expand_tags(protect_braces($new));
+        write_text($file, $new) if $new ne $text;
+    }
+    my $new_path = expand_tags(apply_rules($path, @rules));
+    next if $new_path eq $path;
+    make_path(dirname("$root/$new_path"));
+    rename $file, "$root/$new_path" or die "Cannot rename $path: $!\n";
+}
+PERL
+}
+
+remove_empty_folders() {
+  find "${1:?}" -depth -type d -empty -delete
+}
+
+# Fills in the prompt template. Line 1 is replaced by the new file's own path.
+write_config() {
+  local template=$1 config=$2 brick=$3 source_name=$4
+  local text=$(<"$template")
+  text=${text//__name__/$brick}
+  text=${text//__source__/$source_name}
+  [[ $text == '#'* ]] && text=${text#*$'\n'}
+  print -r -- "# $BRICKS_DIR/$brick/$BRICK_CONFIG"$'\n'"$text" > "$config"
+}
+
+# Swaps the finished brick into place. Other files, such as hooks/, are kept.
+install_brick() {
+  local staged=$1 target=$2 part
+  mkdir -p "$target"
+  for part in $BRICK_CONFIG $BRICK_CONTENT; do
+    rm -rf -- "${target:?}/${part:?}"
+    mv "$staged/$part" "$target/$part"
+  done
+}
+
+print_next_steps() {
+  local brick=$1 source_name=$2 source_dir=$3
+  local new_dir=$SOURCES_DIR/new_$SOURCE_KIND
+  print -r -- "Created $BRICKS_DIR/$brick from $SOURCES_DIR/$source_name.
+
+To use it, from the repo root:
+  mason add $brick --path $BRICKS_DIR/$brick
+  mason make $brick -o $new_dir"
+  uses_workspace "$source_dir" || return 0
+  print -r -- "
+Then add the new $SOURCE_KIND to 'workspace:' in the root pubspec.yaml:
+  - $new_dir"
+}
+
+# --- Main --------------------------------------------------------------------
+
+# Builds the brick in work_dir and moves it to its target.
+# Arguments: source folder, target folder, package name, app ids...
+build_brick() {
+  local source_dir=$1 target=$2 package=$3
+  local source_name=${source_dir:t}
+  shift 3
+  local staged=$work_dir/brick
+  local content=$staged/$BRICK_CONTENT
+  mkdir "$staged"
+  copy_source "$source_dir" "$content"
+  templatize "$content" "$package" "$SOURCES_DIR" "$source_name" "$@"
+  remove_empty_folders "$content"
+  customize_content "$content"
+  write_config "${target:h:h}/$PROMPT_FILE" "$staged/$BRICK_CONFIG" \
+    "${target:t}" "$source_name"
+  install_brick "$staged" "$target"
+}
+
+make_brick() {
+  local source_name='' brick='' argument
+  local -i force=0
+  for argument in "$@"; do
+    case $argument in
+      (--source=*) source_name=${argument#*=} ;;
+      (--brick=*) brick=${argument#*=} ;;
+      (--force) force=1 ;;
+      (--help|-h) usage; return ;;
+      (*) fail "unknown option '$argument'. Try --help." ;;
+    esac
+  done
+  require_commands
+  require_snake_case --source "$source_name"
+  require_snake_case --brick "$brick"
+  (( ! $RESERVED_BRICKS[(Ie)$brick] )) ||
+    fail "$BRICKS_DIR/$brick is not for bricks. Pick another name."
+
+  # The commands live in bricks/, so the repo root is the folder above it.
+  local root=${ZSH_ARGZERO:A:h:h}
+  local source_dir=$root/$SOURCES_DIR/$source_name
+  local target=$root/$BRICKS_DIR/$brick
+  [[ -f $root/$PROMPT_FILE ]] || fail "$PROMPT_FILE not found."
+  [[ -f $source_dir/pubspec.yaml ]] || fail \
+    "no $SOURCE_KIND at $SOURCES_DIR/$source_name (pubspec.yaml not found)."
+  if [[ -e $target ]] && (( ! force )); then
+    fail "$BRICKS_DIR/$brick already exists. Use --force to replace it."
+  fi
+
+  local package ids
+  package=$(read_package_name "$source_dir")
+  [[ -n $package ]] || fail "no name in $SOURCES_DIR/$source_name/pubspec.yaml."
+  (( ! $RESERVED_NAMES[(Ie)$package] )) ||
+    fail "'$package' is too generic to replace safely. Rename it first."
+  ids=$(find_app_ids "$source_dir")
+
+  # Built beside the target and then moved into place, so a failure never leaves
+  # half a brick behind. The subshell means that cleaning up always happens.
+  work_dir=$(mktemp -d "$root/$BRICKS_DIR/.$COMMAND_NAME.XXXXXX")
+  local -i build_status
+  unsetopt err_exit
+  (setopt err_exit; build_brick "$source_dir" "$target" "$package" ${(f)ids})
+  build_status=$?
+  setopt err_exit
+  remove_work_dir
+  (( build_status == 0 )) || fail "could not create $BRICKS_DIR/$brick."
+
+  [[ $package == *_* ]] || warn \
+    "'$package' is one word, so class names in Dart code were not changed."
+  print_next_steps "$brick" "$source_name" "$source_dir"
+}

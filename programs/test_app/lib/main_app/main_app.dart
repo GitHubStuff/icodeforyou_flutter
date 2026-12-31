@@ -2,7 +2,7 @@
 
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocProvider;
 import 'package:material_ui/material_ui.dart';
-import 'package:test_app/home/home_screen.dart' show HomeScreen;
+import 'package:test_app/destinations/home_screen/home_screen.dart' show HomeScreen;
 import 'package:test_app/startup/startup_cubit.dart' show StartupCubit;
 import 'package:test_app/startup/startup_gate.dart' show StartupGate;
 import 'package:test_app/startup/startup_task.dart' show StartupTask;

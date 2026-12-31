@@ -20,7 +20,10 @@ export 'src/material_settings.dart';
 /// [CupertinoSettings]. Fuchsia throws an [UnimplementedError].
 final class ApplicationSettingsWidget extends StatelessWidget {
   /// Creates the settings screen for the current platform.
-  const new({super.key});
+  const new({this.settings = const [], super.key});
+
+  /// The settings, in display order.
+  final List<Widget> settings;
 
   /// Navigation table name.
   static const String route = '/application_settings_widget';
@@ -32,7 +35,7 @@ final class ApplicationSettingsWidget extends StatelessWidget {
       case OSPlatform.linux:
         return MaterialSettings(
           searchWidget: SearchWidget(speechInput: SpeechInput()),
-          settings: const [],
+          settings: settings,
         );
 
       case OSPlatform.fuchsia:
@@ -44,7 +47,7 @@ final class ApplicationSettingsWidget extends StatelessWidget {
         return CupertinoSettings(
           searchWidget: SearchWidget(speechInput: SpeechInput()),
           captionWidget: const Text('Settings'),
-          settings: const [],
+          settings: settings,
         );
     }
   }

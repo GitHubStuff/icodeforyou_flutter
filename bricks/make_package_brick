@@ -1,0 +1,36 @@
+#!/usr/bin/env zsh
+# bricks/make_package_brick
+#
+# Turns a package in packages/ into a Mason brick in bricks/.
+# Usage: make_package_brick --source=package_name --brick=brick_name [--force]
+
+source "${0:A:h}/src/brick_maker"
+
+readonly SOURCE_KIND='package'
+readonly SOURCES_DIR='packages'
+readonly PROMPT_FILE='bricks/prompts/pkg_prompt.yaml'
+readonly FIRST_VERSION='1.0.0'
+
+# Packages have no app ids. Folders that would hold one are refused, because
+# the new package would silently keep the old id.
+find_app_ids() {
+  local folder
+  for folder in android example ios linux macos windows; do
+    [[ ! -d $1/$folder ]] ||
+      fail "$folder/ can hold app ids, which package bricks do not support."
+  done
+}
+
+# Starts every new package at the first version, with no inherited history.
+customize_content() {
+  local content_dir=$1
+  version=$FIRST_VERSION perl -pi -e \
+    's/^version:.*/version: $ENV{version}/' "$content_dir/pubspec.yaml"
+  print -r -- "# Changelog
+
+## $FIRST_VERSION
+
+- Initial release." > "$content_dir/CHANGELOG.md"
+}
+
+make_brick "$@"

@@ -10,16 +10,14 @@ import 'package:go_router/go_router.dart';
 import 'package:launch_splash_screen/launch_splash_screen.dart'
     show LaunchSplashScreen;
 import 'package:material_ui/material_ui.dart';
-import 'package:since_when_dev/home/home_screen.dart' show HomeScreen;
-import 'package:since_when_dev/main_app/configure_dependencies.dart' show getIt;
-import 'package:since_when_dev/menu_bar/menu_bar_screen.dart'
-    show MenuBarScreen;
-import 'package:since_when_dev/navigation/navigation_chooser.dart'
-    show NavigationChooser;
-import 'package:since_when_dev/splash/default_splash_art.dart'
-    show DefaultSplashArt;
 import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.dart'
     show StatusBarVisibilityAbstract;
+import 'package:test_app/destinations/home_screen/home_screen.dart' show HomeScreen;
+import 'package:test_app/main_app/configure_dependencies.dart' show getIt;
+import 'package:test_app/navigation/menu_bar_screen.dart' show MenuBarScreen;
+import 'package:test_app/navigation/navigation_chooser.dart'
+    show NavigationChooser;
+import 'package:test_app/startup/default_splash_art.dart' show DefaultSplashArt;
 import 'package:theme_mode_widget/theme_mode_widget.dart' show ThemeModeCubit;
 
 /// Upper bound on the splash; exceeding it is reported via `onFailure`.
@@ -134,7 +132,7 @@ GoRoute _landingPageRoute(Widget landingPage) => GoRoute(
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         //CHange
         value: SystemUiOverlayStyle.light, //CHange
-        child: landingPage, //CHange
+        child: landingPage, //Change
       ), //CHange
     ), //CHange
   ),
@@ -233,5 +231,5 @@ class _AfterRouteTransitionState extends State<_AfterRouteTransition> {
   } //CHange
 
   @override //CHange
-  Widget build(BuildContext context) => widget.child; //CHange
+  Widget build(BuildContext context) => widget.child; //Change
 } //CHange

@@ -40,7 +40,7 @@ class PlaceholderWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            header!,
+            header ?? const Text('PLACEHOLDER'),
             const Gap(8),
             Flexible(child: _asset()),
           ],

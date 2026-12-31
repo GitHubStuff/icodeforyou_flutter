@@ -3,12 +3,12 @@
 import 'package:app_navigation/app_navigation.dart' show DockScreen, RailScreen;
 import 'package:flutter/widgets.dart';
 import 'package:platform_utils/platform_utils.dart' show OrientationFactor;
-import 'package:since_when_dev/navigation/dock_button_sizes.dart'
-    show DockButtonSize;
 import 'package:since_when_dev/navigation/navigation_buttons.dart'
     show NavigationButtons;
 import 'package:since_when_dev/navigation/rail_button_sizes.dart'
     show RailButtonSize;
+import 'package:test_app/navigation/dock_button_sizes.dart'
+    show DockButtonSize;
 
 /// Picks the navigation shell for the current orientation.
 ///

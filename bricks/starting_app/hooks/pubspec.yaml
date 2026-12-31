@@ -1,9 +1,0 @@
-# hooks/pubspec.yaml
-name: startup_sequence_hooks
-publish_to: none
-
-environment:
-  sdk: ^3.14.0
-
-dependencies:
-  mason: ">=0.1.0 <0.2.0"
