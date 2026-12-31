@@ -29,7 +29,7 @@ enum NavigationButtons implements NavButtonProperties {
     iconData: Icons.more_horiz,
     caption: 'More',
     haptic: HapticIntensity.primary,
-    viewBuilder: PlaceholderWidget.new, //TODO(steven): Find a method
+    viewBuilder: SizedBox.shrink,
   ),
 
   /// The settings destination.

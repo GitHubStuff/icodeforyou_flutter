@@ -2,6 +2,7 @@
 
 import 'package:application_settings_widget/application_settings_widget.dart'
     show ApplicationSettingsWidget;
+import 'package:gap/gap.dart' show Gap;
 import 'package:material_ui/material_ui.dart';
 import 'package:theme_mode_widget/theme_mode_widget.dart' show ThemeModeWidget;
 
@@ -28,17 +29,31 @@ final class AppSettingsScreen extends StatelessWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) => const Material(
-    type: MaterialType.transparency,
-    child: ApplicationSettingsWidget(
-      settings: [
-        ThemeModeWidget(
-          dark: Text('Dark'),
-          light: Text('Light'),
-          system: Text('System'),
-        ),
-        // Add the next setting here.
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final titleStyle = Theme.of(context).textTheme.titleLarge
+        ?.copyWith(fontWeight: FontWeight.bold);
+
+    return Material(
+      type: MaterialType.transparency,
+      child: ApplicationSettingsWidget(
+        settings: [
+          const Gap(12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Application Theme', style: titleStyle),
+              const Gap(4),
+              const ThemeModeWidget(
+                dark: Text('Dark'),
+                light: Text('Light'),
+                system: Text('System'),
+              ),
+            ],
+          ),
+
+          // Add the next setting here.
+        ],
+      ),
+    );
+  }
 }

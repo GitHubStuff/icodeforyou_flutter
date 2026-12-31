@@ -12,7 +12,8 @@ import 'package:launch_splash_screen/launch_splash_screen.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:status_bar_visibility_abstract/status_bar_visibility_abstract.dart'
     show StatusBarVisibilityAbstract;
-import 'package:test_app/destinations/home_screen/home_screen.dart' show HomeScreen;
+import 'package:test_app/destinations/home_screen/home_screen.dart'
+    show HomeScreen;
 import 'package:test_app/main_app/configure_dependencies.dart' show getIt;
 import 'package:test_app/navigation/menu_bar_screen.dart' show MenuBarScreen;
 import 'package:test_app/navigation/navigation_chooser.dart'
@@ -100,7 +101,7 @@ final GoRouter _router = GoRouter(
   ],
 );
 
-/// GoRoute entry for the terminal crash screen.
+/// [GoRoute] entry for the terminal crash screen.
 GoRoute _crashRoute = GoRoute(
   path: CrashScreen.route,
   builder: (context, state) {
@@ -114,9 +115,9 @@ GoRoute _crashRoute = GoRoute(
   },
 );
 
-/// Landing page, cross-faded in over the splash. The persisted theme is //CHange
-/// restored only once that cross-fade has finished, so the splash stays //CHange
-/// dark for as long as any of it is visible. //CHange
+/// Landing page, cross-faded in over the splash. The persisted theme is 
+/// restored only once that cross-fade has finished, so the splash stays 
+/// dark for as long as any of it is visible. 
 GoRoute _landingPageRoute(Widget landingPage) => GoRoute(
   path: MenuBarScreen.route,
   pageBuilder: (_, state) => CustomTransitionPage<void>(
@@ -127,14 +128,14 @@ GoRoute _landingPageRoute(Widget landingPage) => GoRoute(
       child: child,
     ),
     child: _AfterRouteTransition(
-      //CHange
-      onCompleted: () => unawaited(_restoreThemeAfterCrossFade()), //CHange
+      
+      onCompleted: () => unawaited(_restoreThemeAfterCrossFade()), 
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        //CHange
-        value: SystemUiOverlayStyle.light, //CHange
-        child: landingPage, //Change
-      ), //CHange
-    ), //CHange
+        
+        value: SystemUiOverlayStyle.light, 
+        child: landingPage, 
+      ), 
+    ), 
   ),
 );
 
@@ -169,67 +170,60 @@ Future<void> _showStatusBarAfterSplashScreen() async {
   );
 }
 
-/// Once the splash has fully faded out, apply the persisted theme. //CHange
-/// //CHange
-/// The app stays dark until this runs so the splash renders correctly. //CHange
+/// Once the splash has fully faded out, apply the persisted theme. 
+/// 
+/// The app stays dark until this runs so the splash renders correctly. 
 Future<void> _restoreThemeAfterCrossFade() async {
-  //CHange
-  await getIt<ThemeModeCubit>().load(); //CHange
-} //CHange
+  
+  await getIt<ThemeModeCubit>().load(); 
+} 
 
-/// Calls [onCompleted] once, when the enclosing route's entrance //CHange
-/// transition has finished. //CHange
+/// Calls [onCompleted] once, when the enclosing route's entrance 
+/// transition has finished. 
 class _AfterRouteTransition extends StatefulWidget {
-  //CHange
   const new({
-    //CHange
-    required this.onCompleted, //CHange
-    required this.child, //CHange
-  }); //CHange
+    required this.onCompleted, 
+    required this.child, 
+  }); 
 
-  /// Invoked a single time after the entrance transition completes. //CHange
-  final VoidCallback onCompleted; //CHange
+  /// Invoked a single time after the entrance transition completes. 
+  final VoidCallback onCompleted; 
 
-  /// The route's content. //CHange
-  final Widget child; //CHange
+  /// The route's content. 
+  final Widget child; 
 
-  @override //CHange
+  @override 
   State<_AfterRouteTransition> createState() => _AfterRouteTransitionState();
-} //CHange
+} 
 
 class _AfterRouteTransitionState extends State<_AfterRouteTransition> {
-  //CHange
-  Animation<double>? _animation; //CHange
-  bool _hasCompleted = false; //CHange
-
-  @override //CHange
+  Animation<double>? _animation; 
+  bool _hasCompleted = false; 
+  @override 
   void didChangeDependencies() {
-    //CHange
-    super.didChangeDependencies(); //CHange
-    final animation = ModalRoute.of(context)?.animation; //CHange
-    if (identical(animation, _animation)) return; //CHange
-    _animation?.removeStatusListener(_onStatusChanged); //CHange
-    _animation = animation; //CHange
-    if (animation == null) return; //CHange
-    animation.addStatusListener(_onStatusChanged); //CHange
-    _onStatusChanged(animation.status); //CHange
-  } //CHange
+    super.didChangeDependencies(); 
+    final animation = ModalRoute.of(context)?.animation; 
+    if (identical(animation, _animation)) return; 
+    _animation?.removeStatusListener(_onStatusChanged); 
+    _animation = animation; 
+    if (animation == null) return; 
+    animation.addStatusListener(_onStatusChanged); 
+    _onStatusChanged(animation.status); 
+  } 
 
-  @override //CHange
+  @override 
   void dispose() {
-    //CHange
-    _animation?.removeStatusListener(_onStatusChanged); //CHange
-    super.dispose(); //CHange
-  } //CHange
+    _animation?.removeStatusListener(_onStatusChanged); 
+    super.dispose(); 
+  } 
 
   void _onStatusChanged(AnimationStatus status) {
-    //CHange
-    if (_hasCompleted || status != AnimationStatus.completed) return; //CHange
-    _hasCompleted = true; //CHange
-    _animation?.removeStatusListener(_onStatusChanged); //CHange
-    widget.onCompleted(); //CHange
-  } //CHange
+    if (_hasCompleted || status != AnimationStatus.completed) return; 
+    _hasCompleted = true; 
+    _animation?.removeStatusListener(_onStatusChanged); 
+    widget.onCompleted(); 
+  } 
 
-  @override //CHange
-  Widget build(BuildContext context) => widget.child; //Change
-} //CHange
+  @override 
+  Widget build(BuildContext context) => widget.child; 
+} 
