@@ -19,10 +19,7 @@ Widget buildThemeModeWidgetInteractive(BuildContext context) {
     initialOption: ThemeMode.dark,
     labelBuilder: (mode) => mode.name,
   );
-  final dark = context.knobs.string(
-    label: 'Dark label',
-    initialValue: 'Dark',
-  );
+  final dark = context.knobs.string(label: 'Dark label', initialValue: 'Dark');
   final light = context.knobs.string(
     label: 'Light label',
     initialValue: 'Light',
@@ -116,6 +113,9 @@ final class _Provided extends StatelessWidget {
 final class _MemoryStorage implements AsyncStorageAbstract {
   final Map<String, String> _values = {};
 
+  @override
+  Future<void> clear(String key) async => _values.remove(key);
+  
   @override
   Future<String?> getString(String key) async => _values[key];
 

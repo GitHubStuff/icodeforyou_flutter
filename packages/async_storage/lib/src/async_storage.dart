@@ -13,6 +13,9 @@ class AsyncStorage implements AsyncStorageAbstract {
   final _storage = SharedPreferencesAsync();
 
   @override
+  Future<void> clear(String key) => _storage.clear(allowList: {key});
+
+  @override
   Future<String?> getString(String key) => _storage.getString(key);
 
   @override

@@ -1,4 +1,4 @@
-// packages/splash_widget/lib/src/splash_widget.dart
+// packages/splash_widget/lib/splash_widget.dart
 
 import 'dart:async' show unawaited;
 

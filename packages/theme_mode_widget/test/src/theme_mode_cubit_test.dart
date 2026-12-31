@@ -27,6 +27,12 @@ final class _AsyncStorageMock implements AsyncStorageAbstract {
     await gate?.future;
     values[key] = value;
   }
+
+  @override
+  Future<void> clear(String key) async {
+    await gate?.future;
+    values.remove(key);
+  }
 }
 
 void main() {

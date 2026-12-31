@@ -1,4 +1,4 @@
-// programs/test_app/lib/home/home_screen.dart
+// programs/test_app/lib/destinations/home_screen/home_screen.dart
 
 import 'package:material_ui/material_ui.dart';
 import 'package:test_app/navigation/menu_bar_screen.dart' show MenuBarScreen;

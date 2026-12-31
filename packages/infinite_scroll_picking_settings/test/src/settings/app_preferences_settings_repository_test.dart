@@ -2,8 +2,7 @@
 
 import 'dart:convert' show jsonDecode, jsonEncode;
 
-import 'package:app_preferences/app_preferences.dart'
-    show AbstractPreferencesInterface;
+import 'package:async_storage/async_storage.dart' show AsyncStorageAbstract;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:infinite_scroll_picking_settings/src/picker_visual_settings/picker_visual_settings.dart'
     show PickerVisualSettings;
@@ -12,8 +11,7 @@ import 'package:infinite_scroll_picking_settings/src/settings/app_preferences_se
 
 /// In-memory string store faking only the three interface members the
 /// repository touches: [getString], [setString], and [remove].
-final class _FakePreferences extends Fake
-    implements AbstractPreferencesInterface {
+final class _FakePreferences extends Fake implements AsyncStorageAbstract {
   /// Backing store keyed by preference key.
   final Map<String, String> store = {};
 
@@ -21,21 +19,15 @@ final class _FakePreferences extends Fake
   Future<String?> getString(String key) async => store[key];
 
   @override
-  Future<void> setString(String key, String value) async {
-    store[key] = value;
-  }
+  Future<void> setString(String key, {required String value}) async =>
+      store[key] = value;
 
   @override
-  Future<void> remove(String key) async {
-    store.remove(key);
-  }
+  Future<void> clear(String key) async => store.remove(key);
 }
 
 /// Non-default settings used across the save/load round-trip tests.
-const _kSettings = PickerVisualSettings(
-  startingIndex: 4,
-  frameBorderRadius: 2,
-);
+const _kSettings = PickerVisualSettings(startingIndex: 4, frameBorderRadius: 2);
 
 void main() {
   group('AppPreferencesSettingsRepository', () {
@@ -47,9 +39,7 @@ void main() {
     });
 
     test('load returns null when the key is missing', () async {
-      final repository = AppPreferencesSettingsRepository(
-        _FakePreferences(),
-      );
+      final repository = AppPreferencesSettingsRepository(_FakePreferences());
       expect(await repository.load(), isNull);
     });
 
@@ -61,19 +51,21 @@ void main() {
       expect(await repository.load(), isNull);
     });
 
-    test('save encodes JSON under the default key; load decodes it back',
-        () async {
-      final prefs = _FakePreferences();
-      final repository = AppPreferencesSettingsRepository(prefs);
+    test(
+      'save encodes JSON under the default key; load decodes it back',
+      () async {
+        final prefs = _FakePreferences();
+        final repository = AppPreferencesSettingsRepository(prefs);
 
-      await repository.save(_kSettings);
+        await repository.save(_kSettings);
 
-      final raw = prefs
-          .store[AppPreferencesSettingsRepository.defaultStorageKey];
-      expect(raw, isNotNull);
-      expect(jsonDecode(raw!), isA<Map<String, dynamic>>());
-      expect(await repository.load(), _kSettings);
-    });
+        final raw =
+            prefs.store[AppPreferencesSettingsRepository.defaultStorageKey];
+        expect(raw, isNotNull);
+        expect(jsonDecode(raw!), isA<Map<String, dynamic>>());
+        expect(await repository.load(), _kSettings);
+      },
+    );
 
     test('a custom storageKey namespaces the stored value', () async {
       final prefs = _FakePreferences();
@@ -88,8 +80,7 @@ void main() {
       expect(await repository.load(), _kSettings);
     });
 
-    test('load throws FormatException when the JSON is not a map',
-        () async {
+    test('load throws FormatException when the JSON is not a map', () async {
       final prefs = _FakePreferences()
         ..store[AppPreferencesSettingsRepository.defaultStorageKey] =
             jsonEncode([1, 2, 3]);

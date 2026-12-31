@@ -90,7 +90,7 @@ Lelya Mult - X
 Lily Cute - 220 {16-nov-2026} [0105]
 LivAnders69 - X {hide face}
 Lizzy Wild - 200 {7-Nov-2026} [0047]
-Loly Lips
+Loly Lips - 556 {31-Dec-2026}
 Lolyamateur - 442 {16-nov-2016} [0107]
 Luna Berg - 156 {5-nov-2026} [0002][0002]
 Luna Roul - 152 [0010][0010]
@@ -132,6 +132,7 @@ PinkRose - 16 {tat between tits 🤮}
 Polly Yangs - 104 {6-nov-2026} [0033]
 Poppy Palmers - 135 [0018]
 RawZ = 64 (1-nov-2026) [0028]
+Rosie Rider Two - X
 Roxie Sinner - X
 Samy Sun7 - X
 Sara Jay - X

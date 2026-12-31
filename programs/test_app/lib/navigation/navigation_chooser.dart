@@ -1,4 +1,4 @@
-// programs/since_when_dev/lib/navigation/navigation_chooser.dart
+// programs/test_app/lib/navigation/navigation_chooser.dart
 
 import 'package:app_navigation/app_navigation.dart' show DockScreen, RailScreen;
 import 'package:flutter/widgets.dart';

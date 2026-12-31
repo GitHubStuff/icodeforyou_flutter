@@ -10,10 +10,12 @@ class AsyncStorageInMemory implements AsyncStorageAbstract {
   final _storage = <String, String>{};
 
   @override
+  Future<void> clear(String key) async => _storage.remove(key);
+
+  @override
   Future<String?> getString(String key) async => _storage[key];
 
   @override
-  Future<void> setString(String key, {required String value}) async {
-    _storage[key] = value;
-  }
+  Future<void> setString(String key, {required String value}) async =>
+      _storage[key] = value;
 }

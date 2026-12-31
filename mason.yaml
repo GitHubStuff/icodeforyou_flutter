@@ -1,1 +1,3 @@
 bricks:
+  pkg_brick:
+    path: bricks/pkg_brick

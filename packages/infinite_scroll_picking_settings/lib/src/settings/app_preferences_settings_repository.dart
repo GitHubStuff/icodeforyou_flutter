@@ -2,8 +2,7 @@
 
 import 'dart:convert' show jsonDecode, jsonEncode;
 
-import 'package:app_preferences/app_preferences.dart'
-    show AbstractPreferencesInterface;
+import 'package:async_storage/async_storage.dart' show AsyncStorageAbstract;
 import 'package:infinite_scroll_picking_settings/infinite_scroll_picking_settings.dart'
     show SettingsRepository;
 import 'package:infinite_scroll_picking_settings/src/picker_visual_settings/picker_visual_settings.dart'
@@ -36,15 +35,12 @@ class AppPreferencesSettingsRepository implements SettingsRepository {
   /// Override it when more than one set of picker settings needs to coexist
   /// in the same store, or to namespace the key inside a larger app's
   /// preference scheme (e.g. `'mySpace.pickerVisuals'`).
-  const new(
-    this._prefs, {
-    this.storageKey = defaultStorageKey,
-  });
+  const new(this._prefs, {this.storageKey = defaultStorageKey});
 
   /// Default storage key used when none is supplied to the constructor.
   static const String defaultStorageKey = 'InfiniteScrollPicking';
 
-  final AbstractPreferencesInterface _prefs;
+  final AsyncStorageAbstract _prefs;
 
   /// The key under which the JSON-encoded settings live in [_prefs].
   final String storageKey;
@@ -84,11 +80,11 @@ class AppPreferencesSettingsRepository implements SettingsRepository {
   @override
   Future<void> save(PickerVisualSettings settings) async {
     final encoded = jsonEncode(settings.toJson());
-    await _prefs.setString(storageKey, encoded);
+    await _prefs.setString(storageKey, value: encoded);
   }
 
   /// Removes the persisted JSON, if any. After this completes, [load]
   /// returns `null` until the next [save].
   @override
-  Future<void> clear() => _prefs.remove(storageKey);
+  Future<void> clear() => _prefs.clear(storageKey);
 }

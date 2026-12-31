@@ -1,4 +1,4 @@
-// programs/since_when_dev/lib/navigation/navigation_buttons.dart
+// programs/test_app/lib/navigation/navigation_buttons.dart
 
 // <repo-relative path — give it to me and I'll fill this in>
 import 'package:app_navigation/app_navigation.dart'

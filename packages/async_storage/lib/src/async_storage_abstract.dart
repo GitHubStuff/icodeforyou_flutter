@@ -6,6 +6,9 @@
 /// storage mechanism, so implementations can be swapped or faked in
 /// tests.
 abstract class AsyncStorageAbstract {
+  /// Clears a preference value
+  Future<void> clear(String key);
+
   /// Returns the string stored under [key].
   ///
   /// Completes with `null` when no value is stored under [key].
