@@ -100,7 +100,7 @@ void main() {
         gate.complete();
         await load;
 
-        expectIntensity(HapticIntensity.light);
+        expectIntensity(.lightImpact);
       });
     });
 
@@ -121,7 +121,7 @@ void main() {
         );
 
         expect(storage.values, isEmpty);
-        expectIntensity(HapticIntensity.light);
+        expectIntensity(.light);
       });
 
       test('takes effect only after the write completes', () async {
@@ -129,7 +129,7 @@ void main() {
 
         final set = cubit.setPrimaryHaptic(HapticIntensity.heavy);
         await pumpEventQueue();
-        expectIntensity(HapticIntensity.light);
+        expectIntensity(.light);
 
         gate.complete();
         await set;
@@ -145,7 +145,7 @@ void main() {
         await set;
 
         expect(storage.values, {_key: HapticIntensity.heavy.name});
-        expectIntensity(HapticIntensity.light);
+        expectIntensity(.light);
       });
     });
 

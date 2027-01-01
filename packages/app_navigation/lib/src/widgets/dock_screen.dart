@@ -4,6 +4,8 @@ import 'package:app_navigation/app_navigation.dart'
     show NavButtonProperties, NavSlot, NavigationCubit, NavigationState;
 import 'package:app_navigation/src/utils/button_list_manager.dart'
     show ButtonListManager;
+import 'package:app_navigation/src/widgets/carousel_stack.dart'
+    show CarouselStack;
 import 'package:app_navigation/src/widgets/dock_row.dart' show DockRow;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,10 +14,15 @@ import 'package:material_ui/material_ui.dart';
 /// A screen whose bottom edge is a [DockRow] and whose body is the
 /// current destination's view.
 ///
-/// Owns the single [Scaffold]. The body is an [IndexedStack] over every
+/// Owns the single [Scaffold]. The body is a [CarouselStack] over every
 /// destination except [more], in [buttons] order; each `viewBuilder`
 /// runs exactly once, so destinations keep their state when the user
 /// switches between them.
+///
+/// Switching slides the body sideways: from the right when the new
+/// destination's button comes after the current one, from the left when
+/// it comes before. Destinations behind [more] count as coming after
+/// every button on the dock.
 ///
 /// The dock's width comes from a [LayoutBuilder]; [size] is the shared
 /// footprint of ONE button, not the width of the bottom edge. On every
@@ -123,9 +130,14 @@ class _DockScreenState<T extends NavButtonProperties>
                 ? const <Never>[]
                 : organized.sublist(cut + 1);
 
+            final positions = [
+              for (final item in _destinations) organized.indexOf(item),
+            ];
+
             return Scaffold(
-              body: IndexedStack(
+              body: CarouselStack(
                 index: _destinations.indexOf(selected),
+                positions: positions,
                 children: _views,
               ),
               bottomNavigationBar: Material(

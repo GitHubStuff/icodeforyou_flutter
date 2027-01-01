@@ -12,14 +12,8 @@ const double _ballRadius = 100;
 /// optional overlay of the three bands.
 @widgetbook.UseCase(name: 'Interactive', type: MessageBall)
 Widget buildMessageBallInteractive(BuildContext context) {
-  final top = context.knobs.string(
-    label: 'Top line',
-    initialValue: 'You have',
-  );
-  final middle = context.knobs.string(
-    label: 'Middle line',
-    initialValue: '12',
-  );
+  final top = context.knobs.string(label: 'Top line', initialValue: 'You have');
+  final middle = context.knobs.string(label: 'Middle line', initialValue: '12');
   final bottom = context.knobs.string(
     label: 'Bottom line',
     initialValue: 'messages',
@@ -53,10 +47,7 @@ Widget buildMessageBallInteractive(BuildContext context) {
     initialOption: HapticIntensity.none,
     labelBuilder: (intensity) => intensity.name,
   );
-  final isEnabled = context.knobs.boolean(
-    label: 'Enabled',
-    initialValue: true,
-  );
+  final isEnabled = context.knobs.boolean(label: 'Enabled', initialValue: true);
   final showBands = context.knobs.boolean(label: 'Show bands');
 
   return _Stage(
@@ -228,7 +219,7 @@ Widget buildMessageBallHaptics(BuildContext context) {
           bottomLine: _Line('no effect'),
           color: Colors.grey,
           radius: _ballRadius,
-          haptic: HapticIntensity.heavy,
+          haptic: HapticIntensity.heavyImpact,
         ),
       ),
     ],
@@ -354,12 +345,7 @@ final class _BandPainter extends CustomPainter {
 
     for (final (:start, :end) in _bands) {
       canvas.drawRect(
-        Rect.fromLTRB(
-          0,
-          start * size.height,
-          size.width,
-          end * size.height,
-        ),
+        Rect.fromLTRB(0, start * size.height, size.width, end * size.height),
         paint,
       );
     }

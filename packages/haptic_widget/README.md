@@ -19,6 +19,9 @@ BlocProvider<HapticCubit>(
     heavy: HapticLabel.heavy('Heavy'),
     selection: HapticLabel.selection('Tick'),
     vibrate: HapticLabel.vibrate('Buzz'),
+    success: HapticLabel.success('Success'),
+    warning: HapticLabel.warning('Warning'),
+    error: HapticLabel.error('Error'),
     none: HapticLabel.none('Off'),
   ),
 );

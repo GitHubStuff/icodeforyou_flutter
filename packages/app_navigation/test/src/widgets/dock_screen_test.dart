@@ -2,6 +2,8 @@
 
 import 'package:app_navigation/app_navigation.dart'
     show DockScreen, NavButton, NavButtonProperties, NavSlot, NavigationCubit;
+import 'package:app_navigation/src/widgets/carousel_stack.dart'
+    show CarouselStack;
 import 'package:app_navigation/src/widgets/dock_row.dart' show DockRow;
 import 'package:app_navigation/src/widgets/more_nav_button.dart'
     show MoreNavButton;
@@ -68,7 +70,7 @@ const List<_Items> _pinnedOnly = [
   _Items.settings,
 ];
 
-/// Every destination except `more`, in list order — the IndexedStack's
+/// Every destination except `more`, in list order — the CarouselStack's
 /// children order.
 const List<_Items> _destinations = [
   _Items.home,
@@ -118,8 +120,8 @@ Finder _keyed(_Items item) => find.byKey(ValueKey<_Items>(item));
 DockRow<_Items> _row(WidgetTester tester) =>
     tester.widget<DockRow<_Items>>(find.byType(DockRow<_Items>));
 
-IndexedStack _stack(WidgetTester tester) =>
-    tester.widget<IndexedStack>(find.byType(IndexedStack));
+CarouselStack _stack(WidgetTester tester) =>
+    tester.widget<CarouselStack>(find.byType(CarouselStack));
 
 NavButton<_Items> _moreInnerButton(WidgetTester tester) =>
     tester.widget<NavButton<_Items>>(
@@ -176,7 +178,7 @@ void main() {
     });
 
     group('structure', () {
-      testWidgets('owns a single Scaffold with an IndexedStack body', (
+      testWidgets('owns a single Scaffold with a CarouselStack body', (
         tester,
       ) async {
         await tester.pumpWidget(_harness(cubit: _cubit()));
@@ -184,7 +186,7 @@ void main() {
         final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
 
         expect(find.byType(Scaffold), findsOneWidget);
-        expect(scaffold.body, isA<IndexedStack>());
+        expect(scaffold.body, isA<CarouselStack>());
       });
 
       testWidgets('bottom edge is a surfaceContainer Material over a DockRow', (
@@ -372,6 +374,66 @@ void main() {
         expect(_row(tester).selected, _Items.settings);
         expect(_stack(tester).index, _destinations.indexOf(_Items.settings));
         expect(_moreInnerButton(tester).selected, isTrue);
+      });
+    });
+
+    group('carousel', () {
+      const half = Duration(milliseconds: 150);
+
+      double left(WidgetTester tester, _Items item) =>
+          tester.getTopLeft(find.text('view:${item.name}')).dx;
+
+      testWidgets('a button further along brings its view from the right', (
+        tester,
+      ) async {
+        await tester.pumpWidget(_harness(cubit: _cubit()));
+        final rest = left(tester, _Items.home);
+
+        await tester.tap(_keyed(_Items.settings));
+        await tester.pump();
+        await tester.pump(half);
+
+        expect(left(tester, _Items.settings), greaterThan(rest));
+        expect(left(tester, _Items.home), lessThan(rest));
+
+        await tester.pumpAndSettle();
+        expect(left(tester, _Items.settings), rest);
+        expect(find.text('view:home'), findsNothing);
+      });
+
+      testWidgets('a button further back brings its view from the left', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          _harness(cubit: _cubit(_Items.settings.name)),
+        );
+        final rest = left(tester, _Items.settings);
+
+        await tester.tap(_keyed(_Items.search));
+        await tester.pump();
+        await tester.pump(half);
+
+        expect(left(tester, _Items.search), lessThan(rest));
+        expect(left(tester, _Items.settings), greaterThan(rest));
+      });
+
+      testWidgets('a view behind more comes from the right, wherever listed', (
+        tester,
+      ) async {
+        final cubit = _cubit(_Items.home.name);
+        await tester.pumpWidget(
+          _harness(
+            cubit: cubit,
+            buttons: const [_Items.library, _Items.home, _Items.more],
+          ),
+        );
+        final rest = left(tester, _Items.home);
+
+        cubit.select(_Items.library.name);
+        await tester.pump();
+        await tester.pump(half);
+
+        expect(left(tester, _Items.library), greaterThan(rest));
       });
     });
 

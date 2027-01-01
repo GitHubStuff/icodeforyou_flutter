@@ -71,7 +71,7 @@ class HSliderWithButtons extends StatefulWidget {
     this.divisions,
     this.onChanged,
     this.color,
-    this.haptic = .light,
+    this.haptic = .lightImpact,
     this.sliderThemeData,
     super.key,
   }) : assert(min < max, 'min must be less than max'),

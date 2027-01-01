@@ -136,7 +136,7 @@ class _UnitsCardState extends State<UnitsCard> {
 ### Header colours that follow the selection
 
 The widget paints the selected slot with `selectedHeaderColor` and the other
-slot with `unselectedHeaderColor`. The header *content* (`first` / `second`)
+slot with `unselectedHeaderColor`. The header _content_ (`first` / `second`)
 is yours, so foreground colours that should change with selection are
 driven from your own state.
 
@@ -206,7 +206,7 @@ DualSelection(
 ### Custom dimensions, radius and border
 
 Every dimension is a constructor parameter. The content area is `width` by
-`headerHeight + bodyHeight`; the border is drawn *around* it.
+`headerHeight + bodyHeight`; the border is drawn _around_ it.
 
 ```dart
 DualSelection(
@@ -362,16 +362,16 @@ SizedBox(
 )
 ```
 
-| Constant                   | Value                        |
-| -------------------------- | ---------------------------- |
-| `Defaults.kFirstSelection` | `DualSelectionEnum.first`    |
+| Constant                   | Value                         |
+| -------------------------- | ----------------------------- |
+| `Defaults.kFirstSelection` | `DualSelectionEnum.first`     |
 | `Defaults.kFadeDuration`   | `Duration(milliseconds: 750)` |
-| `Defaults.kCornerRadius`   | `8.1`                        |
-| `Defaults.kHaptic`         | `HapticIntensity.light`      |
-| `Defaults.kBorderWidth`    | `3`                          |
-| `Defaults.kHeaderHeight`   | `50`                         |
-| `Defaults.kBodyHeight`     | `275`                        |
-| `Defaults.kWidth`          | `240`                        |
+| `Defaults.kCornerRadius`   | `8.1`                         |
+| `Defaults.kHaptic`         | `.light`                      |
+| `Defaults.kBorderWidth`    | `3`                           |
+| `Defaults.kHeaderHeight`   | `50`                          |
+| `Defaults.kBodyHeight`     | `275`                         |
+| `Defaults.kWidth`          | `240`                         |
 
 ### Driving a Cubit from the selection
 
@@ -471,11 +471,11 @@ testWidgets('tapping second reports the change once', (tester) async {
 
 ### Public API
 
-| Export              | Kind                   |
-| ------------------- | ---------------------- |
-| `DualSelection`     | `StatefulWidget`       |
-| `SingleSelection`   | `StatelessWidget`      |
-| `DualSelectionEnum` | `enum { first, second }` |
+| Export              | Kind                                |
+| ------------------- | ----------------------------------- |
+| `DualSelection`     | `StatefulWidget`                    |
+| `SingleSelection`   | `StatelessWidget`                   |
+| `DualSelectionEnum` | `enum { first, second }`            |
 | `Defaults`          | `abstract final class` of constants |
 
 ### Contributing

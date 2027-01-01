@@ -86,7 +86,7 @@ Future<void> showCopied(BuildContext context) {
     duration: const Duration(seconds: 2),
     alignment: const Alignment(0, 0.6),
     barrierColor: Colors.black54,
-    haptic: HapticIntensity.light,
+    haptic: .light,
     child: const Chip(label: Text('Copied')),
   );
 }

@@ -299,7 +299,7 @@ void main() {
       ) async {
         await pumpBall(
           tester,
-          ballWithText(onTap: recordTap, haptic: HapticIntensity.light),
+          ballWithText(onTap: recordTap, haptic: .lightImpact),
         );
 
         final corners = tester.getRect(ball).deflate(5);
@@ -314,7 +314,7 @@ void main() {
       testWidgets('fires the haptic before onTap', (tester) async {
         await pumpBall(
           tester,
-          ballWithText(onTap: recordTap, haptic: HapticIntensity.light),
+          ballWithText(onTap: recordTap, haptic: .lightImpact),
         );
 
         await tester.tap(ball);
@@ -323,7 +323,7 @@ void main() {
       });
 
       testWidgets('gives no haptic when onTap is null', (tester) async {
-        await pumpBall(tester, ballWithText(haptic: HapticIntensity.light));
+        await pumpBall(tester, ballWithText(haptic: .lightImpact));
 
         await tester.tap(ball);
 

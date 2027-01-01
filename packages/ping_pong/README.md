@@ -134,7 +134,7 @@ PingPong(
       child: const FlutterLogo(),
     ),
   ],
-  haptic: HapticIntensity.light,
+  haptic: .light,
   onSpawned: (index) => debugPrint('ball $index appeared'),
   onEvicted: (index) => debugPrint('ball $index made room'),
 );

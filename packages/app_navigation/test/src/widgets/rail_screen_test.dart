@@ -2,6 +2,8 @@
 
 import 'package:app_navigation/app_navigation.dart'
     show NavButton, NavButtonProperties, NavSlot, NavigationCubit, RailScreen;
+import 'package:app_navigation/src/widgets/carousel_stack.dart'
+    show CarouselStack;
 import 'package:app_navigation/src/widgets/more_nav_button.dart'
     show MoreNavButton;
 import 'package:app_navigation/src/widgets/rail_column.dart' show RailColumn;
@@ -68,7 +70,7 @@ const List<_Items> _pinnedOnly = [
   _Items.settings,
 ];
 
-/// Every destination except `more`, in list order — the IndexedStack's
+/// Every destination except `more`, in list order — the CarouselStack's
 /// children order.
 const List<_Items> _destinations = [
   _Items.home,
@@ -118,8 +120,8 @@ Finder _keyed(_Items item) => find.byKey(ValueKey<_Items>(item));
 RailColumn<_Items> _column(WidgetTester tester) =>
     tester.widget<RailColumn<_Items>>(find.byType(RailColumn<_Items>));
 
-IndexedStack _stack(WidgetTester tester) =>
-    tester.widget<IndexedStack>(find.byType(IndexedStack));
+CarouselStack _stack(WidgetTester tester) =>
+    tester.widget<CarouselStack>(find.byType(CarouselStack));
 
 NavButton<_Items> _moreInnerButton(WidgetTester tester) =>
     tester.widget<NavButton<_Items>>(
@@ -207,16 +209,16 @@ void main() {
         },
       );
 
-      testWidgets('the IndexedStack fills the space right of the rail', (
+      testWidgets('the CarouselStack fills the space right of the rail', (
         tester,
       ) async {
         await tester.pumpWidget(_harness(cubit: _cubit()));
 
         final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
         final rest = (scaffold.body! as Row).children.last as Expanded;
-        final stack = find.byType(IndexedStack);
+        final stack = find.byType(CarouselStack);
 
-        expect(rest.child, isA<IndexedStack>());
+        expect(rest.child, isA<CarouselStack>());
         expect(tester.getTopLeft(stack).dx, _size.width);
         expect(tester.getSize(stack).width, 800 - _size.width);
       });
@@ -391,6 +393,66 @@ void main() {
         expect(_column(tester).selected, _Items.settings);
         expect(_stack(tester).index, _destinations.indexOf(_Items.settings));
         expect(_moreInnerButton(tester).selected, isTrue);
+      });
+    });
+
+    group('carousel', () {
+      const half = Duration(milliseconds: 150);
+
+      double left(WidgetTester tester, _Items item) =>
+          tester.getTopLeft(find.text('view:${item.name}')).dx;
+
+      testWidgets('a button further along brings its view from the right', (
+        tester,
+      ) async {
+        await tester.pumpWidget(_harness(cubit: _cubit()));
+        final rest = left(tester, _Items.home);
+
+        await tester.tap(_keyed(_Items.settings));
+        await tester.pump();
+        await tester.pump(half);
+
+        expect(left(tester, _Items.settings), greaterThan(rest));
+        expect(left(tester, _Items.home), lessThan(rest));
+
+        await tester.pumpAndSettle();
+        expect(left(tester, _Items.settings), rest);
+        expect(find.text('view:home'), findsNothing);
+      });
+
+      testWidgets('a button further back brings its view from the left', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          _harness(cubit: _cubit(_Items.settings.name)),
+        );
+        final rest = left(tester, _Items.settings);
+
+        await tester.tap(_keyed(_Items.search));
+        await tester.pump();
+        await tester.pump(half);
+
+        expect(left(tester, _Items.search), lessThan(rest));
+        expect(left(tester, _Items.settings), greaterThan(rest));
+      });
+
+      testWidgets('a view behind more comes from the right, wherever listed', (
+        tester,
+      ) async {
+        final cubit = _cubit(_Items.home.name);
+        await tester.pumpWidget(
+          _harness(
+            cubit: cubit,
+            buttons: const [_Items.library, _Items.home, _Items.more],
+          ),
+        );
+        final rest = left(tester, _Items.home);
+
+        cubit.select(_Items.library.name);
+        await tester.pump();
+        await tester.pump(half);
+
+        expect(left(tester, _Items.library), greaterThan(rest));
       });
     });
 

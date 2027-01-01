@@ -57,7 +57,7 @@ final class {{name.pascalCase()}} extends StatelessWidget {
     super.key,
   });
 
-  /// Label shown beside the [HapticIntensity.light] radio.
+  /// Label shown beside the [.light] radio.
   final Widget light;
 
   /// Label shown beside the [HapticIntensity.medium] radio.

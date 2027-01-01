@@ -43,7 +43,7 @@ void main() {
         expect(widget.divisions, isNull);
         expect(widget.onChanged, isNull);
         expect(widget.color, isNull);
-        expect(widget.haptic, HapticIntensity.light);
+        expect(widget.haptic, HapticIntensity.lightImpact);
         expect(widget.sliderThemeData, isNull);
       });
 
@@ -78,9 +78,7 @@ void main() {
         expect(find.byTooltip('Increase'), findsOneWidget);
       });
 
-      testWidgets('places decrease, slider, increase in order', (
-        tester,
-      ) async {
+      testWidgets('places decrease, slider, increase in order', (tester) async {
         await tester.pumpWidget(
           _harness(HSliderWithButtons(step: 1, onChanged: (_) {})),
         );
@@ -106,9 +104,7 @@ void main() {
         expect(tester.takeException(), isA<AssertionError>());
       });
 
-      testWidgets('lays out at exactly Constants.sliderWidth', (
-        tester,
-      ) async {
+      testWidgets('lays out at exactly Constants.sliderWidth', (tester) async {
         await tester.pumpWidget(
           _harness(
             HSliderWithButtons(step: 1, onChanged: (_) {}),
@@ -289,9 +285,7 @@ void main() {
         expect(reported, isEmpty);
       });
 
-      testWidgets('keeps the value when it is still in range', (
-        tester,
-      ) async {
+      testWidgets('keeps the value when it is still in range', (tester) async {
         await tester.pumpWidget(
           _harness(
             HSliderWithButtons(
@@ -526,9 +520,7 @@ void main() {
 
       testWidgets('a null onChanged disables everything', (tester) async {
         await tester.pumpWidget(
-          _harness(
-            const HSliderWithButtons(step: 1, max: 10, initialValue: 5),
-          ),
+          _harness(const HSliderWithButtons(step: 1, max: 10, initialValue: 5)),
         );
 
         expect(_decrease(tester).onPressed, isNull);
@@ -536,13 +528,9 @@ void main() {
         expect(_slider(tester).onChanged, isNull);
       });
 
-      testWidgets('tapping a disabled button changes nothing', (
-        tester,
-      ) async {
+      testWidgets('tapping a disabled button changes nothing', (tester) async {
         await tester.pumpWidget(
-          _harness(
-            const HSliderWithButtons(step: 1, max: 10, initialValue: 5),
-          ),
+          _harness(const HSliderWithButtons(step: 1, max: 10, initialValue: 5)),
         );
         await tester.tap(_increaseFinder);
         await tester.pump();
@@ -552,9 +540,7 @@ void main() {
     });
 
     group('slider', () {
-      testWidgets('dragging updates the value and reports it', (
-        tester,
-      ) async {
+      testWidgets('dragging updates the value and reports it', (tester) async {
         final reported = <double>[];
 
         await tester.pumpWidget(
@@ -645,7 +631,11 @@ void main() {
       testWidgets('haptic reaches both buttons', (tester) async {
         await tester.pumpWidget(
           _harness(
-            HSliderWithButtons(step: 1, haptic: .heavy, onChanged: (_) {}),
+            HSliderWithButtons(
+              step: 1,
+              haptic: .heavyImpact,
+              onChanged: (_) {},
+            ),
           ),
         );
 
@@ -654,7 +644,7 @@ void main() {
             .toList();
         expect(buttons, hasLength(2));
         for (final button in buttons) {
-          expect(button.haptic, HapticIntensity.heavy);
+          expect(button.haptic, HapticIntensity.heavyImpact);
         }
       });
 

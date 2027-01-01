@@ -23,7 +23,7 @@ Widget buildSliderButtonInteractive(BuildContext context) {
   final haptic = context.knobs.object.dropdown<HapticIntensity>(
     label: 'Haptic',
     options: HapticIntensity.values,
-    initialOption: .light,
+    initialOption: .lightImpact,
     labelBuilder: (haptic) => haptic.name,
   );
 
@@ -79,7 +79,7 @@ Widget buildSliderButtonGallery(BuildContext context) {
         SliderButton(
           icon: const Icon(Icons.vibration),
           hint: 'Thump',
-          haptic: .heavy,
+          haptic: .heavyImpact,
           onTap: () {},
         ),
       ),
@@ -159,10 +159,7 @@ class _Gallery extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SizedBox(
-                      width: 160,
-                      child: Text(label, style: labelStyle),
-                    ),
+                    SizedBox(width: 160, child: Text(label, style: labelStyle)),
                     child,
                   ],
                 ),

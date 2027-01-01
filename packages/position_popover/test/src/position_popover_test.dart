@@ -2,7 +2,6 @@
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 import 'package:material_ui/material_ui.dart';
 import 'package:position_popover/position_popover.dart' show PositionPopover;
 import 'package:position_popover/src/popover_layout_delegate.dart'
@@ -48,10 +47,7 @@ void main() {
       ) async {
         await pump(
           tester,
-          const PositionPopover<String>(
-            parent: _Parent(),
-            popover: _Popover(),
-          ),
+          const PositionPopover<String>(parent: _Parent(), popover: _Popover()),
         );
 
         expect(find.byKey(_parentKey), findsOneWidget);
@@ -95,10 +91,7 @@ void main() {
         );
 
         final container = tester.widget<Container>(
-          find.ancestor(
-            of: find.byType(Row),
-            matching: find.byType(Container),
-          ),
+          find.ancestor(of: find.byType(Row), matching: find.byType(Container)),
         );
         expect(container.decoration, decoration);
         expect(container.padding, padding);
@@ -106,15 +99,10 @@ void main() {
     });
 
     group('opening', () {
-      testWidgets('tapping the parent shows the popover', (
-        tester,
-      ) async {
+      testWidgets('tapping the parent shows the popover', (tester) async {
         await pump(
           tester,
-          const PositionPopover<String>(
-            parent: _Parent(),
-            popover: _Popover(),
-          ),
+          const PositionPopover<String>(parent: _Parent(), popover: _Popover()),
         );
 
         await tapParent(tester);
@@ -122,9 +110,7 @@ void main() {
         expect(find.byKey(_popoverKey), findsOneWidget);
       });
 
-      testWidgets('tapping an icon does not open the popover', (
-        tester,
-      ) async {
+      testWidgets('tapping an icon does not open the popover', (tester) async {
         await pump(
           tester,
           PositionPopover<String>(
@@ -169,7 +155,7 @@ void main() {
         await pump(
           tester,
           const PositionPopover<String>(
-            hapticIntensity: HapticIntensity.light,
+            hapticIntensity: .lightImpact,
             parent: _Parent(),
             popover: _Popover(),
           ),
@@ -177,10 +163,7 @@ void main() {
 
         await tapParent(tester);
 
-        expect(
-          calls.map((c) => c.method),
-          contains('HapticFeedback.vibrate'),
-        );
+        expect(calls.map((c) => c.method), contains('HapticFeedback.vibrate'));
       });
     });
 
@@ -234,15 +217,10 @@ void main() {
         expect(route.popover, isA<_Popover>());
       });
 
-      testWidgets('uses the documented defaults', (
-        tester,
-      ) async {
+      testWidgets('uses the documented defaults', (tester) async {
         await pump(
           tester,
-          const PositionPopover<String>(
-            parent: _Parent(),
-            popover: _Popover(),
-          ),
+          const PositionPopover<String>(parent: _Parent(), popover: _Popover()),
         );
 
         await tapParent(tester);
@@ -282,9 +260,7 @@ void main() {
     });
 
     group('results', () {
-      testWidgets('delivers the popped value to onResult', (
-        tester,
-      ) async {
+      testWidgets('delivers the popped value to onResult', (tester) async {
         final results = <String?>[];
         await pump(
           tester,
@@ -302,9 +278,7 @@ void main() {
         expect(results, <String?>['picked']);
       });
 
-      testWidgets('delivers null on barrier dismissal', (
-        tester,
-      ) async {
+      testWidgets('delivers null on barrier dismissal', (tester) async {
         final results = <String?>[];
         await pump(
           tester,
@@ -322,15 +296,10 @@ void main() {
         expect(results, <String?>[null]);
       });
 
-      testWidgets('discards the result when onResult is null', (
-        tester,
-      ) async {
+      testWidgets('discards the result when onResult is null', (tester) async {
         await pump(
           tester,
-          const PositionPopover<String>(
-            parent: _Parent(),
-            popover: _Popover(),
-          ),
+          const PositionPopover<String>(parent: _Parent(), popover: _Popover()),
         );
         await tapParent(tester);
 

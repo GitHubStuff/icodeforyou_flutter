@@ -3,6 +3,7 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter/widgets.dart' show ValueChanged, VoidCallback;
+import 'package:p_log/p_log.dart' show PLog;
 
 /// The strength of haptic feedback a control gives when the user acts on it.
 ///
@@ -57,29 +58,38 @@ enum HapticIntensity {
   /// A light impact, as [HapticFeedback.lightImpact].
   ///
   /// Suits frequent, low-stakes actions: stepping a value, toggling a chip.
-  light,
+  lightImpact,
 
   /// A medium impact, as [HapticFeedback.mediumImpact].
   ///
   /// Suits deliberate actions: confirming a choice, submitting a form.
-  medium,
+  mediumImpact,
 
   /// A heavy impact, as [HapticFeedback.heavyImpact].
   ///
   /// Suits rare, significant actions: completing a flow, a destructive step.
-  heavy,
+  heavyImpact,
 
   /// A selection click, as [HapticFeedback.selectionClick].
   ///
   /// The subtle tick platforms use when the user moves through a picker or
   /// segmented control.
-  selection,
+  selectionClick,
+
+  /// A success notification, as [HapticFeedback.successNotification]
+  successNotification,
 
   /// A plain vibration, as [HapticFeedback.vibrate].
   ///
   /// Longer and less refined than the impacts; reserved for alerts rather
   /// than acknowledgements.
   vibrate,
+
+  /// A warning notifation
+  warningNotification,
+
+  /// An error notification
+  errorNotification,
 
   /// Whatever [primaryTarget] is currently set to.
   ///
@@ -96,7 +106,7 @@ enum HapticIntensity {
   none;
 
   /// The value [primaryTarget] holds until something sets it.
-  static const HapticIntensity initialPrimaryTarget = HapticIntensity.light;
+  static const HapticIntensity initialPrimaryTarget = .lightImpact;
 
   static HapticIntensity _primaryTarget = initialPrimaryTarget;
 
@@ -143,14 +153,15 @@ enum HapticIntensity {
   /// [primary] delegates to [primaryTarget], which its setter guarantees is
   /// never [primary] itself, so the delegation always ends after one step.
   void trigger() {
+    PLog.d('Haptic intesity: $this');
     switch (this) {
-      case .light:
+      case .lightImpact:
         unawaited(HapticFeedback.lightImpact());
-      case .medium:
+      case .mediumImpact:
         unawaited(HapticFeedback.mediumImpact());
-      case .heavy:
+      case .heavyImpact:
         unawaited(HapticFeedback.heavyImpact());
-      case .selection:
+      case .selectionClick:
         unawaited(HapticFeedback.selectionClick());
       case .vibrate:
         unawaited(HapticFeedback.vibrate());
@@ -158,6 +169,12 @@ enum HapticIntensity {
         _primaryTarget.trigger();
       case .none:
         return;
+      case HapticIntensity.successNotification:
+        unawaited(HapticFeedback.successNotification());
+      case HapticIntensity.warningNotification:
+        unawaited(HapticFeedback.warningNotification());
+      case HapticIntensity.errorNotification:
+        unawaited(HapticFeedback.errorNotification());
     }
   }
 
@@ -170,7 +187,7 @@ enum HapticIntensity {
   /// ```dart
   /// IconButton(
   ///   icon: const Icon(Icons.add),
-  ///   onPressed: HapticIntensity.light.wrap(onTap),
+  ///   onPressed: .light.wrap(onTap),
   /// )
   /// ```
   ///

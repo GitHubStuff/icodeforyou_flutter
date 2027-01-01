@@ -11,6 +11,9 @@ const _labels = <(HapticLabel, IconData, double)>[
   (HapticLabel.heavy('Heavy'), Icons.circle, 22),
   (HapticLabel.selection('Tick'), Icons.touch_app, 24),
   (HapticLabel.vibrate('Buzz'), Icons.vibration, 24),
+  (HapticLabel.success('Success'), Icons.check_circle_outline, 24),
+  (HapticLabel.warning('Warning'), Icons.warning_amber, 24),
+  (HapticLabel.error('Error'), Icons.error_outline, 24),
   (HapticLabel.none('Off'), Icons.block, 24),
 ];
 

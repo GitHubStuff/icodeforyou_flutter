@@ -1,6 +1,5 @@
 // packages/demo/lib/popover_toast_demo/static_child_demo.dart
 
-import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 import 'package:material_ui/material_ui.dart';
 import 'package:popover_toast/popover_toast.dart' show PopoverToast;
 
@@ -17,9 +16,7 @@ class StaticChildDemo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Scaffold(
-        body: Center(child: ToastButton()),
-      ),
+      home: Scaffold(body: Center(child: ToastButton())),
     );
   }
 }
@@ -36,12 +33,9 @@ class ToastButton extends StatelessWidget {
       barrierDismissible: true,
       alignment: const Alignment(0, 0.25),
       barrierColor: Colors.black87,
-      haptic: HapticIntensity.light,
+      haptic: .lightImpact,
       child: const Card(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text('Saved'),
-        ),
+        child: Padding(padding: EdgeInsets.all(24), child: Text('Saved')),
       ),
     );
   }

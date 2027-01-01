@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-/// Interactive [HapticWidget] with knobs for the six labels and the
+/// Interactive [HapticWidget] with knobs for the nine labels and the
 /// intensity selected when the use case opens.
 @widgetbook.UseCase(name: 'Interactive', type: HapticWidget)
 Widget buildHapticWidgetInteractive(BuildContext context) {
@@ -44,7 +44,7 @@ Widget buildHapticWidgetLabelGallery(BuildContext context) {
 
   return _Stage(
     child: _Provided(
-      initial: HapticIntensity.medium,
+      initial: HapticIntensity.mediumImpact,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: 16,
@@ -56,6 +56,9 @@ Widget buildHapticWidgetLabelGallery(BuildContext context) {
             heavy: HapticLabel.heavy('Heavy'),
             selection: HapticLabel.selection('Tick'),
             vibrate: HapticLabel.vibrate('Buzz'),
+            success: HapticLabel.success('Success'),
+            warning: HapticLabel.warning('Warning'),
+            error: HapticLabel.error('Error'),
             none: HapticLabel.none('Off'),
           ),
           _picker(
@@ -96,7 +99,7 @@ Widget buildHapticWidgetPersistence(BuildContext context) {
 Widget buildHapticWidgetPrimaryTarget(BuildContext context) {
   return _Stage(
     child: _Provided(
-      initial: HapticIntensity.light,
+      initial: .lightImpact,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: 16,
@@ -117,29 +120,28 @@ HapticWidget _picker(Widget Function(_Choice choice) labelFor) {
     heavy: labelFor(_Choice.heavy),
     selection: labelFor(_Choice.selection),
     vibrate: labelFor(_Choice.vibrate),
+    success: labelFor(_Choice.success),
+    warning: labelFor(_Choice.warning),
+    error: labelFor(_Choice.error),
     none: labelFor(_Choice.none),
   );
 }
 
 /// Demo label content for each intensity that [HapticWidget] offers.
 enum _Choice {
-  light(
-    intensity: HapticIntensity.light,
-    caption: 'Light',
-    description: 'A gentle tap',
-  ),
+  light(intensity: .lightImpact, caption: 'Light', description: 'A gentle tap'),
   medium(
-    intensity: HapticIntensity.medium,
+    intensity: HapticIntensity.mediumImpact,
     caption: 'Medium',
     description: 'A firmer tap',
   ),
   heavy(
-    intensity: HapticIntensity.heavy,
+    intensity: HapticIntensity.heavyImpact,
     caption: 'Heavy',
     description: 'A strong thud',
   ),
   selection(
-    intensity: HapticIntensity.selection,
+    intensity: HapticIntensity.selectionClick,
     caption: 'Tick',
     description: 'A short click',
   ),
@@ -147,6 +149,21 @@ enum _Choice {
     intensity: HapticIntensity.vibrate,
     caption: 'Buzz',
     description: 'A full vibration',
+  ),
+  success(
+    intensity: HapticIntensity.successNotification,
+    caption: 'Success',
+    description: 'Something worked',
+  ),
+  warning(
+    intensity: HapticIntensity.warningNotification,
+    caption: 'Warning',
+    description: 'Something needs attention',
+  ),
+  error(
+    intensity: HapticIntensity.errorNotification,
+    caption: 'Error',
+    description: 'Something failed',
   ),
   none(
     intensity: HapticIntensity.none,
@@ -217,6 +234,8 @@ final class _Provided extends StatelessWidget {
 
 /// Plays [HapticIntensity.primary] and names the intensity it currently
 /// stands for.
+///
+/// Its tap sound is off while that is [HapticIntensity.none].
 final class _PrimaryButton extends StatelessWidget {
   const new();
 
@@ -224,6 +243,7 @@ final class _PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HapticCubit, HapticIntensity>(
       builder: (context, intensity) => FilledButton(
+        style: FilledButton.styleFrom(enableFeedback: intensity != .none),
         onPressed: () => HapticIntensity.primary.trigger(),
         child: Text('Play primary (${intensity.name})'),
       ),

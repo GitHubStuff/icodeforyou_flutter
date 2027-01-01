@@ -44,7 +44,7 @@ class SliderButton extends StatelessWidget {
     required this.icon,
     required this.hint,
     this.onTap,
-    this.haptic = .light,
+    this.haptic = .lightImpact,
     super.key,
   });
 

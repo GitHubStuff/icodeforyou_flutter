@@ -44,9 +44,7 @@ const halfExit = Duration(milliseconds: 250);
 /// its elapsed time exceeds its duration.
 const pastExit = Duration(milliseconds: 501);
 
-const oneBall = [
-  PingPongBall(radius: 10, border: border, child: SizedBox()),
-];
+const oneBall = [PingPongBall(radius: 10, border: border, child: SizedBox())];
 
 const twoBalls = [
   PingPongBall(radius: 10, border: border, speed: 30, child: SizedBox()),
@@ -77,18 +75,14 @@ const twoInstantBalls = [
   ),
 ];
 
-const hugeBall = [
-  PingPongBall(radius: 60, border: border, child: SizedBox()),
-];
+const hugeBall = [PingPongBall(radius: 60, border: border, child: SizedBox())];
 
 /// A controller that spawns one ball at (50, 50) moving right, and is
 /// paused and disposed when the test ends. Pausing first stops the
 /// widget's ticker before the notifier dies, mirroring what a real
 /// caller must do.
 SpyController spy([FakeRandom? random]) {
-  final controller = SpyController(
-    random: random ?? FakeRandom([0.5, 0.5, 0]),
-  );
+  final controller = SpyController(random: random ?? FakeRandom([0.5, 0.5, 0]));
   addTearDown(() {
     controller
       ..pause()
@@ -103,7 +97,7 @@ Widget harness({
   double width = 100,
   double height = 100,
   bool disableAnimations = false,
-  HapticIntensity haptic = HapticIntensity.light,
+  HapticIntensity haptic = .lightImpact,
   String emptyMessage = PingPong.defaultEmptyMessage,
   bool recycle = true,
   ValueChanged<int>? onSpawned,
@@ -201,11 +195,7 @@ void main() {
 
     test('rejects a zero retry cap', () {
       expect(
-        () => PingPong(
-          controller: spy(),
-          pingpongBall: oneBall,
-          retryCap: 0,
-        ),
+        () => PingPong(controller: spy(), pingpongBall: oneBall, retryCap: 0),
         throwsAssertionError,
       );
     });
@@ -305,17 +295,12 @@ void main() {
     testWidgets('uses a ball speed override when present', (tester) async {
       final controller = spy();
 
-      await tester.pumpWidget(
-        harness(controller: controller, balls: twoBalls),
-      );
+      await tester.pumpWidget(harness(controller: controller, balls: twoBalls));
 
-      expect(
-        controller.configs.single.specs,
-        const [
-          BallSpec(radius: 10, speed: 30),
-          BallSpec(radius: 12, speed: 50),
-        ],
-      );
+      expect(controller.configs.single.specs, const [
+        BallSpec(radius: 10, speed: 30),
+        BallSpec(radius: 12, speed: 50),
+      ]);
     });
 
     testWidgets('reads reduced motion from MediaQuery', (tester) async {
@@ -331,9 +316,7 @@ void main() {
     testWidgets('passes recycle through', (tester) async {
       final controller = spy();
 
-      await tester.pumpWidget(
-        harness(controller: controller, recycle: false),
-      );
+      await tester.pumpWidget(harness(controller: controller, recycle: false));
 
       expect(controller.configs.single.recycle, isFalse);
     });
@@ -370,9 +353,7 @@ void main() {
       final controller = spy();
       await tester.pumpWidget(harness(controller: controller));
 
-      await tester.pumpWidget(
-        harness(controller: controller, balls: twoBalls),
-      );
+      await tester.pumpWidget(harness(controller: controller, balls: twoBalls));
 
       expect(controller.configs, hasLength(2));
       expect(controller.configs.last.specs, hasLength(2));
@@ -393,9 +374,7 @@ void main() {
     testWidgets('surfaces a BallTooLargeError at layout', (tester) async {
       final controller = spy();
 
-      await tester.pumpWidget(
-        harness(controller: controller, balls: hugeBall),
-      );
+      await tester.pumpWidget(harness(controller: controller, balls: hugeBall));
 
       expect(tester.takeException(), isA<BallTooLargeError>());
       expect(controller.isConfigured, isFalse);
@@ -425,11 +404,7 @@ void main() {
       List<PingPongBall> balls,
     ) async {
       await tester.pumpWidget(
-        harness(
-          controller: controller,
-          balls: balls,
-          disableAnimations: true,
-        ),
+        harness(controller: controller, balls: balls, disableAnimations: true),
       );
       controller.start();
       await tester.pump();
@@ -457,10 +432,7 @@ void main() {
 
       expect(controller.configs, hasLength(2));
       expect(controller.configs.last.specs, hasLength(1));
-      expect(
-        tester.widget(find.byType(PingPongBall)),
-        same(twoStillBalls[0]),
-      );
+      expect(tester.widget(find.byType(PingPongBall)), same(twoStillBalls[0]));
     });
 
     testWidgets('keeps drawing the old balls in the frame the list is '
@@ -551,11 +523,7 @@ void main() {
 
       balls.removeLast();
       await tester.pumpWidget(
-        harness(
-          controller: controller,
-          balls: balls,
-          disableAnimations: true,
-        ),
+        harness(controller: controller, balls: balls, disableAnimations: true),
       );
 
       expect(tester.takeException(), isNull);
@@ -974,9 +942,7 @@ void main() {
       expect(calls.single.arguments, 'HapticFeedbackType.lightImpact');
     });
 
-    testWidgets('fires nothing once the list has been emptied', (
-      tester,
-    ) async {
+    testWidgets('fires nothing once the list has been emptied', (tester) async {
       final controller = spy(FakeRandom.constant(0.5));
       await tester.pumpWidget(
         harness(controller: controller, balls: twoStillBalls),

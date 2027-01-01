@@ -11,15 +11,22 @@ import 'package:material_ui/material_ui.dart';
 
 /// Each row's label, the value it selects, and the haptic it plays.
 const _rows = <(String, HapticIntensity, List<String?>)>[
-  ('Light', HapticIntensity.light, ['HapticFeedbackType.lightImpact']),
-  ('Medium', HapticIntensity.medium, ['HapticFeedbackType.mediumImpact']),
-  ('Heavy', HapticIntensity.heavy, ['HapticFeedbackType.heavyImpact']),
-  (
-    'Selection',
-    HapticIntensity.selection,
-    ['HapticFeedbackType.selectionClick'],
-  ),
+  ('Light', .lightImpact, ['HapticFeedbackType.lightImpact']),
+  ('Medium', .mediumImpact, ['HapticFeedbackType.mediumImpact']),
+  ('Heavy', .heavyImpact, ['HapticFeedbackType.heavyImpact']),
+  ('Selection', .selectionClick, ['HapticFeedbackType.selectionClick']),
   ('Vibrate', HapticIntensity.vibrate, [null]),
+  (
+    'Success',
+    .successNotification,
+    ['HapticFeedbackType.successNotification'],
+  ),
+  (
+    'Warning',
+    .warningNotification,
+    ['HapticFeedbackType.warningNotification'],
+  ),
+  ('Error', .errorNotification, ['HapticFeedbackType.errorNotification']),
   ('Off', HapticIntensity.none, []),
 ];
 
@@ -70,6 +77,9 @@ void main() {
               heavy: Text('Heavy'),
               selection: Text('Selection'),
               vibrate: Text('Vibrate'),
+              success: Text('Success'),
+              warning: Text('Warning'),
+              error: Text('Error'),
               none: Text('Off'),
             ),
           ),
@@ -104,11 +114,11 @@ void main() {
     for (final (label, intensity, expectedHaptics) in _rows) {
       testWidgets('tapping $label plays and selects it', (tester) async {
         final cubit = await pumpPicker(tester);
-        // Start elsewhere, because tapping the selected row does nothing.
+        // Start elsewhere, so that the tap has to change the selection.
         await cubit.setPrimaryHaptic(
-          intensity == HapticIntensity.heavy
-              ? HapticIntensity.light
-              : HapticIntensity.heavy,
+          intensity == HapticIntensity.heavyImpact
+              ? .lightImpact
+              : HapticIntensity.heavyImpact,
         );
         await tester.pump();
 
@@ -122,9 +132,24 @@ void main() {
       });
     }
 
+    for (final (label, intensity, expectedHaptics) in _rows) {
+      testWidgets('tapping $label again plays it and keeps it', (tester) async {
+        final cubit = await pumpPicker(tester);
+        await cubit.setPrimaryHaptic(intensity);
+        await tester.pump();
+
+        await tester.tap(find.text(label));
+        await tester.pump();
+
+        expect(haptics, expectedHaptics);
+        expect(HapticIntensity.primaryTarget, intensity);
+        expect(selectedRadio(tester), intensity);
+      });
+    }
+
     testWidgets('follows a change made outside the widget', (tester) async {
       final cubit = await pumpPicker(tester);
-      expect(selectedRadio(tester), HapticIntensity.light);
+      expect(selectedRadio(tester), HapticIntensity.lightImpact);
 
       await cubit.setPrimaryHaptic(HapticIntensity.none);
       await tester.pump();

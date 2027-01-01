@@ -1,8 +1,7 @@
 // programs/widgetbook_workspace/lib/packages/color_grid/color_grid.usecase.dart
 import 'package:color_grid/color_grid.dart' show ColorGrid;
 import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
-import 'package:material_ui/material_ui.dart'
-    show BuildContext, Center, Widget;
+import 'package:material_ui/material_ui.dart' show BuildContext, Center, Widget;
 import 'package:oktoast/oktoast.dart' show showToast;
 import 'package:widgetbook/widgetbook.dart' show KnobsExtension;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart'
@@ -99,7 +98,7 @@ Widget buildColorGridUseCase(BuildContext context) {
   final haptics = context.knobs.object.dropdown<HapticIntensity>(
     label: 'Haptics',
     options: HapticIntensity.values,
-    initialOption: HapticIntensity.light,
+    initialOption: .lightImpact,
     labelBuilder: (haptics) => haptics.name,
   );
 

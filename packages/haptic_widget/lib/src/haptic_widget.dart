@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart'
         BuildContext,
         Column,
         DecoratedBox,
+        Feedback,
         MainAxisSize,
         MaterialTapTargetSize,
         RadioGroup,
@@ -31,53 +32,72 @@ const double _radioScale = 1.8;
 /// haptic, [HapticIntensity.primaryTarget].
 ///
 /// Each row pairs a radio button with a caller-supplied label widget,
-/// in the order light, medium, heavy, selection, vibrate, none, in rows
-/// at least 48 logical pixels high. A single rounded border surrounds
-/// them all. [HapticIntensity.primary] is not offered, because it only
-/// stands for the value chosen here.
+/// in the order light, medium, heavy, selection, vibrate, success,
+/// warning, error, none, in rows at least 48 logical pixels high. A single
+/// rounded border surrounds them all. [HapticIntensity.primary] is not
+/// offered, because it only stands for the value chosen here.
 ///
 /// The selected radio mirrors the current state of the nearest
-/// [HapticCubit]. Tapping anywhere on an unselected row plays
-/// that row's haptic, so the user feels what they are choosing, and
-/// calls [HapticCubit.setPrimaryHaptic] with it.
+/// [HapticCubit]. Tapping anywhere on a row, selected or not, makes its
+/// haptic the primary one through [HapticCubit.setPrimaryHaptic] and
+/// plays it, so the user feels what they are choosing. The none row plays
+/// neither a haptic nor the platform's tap sound.
 ///
 /// Requires a `BlocProvider<HapticCubit>` and a `Material` above
 /// it; it supplies neither itself.
 final class HapticWidget extends StatelessWidget {
   /// Creates a widget labelled by [light], [medium], [heavy],
-  /// [selection], [vibrate] and [none].
+  /// [selection], [vibrate], [success], [warning], [error] and [none].
   const new({
     required this.light,
     required this.medium,
     required this.heavy,
     required this.selection,
     required this.vibrate,
+    required this.success,
+    required this.warning,
+    required this.error,
     required this.none,
     super.key,
   });
 
-  /// Label shown beside the [HapticIntensity.light] radio.
+  /// Label shown beside the [HapticIntensity.lightImpact] radio.
   final Widget light;
 
-  /// Label shown beside the [HapticIntensity.medium] radio.
+  /// Label shown beside the [HapticIntensity.mediumImpact] radio.
   final Widget medium;
 
-  /// Label shown beside the [HapticIntensity.heavy] radio.
+  /// Label shown beside the [HapticIntensity.heavyImpact] radio.
   final Widget heavy;
 
-  /// Label shown beside the [HapticIntensity.selection] radio.
+  /// Label shown beside the [HapticIntensity.selectionClick] radio.
   final Widget selection;
 
   /// Label shown beside the [HapticIntensity.vibrate] radio.
   final Widget vibrate;
 
+  /// Label shown beside the [HapticIntensity.successNotification] radio.
+  final Widget success;
+
+  /// Label shown beside the [HapticIntensity.warningNotification] radio.
+  final Widget warning;
+
+  /// Label shown beside the [HapticIntensity.errorNotification] radio.
+  final Widget error;
+
   /// Label shown beside the [HapticIntensity.none] radio.
   final Widget none;
 
+  /// Sets and plays the tapped haptic.
+  ///
+  /// [selected] is null when the tapped row was already selected, which
+  /// makes the cubit's current state the tapped haptic.
   void _onChanged(BuildContext context, HapticIntensity? selected) {
-    if (selected == null) return;
-    selected.trigger();
-    unawaited(context.read<HapticCubit>().setPrimaryHaptic(selected));
+    final cubit = context.read<HapticCubit>();
+    final tapped = selected ?? cubit.state;
+    unawaited(cubit.setPrimaryHaptic(tapped));
+    if (tapped != .none) unawaited(Feedback.forTap(context));
+    tapped.trigger();
   }
 
   @override
@@ -94,11 +114,14 @@ final class HapticWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _PrimaryHapticRow(value: .light, label: light),
-              _PrimaryHapticRow(value: .medium, label: medium),
-              _PrimaryHapticRow(value: .heavy, label: heavy),
-              _PrimaryHapticRow(value: .selection, label: selection),
+              _PrimaryHapticRow(value: .lightImpact, label: light),
+              _PrimaryHapticRow(value: .mediumImpact, label: medium),
+              _PrimaryHapticRow(value: .heavyImpact, label: heavy),
+              _PrimaryHapticRow(value: .selectionClick, label: selection),
               _PrimaryHapticRow(value: .vibrate, label: vibrate),
+              _PrimaryHapticRow(value: .successNotification, label: success),
+              _PrimaryHapticRow(value: .warningNotification, label: warning),
+              _PrimaryHapticRow(value: .errorNotification, label: error),
               _PrimaryHapticRow(value: .none, label: none),
             ],
           ),
@@ -110,7 +133,9 @@ final class HapticWidget extends StatelessWidget {
 
 /// One touch-friendly radio row pairing [value] with [label].
 ///
-/// The whole row is tappable and at least 48 logical pixels high.
+/// The whole row is tappable and at least 48 logical pixels high. It is
+/// toggleable only so that tapping it while selected is still reported;
+/// `HapticWidget` never deselects it.
 final class _PrimaryHapticRow extends StatelessWidget {
   const new({required this.value, required this.label});
 
@@ -122,6 +147,9 @@ final class _PrimaryHapticRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return RadioListTile<HapticIntensity>.adaptive(
       value: value,
+      toggleable: true,
+      // The change handler plays the tap sound, when the haptic allows it.
+      enableFeedback: false,
       title: label,
       dense: true,
       radioScaleFactor: _radioScale,

@@ -173,7 +173,7 @@ class DataGrid extends StatefulWidget {
     this.isCaseSensitive = true,
     this.onRowTap,
     this.chromeColor,
-    this.haptic = HapticIntensity.light,
+    this.haptic = .lightImpact,
     this.density = VisualDensity.standard,
     this.horizontalController,
     this.verticalController,

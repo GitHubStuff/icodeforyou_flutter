@@ -50,6 +50,21 @@ final class HapticLabel extends StatelessWidget {
     : _icon = Icons.vibration,
       _iconSize = _iconExtent;
 
+  /// Labels the success haptic with a check mark and [text].
+  const new success(this.text, {super.key})
+    : _icon = Icons.check_circle_outline,
+      _iconSize = _iconExtent;
+
+  /// Labels the warning haptic with a warning triangle and [text].
+  const new warning(this.text, {super.key})
+    : _icon = Icons.warning_amber,
+      _iconSize = _iconExtent;
+
+  /// Labels the error haptic with an exclamation mark and [text].
+  const new error(this.text, {super.key})
+    : _icon = Icons.error_outline,
+      _iconSize = _iconExtent;
+
   /// Labels the absence of a haptic with a blocked sign and [text].
   const new none(this.text, {super.key})
     : _icon = Icons.block,

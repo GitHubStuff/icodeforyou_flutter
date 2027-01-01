@@ -12,11 +12,16 @@ void main() {
   final hapticCalls = <Object?>[];
 
   const concreteFeedback = <HapticIntensity, Object?>{
-    HapticIntensity.light: 'HapticFeedbackType.lightImpact',
-    HapticIntensity.medium: 'HapticFeedbackType.mediumImpact',
-    HapticIntensity.heavy: 'HapticFeedbackType.heavyImpact',
-    HapticIntensity.selection: 'HapticFeedbackType.selectionClick',
+    .lightImpact: 'HapticFeedbackType.lightImpact',
+    HapticIntensity.mediumImpact: 'HapticFeedbackType.mediumImpact',
+    HapticIntensity.heavyImpact: 'HapticFeedbackType.heavyImpact',
+    HapticIntensity.selectionClick: 'HapticFeedbackType.selectionClick',
     HapticIntensity.vibrate: null,
+    HapticIntensity.successNotification:
+        'HapticFeedbackType.successNotification',
+    HapticIntensity.warningNotification:
+        'HapticFeedbackType.warningNotification',
+    HapticIntensity.errorNotification: 'HapticFeedbackType.errorNotification',
   };
 
   setUp(() {
@@ -39,7 +44,10 @@ void main() {
   group('HapticIntensity', () {
     group('primaryTarget', () {
       test('starts as initialPrimaryTarget, which is light', () {
-        expect(HapticIntensity.initialPrimaryTarget, HapticIntensity.light);
+        expect(
+          HapticIntensity.initialPrimaryTarget,
+          HapticIntensity.lightImpact,
+        );
         expect(
           HapticIntensity.primaryTarget,
           HapticIntensity.initialPrimaryTarget,
@@ -47,9 +55,9 @@ void main() {
       });
 
       test('holds the value it is set to', () {
-        HapticIntensity.primaryTarget = HapticIntensity.heavy;
+        HapticIntensity.primaryTarget = HapticIntensity.heavyImpact;
 
-        expect(HapticIntensity.primaryTarget, HapticIntensity.heavy);
+        expect(HapticIntensity.primaryTarget, HapticIntensity.heavyImpact);
       });
 
       test('accepts none', () {
@@ -59,7 +67,7 @@ void main() {
       });
 
       test('throws an ArgumentError for primary and keeps the old value', () {
-        HapticIntensity.primaryTarget = HapticIntensity.medium;
+        HapticIntensity.primaryTarget = HapticIntensity.mediumImpact;
 
         expect(
           () => HapticIntensity.primaryTarget = HapticIntensity.primary,
@@ -73,7 +81,7 @@ void main() {
                 .having((e) => e.name, 'name', 'value'),
           ),
         );
-        expect(HapticIntensity.primaryTarget, HapticIntensity.medium);
+        expect(HapticIntensity.primaryTarget, HapticIntensity.mediumImpact);
       });
     });
 
@@ -105,9 +113,12 @@ void main() {
           HapticIntensity.initialPrimaryTarget,
         );
 
-        HapticIntensity.primaryTarget = HapticIntensity.selection;
+        HapticIntensity.primaryTarget = HapticIntensity.selectionClick;
 
-        expect(HapticIntensity.primary.resolve(), HapticIntensity.selection);
+        expect(
+          HapticIntensity.primary.resolve(),
+          HapticIntensity.selectionClick,
+        );
       });
     });
 
@@ -157,7 +168,7 @@ void main() {
       test('fires the feedback immediately before the callback', () {
         final callsSeenByCallback = <int>[];
 
-        final wrapped = HapticIntensity.medium.wrap(
+        final wrapped = HapticIntensity.mediumImpact.wrap(
           () => callsSeenByCallback.add(hapticCalls.length),
         );
 
@@ -171,7 +182,7 @@ void main() {
 
       test('fires on every invocation', () {
         var invocations = 0;
-        final wrapped = HapticIntensity.light.wrap(() => invocations++)!;
+        final wrapped = HapticIntensity.lightImpact.wrap(() => invocations++)!;
 
         wrapped();
         wrapped();
@@ -196,7 +207,7 @@ void main() {
         final wrapped = HapticIntensity.primary.wrap(() {})!;
 
         wrapped();
-        HapticIntensity.primaryTarget = HapticIntensity.heavy;
+        HapticIntensity.primaryTarget = HapticIntensity.heavyImpact;
         wrapped();
 
         expect(hapticCalls, [
@@ -218,7 +229,7 @@ void main() {
         final received = <bool>[];
         final callsSeenByCallback = <int>[];
 
-        final wrapped = HapticIntensity.selection.wrapValue((bool value) {
+        final wrapped = HapticIntensity.selectionClick.wrapValue((bool value) {
           callsSeenByCallback.add(hapticCalls.length);
           received.add(value);
         });
@@ -256,7 +267,7 @@ void main() {
         final wrapped = HapticIntensity.primary.wrapValue((int _) {})!;
 
         wrapped(1);
-        HapticIntensity.primaryTarget = HapticIntensity.medium;
+        HapticIntensity.primaryTarget = HapticIntensity.mediumImpact;
         wrapped(2);
 
         expect(hapticCalls, [

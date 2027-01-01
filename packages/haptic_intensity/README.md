@@ -98,7 +98,7 @@ Switch(
 SegmentedButton<Unit>(
   segments: segments,
   selected: {unit},
-  onSelectionChanged: HapticIntensity.light.wrapValue(onUnitChanged),
+  onSelectionChanged: .light.wrapValue(onUnitChanged),
 )
 ```
 

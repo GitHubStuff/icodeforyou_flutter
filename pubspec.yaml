@@ -2,7 +2,7 @@
 name: icodeforyou_flutter
 publish_to: none
 description: "Collection of flutter packages"
-version: 9.9.10
+version: 9.9.11
 
 workspace:
   - packages/analog_clock_widget
@@ -74,6 +74,7 @@ workspace:
   - packages/solid_screen_color
   - packages/speech_input
   - packages/spinners
+  - packages/spinning_widget
   - packages/splash_widget
   - packages/sqlite_viewer
   - packages/stacking_widgets

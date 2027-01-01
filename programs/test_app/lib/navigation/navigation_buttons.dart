@@ -82,8 +82,8 @@ enum NavigationButtons implements NavButtonProperties {
   /// List of buttons in the dock
   static const List<NavigationButtons> dockItems = [
     home,
-    more,
     search,
+    more,
     settings,
   ];
 

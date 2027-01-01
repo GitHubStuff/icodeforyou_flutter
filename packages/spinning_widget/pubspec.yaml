@@ -1,0 +1,19 @@
+# packages/spinning_widget/pubspec.yaml
+name: spinning_widget
+description: "Spins, fades and grows a child widget for a set duration"
+publish_to: none
+resolution: workspace
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sequenced_animations: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  icodeforyou_lints: ^1.0.0

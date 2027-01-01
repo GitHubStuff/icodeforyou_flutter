@@ -11,7 +11,7 @@ import 'package:{{name.snakeCase()}}/{{name.snakeCase()}}.dart'
 
 /// Each row's label, the value it selects, and the haptic it plays.
 const _rows = <(String, HapticIntensity, List<String?>)>[
-  ('Light', HapticIntensity.light, ['HapticFeedbackType.lightImpact']),
+  ('Light', .light, ['HapticFeedbackType.lightImpact']),
   ('Medium', HapticIntensity.medium, ['HapticFeedbackType.mediumImpact']),
   ('Heavy', HapticIntensity.heavy, ['HapticFeedbackType.heavyImpact']),
   (
@@ -107,7 +107,7 @@ void main() {
         // Start elsewhere, because tapping the selected row does nothing.
         await cubit.setPrimaryHaptic(
           intensity == HapticIntensity.heavy
-              ? HapticIntensity.light
+              ? .light
               : HapticIntensity.heavy,
         );
         await tester.pump();
@@ -124,7 +124,7 @@ void main() {
 
     testWidgets('follows a change made outside the widget', (tester) async {
       final cubit = await pumpPicker(tester);
-      expect(selectedRadio(tester), HapticIntensity.light);
+      expect(selectedRadio(tester), .light);
 
       await cubit.setPrimaryHaptic(HapticIntensity.none);
       await tester.pump();

@@ -122,22 +122,18 @@ void main() {
 
       testWidgets('haptic defaults to light', (tester) async {
         await tester.pumpWidget(
-          _harness(
-            const SliderButton(icon: Icon(Icons.add), hint: 'Increase'),
-          ),
+          _harness(const SliderButton(icon: Icon(Icons.add), hint: 'Increase')),
         );
 
         final button = tester.widget<SliderButton>(find.byType(SliderButton));
-        expect(button.haptic, HapticIntensity.light);
+        expect(button.haptic, HapticIntensity.lightImpact);
       });
     });
 
     group('enabled state', () {
       testWidgets('a null onTap disables the IconButton', (tester) async {
         await tester.pumpWidget(
-          _harness(
-            const SliderButton(icon: Icon(Icons.add), hint: 'Increase'),
-          ),
+          _harness(const SliderButton(icon: Icon(Icons.add), hint: 'Increase')),
         );
 
         final button = tester.widget<IconButton>(find.byType(IconButton));
@@ -183,17 +179,12 @@ void main() {
         final log = _recordPlatformCalls(tester);
 
         await tester.pumpWidget(
-          _harness(
-            const SliderButton(icon: Icon(Icons.add), hint: 'Increase'),
-          ),
+          _harness(const SliderButton(icon: Icon(Icons.add), hint: 'Increase')),
         );
         await tester.tap(find.byType(SliderButton));
         await tester.pump();
 
-        expect(
-          log.where((call) => call.method == _hapticMethod),
-          isEmpty,
-        );
+        expect(log.where((call) => call.method == _hapticMethod), isEmpty);
       });
 
       testWidgets('tapping fires the haptic before onTap', (tester) async {
@@ -235,10 +226,7 @@ void main() {
         await tester.pump();
 
         expect(taps, 1);
-        expect(
-          log.where((call) => call.method == _hapticMethod),
-          isEmpty,
-        );
+        expect(log.where((call) => call.method == _hapticMethod), isEmpty);
       });
     });
   });

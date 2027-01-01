@@ -306,9 +306,7 @@ void main() {
         () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
       );
       var taps = 0;
-      controller.add(
-        ball(1, haptic: HapticIntensity.light, onTap: () => taps++),
-      );
+      controller.add(ball(1, haptic: .lightImpact, onTap: () => taps++));
       await show(tester, feedback: ArenaFeedback(hapticsOn: hapticsOn));
       await tester.tap(find.byType(PingPongBall));
       expect(taps, 1);

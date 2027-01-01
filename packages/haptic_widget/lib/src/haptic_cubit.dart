@@ -28,27 +28,32 @@ final class HapticCubit extends Cubit<HapticIntensity> {
 
   final AsyncStorageAbstract _storage;
 
+  /// Whether [setPrimaryHaptic] has been given a choice to apply.
+  bool _hasChosen = false;
+
   /// Reads the persisted intensity, then applies and emits it.
   ///
   /// Changes nothing when no intensity is stored, when the stored name
   /// is not a concrete [HapticIntensity], or when the cubit was closed
-  /// while the read was in flight.
+  /// while the read was in flight. A choice already made through
+  /// [setPrimaryHaptic] also wins, so a slow read cannot undo it.
   Future<void> load() async {
     final storedName = await _storage.getString(_key);
-    if (isClosed) return;
+    if (isClosed || _hasChosen) return;
     final stored = HapticIntensity.values.asNameMap()[storedName];
     if (stored == null || stored == .primary) return;
     _apply(stored);
   }
 
-  /// Persists [intensity], then applies and emits it.
+  /// Applies and emits [intensity], then persists it.
   ///
-  /// The new intensity takes effect only after the write completes.
-  /// Applies and emits nothing if the cubit was closed while the write
-  /// was in flight.
+  /// The new intensity takes effect at once, before the write starts, so
+  /// a slow or failed write cannot leave the old haptic playing. The
+  /// returned future completes with the write, and with its error if it
+  /// fails; the choice then lasts only until the app closes.
   ///
-  /// Throws an [ArgumentError], and persists nothing, when [intensity]
-  /// is [HapticIntensity.primary].
+  /// Throws an [ArgumentError], and changes nothing, when [intensity] is
+  /// [HapticIntensity.primary]. Does nothing once the cubit is closed.
   Future<void> setPrimaryHaptic(HapticIntensity intensity) async {
     if (intensity == .primary) {
       throw ArgumentError.value(
@@ -57,9 +62,10 @@ final class HapticCubit extends Cubit<HapticIntensity> {
         'must be a concrete intensity, not primary',
       );
     }
-    await _storage.setString(_key, value: intensity.name);
     if (isClosed) return;
+    _hasChosen = true;
     _apply(intensity);
+    await _storage.setString(_key, value: intensity.name);
   }
 
   void _apply(HapticIntensity intensity) {

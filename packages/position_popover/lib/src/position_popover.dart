@@ -92,7 +92,7 @@ class PositionPopover<T> extends StatelessWidget {
     this.alignment = standard,
     this.barrierDismissible = true,
     this.barrierColor = Colors.black54,
-    this.hapticIntensity = HapticIntensity.light,
+    this.hapticIntensity = .lightImpact,
     this.timeout,
   });
 
@@ -180,7 +180,7 @@ class PositionPopover<T> extends StatelessWidget {
   /// The haptic fired when the popover opens.
   ///
   /// Triggered after [parent]'s rectangle is captured and before the route
-  /// is pushed; it is not awaited. Defaults to [HapticIntensity.light].
+  /// is pushed; it is not awaited. Defaults to [.light].
   final HapticIntensity hapticIntensity;
 
   /// How long the popover stays open before dismissing itself with `null`.

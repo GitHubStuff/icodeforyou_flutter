@@ -2,6 +2,7 @@
 import 'dart:async' show unawaited;
 
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder, ReadContext;
+import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 import 'package:material_ui/material_ui.dart'
     show
         Border,
@@ -10,6 +11,7 @@ import 'package:material_ui/material_ui.dart'
         BuildContext,
         Column,
         DecoratedBox,
+        Feedback,
         MainAxisSize,
         MaterialTapTargetSize,
         RadioGroup,
@@ -38,6 +40,11 @@ const double _radioScale = 1.8;
 /// tapping anywhere on a row calls [ThemeModeCubit.setTheme] with
 /// that row's mode.
 ///
+/// Every tap, even on the selected row, plays [HapticIntensity.primary],
+/// so it follows the app-wide haptic setting. The platform's tap sound
+/// follows it too: when the setting is [HapticIntensity.none], a tap is
+/// silent.
+///
 /// Requires a `BlocProvider<ThemeModeCubit>` and a `Material` above
 /// it; it supplies neither itself.
 final class ThemeModeWidget extends StatelessWidget {
@@ -59,6 +66,11 @@ final class ThemeModeWidget extends StatelessWidget {
   final Widget system;
 
   void _onChanged(BuildContext context, ThemeMode? selected) {
+    if (HapticIntensity.primary.resolve() != .none) {
+      unawaited(Feedback.forTap(context));
+    }
+    HapticIntensity.primary.trigger();
+    // Null means that the tapped row was already selected.
     if (selected == null) return;
     unawaited(context.read<ThemeModeCubit>().setTheme(selected));
   }
@@ -90,7 +102,9 @@ final class ThemeModeWidget extends StatelessWidget {
 
 /// One touch-friendly radio row pairing [value] with [label].
 ///
-/// The whole row is tappable and at least 48 logical pixels high.
+/// The whole row is tappable and at least 48 logical pixels high. It is
+/// toggleable only so that tapping it while selected is still reported;
+/// `ThemeModeWidget` never deselects it.
 final class _ThemeModeRow extends StatelessWidget {
   const new({required this.value, required this.label});
 
@@ -102,6 +116,9 @@ final class _ThemeModeRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return RadioListTile<ThemeMode>.adaptive(
       value: value,
+      toggleable: true,
+      // The change handler plays the tap sound, when the haptic allows it.
+      enableFeedback: false,
       title: label,
       dense: true,
       radioScaleFactor: _radioScale,

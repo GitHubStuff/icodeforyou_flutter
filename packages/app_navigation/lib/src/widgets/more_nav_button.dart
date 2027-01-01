@@ -1,7 +1,10 @@
 // packages/app_navigation/lib/src/widgets/more_nav_button.dart
 
+import 'dart:async' show unawaited;
+
 import 'package:app_navigation/app_navigation.dart' show NavButtonProperties;
 import 'package:app_navigation/src/widgets/nav_button.dart' show NavButton;
+import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 import 'package:material_ui/material_ui.dart';
 
 /// {@template more_nav_button}
@@ -15,6 +18,9 @@ import 'package:material_ui/material_ui.dart';
 /// row fires the row's haptic, closes the popover, and reports the
 /// row's destination through [onSelect]. Tapping outside the popover
 /// closes it and reports nothing — the user cancelled.
+///
+/// As in [NavButton], a row plays the platform's tap sound only when its
+/// haptic does not resolve to [HapticIntensity.none].
 ///
 /// The button draws itself selected when [selected] is one of the
 /// [overflow] destinations, since that destination has no button of its
@@ -75,7 +81,10 @@ class MoreNavButton<T extends NavButtonProperties> extends StatelessWidget {
     controller.open();
   }
 
-  void _pick(T destination) {
+  void _pick(BuildContext context, T destination) {
+    if (destination.haptic.resolve() != HapticIntensity.none) {
+      unawaited(Feedback.forTap(context));
+    }
     destination.haptic.trigger();
     onSelect!(destination);
   }
@@ -91,7 +100,7 @@ class MoreNavButton<T extends NavButtonProperties> extends StatelessWidget {
             destination: destination,
             minimumSize: _rowMinimumSize,
             selected: destination == selected,
-            onPressed: _enabled ? () => _pick(destination) : null,
+            onPressed: _enabled ? () => _pick(context, destination) : null,
           ),
       ],
       builder: (context, controller, child) => NavButton<T>(
@@ -138,6 +147,8 @@ class _OverflowRow<T extends NavButtonProperties> extends StatelessWidget {
         minimumSize: minimumSize,
         foregroundColor: foreground,
         backgroundColor: background,
+        // The pick handler plays the tap sound, when the haptic allows it.
+        enableFeedback: false,
       ),
       leadingIcon: iconData == null ? null : Icon(iconData, color: foreground),
       child: caption == null

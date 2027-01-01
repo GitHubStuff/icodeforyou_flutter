@@ -32,7 +32,7 @@ Widget buildHSliderWithButtonsInteractive(BuildContext context) {
   final haptic = context.knobs.object.dropdown<HapticIntensity>(
     label: 'Haptic',
     options: HapticIntensity.values,
-    initialOption: .light,
+    initialOption: .lightImpact,
     labelBuilder: (haptic) => haptic.name,
   );
   final trackHeight = context.knobs.doubleOrNull.slider(

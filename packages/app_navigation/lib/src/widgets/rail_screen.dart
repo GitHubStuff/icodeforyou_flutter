@@ -4,6 +4,8 @@ import 'package:app_navigation/app_navigation.dart'
     show NavButtonProperties, NavSlot, NavigationCubit, NavigationState;
 import 'package:app_navigation/src/utils/button_list_manager.dart'
     show ButtonListManager;
+import 'package:app_navigation/src/widgets/carousel_stack.dart'
+    show CarouselStack;
 import 'package:app_navigation/src/widgets/rail_column.dart' show RailColumn;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,10 +14,15 @@ import 'package:material_ui/material_ui.dart';
 /// A screen whose left edge is a [RailColumn] and whose body is the
 /// current destination's view.
 ///
-/// Owns the single [Scaffold]. The body is a [Row]: the rail, then an
-/// [IndexedStack] over every destination except [more], in [buttons]
+/// Owns the single [Scaffold]. The body is a [Row]: the rail, then a
+/// [CarouselStack] over every destination except [more], in [buttons]
 /// order; each `viewBuilder` runs exactly once, so destinations keep
 /// their state when the user switches between them.
+///
+/// Switching slides the body sideways: from the right when the new
+/// destination's button is below the current one, from the left when it
+/// is above. Destinations behind [more] count as being below every button
+/// on the rail.
 ///
 /// The rail's height comes from a [LayoutBuilder]; [size] is the shared
 /// footprint of ONE button, not the height of the left edge. On every
@@ -123,6 +130,10 @@ class _RailScreenState<T extends NavButtonProperties>
                 ? const <Never>[]
                 : organized.sublist(cut + 1);
 
+            final positions = [
+              for (final item in _destinations) organized.indexOf(item),
+            ];
+
             return Scaffold(
               body: Row(
                 children: [
@@ -137,8 +148,9 @@ class _RailScreenState<T extends NavButtonProperties>
                     ),
                   ),
                   Expanded(
-                    child: IndexedStack(
+                    child: CarouselStack(
                       index: _destinations.indexOf(selected),
+                      positions: positions,
                       children: _views,
                     ),
                   ),

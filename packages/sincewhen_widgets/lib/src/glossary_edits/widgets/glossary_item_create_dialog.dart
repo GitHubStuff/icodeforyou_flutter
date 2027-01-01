@@ -52,7 +52,7 @@ class GlossaryItemCreateDialog extends StatefulWidget {
     this.initialTag = '',
     this.initialDescr = '',
     this.errorText,
-    this.hapticIntensity = HapticIntensity.light,
+    this.hapticIntensity = .lightImpact,
     super.key,
   });
 
@@ -88,7 +88,7 @@ class GlossaryItemCreateDialog extends StatefulWidget {
     String initialTag = '',
     String initialDescr = '',
     String? errorText,
-    HapticIntensity hapticIntensity = HapticIntensity.light,
+    HapticIntensity hapticIntensity = .lightImpact,
   }) {
     return showDialog<GlossaryItem?>(
       context: context,
@@ -179,19 +179,11 @@ class _GlossaryItemCreateDialogState extends State<GlossaryItemCreateDialog> {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(_dialogBorderRadius),
       ),
-      insetPadding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 24,
-      ),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: _dialogMaxWidth,
-        ),
+        constraints: const BoxConstraints(maxWidth: _dialogMaxWidth),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 20,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -210,9 +202,7 @@ class _GlossaryItemCreateDialogState extends State<GlossaryItemCreateDialog> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: _tagFieldWidth,
-                  ),
+                  constraints: const BoxConstraints(maxWidth: _tagFieldWidth),
                   child: TextField(
                     controller: _tagController,
                     autofocus: true,
@@ -323,9 +313,7 @@ class _GlossaryItemCreateDialogState extends State<GlossaryItemCreateDialog> {
                       OutlinedButton(
                         style: OutlinedButton.styleFrom(
                           textStyle: buttonTextStyle,
-                          side: BorderSide(
-                            color: theme.colorScheme.outline,
-                          ),
+                          side: BorderSide(color: theme.colorScheme.outline),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 10,

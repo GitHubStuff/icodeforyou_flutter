@@ -51,11 +51,7 @@ enum _BoxStyle {
   }
 }
 
-@widgetbook.UseCase(
-  name: 'Interactive',
-  type: PositionPopover,
-  path: _path,
-)
+@widgetbook.UseCase(name: 'Interactive', type: PositionPopover, path: _path)
 Widget buildPositionPopoverInteractiveUseCase(BuildContext context) {
   final alignment = context.knobs.object.dropdown<Alignment>(
     label: 'alignment',
@@ -96,7 +92,7 @@ Widget buildPositionPopoverInteractiveUseCase(BuildContext context) {
   final hapticIntensity = context.knobs.object.dropdown<HapticIntensity>(
     label: 'hapticIntensity',
     options: HapticIntensity.values,
-    initialOption: HapticIntensity.light,
+    initialOption: .lightImpact,
     labelBuilder: (HapticIntensity value) => value.name,
   );
   final timeoutSeconds = context.knobs.int.slider(
@@ -158,15 +154,9 @@ Widget buildPositionPopoverAlignmentGalleryUseCase(BuildContext context) {
   );
 }
 
-@widgetbook.UseCase(
-  name: 'Date Field',
-  type: PositionPopover,
-  path: _path,
-)
+@widgetbook.UseCase(name: 'Date Field', type: PositionPopover, path: _path)
 Widget buildPositionPopoverDateFieldUseCase(BuildContext context) {
-  return const Scaffold(
-    body: Center(child: _DateField()),
-  );
+  return const Scaffold(body: Center(child: _DateField()));
 }
 
 Duration? _timeoutFromSeconds(int seconds) {
@@ -183,11 +173,10 @@ String _alignmentLabel(Alignment alignment) {
   return alignment.toString().replaceFirst('Alignment.', '');
 }
 
-typedef _HostBuilder<T> =
-    Widget Function(
-      BuildContext context,
-      ValueChanged<T?> onResult,
-    );
+typedef _HostBuilder<T> = Widget Function(
+  BuildContext context,
+  ValueChanged<T?> onResult,
+);
 
 /// Hosts a demo and shows the last value the popover returned.
 class _ResultHost<T> extends StatefulWidget {
@@ -216,9 +205,7 @@ class _ResultHostState<T> extends State<_ResultHost<T>> {
       body: Column(
         children: <Widget>[
           _ResultBanner(count: _resultCount, value: _lastResult),
-          Expanded(
-            child: Center(child: widget.builder(context, _onResult)),
-          ),
+          Expanded(child: Center(child: widget.builder(context, _onResult))),
         ],
       ),
     );

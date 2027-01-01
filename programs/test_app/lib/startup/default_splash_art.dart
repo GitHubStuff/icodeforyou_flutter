@@ -1,6 +1,8 @@
 // programs/test_app/lib/startup/default_splash_art.dart
 
 import 'package:material_ui/material_ui.dart';
+import 'package:spinning_widget/spinning_widget.dart' show SpinningWidget;
+import 'package:test_app/gen/assets.gen.dart' show Assets;
 
 /// The first screen the user sees. Replace the logo with your own.
 class DefaultSplashArt extends StatelessWidget {
@@ -12,6 +14,14 @@ class DefaultSplashArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: FlutterLogo(size: 120)));
+    return Scaffold(body: Center(child: spinWidget()));
   }
+
+  ///
+  Widget spinWidget() => SpinningWidget(
+    duration: const Duration(milliseconds: 2500),
+    spinCount: 4,
+    onCompleted: () => debugPrint('Done spinning'),
+    child: Assets.iconer.image(width: 240, height: 240),
+  );
 }

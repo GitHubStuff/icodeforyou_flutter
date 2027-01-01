@@ -60,11 +60,11 @@ void main() {
 
   group('PrimaryHapticCubit', () {
     test('starts with the current primaryTarget', () async {
-      HapticIntensity.primaryTarget = HapticIntensity.heavy;
+      HapticIntensity.primaryTarget = HapticIntensity.heavyImpact;
       final other = HapticCubit(storage: storage);
       addTearDown(other.close);
 
-      expect(other.state, HapticIntensity.heavy);
+      expect(other.state, HapticIntensity.heavyImpact);
     });
 
     group('load', () {
@@ -80,26 +80,36 @@ void main() {
 
       for (final stored in [null, 'earthquake', HapticIntensity.primary.name]) {
         test('changes nothing when $stored is stored', () async {
-          await cubit.setPrimaryHaptic(HapticIntensity.medium);
-          storage.values.clear();
           if (stored != null) storage.values[_key] = stored;
 
           await cubit.load();
 
-          expectIntensity(HapticIntensity.medium);
+          expectIntensity(.lightImpact);
         });
       }
 
       test('changes nothing when closed during the read', () async {
         final gate = storage.gate = Completer<void>();
-        storage.values[_key] = HapticIntensity.heavy.name;
+        storage.values[_key] = HapticIntensity.heavyImpact.name;
 
         final load = cubit.load();
         await cubit.close();
         gate.complete();
         await load;
 
-        expectIntensity(HapticIntensity.light);
+        expectIntensity(.lightImpact);
+      });
+
+      test('does not undo a choice made during the read', () async {
+        final gate = storage.gate = Completer<void>();
+        storage.values[_key] = HapticIntensity.heavyImpact.name;
+
+        final load = cubit.load();
+        final set = cubit.setPrimaryHaptic(HapticIntensity.none);
+        gate.complete();
+        await Future.wait([load, set]);
+
+        expectIntensity(HapticIntensity.none);
       });
     });
 
@@ -120,31 +130,39 @@ void main() {
         );
 
         expect(storage.values, isEmpty);
-        expectIntensity(HapticIntensity.light);
+        expectIntensity(.lightImpact);
       });
 
-      test('takes effect only after the write completes', () async {
+      test('takes effect before the write completes', () async {
         final gate = storage.gate = Completer<void>();
 
-        final set = cubit.setPrimaryHaptic(HapticIntensity.heavy);
-        await pumpEventQueue();
-        expectIntensity(HapticIntensity.light);
+        final set = cubit.setPrimaryHaptic(HapticIntensity.none);
+
+        expect(storage.values, isEmpty);
+        expectIntensity(HapticIntensity.none);
 
         gate.complete();
         await set;
-        expectIntensity(HapticIntensity.heavy);
+        expect(storage.values, {_key: HapticIntensity.none.name});
       });
 
-      test('persists but applies nothing when closed during write', () async {
+      test('takes effect even when the write fails', () async {
         final gate = storage.gate = Completer<void>();
 
-        final set = cubit.setPrimaryHaptic(HapticIntensity.heavy);
+        final set = cubit.setPrimaryHaptic(HapticIntensity.none);
+        gate.completeError(StateError('disk full'));
+
+        await expectLater(set, throwsStateError);
+        expectIntensity(HapticIntensity.none);
+      });
+
+      test('does nothing once closed', () async {
         await cubit.close();
-        gate.complete();
-        await set;
 
-        expect(storage.values, {_key: HapticIntensity.heavy.name});
-        expectIntensity(HapticIntensity.light);
+        await cubit.setPrimaryHaptic(HapticIntensity.heavyImpact);
+
+        expect(storage.values, isEmpty);
+        expectIntensity(.lightImpact);
       });
     });
 

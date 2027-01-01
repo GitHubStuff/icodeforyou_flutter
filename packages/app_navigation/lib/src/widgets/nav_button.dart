@@ -1,6 +1,9 @@
 // packages/app_navigation/lib/src/widgets/nav_button.dart
 
+import 'dart:async' show unawaited;
+
 import 'package:app_navigation/app_navigation.dart' show NavButtonProperties;
+import 'package:haptic_intensity/haptic_intensity.dart' show HapticIntensity;
 import 'package:material_ui/material_ui.dart';
 
 /// {@template nav_button}
@@ -19,6 +22,10 @@ import 'package:material_ui/material_ui.dart';
 /// to whichever widget owns selection. On tap it fires the item's
 /// [NavButtonProperties.haptic] and then reports the item through
 /// [onTap].
+///
+/// The platform's tap sound, which Android plays by default, follows the
+/// haptic: when the haptic resolves to [HapticIntensity.none], the tap is
+/// silent too.
 ///
 /// A null [onTap] disables the button: no ink, no haptic, no callback.
 /// {@endtemplate}
@@ -48,7 +55,10 @@ class NavButton<T extends NavButtonProperties> extends StatelessWidget {
 
   bool get _enabled => onTap != null;
 
-  void _handleTap() {
+  void _handleTap(BuildContext context) {
+    if (item.haptic.resolve() != HapticIntensity.none) {
+      unawaited(Feedback.forTap(context));
+    }
     item.haptic.trigger();
     onTap!(item);
   }
@@ -77,7 +87,9 @@ class NavButton<T extends NavButtonProperties> extends StatelessWidget {
           shape: shape,
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: _enabled ? _handleTap : null,
+            onTap: _enabled ? () => _handleTap(context) : null,
+            // _handleTap plays the tap sound, when the haptic allows it.
+            enableFeedback: false,
             customBorder: shape,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

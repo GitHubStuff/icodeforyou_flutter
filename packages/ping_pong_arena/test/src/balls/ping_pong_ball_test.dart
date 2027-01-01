@@ -366,7 +366,7 @@ void main() {
       testWidgets('fires once, before onTap', (tester) async {
         await pumpAndTap(
           tester,
-          haptic: HapticIntensity.light,
+          haptic: .lightImpact,
           onTap: () => events.add('tap'),
         );
 
@@ -376,7 +376,7 @@ void main() {
       testWidgets('stays silent when haptics are off', (tester) async {
         await pumpAndTap(
           tester,
-          haptic: HapticIntensity.light,
+          haptic: .lightImpact,
           onTap: () => events.add('tap'),
           hapticsOn: false,
         );
@@ -395,7 +395,7 @@ void main() {
       });
 
       testWidgets('never fires on a passive ball', (tester) async {
-        await pumpAndTap(tester, haptic: HapticIntensity.light);
+        await pumpAndTap(tester, haptic: .lightImpact);
 
         expect(events, isEmpty);
       });

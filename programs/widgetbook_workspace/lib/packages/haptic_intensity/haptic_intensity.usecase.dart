@@ -11,13 +11,10 @@ Widget interactiveUseCase(BuildContext context) {
   final intensity = context.knobs.object.dropdown<HapticIntensity>(
     label: 'Intensity',
     options: HapticIntensity.values,
-    initialOption: HapticIntensity.medium,
+    initialOption: HapticIntensity.mediumImpact,
     labelBuilder: (value) => value.name,
   );
-  final isEnabled = context.knobs.boolean(
-    label: 'Enabled',
-    initialValue: true,
-  );
+  final isEnabled = context.knobs.boolean(label: 'Enabled', initialValue: true);
 
   return HapticIntensityShowcase(
     title: 'HapticIntensity',
@@ -217,11 +214,11 @@ class _WrapDemoState extends State<_WrapDemo> {
       children: [
         _ResultTile(label: 'Taps', value: '$_taps'),
         FilledButton(
-          onPressed: HapticIntensity.medium.wrap(_onTap),
+          onPressed: HapticIntensity.mediumImpact.wrap(_onTap),
           child: const Text('Callback'),
         ),
         FilledButton(
-          onPressed: HapticIntensity.medium.wrap(null),
+          onPressed: HapticIntensity.mediumImpact.wrap(null),
           child: const Text('Null callback'),
         ),
       ],
@@ -255,19 +252,19 @@ class _WrapValueDemoState extends State<_WrapValueDemo> {
         _ResultTile(label: 'Switch', value: '$_isOn'),
         Switch(
           value: _isOn,
-          onChanged: HapticIntensity.selection.wrapValue(_onToggled),
+          onChanged: HapticIntensity.selectionClick.wrapValue(_onToggled),
         ),
         _ResultTile(label: 'Slider', value: _level.toStringAsFixed(0)),
         Slider(
           value: _level,
           max: _maxLevel,
           divisions: _maxLevel.toInt(),
-          onChanged: HapticIntensity.selection.wrapValue(_onLevelChanged),
+          onChanged: HapticIntensity.selectionClick.wrapValue(_onLevelChanged),
         ),
         const _ResultTile(label: 'Null callback', value: 'disabled'),
         Switch(
           value: false,
-          onChanged: HapticIntensity.selection.wrapValue(null),
+          onChanged: HapticIntensity.selectionClick.wrapValue(null),
         ),
       ],
     );
@@ -314,10 +311,7 @@ class _PrimaryTargetDemoState extends State<_PrimaryTargetDemo> {
           onPressed: HapticIntensity.primary.trigger,
           child: const Text('Fire primary'),
         ),
-        OutlinedButton(
-          onPressed: _reset,
-          child: const Text('Reset'),
-        ),
+        OutlinedButton(onPressed: _reset, child: const Text('Reset')),
       ],
     );
   }

@@ -17,7 +17,7 @@ abstract final class Defaults {
   static const double kCornerRadius = 8.1;
 
   /// Haptic fired when the selection changes.
-  static const HapticIntensity kHaptic = HapticIntensity.light;
+  static const HapticIntensity kHaptic = .lightImpact;
 
   /// Stroke width of the outer border.
   static const double kBorderWidth = 3;

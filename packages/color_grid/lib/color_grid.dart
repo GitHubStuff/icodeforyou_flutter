@@ -38,7 +38,7 @@ class ColorGrid extends StatelessWidget {
     required this.colors,
     required this.onColorTapped,
     required this.onRefreshRequested,
-    this.haptics = HapticIntensity.light,
+    this.haptics = HapticIntensity.primary,
     super.key,
   }) : assert(
          colors.length == _kColorCount,
