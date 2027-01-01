@@ -13,7 +13,7 @@ import 'package:test_app/main_app/material_app_router.dart'
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   configureDependencies();
-  // Hide the status bar
+  // Hide the status bar, so splash screen is on black background
   await getIt<StatusBarVisibilityAbstract>().initialize(isHidden: true);
   runApp(const MaterialAppRouter());
 }

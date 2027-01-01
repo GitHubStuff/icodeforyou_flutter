@@ -93,15 +93,15 @@ Lizzy Wild - 200 {7-Nov-2026} [0047]
 Loly Lips - 556 {31-Dec-2026}
 Lolyamateur - 442 {16-nov-2016} [0107]
 Luna Berg - 156 {5-nov-2026} [0002][0002]
-Luna Roul - 152 [0010][0010]
-Luna Roulette - 397 [0077]
+Luna Roul - X
+Luna Roulette - X
 Madiiitay - 25 [0098]
 Magdalene Delight - X
 Maluxe6 - 72 [0069]
 Mandy Foxxx - X {ugly tatts}
 Marianna Arroyo - 71 (oct 2026) [0020]
 MaryCandy - X
-mckenzi blake - 5 [0057]
+Mckenzi Blake - 5 [0057]
 Melanie Queen - 227 (5-nov-2026) [0102] / Sweety Titties
 Melissa Stratton - X
 Merida Sat- 151 {16-nov-2026} [0096]

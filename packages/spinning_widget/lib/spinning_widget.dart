@@ -1,4 +1,4 @@
-// packages/spinning_widget/lib/src/spinning_widget.dart
+// packages/spinning_widget/lib/spinning_widget.dart
 import 'package:flutter/widgets.dart';
 import 'package:sequenced_animations/sequenced_animations.dart'
     show AnimationRange, SequencedGrow, SequencedOpacity, SequencedRotation;

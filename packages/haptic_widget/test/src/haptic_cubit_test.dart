@@ -1,4 +1,4 @@
-// packages/haptic_widget/test/src/primary_haptic_cubit_test.dart
+// packages/haptic_widget/test/src/haptic_cubit_test.dart
 
 import 'dart:async' show Completer;
 
