@@ -11,6 +11,8 @@ environment:
 dependencies:
   equatable: ^2.1.0
   ext_int: ^1.0.0
+  flutter:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:

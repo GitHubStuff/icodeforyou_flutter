@@ -9,6 +9,7 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  ext_datetime: ^1.0.0
   flutter:
     sdk: flutter
   intl: ^0.20.3

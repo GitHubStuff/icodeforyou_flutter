@@ -2,7 +2,7 @@
 name: widgetbook_workspace
 description: "Flutter widget book"
 publish_to: 'none'
-version: 1.0.12
+version: 1.0.14
 resolution: workspace
 
 environment:
@@ -14,8 +14,9 @@ dependencies:
   animated_checkbox: ^1.0.0
   app_navigation: ^1.0.0
   application_settings_widget: ^1.0.0
+  archetypes: ^1.0.0
   async_storage: ^1.0.0
-  audioplayers: ^6.8.1     
+  audioplayers: ^6.8.1
   border_caption: ^1.0.0
   boundary_timer: ^1.0.0
   caption_switch: ^1.0.0
@@ -27,11 +28,13 @@ dependencies:
   custom_errors: ^1.0.0
   data_grid: ^1.0.0
   datetime_delta: ^1.0.0
+  datetime_keeper: ^1.0.0
   datetime_popover_pickers: ^1.0.0
   demo: ^1.0.0
   dip_scale: ^1.0.0
   dual_selection: ^1.0.0
   duration_display: ^1.0.0
+  equatable: ^2.1.0
   expanding_textfield: ^1.0.0
   ext_buildcontext: ^1.0.0
   ext_color: ^1.0.0
@@ -44,10 +47,11 @@ dependencies:
   extended_stateful_widget: ^1.0.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.4 #
-  fpdart: ^1.2.0 #
-  gap: ^3.1.1 #
-  go_router: ^18.2.1 #
+  flutter_bloc: ^9.1.4
+  fpdart: ^1.2.0
+  gap: ^3.1.1
+  get_it: ^9.3.0
+  go_router: ^18.2.1
   haptic_intensity: ^1.0.0
   haptic_widget: ^1.0.0
   ice_chip: ^1.0.0
@@ -58,36 +62,48 @@ dependencies:
   length_colored_border_field: ^1.0.0
   material_ui: ^1.14.0
   message_ball: ^1.0.0
-  # my_logger
   neon: ^1.0.0
   oktoast: ^3.4.0    # instead of debugPrint
   orientation_flex: ^1.0.0
-  # p_log:
+  p_log: ^1.0.0
   ping_pong: ^1.0.0
+  ping_pong_arena: ^1.0.0
   place_holder_widget: ^1.0.0
   platform_tools: ^1.0.0
-  # platform_utils
+  platform_utils: ^1.0.0
+  popover_toast: ^1.0.0
   position_popover: ^1.0.0
   prism_bubble_widget: ^1.0.0
   random_color_generator: ^1.0.0
   remind_me: ^1.0.0
   search_widget: ^1.0.0
-  # service_locator
+  sequenced_animations: ^1.0.0
   settings_widget: ^1.0.0
-  # since_when_framework
-  # since_when_service
+  sincewhen_drift_framework: ^1.0.0
+  sincewhen_models: ^1.0.0
   sincewhen_screens: ^1.0.0
   sincewhen_widgets: ^1.0.0
+  slide_indexed_stack: ^1.0.0
   sliders: ^1.0.0
+  solid_screen_color: ^1.0.0
+  speech_input: ^1.0.0
   spinners: ^1.0.0
+  spinning_widget: ^1.0.0
   splash_widget: ^1.0.0
   sqlite_viewer: ^1.0.0
   stacking_widgets: ^1.0.0
+  status_bar_visibility: ^1.0.0
+  status_bar_visibility_abstract: ^1.0.0
+  template_dart: ^1.0.0
   theme_mode_widget: ^1.0.0
   three_d_sphere: ^1.0.0
+  time_spans: ^1.0.0
+  timed_widget: ^1.0.0
+  uniform_cluster: ^1.0.0
+  uninherited_text: ^1.0.0
   widgetbook: ^3.25.0
   widgetbook_annotation: ^3.11.0
- 
+
 dev_dependencies:
   build_runner: ^2.16.1   # dart run build_runner build --delete-conflicting-outputs
   flutter_test:

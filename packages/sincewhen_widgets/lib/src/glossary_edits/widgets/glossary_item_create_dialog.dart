@@ -77,7 +77,8 @@ class GlossaryItemCreateDialog extends StatefulWidget {
   /// The intensity of haptic feedback fired on user interactions.
   final HapticIntensity hapticIntensity;
 
-  /// Displays the [GlossaryItemCreateDialog] modally.
+  /// Displays the [GlossaryItemCreateDialog] modally, on the navigator
+  /// nearest to [context].
   ///
   /// [barrierDismissible] is hardcoded to `false`. Returns the configured
   /// [GlossaryItem] when approved, or `null` if aborted.
@@ -92,6 +93,9 @@ class GlossaryItemCreateDialog extends StatefulWidget {
   }) {
     return showDialog<GlossaryItem?>(
       context: context,
+      // The nearest navigator is the one that has the caller's theme and
+      // localizations; the root may belong to a host such as Widgetbook.
+      useRootNavigator: false,
       barrierDismissible: false,
       builder: (_) => GlossaryItemCreateDialog(
         createdTimestamp: createdTimestamp,

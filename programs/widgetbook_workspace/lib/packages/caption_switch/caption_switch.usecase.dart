@@ -25,9 +25,22 @@ class _ControlledHostState extends State<_ControlledHost> {
   late bool _value = widget.initialValue;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(16),
+  Widget build(BuildContext context) => _Stage(
     child: widget.builder(_value, (next) => setState(() => _value = next)),
+  );
+}
+
+/// Backdrop that supplies the [Material] on which the switch's tile paints
+/// its ink. Widgetbook puts a colored box above every use case, which hides
+/// the ink of a tile that has no [Material] of its own.
+class _Stage extends StatelessWidget {
+  const new({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    child: Padding(padding: const EdgeInsets.all(16), child: child),
   );
 }
 
@@ -122,8 +135,7 @@ Widget customCaptionWidgetCaptionSwitchUseCase(BuildContext context) {
 Widget disabledCaptionSwitchUseCase(BuildContext context) {
   final value = context.knobs.boolean(label: 'Value', initialValue: true);
 
-  return Padding(
-    padding: const EdgeInsets.all(16),
+  return _Stage(
     child: CaptionSwitch.text(
       caption: 'Managed by your organisation',
       subtitle: 'Contact an administrator to change this setting',

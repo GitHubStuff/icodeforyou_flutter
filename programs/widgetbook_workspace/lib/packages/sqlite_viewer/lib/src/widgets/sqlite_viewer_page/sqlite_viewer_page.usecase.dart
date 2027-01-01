@@ -139,7 +139,8 @@ class _InMemorySource implements SqliteViewerAbstract {
       'user_id': 2,
       'title': 'Late night thoughts',
       'body':
-          'A long rambling reflection on the day, the week, and what comes next.',
+          'A long rambling reflection on the day, the week, and what comes '
+          'next.',
       'published': 1,
     },
     {'id': 103, 'user_id': 3, 'title': null, 'body': 'Draft', 'published': 0},

@@ -7,6 +7,10 @@ import 'package:sincewhen_widgets/sincewhen_widgets.dart'
     show GlossaryItemCreateDialog;
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
+/// [argb] as eight upper-case hexadecimal digits.
+String _hex(int argb) =>
+    argb.toRadixString(16).padLeft(8, '0').toUpperCase();
+
 /// {@template glossary_item_create_dialog_use_case_host}
 /// Host widget for the Widgetbook use case that provides an interactive
 /// trigger button to launch [GlossaryItemCreateDialog.show] and renders
@@ -89,10 +93,7 @@ class _GlossaryItemCreateDialogUseCaseHostState
                           '${_resolvedItem!.createdTimestamp}',
                         ),
                         Text('tag: "${_resolvedItem!.tag}"'),
-                        Text(
-                          'colorArgb: 0x'
-                          '${_resolvedItem!.colorArgb.toRadixString(16).toUpperCase()}',
-                        ),
+                        Text('colorArgb: 0x${_hex(_resolvedItem!.colorArgb)}'),
                         Text('descr: "${_resolvedItem!.descr}"'),
                       ],
                     ),

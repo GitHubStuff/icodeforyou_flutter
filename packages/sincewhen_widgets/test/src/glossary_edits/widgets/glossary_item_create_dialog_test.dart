@@ -146,6 +146,41 @@ void main() {
         },
       );
 
+      testWidgets('opens on the nearest navigator, not the root one', (
+        tester,
+      ) async {
+        final nestedKey = GlobalKey<NavigatorState>();
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Navigator(
+              key: nestedKey,
+              onGenerateRoute: (_) => MaterialPageRoute<void>(
+                builder: (_) => Scaffold(
+                  body: Builder(
+                    builder: (context) => ElevatedButton(
+                      onPressed: () => GlossaryItemCreateDialog.show(
+                        context,
+                        createdTimestamp: createdTimestamp,
+                        colorArgb: colorArgb,
+                      ),
+                      child: const Text('Open'),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.descendant(of: find.byKey(nestedKey), matching: dialogFinder),
+          findsOneWidget,
+        );
+      });
+
       testWidgets('is not dismissed by tapping the barrier', (tester) async {
         await openDialog(tester);
 

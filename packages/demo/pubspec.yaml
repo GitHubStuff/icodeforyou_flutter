@@ -9,15 +9,20 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  analog_clock_widget: ^1.0.0
   ext_widget: ^1.0.0
   flutter:
     sdk: flutter
+  gap: ^3.1.1
   google_fonts: ^9.0.0
   haptic_intensity: ^1.0.0
   material_ui: ^1.14.0
   popover_toast: ^1.0.0
   sequenced_animations: ^1.0.0
+  spinners: ^1.0.0
   status_bar_visibility: ^1.0.0
+  status_bar_visibility_abstract: ^1.0.0
+  three_d_sphere: ^1.0.0
 
 dev_dependencies:
   flutter_test:

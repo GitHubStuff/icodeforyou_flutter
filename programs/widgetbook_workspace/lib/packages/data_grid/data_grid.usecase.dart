@@ -52,7 +52,10 @@ const List<Map<String, Object?>> _kSampleData = [
     'age': 7,
     'badge': 3,
     'color': 'calico',
-    'notes': 'Named after Lovelace, obviously. Prefers the mechanical keyboard to any cat bed purchased so far, and has strong opinions about the NAS fan noise.',
+    'notes':
+        'Named after Lovelace, obviously. Prefers the mechanical keyboard '
+        'to any cat bed purchased so far, and has strong opinions about the '
+        'NAS fan noise.',
   },
   {
     'id': 5,

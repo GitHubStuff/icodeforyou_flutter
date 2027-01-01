@@ -524,6 +524,9 @@ class _DataGridState extends State<DataGrid> {
   void _showCellDialog(String column, Object? value) {
     showDialog<void>(
       context: context,
+      // The nearest navigator is the one that has this widget's theme and
+      // localizations; the root may belong to a host such as Widgetbook.
+      useRootNavigator: false,
       builder: (dialogContext) {
         final theme = Theme.of(dialogContext);
         final dataStyle = _effectiveDataStyle(theme);

@@ -66,6 +66,9 @@ class SqlCommand extends StatelessWidget {
   Future<void> _editAndExecute(BuildContext context) async {
     final query = await showDialog<String>(
       context: context,
+      // The nearest navigator is the one that has this widget's theme and
+      // localizations; the root may belong to a host such as Widgetbook.
+      useRootNavigator: false,
       builder: (_) => _SqlEditorDialog(initialQuery: initialQuery ?? ''),
     );
     if (query != null) onExecute(query);

@@ -8,11 +8,10 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 @widgetbook.UseCase(name: 'API reference', type: RemindMeShowcase)
 Widget remindMeApiReference(BuildContext context) {
-  final highlight = context.knobs.object.dropdown<_ApiMethod?>(
+  final highlight = context.knobs.objectOrNull.dropdown<_ApiMethod>(
     label: 'Highlight method',
-    options: <_ApiMethod?>[null, ..._ApiMethod.values],
-    initialOption: null,
-    labelBuilder: (m) => m?.name ?? '(none)',
+    options: _ApiMethod.values,
+    labelBuilder: (method) => method.name,
   );
   return RemindMeShowcase(highlight: highlight);
 }

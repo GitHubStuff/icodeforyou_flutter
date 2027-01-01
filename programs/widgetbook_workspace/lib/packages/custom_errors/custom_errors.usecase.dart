@@ -93,6 +93,21 @@ Widget pluginErrorUseCase(BuildContext context) {
   );
 }
 
+@UseCase(name: 'ThemeStorageException', type: CustomErrorsShowcase)
+Widget themeStorageExceptionUseCase(BuildContext context) {
+  final message = _messageKnob(context, initialValue: 'Saving the theme');
+  final exception = ThemeStorageException(message);
+
+  return CustomErrorsShowcase(
+    children: _errorTiles(
+      throwWhen: 'The theme cannot be read from or written to storage.',
+      source: "throw ThemeStorageException('$message');",
+      error: exception,
+      message: exception.message,
+    ),
+  );
+}
+
 String _messageKnob(BuildContext context, {required String initialValue}) {
   return context.knobs.string(
     label: 'message',
@@ -103,7 +118,7 @@ String _messageKnob(BuildContext context, {required String initialValue}) {
 List<Widget> _errorTiles({
   required String throwWhen,
   required String source,
-  required Error error,
+  required Object error,
   required String message,
 }) {
   return [

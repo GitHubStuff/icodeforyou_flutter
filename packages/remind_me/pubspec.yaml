@@ -17,6 +17,8 @@ dependencies:
 
 
 dev_dependencies:
+  flutter:
+    sdk: flutter
   flutter_test:
     sdk: flutter
   icodeforyou_lints: ^1.0.0

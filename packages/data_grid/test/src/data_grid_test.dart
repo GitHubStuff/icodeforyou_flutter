@@ -487,5 +487,38 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsNothing);
     });
+
+    testWidgets('opens on the nearest navigator, not the root one', (
+      tester,
+    ) async {
+      final nestedKey = GlobalKey<NavigatorState>();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Navigator(
+            key: nestedKey,
+            onGenerateRoute: (_) => MaterialPageRoute<void>(
+              builder: (_) => const Scaffold(
+                body: DataGrid(
+                  data: <Map<String, Object?>>[
+                    <String, Object?>{'word': 'hello'},
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('hello'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(
+          of: find.byKey(nestedKey),
+          matching: find.byType(AlertDialog),
+        ),
+        findsOneWidget,
+      );
+    });
   });
 }

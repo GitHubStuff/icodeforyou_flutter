@@ -1,4 +1,4 @@
-# packages/theme_mode_kit/analysis_options.yaml
+# packages/template_dart/pubspec.yaml
 name: template_dart
 description: A starting point for Dart libraries or applications.
 publish_to: none

@@ -280,7 +280,8 @@ class _ControlledCounterRingState extends State<_ControlledCounterRing> {
         ),
         const SizedBox(height: 8),
         Text(
-          'onValueChanged: ${_lastValue ?? '—'}   onFinish: ${_finishedAt ?? '—'}',
+          'onValueChanged: ${_lastValue ?? '—'}   '
+          'onFinish: ${_finishedAt ?? '—'}',
           style: textTheme.bodySmall,
         ),
       ],

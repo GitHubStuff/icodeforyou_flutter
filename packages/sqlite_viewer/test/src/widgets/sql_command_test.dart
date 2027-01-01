@@ -89,6 +89,31 @@ void main() {
       expect(executed, isEmpty);
     });
 
+    testWidgets('opens on the nearest navigator, not the root one', (
+      tester,
+    ) async {
+      final nestedKey = GlobalKey<NavigatorState>();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Navigator(
+            key: nestedKey,
+            onGenerateRoute: (_) => MaterialPageRoute<void>(
+              builder: (_) =>
+                  Scaffold(body: SqlCommand(onExecute: executed.add)),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(buttonFinder);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(of: find.byKey(nestedKey), matching: dialogFinder),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('Run hands the trimmed query to onExecute and closes', (
       tester,
     ) async {
